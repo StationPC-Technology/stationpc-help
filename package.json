@@ -16,6 +16,7 @@
     "postinstall": "fumadocs-mdx"
   },
   "dependencies": {
+    "@fontsource-variable/manrope": "5.3.2",
     "@radix-ui/react-collapsible": "^1.1.20",
     "class-variance-authority": "^0.7.1",
     "fumadocs-core": "16.9.3",

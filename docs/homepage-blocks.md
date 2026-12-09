@@ -51,23 +51,27 @@ export const HOME_FAQ: HomeFaqItem[] = [
 
 ## 首页底栏
 
-底栏是首页底部整幅居中的一条带子，从上到下三层：社交圆钮 → 链接行 → 版权。它只挂在首页；文档页仍是 Fumadocs 自带的上一页 / 下一页与页面反馈。
+底栏只挂在首页；文档页仍是 Fumadocs 自带的上一页 / 下一页与页面反馈。桌面与移动是两套设计稿：
 
-**社交圆钮**：图形在 `src/components/brand-icons.tsx`，链接在 `src/lib/shared.ts` 的 `socialLinks`。
+- **桌面**（8176-761/776）：联系横幅 → 社交图标条 → 底部行（链接居左、竖线分隔，版权靠右）；
+- **移动**（8176-351/359/374）：联系横幅 → 无边框纯黑图标条 → 居中链接行（折行处自动隐藏竖线）→ `#f7f7f7` 版权条。
 
-- `lucide-react` 1.31 起不再内置品牌图标，所以这几个图形取自 [simple-icons](https://simpleicons.org/)（CC0 1.0），统一 24×24 视框、跟随 `currentColor` 上色。
-- 渠道与主站底栏一致：Facebook、Instagram、TikTok、YouTube、Discord，另加一个支持邮箱圆钮（`mailto:support@stationpc.com`）。
-- 增删渠道要同时改三处：`socialLinks` 的链接、`brand-icons.tsx` 的图形、`page.tsx` 里 `socialChannels` 的数组。
+**社交图形**：在 `src/components/brand-icons.tsx`，两套并存，链接都在 `src/lib/shared.ts` 的 `socialLinks`。
 
-**链接行**：条目在 `page.tsx` 的 `footerLinks` 里拼出来。
+- **桌面 `*Glyph` 组**（70×70）：设计稿 8176-761 的 Figma 原样切图，图形在槽位内的位置保留，fill 换 `currentColor` 以支持 hover。
+- **移动 `*Icon` 组**（24×24）：取自 [simple-icons](https://simpleicons.org/)（CC0 1.0；Facebook 为 8176-361 的裸 f 字标切图）。`lucide-react` 1.31 起不再内置品牌图标，所以单独放在这里。
+- 渠道桌面与移动一致：Facebook、TikTok、Instagram、YouTube、Discord（各按设计稿顺序）。设计稿里没有邮箱圆钮——支持邮箱的入口在联系横幅。
+- 增删渠道要同时改三处：`socialLinks` 的链接、`brand-icons.tsx` 的两组图形、`page.tsx` 里 `desktopSocialChannels` / `mobileSocialChannels` 的数组。
+
+**链接行**：条目在 `page.tsx` 的 `footerLinks` 里拼出来，桌面移动共用。
 
 - 前两条是主站与社区，标签直接复用 `src/lib/contact-copy.ts` 里「官网 / 社区」的译名，不新增文案；
 - 中间两条法务链接由 `FOOTER_LEGAL_LINKS` 决定：标题取自本地页面树（隐私政策 / 用户协议，各语言已有译文），链接指向主站的正式条款页 `stationpc.com/policies/*`；要再加法务项，往这个数组里加一条 `slug` + `href`；
 - 最后一条是「联系我们」，同样取自页面树；
 - 页面树里找不到的条目会自动跳过，不会留死链；
-- 链接之间只用留白分隔，不加竖线：英文标题更长会折行，竖线容易掉到行首，反而更乱。
+- 桌面行宽充足，竖线直接渲染（16px、`#626262`、链接带下划线）；移动用 `HomeFooterLinks` 组件：布局后测量折行点，行尾/行首的竖线置为 invisible（见 `src/components/home-footer-links.tsx`）。
 
-**版权行**：`© {年份} {appName}`，年份渲染时取当前年。备案号还没有，位置留在 `page.tsx` 底栏的注释里；拿到真实备案信息后加一行指向 `beian.miit.gov.cn` 的链接即可。
+**版权行**：`© {年份} {appName}`，年份渲染时取当前年。桌面在底部行右侧（与链接同行），移动是底部整幅 `#f7f7f7` 条。备案号还没有，位置留在 `page.tsx` 底栏的注释里；拿到真实备案信息后加一行指向 `beian.miit.gov.cn` 的链接即可。
 
 ## 相关文件
 
@@ -77,6 +81,7 @@ export const HOME_FAQ: HomeFaqItem[] = [
 | `src/lib/home-faq.ts` | FAQ 选页与「热门 / 推荐」徽标 |
 | `src/lib/home-copy.ts` | 首页文案：搜索、FAQ 标题、徽标文字 |
 | `src/lib/shared.ts` | 站点级常量：GitHub 信息、底栏社交链接 |
-| `src/components/brand-icons.tsx` | 底栏社交圆钮的品牌图形 |
+| `src/components/brand-icons.tsx` | 底栏社交图形（桌面 70×70 切图组 + 移动 24×24 组） |
+| `src/components/home-footer-links.tsx` | 移动端链接行：折行处自动隐藏竖线 |
 | `src/app/[lang]/(home)/page.tsx` | 首页结构与样式：图标位、FAQ 行、分区标题、底栏 |
 | `public/images/common/icons/` | 自定义图标存放位置 |

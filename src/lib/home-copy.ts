@@ -8,7 +8,11 @@ import type { Locale } from './i18n';
  * 模块卡片的标题与热门文档都取自页面树，不在这里手写。
  */
 interface HomeStrings {
+  /** Hero 大标题（无品牌前缀的短版站名，品牌词在顶栏 logo 上） */
+  heroTitle: string;
   searchPlaceholder: string;
+  /** 搜索框右侧的提交按钮 */
+  searchButton: string;
   /** 搜索框下方的「热门搜索」引导 */
   hotSearch: string;
   /** 搜索无结果时的提示 */
@@ -17,102 +21,119 @@ interface HomeStrings {
   clear: string;
   /** 结果面板底部「查看全部结果」按钮 */
   searchMore: string;
-  /** 页首标题下的一句定位 */
-  subtitle: string;
   faq: string;
-  /** 常见问题的条目徽标：热门 / 推荐，配在 `home-faq.ts` 的条目上 */
-  hotBadge: string;
-  recommendBadge: string;
+  /** FAQ 手风琴展开后的「阅读全文」链接 */
+  readMore: string;
+  /** 联系横幅的「了解更多」按钮 */
+  learnMore: string;
+  /** 联系横幅邮箱行的「邮箱」前缀 */
+  emailLabel: string;
 }
 
 const homeStrings: Record<Locale, HomeStrings> = {
   en: {
-    searchPlaceholder: 'Search all docs, e.g. "initialize"',
+    heroTitle: 'Help Center',
+    searchPlaceholder: 'Search all docs, e.g.”initialize”',
+    searchButton: 'Search',
     hotSearch: 'Popular searches:',
     noResults: 'No matching documents',
     clear: 'Clear',
     searchMore: 'Show all results',
-    subtitle: 'Installation, setup, backup and troubleshooting in one place',
     faq: 'FAQ',
-    hotBadge: 'Popular',
-    recommendBadge: 'Recommended',
+    readMore: 'Read the full guide',
+    learnMore: 'Learn more',
+    emailLabel: 'Email',
   },
   zh: {
+    heroTitle: '帮助中心',
     searchPlaceholder: '搜索全部文档，例如「初始化」',
+    searchButton: '搜索',
     hotSearch: '热门搜索：',
     noResults: '没有找到相关的文档',
     clear: '清除',
     searchMore: '查看全部结果',
-    subtitle: '安装、设置、备份与故障排查，都在这里',
     faq: '常见问题',
-    hotBadge: '热门',
-    recommendBadge: '推荐',
+    readMore: '阅读完整文档',
+    learnMore: '了解更多',
+    emailLabel: '邮箱',
   },
   'zh-Hant': {
+    heroTitle: '說明中心',
     searchPlaceholder: '搜尋全部文件，例如「初始化」',
+    searchButton: '搜尋',
     hotSearch: '熱門搜尋：',
     noResults: '找不到相關文件',
     clear: '清除',
     searchMore: '檢視全部結果',
-    subtitle: '安裝、設定、備份與疑難排解，都在這裡',
     faq: '常見問題',
-    hotBadge: '熱門',
-    recommendBadge: '推薦',
+    readMore: '閱讀完整文件',
+    learnMore: '瞭解更多',
+    emailLabel: '信箱',
   },
   ja: {
+    heroTitle: 'ヘルプセンター',
     searchPlaceholder: 'ドキュメントを検索（例:「初期化」）',
+    searchButton: '検索',
     hotSearch: '人気の検索：',
     noResults: '該当するドキュメントがありません',
     clear: 'クリア',
     searchMore: 'すべての結果を表示',
-    subtitle: 'インストール、設定、バックアップ、トラブルシューティングをまとめて',
     faq: 'よくある質問',
-    hotBadge: '人気',
-    recommendBadge: 'おすすめ',
+    readMore: '全文を読む',
+    learnMore: '詳しく見る',
+    emailLabel: 'メール',
   },
   ko: {
+    heroTitle: '도움말 센터',
     searchPlaceholder: '문서 검색 (예: "초기화")',
+    searchButton: '검색',
     hotSearch: '인기 검색어:',
     noResults: '일치하는 문서가 없습니다',
     clear: '지우기',
     searchMore: '모든 결과 보기',
-    subtitle: '설치, 설정, 백업, 문제 해결을 한곳에서',
     faq: '자주 묻는 질문',
-    hotBadge: '인기',
-    recommendBadge: '추천',
+    readMore: '전체 문서 보기',
+    learnMore: '자세히 보기',
+    emailLabel: '이메일',
   },
   de: {
+    heroTitle: 'Hilfe-Center',
     searchPlaceholder: 'Alle Dokumente durchsuchen, z. B. „Initialisierung"',
+    searchButton: 'Suchen',
     hotSearch: 'Beliebte Suchbegriffe:',
     noResults: 'Keine passenden Dokumente gefunden',
     clear: 'Löschen',
     searchMore: 'Alle Ergebnisse anzeigen',
-    subtitle: 'Installation, Einrichtung, Backup und Fehlerbehebung an einem Ort',
     faq: 'Häufige Fragen',
-    hotBadge: 'Beliebt',
-    recommendBadge: 'Empfohlen',
+    readMore: 'Vollständige Anleitung lesen',
+    learnMore: 'Mehr erfahren',
+    emailLabel: 'E-Mail',
   },
   fr: {
+    heroTitle: 'Centre d’aide',
     searchPlaceholder: 'Rechercher dans les documents, ex. « initialisation »',
+    searchButton: 'Rechercher',
     hotSearch: 'Recherches populaires :',
     noResults: 'Aucun document correspondant',
     clear: 'Effacer',
     searchMore: 'Afficher tous les résultats',
-    subtitle: 'Installation, configuration, sauvegarde et dépannage au même endroit',
     faq: 'Questions fréquentes',
-    hotBadge: 'Populaire',
-    recommendBadge: 'Recommandé',
+    readMore: 'Lire le guide complet',
+    learnMore: 'En savoir plus',
+    emailLabel: 'E-mail',
   },
   es: {
+    heroTitle: 'Centro de ayuda',
     searchPlaceholder: 'Buscar en los documentos, p. ej. «inicialización»',
+    searchButton: 'Buscar',
     hotSearch: 'Búsquedas populares:',
     noResults: 'No se encontraron documentos',
     clear: 'Borrar',
     searchMore: 'Mostrar todos los resultados',
-    subtitle: 'Instalación, configuración, copias y solución de problemas en un solo lugar',
     faq: 'Preguntas frecuentes',
-    hotBadge: 'Destacado',
-    recommendBadge: 'Recomendado',
+    readMore: 'Leer la guía completa',
+    learnMore: 'Más información',
+    emailLabel: 'Correo',
   },
 };
 
