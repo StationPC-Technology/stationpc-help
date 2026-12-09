@@ -31,7 +31,8 @@ function localeHref(pathname: string, lang: string): string {
 }
 
 /**
- * 站点顶栏：StationPC logo + 两条产品线导航 + 语言切换。
+ * 首页顶栏（首页改版设计稿）：StationPC logo + 两条产品线导航 + 语言切换。
+ * 仅首页使用；文档页仍走 Fumadocs 默认顶栏。
  *
  * 桌面端：导航紧跟 logo，语言切换（地球 + 语言名 + 下拉）靠右。
  * 移动端（设计稿 8176-12 / 8176-204）：第一行 logo + 折叠箭头 + 地球图标，
@@ -71,11 +72,10 @@ export function HomeHeader({ lang }: { lang: string }) {
     'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600';
 
   return (
-    <header className="sticky top-0 z-35 bg-white">
-      <div className="mx-auto flex h-(--site-header-height) w-full max-w-[1400px] items-center px-4 lg:px-6 2xl:px-0">
+    <header className="sticky top-0 z-40 bg-white">
+      <div className="mx-auto flex h-[50px] w-full max-w-[1400px] items-center px-4 lg:h-[60px] lg:px-6 2xl:px-0">
         <Link
-          href={localeHref('/', lang)}
-          onClick={() => setNavOpen(false)}
+          href={localeHref(pathname, lang)}
           aria-label="StationPC"
           className={`flex shrink-0 items-center ${focusRing}`}
         >
@@ -172,13 +172,12 @@ export function HomeHeader({ lang }: { lang: string }) {
         <nav
           id="home-mobile-nav"
           aria-label="Help center"
-          className="absolute inset-x-0 top-full flex min-h-[50px] items-center justify-end gap-x-4 rounded-b-[10px] border-t border-neutral-200 bg-white px-4 py-2 shadow-md min-[380px]:gap-x-[30px] min-[380px]:pr-[52px] lg:hidden"
+          className="absolute inset-x-0 top-[46px] flex min-h-[50px] items-center justify-end gap-x-4 rounded-b-[10px] border-t border-neutral-200 bg-white px-4 py-2 shadow-md min-[380px]:gap-x-[30px] min-[380px]:pr-[52px] lg:hidden"
         >
           {navItems.map((item) => (
             <Link
               key={item.slug}
               href={item.href}
-              onClick={() => setNavOpen(false)}
               className={`text-[15px] font-medium text-[#282828] no-underline transition-colors hover:text-[#060606] motion-reduce:transition-none ${focusRing}`}
             >
               {item.label}
