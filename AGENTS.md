@@ -1,6 +1,6 @@
 # StationOS Pro 帮助中心：代理工作指南
 
-本文件适用于整个仓库。面向用户的帮助中心地址为 `https://docs.stationpc.com`，内容介绍 StationPC NAS 设备及 StationOS Pro 的安装、使用、故障排查与更新。与维护者交流默认使用简体中文。
+本文件适用于整个仓库。面向用户的帮助中心地址为 `https://help.stationpc.com`，内容介绍 StationPC NAS 设备及 StationOS Pro 的安装、使用、故障排查与更新。与维护者交流默认使用简体中文。
 
 ## 技术栈与运行方式
 

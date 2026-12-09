@@ -46,7 +46,7 @@ function legacyDocsRedirects() {
 
 // 旧站 URL（VuePress 时期）：`/pocketcloud/...` 与带语言前缀的 `/zh-CN/pocketcloud/...`。
 // 旧站六种语言前缀与新站不同名（zh-CN→zh、zh-TW→zh-Hant、ja-JP→ja、ko-KR→ko、de-DE→de）。
-// 交付后如果历史链接直接打到 docs.stationpc.com（而不是还在跑的 help.stationpc.*），
+// 旧站时期的链接（/pocketcloud/...）直接打到本站 help.stationpc.com 时，
 // 这些规则能让它落到正确页面，而不是 404。
 const LEGACY_LOCALES = {
   'zh-CN': 'zh',
