@@ -140,6 +140,9 @@ function legacyPoliciesRedirects() {
 /** @type {import('next').NextConfig} */
 const config = {
   reactStrictMode: true,
+  allowedDevOrigins: process.env.NEXT_DEV_ALLOWED_ORIGINS?.split(',')
+    .map((hostname) => hostname.trim())
+    .filter(Boolean),
   // standalone 输出：产出可直接运行的 server.js，供 Docker 化部署使用
   output: 'standalone',
   async rewrites() {
