@@ -6,24 +6,22 @@
  * 不阻塞启动；构建失败的后果只是退回到按需构建，因此只记日志。
  */
 export async function register() {
-  // instrumentation 也会在 edge runtime（middleware）里执行，搜索索引只能在 Node 里建
-  if (process.env.NEXT_RUNTIME !== 'nodejs') return;
-  // 开发模式下搜索索引不共享（内容会热更新），预热只会白费 CPU
-  if (process.env.NODE_ENV === 'development') return;
+  // 用正向条件包住导入，让 Webpack 在开发和 Edge 构建时排除 Node 专用依赖。
+  if (process.env.NEXT_RUNTIME === 'nodejs' && process.env.NODE_ENV === 'production') {
+    const [{ getSearchAPI }, { defaultLanguage, sourceLanguage }] = await Promise.all([
+      import('@/lib/search-api'),
+      import('@/lib/i18n'),
+    ]);
 
-  const [{ getSearchAPI }, { defaultLanguage, sourceLanguage }] = await Promise.all([
-    import('@/lib/search-api'),
-    import('@/lib/i18n'),
-  ]);
-
-  // 不 await：后台建索引，别拖慢启动；两种语言顺序建，避免抢 CPU
-  void (async () => {
-    for (const locale of new Set([sourceLanguage, defaultLanguage])) {
-      try {
-        await getSearchAPI(locale).search('a');
-      } catch (error) {
-        console.warn(`[search] ${locale} 索引预热失败，将在首次查询时重建`, error);
+    // 不 await：后台建索引，别拖慢启动；两种语言顺序建，避免抢 CPU
+    void (async () => {
+      for (const locale of new Set([sourceLanguage, defaultLanguage])) {
+        try {
+          await getSearchAPI(locale).search('a');
+        } catch (error) {
+          console.warn(`[search] ${locale} 索引预热失败，将在首次查询时重建`, error);
+        }
       }
-    }
-  })();
+    })();
+  }
 }
