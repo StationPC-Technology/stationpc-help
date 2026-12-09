@@ -15,8 +15,10 @@
 import { readdirSync, readFileSync, existsSync, statSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { join, relative, dirname, posix } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const ROOT = new URL('..', import.meta.url).pathname;
+// fileURLToPath 而非 URL.pathname：后者在 Windows 上带前导斜杠（/C:/...），join 后路径错误
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const CONTENT = join(ROOT, 'content/docs');
 // 语言清单单一来源：locales.json
 const { source: SOURCE_LOCALE, default: DEFAULT_LOCALE, languages } = JSON.parse(
