@@ -27,10 +27,10 @@ interface ModuleDef {
 
 const MODULES: Record<Product['slug'], ModuleDef[]> = {
   desktop: [
-    { path: 'quick-start', icon: '/images/home/desktop-quickstart.png' },
+    { path: 'quick-start', icon: 'ClipboardCheck' },
     {
       path: 'app-guide',
-      icon: 'BookOpen',
+      icon: 'LayoutGrid',
       docs: ['app-guide/app-center', 'app-guide/files', 'app-guide/backup'],
       exclude: ['app-guide/settings'],
     },
@@ -40,28 +40,28 @@ const MODULES: Record<Product['slug'], ModuleDef[]> = {
       docs: ['app-guide/settings/users', 'app-guide/settings/storage', 'app-guide/settings/remote-access'],
     },
     { path: 'explore', icon: 'Compass' },
-    { path: 'compatible', icon: 'Plug' },
-    { path: 'changelog', icon: 'History' },
+    { path: 'compatible', icon: 'Copy' },
+    { path: 'changelog', icon: 'FileText' },
   ],
   /**
    * 首页每条产品线只摊开六个模块，其余章节留给「进入文档」。
    * 顺序即用户的查找路径：先装起来，再连上去，然后管文件、做备份，最后才是排障。
    */
   portable: [
-    { path: 'guides', icon: '/images/home/portable-quickstart.png', docs: ['guides/install-app', 'guides/initialize-pocketcloud', 'guides/remote-access'] },
+    { path: 'guides', icon: 'ClipboardCheck', docs: ['guides/install-app', 'guides/initialize-pocketcloud', 'guides/remote-access'] },
     { path: 'hardware', icon: 'Wrench', docs: ['hardware/dock', 'hardware/battery-install'] },
-    { path: 'remote-access', icon: 'Globe', docs: ['remote-access/remote-access-principle', 'remote-access/ddns'] },
-    { path: 'backup', icon: 'Archive', docs: ['backup/create-cloud-backup', 'backup/sd-backup', 'backup/syncthing'] },
+    { path: 'remote-access', icon: 'Monitor', docs: ['remote-access/remote-access-principle', 'remote-access/ddns'] },
+    { path: 'backup', icon: 'RefreshCw', docs: ['backup/create-cloud-backup', 'backup/sd-backup', 'backup/syncthing'] },
     {
       path: 'file-service',
-      icon: 'Share2',
+      icon: 'Folder',
       docs: [
         'file-service/access-samba-service',
         'file-service/access-webdav-service',
         'file-service/access-nfs-service',
       ],
     },
-    { path: 'troubleshooting', icon: 'LifeBuoy' },
+    { path: 'troubleshooting', icon: 'TriangleAlert' },
   ],
 };
 

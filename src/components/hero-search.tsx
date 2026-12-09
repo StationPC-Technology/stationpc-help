@@ -6,20 +6,15 @@ import { useRouter } from 'next/navigation';
 import { ChevronDown, CornerDownLeft, Search, X } from 'lucide-react';
 import { useDocsSearch } from 'fumadocs-core/search/client';
 
-interface HotLink {
-  label: string;
-  href: string;
-}
-
 interface HeroSearchProps {
   /** 当前语言，搜索接口按它过滤索引 */
   locale: string;
   placeholder: string;
-  hotSearch: string;
+  /** 搜索按钮文案 */
+  searchButton: string;
   noResults: string;
   clear: string;
   searchMore: string;
-  hot: HotLink[];
 }
 
 /** 结果里的 `<mark>` 由 fumadocs 混排在正文里，这里按纯文本显示，只去掉标记本身 */
@@ -34,17 +29,18 @@ const isChangelog = (url: string) => url.split('/').includes('changelog');
 /**
  * 站首页的大搜索框：直接在框里输入，结果就地展开，不再弹对话框。
  *
+ * 视觉按首页改版设计稿：白色胶囊 + 右侧蓝色提交按钮，整块固定浅色
+ * （首页在暗色主题下也保持浅色外观）。
  * 搜索请求复用 fumadocs 的 `useDocsSearch`（同一套分词与 /api/search），
- * 键盘沿用对话框的习惯：↑↓ 选、Enter 进入、Esc 收起。
+ * 键盘沿用对话框的习惯：↑↓ 选、Enter 进入、Esc 收起；提交按钮等同 Enter。
  */
 export function HeroSearch({
   locale,
   placeholder,
-  hotSearch,
+  searchButton,
   noResults,
   clear,
   searchMore,
-  hot,
 }: HeroSearchProps) {
   const router = useRouter();
   // 不带 locale 的话接口会按默认语言（en）查索引，中文关键词会全部落空
@@ -153,6 +149,13 @@ export function HeroSearch({
     router.push(url);
   };
 
+  /** 搜索按钮 = 回车：进第一条命中；结果还在路上时不动，避免拿上一次的查询跳转 */
+  const submit = () => {
+    if (!hasQuery || composing || query.isLoading) return;
+    const target = visible[Math.min(active, visible.length - 1)];
+    if (target) go(target.url);
+  };
+
   // 展开后在原位继续看全部命中，query 与键盘选择都保留
   const expand = () => {
     hoverLockRef.current = Date.now() + 300;
@@ -185,7 +188,6 @@ export function HeroSearch({
       setActive((index) => (index - 1 + visible.length) % visible.length);
     } else if (event.key === 'Enter') {
       event.preventDefault();
-      // 结果还在路上时先不跳转，避免把上一次查询的命中当成这一次的结果
       if (query.isLoading) return;
       go(visible[Math.min(active, visible.length - 1)]!.url);
     }
@@ -194,7 +196,7 @@ export function HeroSearch({
   return (
     <div
       ref={rootRef}
-      className="mx-auto w-full max-w-[720px]"
+      className="relative w-full max-w-[600px]"
       onKeyDown={(event) => {
         // 焦点在「查看全部结果」等按钮上时，Esc 也要能收起面板
         if (event.key !== 'Escape' || !showPanel || event.target === inputRef.current) return;
@@ -203,10 +205,10 @@ export function HeroSearch({
         setOpen(false);
       }}
     >
-      <div className="relative">
+      <div className="flex h-10 w-full overflow-hidden rounded-full bg-white shadow-[0_2px_10px_rgba(0,0,0,0.08)]">
         <Search
           aria-hidden
-          className="pointer-events-none absolute top-1/2 left-4 size-[18px] -translate-y-1/2 text-fd-muted-foreground"
+          className="pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2 text-neutral-400"
         />
         <input
           ref={inputRef}
@@ -234,7 +236,7 @@ export function HeroSearch({
           aria-controls="hero-search-results"
           aria-autocomplete="list"
           aria-activedescendant={showPanel && visible[active] ? `hero-search-option-${active}` : undefined}
-          className="h-14 w-full rounded-2xl border bg-white pr-11 pl-11 text-base text-fd-foreground shadow-sm outline-none transition-[border-color,box-shadow] duration-200 ease-out placeholder:text-fd-foreground/60 focus:shadow-md focus-visible:border-blue-600/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 motion-reduce:transition-none sm:h-[60px] dark:bg-fd-card dark:focus-visible:border-blue-400/60 dark:focus-visible:outline-blue-400"
+          className="h-full min-w-0 flex-1 bg-transparent pr-11 pl-10 text-sm text-neutral-900 outline-none placeholder:text-neutral-400 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-blue-600"
         />
         {hasQuery && (
           <button
@@ -245,98 +247,88 @@ export function HeroSearch({
               inputRef.current?.focus();
             }}
             aria-label={clear}
-            className="absolute top-1/2 right-3 -translate-y-1/2 rounded-md p-1.5 text-fd-muted-foreground transition-colors hover:bg-fd-accent hover:text-fd-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 motion-reduce:transition-none dark:focus-visible:outline-blue-400"
+            className="absolute top-1/2 right-[98px] my-auto flex size-6 -translate-y-1/2 items-center justify-center rounded-full text-neutral-400 transition-colors hover:bg-neutral-100 hover:text-neutral-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 motion-reduce:transition-none"
           >
-            <X className="size-4" />
+            <X className="size-3.5" />
           </button>
         )}
-
-        {showPanel && (
-          <div className="absolute inset-x-0 top-[calc(100%+0.5rem)] z-30 overflow-hidden rounded-2xl border bg-fd-popover shadow-xl">
-            <div
-              id="hero-search-results"
-              role="listbox"
-              className={
-                expanded
-                  ? 'max-h-[min(70vh,560px)] overflow-y-auto overscroll-contain py-1.5'
-                  : 'py-1.5'
-              }
-            >
-              {visible.length > 0 ? (
-                visible.map((result, index) => (
-                  <Link
-                    key={result.url}
-                    id={`hero-search-option-${index}`}
-                    role="option"
-                    aria-selected={index === active}
-                    href={result.url}
-                    onClick={() => setOpen(false)}
-                    onMouseEnter={() => {
-                      if (Date.now() < hoverLockRef.current) return;
-                      setActive(index);
-                    }}
-                    className={`flex min-h-[52px] items-center gap-3 px-4 py-2 no-underline transition-colors motion-reduce:transition-none ${
-                      index === active ? 'bg-fd-accent' : ''
-                    }`}
-                  >
-                    <span className="flex min-w-0 flex-col gap-0.5">
-                      <span className="truncate text-sm text-fd-foreground/90">{result.title}</span>
-                      {result.crumbs.length > 0 && (
-                        <span className="truncate text-[11.5px] text-fd-foreground/60">
-                          {result.crumbs.join(' › ')}
-                        </span>
-                      )}
-                    </span>
-                    <CornerDownLeft
-                      aria-hidden
-                      className={`ml-auto size-3.5 shrink-0 text-fd-foreground/60 ${index === active ? 'opacity-100' : 'opacity-0'}`}
-                    />
-                  </Link>
-                ))
-              ) : query.isLoading ? (
-                // 冷启动那一下用骨架屏代替一个省略号，至少看得出在加载
-                <div aria-hidden className="flex flex-col gap-2.5 px-4 py-3">
-                  {[100, 82, 64].map((width) => (
-                    <div
-                      key={width}
-                      className="h-3.5 animate-pulse rounded-full bg-fd-foreground/10"
-                      style={{ width: `${width}%` }}
-                    />
-                  ))}
-                </div>
-              ) : (
-                <p className="px-4 py-3 text-sm text-fd-foreground/70">{noResults}</p>
-              )}
-            </div>
-            {/* 命中条数封顶在 6 条，其余在同一块面板里就地展开，query 不会丢 */}
-            {!expanded && results.length > 6 && (
-              <button
-                type="button"
-                onClick={expand}
-                className="flex w-full items-center justify-between gap-3 border-t border-fd-border bg-fd-secondary/40 px-4 py-2.5 text-[12.5px] text-fd-foreground/70 transition-colors hover:bg-fd-accent hover:text-fd-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-blue-600 motion-reduce:transition-none dark:focus-visible:outline-blue-400"
-              >
-                <span>{searchMore}</span>
-                <ChevronDown aria-hidden className="size-4 shrink-0" />
-              </button>
-            )}
-          </div>
-        )}
+        <button
+          type="button"
+          onClick={submit}
+          className="h-full w-[90px] shrink-0 rounded-r-full bg-[#309af4] text-sm font-bold text-white transition-colors hover:bg-[#2a8adb] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-blue-700 motion-reduce:transition-none"
+        >
+          {searchButton}
+        </button>
       </div>
 
-      {hot.length > 0 && (
-        <div className="mt-3 flex flex-col items-center gap-2 text-[13px] text-fd-foreground/65 sm:flex-row sm:flex-wrap sm:items-baseline sm:justify-center sm:gap-x-4 sm:gap-y-1">
-          <span className="shrink-0">{hotSearch}</span>
-          <div className="grid grid-cols-2 gap-x-6 gap-y-1.5 sm:flex sm:flex-wrap sm:gap-x-4 sm:gap-y-1">
-            {hot.map((item) => (
-              <Link
-                key={item.label}
-                href={item.href}
-                className="rounded text-fd-foreground/80 underline decoration-fd-foreground/35 decoration-1 underline-offset-[3px] transition-colors hover:text-fd-foreground hover:decoration-fd-foreground/60 motion-reduce:transition-none"
-              >
-                {item.label}
-              </Link>
-            ))}
+      {showPanel && (
+        <div className="absolute inset-x-0 top-[calc(100%+0.5rem)] z-30 overflow-hidden rounded-[20px] border border-neutral-200 bg-white text-neutral-900 shadow-xl">
+          <div
+            id="hero-search-results"
+            role="listbox"
+            className={
+              expanded
+                ? 'max-h-[min(70vh,560px)] overflow-y-auto overscroll-contain py-1.5'
+                : 'py-1.5'
+            }
+          >
+            {visible.length > 0 ? (
+              visible.map((result, index) => (
+                <Link
+                  key={result.url}
+                  id={`hero-search-option-${index}`}
+                  role="option"
+                  aria-selected={index === active}
+                  href={result.url}
+                  onClick={() => setOpen(false)}
+                  onMouseEnter={() => {
+                    if (Date.now() < hoverLockRef.current) return;
+                    setActive(index);
+                  }}
+                  className={`flex min-h-[52px] items-center gap-3 px-4 py-2 no-underline transition-colors motion-reduce:transition-none ${
+                    index === active ? 'bg-neutral-100' : ''
+                  }`}
+                >
+                  <span className="flex min-w-0 flex-col gap-0.5">
+                    <span className="truncate text-sm text-neutral-800">{result.title}</span>
+                    {result.crumbs.length > 0 && (
+                      <span className="truncate text-[11.5px] text-neutral-500">
+                        {result.crumbs.join(' › ')}
+                      </span>
+                    )}
+                  </span>
+                  <CornerDownLeft
+                    aria-hidden
+                    className={`ml-auto size-3.5 shrink-0 text-neutral-400 ${index === active ? 'opacity-100' : 'opacity-0'}`}
+                  />
+                </Link>
+              ))
+            ) : query.isLoading ? (
+              // 冷启动那一下用骨架屏代替一个省略号，至少看得出在加载
+              <div aria-hidden className="flex flex-col gap-2.5 px-4 py-3">
+                {[100, 82, 64].map((width) => (
+                  <div
+                    key={width}
+                    className="h-3.5 animate-pulse rounded-full bg-neutral-200"
+                    style={{ width: `${width}%` }}
+                  />
+                ))}
+              </div>
+            ) : (
+              <p className="px-4 py-3 text-sm text-neutral-500">{noResults}</p>
+            )}
           </div>
+          {/* 命中条数封顶在 6 条，其余在同一块面板里就地展开，query 不会丢 */}
+          {!expanded && results.length > 6 && (
+            <button
+              type="button"
+              onClick={expand}
+              className="flex w-full items-center justify-between gap-3 border-t border-neutral-200 bg-neutral-50 px-4 py-2.5 text-[12.5px] text-neutral-600 transition-colors hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-blue-600 motion-reduce:transition-none"
+            >
+              <span>{searchMore}</span>
+              <ChevronDown aria-hidden className="size-4 shrink-0" />
+            </button>
+          )}
         </div>
       )}
     </div>

@@ -1,12 +1,11 @@
-import { HomeLayout } from 'fumadocs-ui/layouts/home';
-import { baseOptions } from '@/lib/layout.shared';
+import { HomeLineProvider } from '@/components/home-line-context';
 
-export default async function Layout({ params, children }: LayoutProps<'/[lang]'>) {
-  const { lang } = await params;
-  // 首页自带内联搜索，顶栏不再放搜索按钮，避免两个搜索框争注意力
+export default function Layout({ children }: LayoutProps<'/[lang]'>) {
   return (
-    <HomeLayout {...baseOptions(lang)} searchToggle={{ enabled: false }}>
-      {children}
-    </HomeLayout>
+    <div className="flex flex-1 flex-col bg-white">
+      <HomeLineProvider>
+        {children}
+      </HomeLineProvider>
+    </div>
   );
 }

@@ -1,9 +1,25 @@
 @import 'tailwindcss';
+@import '@fontsource-variable/manrope';
 @import 'fumadocs-ui/css/neutral.css';
 @import 'fumadocs-ui/css/preset.css';
 
+@theme {
+  --font-sans: 'Manrope Variable', system-ui, sans-serif, 'Apple Color Emoji',
+    'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
 html {
   scrollbar-gutter: stable;
+}
+
+#nd-docs-layout {
+  --fd-banner-height: var(--site-header-height);
+  min-height: calc(var(--fd-docs-height) - var(--site-header-height));
+}
+
+html:not(.dark) #nd-docs-layout {
+  --color-fd-background: #fff;
+  background-color: var(--color-fd-background);
 }
 
 html > body[data-scroll-locked] {
