@@ -1,10 +1,10 @@
 ---
-sourceHash: 03a1cc203774
+sourceHash: 7d776711ac6b
 title: Netzwerkeinstellungen
-description: Konfigurieren von Gateway, DNS, Netzwerkkarten, Bridge und Link Aggregation
+description: Konfigurieren von Gateway, DNS, Netzwerkkarten, Bridge, Link Aggregation und Netzwerkgeschwindigkeitstest
 ---
 
-Die Seite „Netzwerkeinstellungen“ ist in **Allgemein** und **Netzwerkverbindungen** unterteilt. Die Seite „Allgemein“ verwaltet globales Gateway, DNS und erweiterte Auflösungsrichtlinien; die Seite „Netzwerkverbindungen“ verwaltet die IP-Parameter der einzelnen Netzwerkkarten sowie Bridge und Link Aggregation.
+Die Seite „Netzwerkeinstellungen“ ist in **Allgemein**, **Netzwerkverbindungen** und **Netzwerkgeschwindigkeitstest** unterteilt. Die Seite „Allgemein“ verwaltet globales Gateway, DNS und erweiterte Auflösungsrichtlinien; die Seite „Netzwerkverbindungen“ verwaltet die IP-Parameter der einzelnen Netzwerkkarten sowie Bridge und Link Aggregation; die Seite „Netzwerkgeschwindigkeitstest“ prüft die Verbindungsqualität zwischen Client und NAS.
 
 ## Allgemein
 
@@ -22,15 +22,15 @@ Die Seite „Netzwerkeinstellungen“ ist in **Allgemein** und **Netzwerkverbind
 | Option | Beschreibung |
 | --- | --- |
 | DNS-Server manuell konfigurieren | Ohne Aktivierung wird DNS automatisch per DHCP usw. bezogen; nach Aktivierung kann er manuell eingegeben werden. |
-| Primärer DNS-Server | Pflichtfeld. Bevorzugter Server für die Namensauflösung, z. B. `202.96.134.33`. |
-| Sekundärer DNS-Server | Optional. Wird verwendet, wenn der primäre DNS nicht verfügbar ist, z. B. `202.96.128.86`. |
+| Bevorzugter DNS-Server | Pflichtfeld. Bevorzugter Server für die Namensauflösung, z. B. `202.96.134.133`. |
+| Alternativer DNS-Server | Optional. Wird verwendet, wenn der bevorzugte DNS nicht verfügbar ist, z. B. `223.5.5.5`. |
 
 ### Erweiterte Einstellungen
 
 | Option | Beschreibung |
 | --- | --- |
 | Mehrere Gateways aktivieren | Erlaubt dem System die Verwendung mehrerer Gateways. Geeignet, wenn das Gerät mit mehreren Netzen oder mehreren Uplinks verbunden ist. |
-| DNS-Auflösung bevorzugt IPv4 | Bei Domains mit sowohl IPv4- als auch IPv6-Einträgen wird IPv4 bevorzugt, um langsame Zugriffe durch nicht erreichbare IPv6-Netze zu vermeiden. |
+| IPv4 bei der Domänennamensauflösung bevorzugen | Bei Domains mit sowohl IPv4- als auch IPv6-Einträgen wird IPv4 bevorzugt, um langsame Zugriffe durch nicht erreichbare IPv6-Netze zu vermeiden. |
 | IP-Konflikterkennung aktivieren | Erkennt Adresskonflikte im lokalen Netzwerk und hilft, Konflikte zwischen statischen IPs und anderen Geräten zu finden. |
 | Anwenden | Speichert die Änderungen der aktuellen Seite; ohne Änderungen ist die Schaltfläche nicht verfügbar. |
 
@@ -101,6 +101,28 @@ Bei Bridge- oder Link-Aggregation-Schnittstellen kann der Netzwerkmodus über we
 
 <Callout title="Empfehlung" type="warn">
   Der Link-Aggregation-Modus muss zur Switch-Konfiguration passen. Wenn ein Modus gewählt wird, der Switch-Unterstützung erfordert, der Switch aber nicht konfiguriert ist, kann es zu Netzwerkunterbrechungen oder wiederholten Anomalien am Aggregationsport kommen.
+</Callout>
+
+## Netzwerkgeschwindigkeitstest
+
+![Network Speed Test](/images/de/app-guide/settings-img/network-speed-test.png)
+
+Der Geschwindigkeitstest misst die Übertragungsqualität zwischen NAS und Client über die aktuelle Verbindung. Er bewertet die Verbindung vom Client zum NAS und entspricht nicht der Internet-Bandbreite.
+
+| Funktion/Feld | Beschreibung |
+| --- | --- |
+| Test starten | Startet den Test vom aktuellen Client. Während des Tests sind die Schaltfläche und die Geschwindigkeitseinheit vorübergehend nicht verfügbar. |
+| Geschwindigkeitseinheit | Wählen Sie `Mbps` oder `MB/s`; Diagramm und Geschwindigkeitsergebnisse verwenden die ausgewählte Einheit. |
+| Zuletzt getestet | Zeigt den Zeitpunkt des letzten erfolgreichen Tests an. |
+| Upload | Übertragungsrate vom Client zum NAS. |
+| Download | Übertragungsrate vom NAS zum Client. |
+| Latenz | Antwortverzögerung zwischen Client und NAS. |
+| Jitter | Schwankung über mehrere Latenzmessungen. |
+| Paketverlust | Anteil der während des Tests verlorenen Pakete. |
+| Verbindungstyp | Zeigt den für den Test verwendeten Verbindungstyp an, z. B. LAN-Verbindung. |
+
+<Callout title="Testempfehlung" type="info">
+  Pausieren Sie während des Tests Backup-, Download-, Transkodierungs- und andere datenintensive Aufgaben, und verwenden Sie denselben Client und Netzwerkpfad wie im Alltag. Kabelverbindungen, Wi-Fi-Signalqualität, VPNs und dazwischen liegende Switches beeinflussen das Ergebnis. Führen Sie mehrere Tests aus und vergleichen Sie die Durchschnittswerte.
 </Callout>
 
 ## Vorbereitung vor Netzwerkänderungen

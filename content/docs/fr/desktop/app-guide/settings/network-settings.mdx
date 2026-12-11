@@ -1,10 +1,10 @@
 ---
-sourceHash: 03a1cc203774
+sourceHash: 7d776711ac6b
 title: Paramètres réseau
-description: Configurer la passerelle, le DNS, les cartes réseau, le pont réseau et l'agrégation de liens
+description: Configurer la passerelle, le DNS, les cartes réseau, le pont réseau, l'agrégation de liens et le test de vitesse réseau
 ---
 
-La page Paramètres réseau comporte deux onglets : **Général** et **Connexions réseau**. L'onglet Général gère la passerelle globale, le DNS et les stratégies avancées de résolution ; l'onglet Connexions réseau gère les paramètres IP de chaque carte réseau, ainsi que les ponts réseau et l'agrégation de liens.
+La page Paramètres réseau comporte les onglets **Général**, **Connexions réseau** et **Test de vitesse réseau**. L'onglet Général gère la passerelle globale, le DNS et les stratégies avancées de résolution ; l'onglet Connexions réseau gère les paramètres IP de chaque carte réseau, ainsi que les ponts réseau et l'agrégation de liens ; l'onglet Test de vitesse réseau évalue la qualité de la connexion entre le client et le NAS.
 
 ## Général
 
@@ -22,15 +22,15 @@ La page Paramètres réseau comporte deux onglets : **Général** et **Connexion
 | Option | Description |
 | --- | --- |
 | Configurer manuellement le serveur DNS | Lorsque cette option n'est pas cochée, le DNS est obtenu automatiquement (via DHCP, etc.) ; une fois cochée, vous pouvez le saisir manuellement. |
-| Serveur DNS principal | Obligatoire. Serveur prioritaire pour la résolution de noms, par exemple `202.96.134.33`. |
-| Serveur DNS secondaire | Facultatif. Utilisé lorsque le DNS principal est indisponible, par exemple `202.96.128.86`. |
+| Serveur DNS préféré | Obligatoire. Serveur prioritaire pour la résolution de noms, par exemple `202.96.134.133`. |
+| Serveur DNS de secours | Facultatif. Utilisé lorsque le serveur DNS préféré est indisponible, par exemple `223.5.5.5`. |
 
 ### Paramètres avancés
 
 | Option | Description |
 | --- | --- |
 | Activer les passerelles multiples | Permet au système d'utiliser plusieurs passerelles. Adapté aux appareils connectés à plusieurs sous-réseaux ou à plusieurs liaisons montantes. |
-| Prioriser IPv4 pour la résolution DNS | Lorsqu'un nom de domaine dispose à la fois d'enregistrements IPv4/IPv6, privilégier IPv4 afin d'éviter une lenteur d'accès due à un réseau IPv6 partiellement inaccessible. |
+| Privilégier IPv4 lors de la résolution des noms de domaine | Lorsqu'un nom de domaine dispose à la fois d'enregistrements IPv4/IPv6, privilégier IPv4 afin d'éviter une lenteur d'accès due à un réseau IPv6 partiellement inaccessible. |
 | Activer la détection de conflit IP | Détecter les conflits d'adresses sur le réseau local et aider à identifier les conflits entre une IP statique et d'autres appareils. |
 | Appliquer | Enregistrer les modifications de la page actuelle ; le bouton est indisponible en l'absence de modification. |
 
@@ -101,6 +101,28 @@ Pour une interface de pont réseau ou d'agrégation de liens, vous pouvez dissoc
 
 <Callout title="Recommandations d'utilisation" type="warn">
   Le mode d'agrégation de liens doit correspondre à la configuration du commutateur. Si vous choisissez un mode nécessitant la prise en charge du commutateur alors que celui-ci n'est pas configuré, une interruption réseau ou des anomalies répétées de l'interface agrégée peuvent survenir.
+</Callout>
+
+## Test de vitesse réseau
+
+![Network Speed Test](/images/fr/app-guide/settings-img/network-speed-test.png)
+
+Le test de vitesse mesure la qualité de transmission entre le NAS et le client via leur connexion actuelle. Il évalue la liaison du client vers le NAS et ne correspond pas à la bande passante Internet.
+
+| Fonction/champ | Description |
+| --- | --- |
+| Démarrer le test | Démarre le test depuis le client actuel. Le bouton et l'unité de vitesse sont temporairement indisponibles pendant le test. |
+| Unité de vitesse | Choisissez `Mbps` ou `MB/s` ; le graphique et les résultats de débit utilisent l'unité sélectionnée. |
+| Dernier test | Affiche la date et l'heure du dernier test réussi. |
+| Débit montant | Vitesse de transfert du client vers le NAS. |
+| Débit descendant | Vitesse de transfert du NAS vers le client. |
+| Latence | Délai de réponse entre le client et le NAS. |
+| Gigue | Variation des mesures de latence. |
+| Perte de paquets | Pourcentage de paquets perdus pendant le test. |
+| Type de connexion | Affiche le type de connexion utilisé pour le test, par exemple LAN. |
+
+<Callout title="Conseils de test" type="info">
+  Interrompez les sauvegardes, téléchargements, transcodages et autres tâches à fort trafic pendant le test, puis utilisez le même client et le même chemin réseau qu'en usage quotidien. Les connexions filaires, la qualité du signal Wi-Fi, les VPN et les commutateurs intermédiaires influencent le résultat. Effectuez plusieurs tests et comparez les moyennes.
 </Callout>
 
 ## Préparation avant de modifier le réseau

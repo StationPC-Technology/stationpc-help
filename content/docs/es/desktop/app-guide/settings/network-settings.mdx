@@ -1,10 +1,10 @@
 ---
-sourceHash: 03a1cc203774
+sourceHash: 7d776711ac6b
 title: Configuración de red
-description: Configurar la puerta de enlace, DNS, tarjetas de red, puentes de red y agregación de enlaces
+description: Configurar la puerta de enlace, DNS, tarjetas de red, puentes de red, agregación de enlaces y prueba de velocidad de red
 ---
 
-La página Configuración de red se divide en **General** y **Conexiones de red**. La página General se encarga de la puerta de enlace global, el DNS y las políticas avanzadas de resolución; la página Conexiones de red se encarga de los parámetros IP de cada tarjeta de red, los puentes de red y la agregación de enlaces.
+La página Configuración de red se divide en **General**, **Conexiones de red** y **Prueba de velocidad de red**. La página General se encarga de la puerta de enlace global, el DNS y las políticas avanzadas de resolución; la página Conexiones de red se encarga de los parámetros IP de cada tarjeta de red, los puentes de red y la agregación de enlaces; la página Prueba de velocidad de red mide la calidad de la conexión entre el cliente y el NAS.
 
 ## General
 
@@ -22,15 +22,15 @@ La página Configuración de red se divide en **General** y **Conexiones de red*
 | Opción | Descripción |
 | --- | --- |
 | Configurar manualmente los servidores DNS | Si no está marcada, el DNS se obtiene automáticamente mediante DHCP u otros medios; si se marca, se puede introducir manualmente. |
-| Servidor DNS principal | Obligatorio. El servidor preferido para la resolución de nombres de dominio, por ejemplo, `202.96.134.33`. |
-| Servidor DNS alternativo | Opcional. Se utiliza cuando el DNS principal no está disponible, por ejemplo, `202.96.128.86`. |
+| Servidor DNS preferido | Obligatorio. El servidor preferido para la resolución de nombres de dominio, por ejemplo, `202.96.134.133`. |
+| Servidor DNS alternativo | Opcional. Se utiliza cuando el servidor DNS preferido no está disponible, por ejemplo, `223.5.5.5`. |
 
 ### Configuración avanzada
 
 | Opción | Descripción |
 | --- | --- |
 | Activar varias puertas de enlace | Permite que el sistema utilice varias puertas de enlace. Adecuado para dispositivos conectados a varias subredes o a varios enlaces ascendentes. |
-| Priorizar IPv4 en la resolución DNS | Cuando un dominio tiene registros IPv4 e IPv6, se prioriza IPv4, lo que evita la lentitud de acceso provocada por algunas redes IPv6 no disponibles. |
+| Priorizar IPv4 al resolver nombres de dominio | Cuando un dominio tiene registros IPv4 e IPv6, se prioriza IPv4, lo que evita la lentitud de acceso provocada por algunas redes IPv6 no disponibles. |
 | Activar la detección de conflictos de IP | Detecta conflictos de direcciones en la red local y ayuda a identificar problemas de conflicto entre una IP estática y otros dispositivos. |
 | Aplicar | Guarda los cambios de la página actual al hacer clic; si no hay cambios, el botón no está disponible. |
 
@@ -101,6 +101,28 @@ En las interfaces de puente de red o de agregación de enlaces, se puede deshace
 
 <Callout title="Recomendaciones de uso" type="warn">
   El modo de agregación de enlaces debe coincidir con la configuración del conmutador. Si se selecciona un modo que requiere compatibilidad del conmutador pero este no está configurado, se pueden producir interrupciones de red o anomalías recurrentes en el puerto agregado.
+</Callout>
+
+## Prueba de velocidad de red
+
+![Network Speed Test](/images/es/app-guide/settings-img/network-speed-test.png)
+
+La prueba de velocidad mide la calidad de transmisión entre el NAS y el cliente a través de su conexión actual. Refleja el enlace del cliente al NAS y no equivale al ancho de banda de Internet.
+
+| Función/campo | Descripción |
+| --- | --- |
+| Iniciar prueba | Inicia la prueba desde el cliente actual. El botón y la unidad de velocidad no están disponibles temporalmente durante la prueba. |
+| Unidad de velocidad | Elija `Mbps` o `MB/s`; el gráfico y los resultados de velocidad usan la unidad seleccionada. |
+| Última prueba | Muestra cuándo finalizó la última prueba correcta. |
+| Carga | Velocidad de transferencia del cliente al NAS. |
+| Descarga | Velocidad de transferencia del NAS al cliente. |
+| Latencia | Retardo de respuesta entre el cliente y el NAS. |
+| Jitter | Variación entre las mediciones de latencia. |
+| Pérdida de paquetes | Porcentaje de paquetes perdidos durante la prueba. |
+| Tipo de conexión | Muestra el tipo de conexión utilizado en la prueba, por ejemplo, LAN. |
+
+<Callout title="Recomendaciones de prueba" type="info">
+  Pause las copias de seguridad, descargas, transcodificaciones y otras tareas con mucho tráfico durante la prueba, y utilice el mismo cliente y la misma ruta de red que en el uso diario. Las conexiones por cable, la calidad de la señal Wi-Fi, las VPN y los conmutadores intermedios afectan al resultado. Realice varias pruebas y compare las medias para obtener un resultado más fiable.
 </Callout>
 
 ## Preparación antes de modificar la red

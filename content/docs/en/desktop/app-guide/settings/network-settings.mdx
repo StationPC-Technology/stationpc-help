@@ -1,10 +1,10 @@
 ---
-sourceHash: 03a1cc203774
+sourceHash: 7d776711ac6b
 title: Network Settings
-description: Configure gateways, DNS, interfaces, bridges, and link aggregation
+description: Configure gateways, DNS, interfaces, bridges, link aggregation, and network speed testing
 ---
 
-Network Settings contains **General** and **Network Connections** tabs.
+Network Settings contains **General**, **Network Connections**, and **Network Speed Test** tabs.
 
 ## General
 
@@ -15,10 +15,10 @@ Network Settings contains **General** and **Network Connections** tabs.
 | Default Gateway | Current IPv4 gateway. |
 | IPv6 Default Gateway | Current IPv6 gateway, or `-`. |
 | Manually configure DNS server | Use automatic DNS when unchecked; check it to enter servers manually. |
-| Primary DNS server | Required preferred DNS server. |
+| Preferred DNS server | Required preferred DNS server. |
 | Secondary DNS server | Optional fallback server. |
 | Enable multi-gateway | Allows multiple gateways for multi-segment or multi-uplink environments. |
-| Prefer IPv4 for DNS resolution | Chooses IPv4 when both address families are available. |
+| Prefer IPv4 when resolving domain names | Chooses IPv4 when both address families are available. |
 | Enable IP conflict detection | Detects duplicate IPs in the LAN. |
 | Apply | Saves changes; disabled until a change is made. |
 
@@ -61,6 +61,28 @@ Bridge and aggregation interfaces can be unset from the more-actions menu; confi
 
 <Callout title="Caution" type="warn">
   Aggregation modes must match switch configuration. Unsupported switch settings can cause network loss or a flapping aggregate interface.
+</Callout>
+
+## Network speed test
+
+![Network Speed Test](/images/common/app-guide/settings-img/network-speed-test.png)
+
+The speed test measures transmission quality between the NAS and the client over their current connection. It reflects the client-to-NAS link, not public internet bandwidth.
+
+| Feature/field | Description |
+| --- | --- |
+| Start test | Starts the test from the current client. The button and speed unit are temporarily unavailable during testing. |
+| Speed unit | Choose `Mbps` or `MB/s`; the chart and rate results use the selected unit. |
+| Last tested | Shows when the most recent successful test completed. |
+| Upload | Transfer rate from client to NAS. |
+| Download | Transfer rate from NAS to client. |
+| Latency | Response delay between the client and NAS. |
+| Jitter | Variation across latency measurements. |
+| Packet loss | Percentage of packets lost during the test. |
+| Connection type | Shows the connection type used for the test, such as LAN. |
+
+<Callout title="Testing tips" type="info">
+  Pause backup, download, transcoding, and other high-traffic tasks during the test, and use the same client and network path as for daily access. Wired links, Wi-Fi signal quality, VPNs, and intermediate switches affect results. Run several tests and compare averages for a more reliable result.
 </Callout>
 
 ## Before changing networking
