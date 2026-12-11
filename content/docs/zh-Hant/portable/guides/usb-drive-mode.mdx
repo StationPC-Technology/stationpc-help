@@ -1,7 +1,165 @@
 ---
-sourceHash: 18e48e29e397
+sourceHash: 3f7926528721
 title: "USB 隨身碟模式"
 ---
 
+<Tabs variant="line" items={["PA100 Pro", "PocketCloud"]}>
+<Tab>
 
+## 使用說明
+- PA100 Pro 支援切換為隨身碟模式，透過 Type-C 傳輸線連接電腦或手機後，可分別以 MTP 媒體裝置或 UMS 虛擬外接磁碟模式，直接存取裝置磁碟資料
+- 注意：PA100 Pro 與 PocketCloud 兩款機型使用隨身碟模式不一樣，請切換 Tab 找對機型文檔
 
+## 開啟隨身碟模式
+
+### 如何開啟
+- APP/PC 用戶端：【Hardware & System】->【Enable USB Drive Mode】-> 開啟
+
+    <img src="/images/zh-Hant/portable/guides/usb-drive-mode/mobile-1.png" width="25%" />
+
+    <img src="/images/zh-Hant/portable/guides/usb-drive-mode/mobile-2.png" width="25%" />
+
+### 傳輸協定
+- MTP（媒體傳輸協定）：電腦/手機 ↔ 裝置主盤
+- UMS（虛擬磁碟）：電腦/手機 ↔ 虛擬USB ↔ 裝置主盤
+
+|  相容性   | Windows  | MacOS  | Android  | IOS  |
+|  :----:  | :----:  | :----:  | :----:  | :----:  |
+|  MTP  | ✅ | ✅<br />安裝OpenMTP | ✅ | ❌ |
+|  UMS | ✅ | ✅ | ✅ | ✅ |
+
+### 連線時效
+- 長期有效：保持開啟，直至手動關閉
+- 單次有效：中斷連線後，自動關閉
+
+## 裝置資料存取
+
+### 連線方法
+- 裝置必須處於開機狀態，否則無法辨識
+- 傳輸線連接
+    - Type-C to Type-C：適用於手機、平板、筆記型電腦等裝置
+    - Type-C to Type-A：適用於桌上型電腦等裝置
+    - 注意：官方標準傳輸線 或 官方推薦的傳輸線
+
+   <img src="/images/zh-Hant/portable/guides/usb-drive-mode/screen-1.png" width="60%" />
+
+   <img src="/images/zh-Hant/portable/guides/usb-drive-mode/connect-to-mobile.webp" width="45%" />
+
+   <img src="/images/zh-Hant/portable/guides/usb-drive-mode/connect-to-computer.webp" width="45%" />
+
+- 連線成功後
+    - 裝置小螢幕沒顯示隨身碟模式屬於正常（與 PocketCloud 有點差異）
+    - 電腦或手機辨識成功後，在 APP 上隨身碟模式相關設定會置灰
+
+       <img src="/images/zh-Hant/portable/guides/usb-drive-mode/mobile-3.jpg" width="25%" />
+
+### MTP && MacOS
+- MacOS 安裝 OpenMTP 軟體：[OpenMTP](https://openmtp.ganeshrvel.com/)
+- MacOS 開啟 OpenMTP 軟體：存取裝置資料，左邊是電腦檔案，右邊是裝置檔案
+
+   <img src="/images/zh-Hant/portable/guides/usb-drive-mode/mtp-mac.png" />
+
+### MTP && Windows
+- Windows 開啟【本機】
+
+   <img src="/images/zh-Hant/portable/guides/usb-drive-mode/mtp-windows.png" />
+
+### MTP && Android
+- 手機成功辨識後會自動彈出【開啟方式】對話框，選擇【Files】
+
+   <img src="/images/zh-Hant/portable/guides/usb-drive-mode/mtp-android-1.jpg" width="25%" />
+
+   <img src="/images/zh-Hant/portable/guides/usb-drive-mode/mtp-android-2.jpg" width="25%" />
+
+### UMS && MacOS
+- MacOS 開啟【訪達（Finder）】或 桌面找到入口
+   <img src="/images/zh-Hant/portable/guides/usb-drive-mode/ums-mac.png" />
+
+### UMS && Windows
+- Windows 開啟【本機】
+
+   <img src="/images/zh-Hant/portable/guides/usb-drive-mode/ums-windows.png" />
+
+### UMS && IOS
+- 手機軟體開啟【檔案】
+
+   <img src="/images/zh-Hant/portable/guides/usb-drive-mode/ums-ios-1.png" width="25%" />
+
+   <img src="/images/zh-Hant/portable/guides/usb-drive-mode/ums-ios-2.png" width="25%" />
+
+### UMS && Android
+- 手機軟體開啟【檔案管理員】
+
+   <img src="/images/zh-Hant/portable/guides/usb-drive-mode/ums-android-1.jpg" width="25%" />
+
+   <img src="/images/zh-Hant/portable/guides/usb-drive-mode/ums-android-2.jpg" width="25%" />
+
+</Tab>
+
+<Tab>
+
+## 使用說明
+- PocketCloud 支援切換為隨身碟模式，透過 Type-C 傳輸線連接電腦或手機後，裝置會被辨識為外接儲存裝置，可直接透過檔案管理員存取磁碟資料。
+- 注意：PA100 Pro 與 PocketCloud 兩款機型使用隨身碟模式不一樣，請切換 Tab 找對機型文檔
+
+## 開啟隨身碟模式
+
+### 如何開啟
+- APP/PC 用戶端：【Hardware & System】->【Enable USB Drive Mode】-> 開啟
+
+    <img src="/images/zh-Hant/portable/guides/usb-drive-mode/mobile-1.png" width="25%" />
+
+    <img src="/images/zh-Hant/portable/guides/usb-drive-mode/mobile-2.png" width="25%" />
+
+### 相容性
+
+|  相容性   | Windows  | MacOS  | Android  | IOS  |
+|  :----:  | :----:  | :----:  | :----:  | :----:  |
+|  是否支援  | ✅ | ✅ | ✅ | ✅ |
+
+## 裝置資料存取
+
+### 連線方法
+- 裝置必須處於關機狀態，否則無法辨識
+- 傳輸線連接
+    - Type-C to Type-C：適用於手機、平板、筆記型電腦等裝置
+    - Type-C to Type-A：適用於桌上型電腦等裝置
+    - 注意：官方標準傳輸線 或 官方推薦的傳輸線
+
+   <img src="/images/zh-Hant/portable/guides/usb-drive-mode/screen-1.png" width="60%" />
+
+   <img src="/images/zh-Hant/portable/guides/usb-drive-mode/connect-to-mobile.webp" width="45%" />
+
+   <img src="/images/zh-Hant/portable/guides/usb-drive-mode/connect-to-computer.webp" width="45%" />
+
+- 連線成功後，裝置小螢幕會顯示【USB Drive Mode】
+
+    <img src="/images/zh-Hant/portable/guides/usb-drive-mode/usb-drive-mode-uboot.png" />
+
+### MacOS
+- MacOS 開啟【訪達（Finder）】
+
+   <img src="/images/zh-Hant/portable/guides/usb-drive-mode/usb-mac.png" />
+
+### Windows
+- Windows 開啟【本機】
+
+   <img src="/images/zh-Hant/portable/guides/usb-drive-mode/usb-windows.png" />
+
+### IOS
+- 手機軟體開啟【檔案】
+
+   <img src="/images/zh-Hant/portable/guides/usb-drive-mode/usb-ios-1.png" width="25%" />
+
+   <img src="/images/zh-Hant/portable/guides/usb-drive-mode/usb-ios-2.png" width="25%" />
+
+### Android
+- 手機軟體開啟【檔案管理員】
+
+   <img src="/images/zh-Hant/portable/guides/usb-drive-mode/usb-android-1.jpg" width="25%" />
+
+   <img src="/images/zh-Hant/portable/guides/usb-drive-mode/usb-android-2.jpg" width="25%" />
+
+</Tab>
+
+</Tabs>

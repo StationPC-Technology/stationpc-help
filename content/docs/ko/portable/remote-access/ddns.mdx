@@ -1,5 +1,5 @@
 ---
-sourceHash: b4a5dab8e386
+sourceHash: 6b86ab4205be
 title: "DDNS 사용 방법"
 ---
 
@@ -16,28 +16,28 @@ title: "DDNS 사용 방법"
 
 1. [Cloudflare](https://dash.cloudflare.com/)에 로그인하고 왼쪽 메뉴에서 `Domains` > `Registrations`를 선택한 후 도메인을 구매합니다.
 
-![Cloudflare 도메인 등록](/images/common/portable/remote-access/ddns/image-20260817091122396.png)
+![Cloudflare 도메인 등록](/images/ko/portable/remote-access/ddns/image-20260817091122396.png)
 
 2. [Cloudflare API Token](https://dash.cloudflare.com/profile/api-tokens)을 엽니다.
 3. `Create Token`을 클릭합니다.
 
-![Cloudflare API Token 생성](/images/common/portable/remote-access/ddns/image-20260817091856430.png)
+![Cloudflare API Token 생성](/images/ko/portable/remote-access/ddns/image-20260817091856430.png)
 
 4. `Edit zone DNS`를 선택합니다.
 
-![Edit zone DNS 선택](/images/common/portable/remote-access/ddns/image-20260817092033969.png)
+![Edit zone DNS 선택](/images/ko/portable/remote-access/ddns/image-20260817092033969.png)
 
 5. `Zone Resources` 드롭다운에서 구매한 도메인을 선택하고 `Continue to summary`를 클릭합니다.
 
-![Cloudflare Zone 선택](/images/common/portable/remote-access/ddns/image-20260817092336158.png)
+![Cloudflare Zone 선택](/images/ko/portable/remote-access/ddns/image-20260817092336158.png)
 
 6. `Create Token`을 클릭합니다.
 
-![Token 생성](/images/common/portable/remote-access/ddns/image-20260817092454271.png)
+![Token 생성](/images/ko/portable/remote-access/ddns/image-20260817092454271.png)
 
 7. **API Token**을 복사합니다. 이 Token은 NAS DDNS 설정에 사용됩니다.
 
-![API Token 복사](/images/common/portable/remote-access/ddns/image-20260817092814598.png)
+![API Token 복사](/images/ko/portable/remote-access/ddns/image-20260817092814598.png)
 
 ### 2. FreeDNS
 
@@ -45,15 +45,15 @@ title: "DDNS 사용 방법"
 
 1. `Subdomains`를 클릭합니다.
 
-![Subdomains 열기](/images/common/portable/remote-access/ddns/image-20260814165825310.png)
+![Subdomains 열기](/images/ko/portable/remote-access/ddns/image-20260814165825310.png)
 
 2. 계정과 비밀번호를 입력하여 로그인합니다. 계정이 없다면 먼저 `Sign up Free`를 클릭하여 계정을 만듭니다.
 
-![FreeDNS 로그인](/images/common/portable/remote-access/ddns/image-20260814165908860.png)
+![FreeDNS 로그인](/images/ko/portable/remote-access/ddns/image-20260814165908860.png)
 
 3. 필요한 정보를 입력하고 `Save`를 클릭합니다.
 
-![FreeDNS 하위 도메인 생성](/images/common/portable/remote-access/ddns/image-20260818095014297.png)
+![FreeDNS 하위 도메인 생성](/images/ko/portable/remote-access/ddns/image-20260818095014297.png)
 
 - **Type**: IPv4 레코드를 의미하는 `A`를 선택합니다.
 - **Subdomain**: 원하는 하위 도메인을 입력합니다.
@@ -61,26 +61,26 @@ title: "DDNS 사용 방법"
 
 4. `Dynamic DNS` > `quick cron example`을 클릭합니다.
 
-![quick cron example 열기](/images/common/portable/remote-access/ddns/image-20260818095206426.png)
+![quick cron example 열기](/images/ko/portable/remote-access/ddns/image-20260818095206426.png)
 
 5. 이미지에 표시된 키를 저장합니다. `?` 뒤의 key 값만 사용하며 `?` 자체는 포함하지 않습니다. 이 키는 PocketCloud DDNS 설정에 필요합니다.
 
-![FreeDNS 키 복사](/images/common/portable/remote-access/ddns/image-20260814171842858.png)
+![FreeDNS 키 복사](/images/ko/portable/remote-access/ddns/image-20260814171842858.png)
 
 ### 3. Duck DNS
 
 1. [Duck DNS](https://www.duckdns.org/)를 엽니다.
 2. 로그인 방법을 선택하여 로그인합니다.
 
-![Duck DNS 로그인](/images/common/portable/remote-access/ddns/image-20260814173457409.png)
+![Duck DNS 로그인](/images/ko/portable/remote-access/ddns/image-20260814173457409.png)
 
 3. `reCaptcha`를 완료하여 도메인을 등록합니다.
 
-![reCaptcha 완료](/images/common/portable/remote-access/ddns/image-20260814173644397.png)
+![reCaptcha 완료](/images/ko/portable/remote-access/ddns/image-20260814173644397.png)
 
 4. `domains`에 하위 도메인을 입력하고 `add domain`을 클릭합니다.
 
-![Duck DNS 도메인 추가](/images/common/portable/remote-access/ddns/image-20260814174542622.png)
+![Duck DNS 도메인 추가](/images/ko/portable/remote-access/ddns/image-20260814174542622.png)
 
 5. `Token`을 저장합니다. 이후 PocketCloud DDNS 설정에 사용됩니다.
 
@@ -88,12 +88,12 @@ title: "DDNS 사용 방법"
 
 1. `Device` > `Remote Access` > `DDNS`로 이동한 후 오른쪽 위의 `Add` 또는 화면 중앙의 `Add Configuration`을 클릭합니다.
 
-![DDNS 설정 추가](/images/common/portable/remote-access/ddns/image-20260817093613450.png)
+![DDNS 설정 추가](/images/ko/portable/remote-access/ddns/image-20260817093613450.png)
 
 2. 이용 중인 도메인 서비스 제공업체를 선택하고 해당 업체의 요구 사항에 따라 도메인 및 인증 정보를 입력합니다.
 3. `Test`를 클릭합니다. 연결 상태가 `Normal`로 표시되면 `Confirm`을 클릭하여 저장합니다. IP 주소가 변경되면 NAS가 자동으로 도메인 레코드를 업데이트합니다.
 
-![DDNS 설정 테스트 및 저장](/images/common/portable/remote-access/ddns/image-20260817094239125.png)
+![DDNS 설정 테스트 및 저장](/images/ko/portable/remote-access/ddns/image-20260817094239125.png)
 
 ## 라우터 포트 포워딩 설정
 
@@ -128,7 +128,7 @@ title: "DDNS 사용 방법"
 
 장치 로그인 화면에서 `도메인:라우터 매핑 포트`를 입력하여 접속할 수 있습니다.
 
-![image-20260817172227254](/images/common/portable/remote-access/ddns/image-20260817172227254.png)
+![image-20260817172227254](/images/ko/portable/remote-access/ddns/image-20260817172227254.png)
 
 > **참고:** 아래 로그인 방법은 PocketCloud PC 클라이언트, 웹 브라우저, 앱 모두에 적용됩니다.
 

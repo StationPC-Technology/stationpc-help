@@ -1,5 +1,5 @@
 ---
-sourceHash: b4a5dab8e386
+sourceHash: 6b86ab4205be
 title: "How to Use DDNS"
 ---
 
@@ -16,28 +16,28 @@ When you are away from home, such as at work, traveling, or using a mobile netwo
 
 1. Sign in to [Cloudflare](https://dash.cloudflare.com/), select `Domains` > `Registrations` from the sidebar, and find and purchase a domain.
 
-![Cloudflare domain registration](/images/common/portable/remote-access/ddns/image-20260817091122396.png)
+![Cloudflare domain registration](/images/en/portable/remote-access/ddns/image-20260817091122396.png)
 
 2. Open [Cloudflare API Tokens](https://dash.cloudflare.com/profile/api-tokens).
 3. Click `Create Token`.
 
-![Create a Cloudflare API token](/images/common/portable/remote-access/ddns/image-20260817091856430.png)
+![Create a Cloudflare API token](/images/en/portable/remote-access/ddns/image-20260817091856430.png)
 
 4. Select `Edit zone DNS`.
 
-![Select Edit zone DNS](/images/common/portable/remote-access/ddns/image-20260817092033969.png)
+![Select Edit zone DNS](/images/en/portable/remote-access/ddns/image-20260817092033969.png)
 
 5. Under `Zone Resources`, select the domain you purchased, then click `Continue to summary`.
 
-![Select the Cloudflare zone](/images/common/portable/remote-access/ddns/image-20260817092336158.png)
+![Select the Cloudflare zone](/images/en/portable/remote-access/ddns/image-20260817092336158.png)
 
 6. Click `Create Token`.
 
-![Create the token](/images/common/portable/remote-access/ddns/image-20260817092454271.png)
+![Create the token](/images/en/portable/remote-access/ddns/image-20260817092454271.png)
 
 7. Copy the **API Token**. You will use it in the NAS DDNS configuration.
 
-![Copy the API token](/images/common/portable/remote-access/ddns/image-20260817092814598.png)
+![Copy the API token](/images/en/portable/remote-access/ddns/image-20260817092814598.png)
 
 ### 2. FreeDNS
 
@@ -45,15 +45,15 @@ You can obtain a free domain through [freedns.afraid.org](https://freedns.afraid
 
 1. Click `Subdomains`.
 
-![Open Subdomains](/images/common/portable/remote-access/ddns/image-20260814165825310.png)
+![Open Subdomains](/images/en/portable/remote-access/ddns/image-20260814165825310.png)
 
 2. Enter your account credentials to sign in. If you do not have an account, click `Sign up Free` first.
 
-![Sign in to FreeDNS](/images/common/portable/remote-access/ddns/image-20260814165908860.png)
+![Sign in to FreeDNS](/images/en/portable/remote-access/ddns/image-20260814165908860.png)
 
 3. Enter the required information and click `Save`.
 
-![Create a FreeDNS subdomain](/images/common/portable/remote-access/ddns/image-20260818095014297.png)
+![Create a FreeDNS subdomain](/images/en/portable/remote-access/ddns/image-20260818095014297.png)
 
 - **Type**: Select `A` for an IPv4 record.
 - **Subdomain**: Enter a custom subdomain.
@@ -61,26 +61,26 @@ You can obtain a free domain through [freedns.afraid.org](https://freedns.afraid
 
 4. Click `Dynamic DNS` > `quick cron example`.
 
-![Open the quick cron example](/images/common/portable/remote-access/ddns/image-20260818095206426.png)
+![Open the quick cron example](/images/en/portable/remote-access/ddns/image-20260818095206426.png)
 
 5. Save the key highlighted in the image. Use the value after `?`, excluding the `?` itself. You will need this key for the PocketCloud DDNS configuration.
 
-![Copy the FreeDNS key](/images/common/portable/remote-access/ddns/image-20260814171842858.png)
+![Copy the FreeDNS key](/images/en/portable/remote-access/ddns/image-20260814171842858.png)
 
 ### 3. Duck DNS
 
 1. Open [Duck DNS](https://www.duckdns.org/).
 2. Select a sign-in method and sign in.
 
-![Sign in to Duck DNS](/images/common/portable/remote-access/ddns/image-20260814173457409.png)
+![Sign in to Duck DNS](/images/en/portable/remote-access/ddns/image-20260814173457409.png)
 
 3. Complete `reCaptcha` to register a domain.
 
-![Complete reCaptcha](/images/common/portable/remote-access/ddns/image-20260814173644397.png)
+![Complete reCaptcha](/images/en/portable/remote-access/ddns/image-20260814173644397.png)
 
 4. Under `domains`, enter a subdomain and click `add domain`.
 
-![Add a Duck DNS domain](/images/common/portable/remote-access/ddns/image-20260814174542622.png)
+![Add a Duck DNS domain](/images/en/portable/remote-access/ddns/image-20260814174542622.png)
 
 5. Save the `Token`. You will need it when configuring PocketCloud DDNS.
 
@@ -88,12 +88,12 @@ You can obtain a free domain through [freedns.afraid.org](https://freedns.afraid
 
 1. Go to `Device` > `Remote Access` > `DDNS`, then click `Add` in the upper-right corner or `Add Configuration` in the center.
 
-![Add a DDNS configuration](/images/common/portable/remote-access/ddns/image-20260817093613450.png)
+![Add a DDNS configuration](/images/en/portable/remote-access/ddns/image-20260817093613450.png)
 
 2. Select your domain service provider and enter the domain and authentication information according to the provider's requirements.
 3. Click `Test`. After the connection status changes to `Normal`, click `Confirm` to save. The NAS will automatically update the domain record when its IP address changes.
 
-![Test and save the DDNS configuration](/images/common/portable/remote-access/ddns/image-20260817094239125.png)
+![Test and save the DDNS configuration](/images/en/portable/remote-access/ddns/image-20260817094239125.png)
 
 ## Configure Router Port Forwarding
 
@@ -128,7 +128,7 @@ After port forwarding is configured on the router and DDNS is set up successfull
 
 On the device sign-in screen, enter `domain:router-mapped-port` to access the device.
 
-![image-20260817172227254](/images/common/portable/remote-access/ddns/image-20260817172227254.png)
+![image-20260817172227254](/images/en/portable/remote-access/ddns/image-20260817172227254.png)
 
 > **Note:** The sign-in method below applies to the PocketCloud PC client, web browser, and app.
 

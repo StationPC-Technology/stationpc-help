@@ -47,7 +47,13 @@ const COPY: Record<string, ContactStrings> = {
         href: DISCORD,
         post: '，与官方技术团队、其他用户实时交流功能问题、分享使用经验，也可直接提交意见反馈，获取更快速的技术支持。',
       },
-      { label: '参与内测组', pre: '加入内测组，抢先体验新功能。', post: '' },
+      {
+        label: '参与内测组',
+        pre: '加入',
+        linkText: '内测组',
+        href: '/zh/portable/guides/beta-version-update',
+        post: '，抢先体验新功能。',
+      },
     ],
   },
   en: {
@@ -74,7 +80,13 @@ const COPY: Record<string, ContactStrings> = {
         href: DISCORD,
         post: ' to talk with the engineering team and other users in real time, or file feedback for faster support.',
       },
-      { label: 'Beta program', pre: 'Join the beta group to try new features early.', post: '' },
+      {
+        label: 'Beta program',
+        pre: 'Join the',
+        linkText: 'beta group',
+        href: '/portable/guides/beta-version-update',
+        post: ' to try new features early.',
+      },
     ],
   },
   'zh-Hant': {
@@ -101,7 +113,13 @@ const COPY: Record<string, ContactStrings> = {
         href: DISCORD,
         post: '，與官方技術團隊、其他使用者即時交流功能問題、分享使用經驗，也可直接提交意見回饋，取得更快速的技術支援。',
       },
-      { label: '參與內測群', pre: '加入內測群，搶先體驗新功能。', post: '' },
+      {
+        label: '參與內測群',
+        pre: '加入',
+        linkText: '內測群',
+        href: '/zh-Hant/portable/guides/beta-version-update',
+        post: '，搶先體驗新功能。',
+      },
     ],
   },
   ja: {
@@ -128,7 +146,13 @@ const COPY: Record<string, ContactStrings> = {
         href: DISCORD,
         post: 'に参加すると、開発チームや他のユーザーとリアルタイムで情報交換でき、フィードバックも直接送れます。',
       },
-      { label: 'ベータプログラム', pre: 'ベータグループに参加すると、新機能をいち早く試せます。', post: '' },
+      {
+        label: 'ベータプログラム',
+        pre: '',
+        linkText: 'ベータグループ',
+        href: '/ja/portable/guides/beta-version-update',
+        post: 'に参加すると、新機能をいち早く試せます。',
+      },
     ],
   },
   ko: {
@@ -155,7 +179,13 @@ const COPY: Record<string, ContactStrings> = {
         href: DISCORD,
         post: '에 참여하면 개발팀과 다른 사용자와 실시간으로 소통하고 의견을 전달할 수 있습니다.',
       },
-      { label: '베타 프로그램', pre: '베타 그룹에 참여하면 새 기능을 먼저 사용해 볼 수 있습니다.', post: '' },
+      {
+        label: '베타 프로그램',
+        pre: '',
+        linkText: '베타 그룹',
+        href: '/ko/portable/guides/beta-version-update',
+        post: '에 참여하면 새 기능을 먼저 사용해 볼 수 있습니다.',
+      },
     ],
   },
   de: {
@@ -182,7 +212,13 @@ const COPY: Record<string, ContactStrings> = {
         href: DISCORD,
         post: ' bei, um sich mit dem Entwicklungsteam und anderen Nutzern auszutauschen oder direkt Feedback zu geben.',
       },
-      { label: 'Beta-Programm', pre: 'Nehmen Sie an der Beta-Gruppe teil und testen Sie neue Funktionen zuerst.', post: '' },
+      {
+        label: 'Beta-Programm',
+        pre: 'Nehmen Sie an der',
+        linkText: 'Beta-Gruppe',
+        href: '/de/portable/guides/beta-version-update',
+        post: ' teil und testen Sie neue Funktionen zuerst.',
+      },
     ],
   },
   fr: {
@@ -209,7 +245,13 @@ const COPY: Record<string, ContactStrings> = {
         href: DISCORD,
         post: " pour échanger en temps réel avec l'équipe technique et les autres utilisateurs, ou envoyer vos retours.",
       },
-      { label: 'Programme bêta', pre: 'Participez au groupe bêta pour tester les nouvelles fonctionnalités en avant-première.', post: '' },
+      {
+        label: 'Programme bêta',
+        pre: 'Participez au',
+        linkText: 'groupe bêta',
+        href: '/fr/portable/guides/beta-version-update',
+        post: ' pour tester les nouvelles fonctionnalités en avant-première.',
+      },
     ],
   },
   es: {
@@ -236,7 +278,13 @@ const COPY: Record<string, ContactStrings> = {
         href: DISCORD,
         post: ' para hablar en tiempo real con el equipo técnico y otros usuarios, o enviar sus comentarios.',
       },
-      { label: 'Programa beta', pre: 'Únase al grupo beta para probar las novedades antes que nadie.', post: '' },
+      {
+        label: 'Programa beta',
+        pre: 'Únase al',
+        linkText: 'grupo beta',
+        href: '/es/portable/guides/beta-version-update',
+        post: ' para probar las novedades antes que nadie.',
+      },
     ],
   },
 };

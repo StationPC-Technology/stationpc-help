@@ -34,7 +34,7 @@ npm start              # 运行生产构建
 - 所有语言的目录结构和文件名**必须与 zh 完全一致**；`meta.json` 的 `pages` 数组跨语言一致，仅 `title` 本地化。
 - **翻译过期检测**：每篇译文 frontmatter 有 `sourceHash`（中文源 sha256 前 12 位），中文修改后 hash 不匹配即报错，需重跑 `/translate-docs`。相关脚本：`scripts/check-content.mjs`（校验）、`scripts/update-sourcehash.mjs`（同步 hash）。
 - 术语表与分语言风格注意点在 `.agents/skills/translate-docs/glossary.json`（品牌名永不翻译、各语言固定译法）。
-- **图片引用**：`zh/` 源直引 `/images/common/...`；译文统一引用 `/images/<语言>/...`。**本地化一张图 = 把文件放进 `public/images/<语言>/`，永远不需要改 MDX**（缺失图由 `next.config.mjs` 的 afterFiles rewrite 回退到 common）。图片不做构建期静态导入（`source.config.ts`），不参与语言协商（已从 `src/proxy.ts` matcher 排除）。
+- **图片引用**：各语言 MDX 按自身语言写 `/images/<语言>/...`（如 `/images/zh-Hant/...`、`/images/en/...`），**禁止写 `/images/common/...`**。英文基准图库在 `public/images/common/`，本地化图在 `public/images/<语言>/`（中文为 `zh/`）。`next.config.mjs` 的 afterFiles rewrite 保证本语言目录有图就用本地化截图，缺图自动回退 common（默认语言 en 无专属目录，全部回退 common）。**本地化/替换一张图 = 增删 `public/images/<语言>/` 下的文件，永远不需要改 MDX**。渲染层不做路径改写，`getMDXComponents` 无需传语言。图片不做构建期静态导入（`source.config.ts`），不参与语言协商（已从 `src/proxy.ts` matcher 排除）。
 - 默认语言 `en` 的 URL **不带前缀**：`/docs` 内部 rewrite 到 `/en/docs`，`/en/docs` 会 301 到 `/docs`，`/zh/docs` 等保持原样（`hideLocale: 'default-locale'`）。
 - 内容检查：`npm run check:content`（结构对齐 + meta.json + 过期检测 + 死链），CI 中在 types:check 之前运行。
 - 新增语言：语言清单单一来源是根目录 `locales.json`（站点脚本与 next.config 均从它派生），另需补充 `src/lib/i18n.ts` 的 localeConfigs 元数据和 glossary.json，再跑 `/translate-docs`。

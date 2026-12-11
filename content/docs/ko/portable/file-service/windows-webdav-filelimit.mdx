@@ -1,5 +1,5 @@
 ---
-sourceHash: b812b770a62d
+sourceHash: 23ce1d419b35
 title: "Windows 서비스에 접속할 때, 50M 이상의 파일은 오류가 발생합니다(오류:0x800700DF)"
 ---
 
@@ -9,7 +9,7 @@ Windows에서 WebDAV를 사용할 때, 50MB를 초과하는 파일을 열거나 
 
 2. 레지스트리 편집기에서 ```HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\WebClient\Parameters``` 경로로 이동합니다.
 
-<img src="/images/common/portable/file-service/windows-webdav-filelimit/1-1.png" width="100%" />
+<img src="/images/ko/portable/file-service/windows-webdav-filelimit/1-1.png" width="100%" />
 
 3. 오른쪽 창에서 ```FileSizeLimitInBytes``` 항목을 찾습니다. 항목이 존재하지 않으면, 빈 곳에서 마우스 오른쪽 버튼을 클릭하고 '새로 만들기' > 'DWORD(32비트) 값'을 선택합니다.
 

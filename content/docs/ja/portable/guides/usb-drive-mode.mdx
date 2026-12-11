@@ -1,6 +1,165 @@
 ---
-sourceHash: 18e48e29e397
+sourceHash: 3f7926528721
 title: "U ディスクモード"
 ---
 
+<Tabs variant="line" items={["PA100 Pro", "PocketCloud"]}>
+<Tab>
 
+## 使用説明
+- PA100 Pro はU ディスクモードへの切り替えに対応しています。Type-C ケーブルでパソコンやスマートフォンに接続すると、MTP メディアデバイスまたは UMS 仮想外付けディスクモードとして、デバイスのディスクデータに直接アクセスできます
+- 注意：PA100 Pro と PocketCloud の2つのモデルはU ディスクモードの使い方が異なります。タブを切り替えて正しいモデルのドキュメントを見つけてください。
+
+## U ディスクモードを有効にする
+
+### 開き方
+- APP/PCクライアント：【Hardware & System】->【Enable USB Drive Mode】-> オン
+
+    <img src="/images/ja/portable/guides/usb-drive-mode/mobile-1.png" width="25%" />
+
+    <img src="/images/ja/portable/guides/usb-drive-mode/mobile-2.png" width="25%" />
+
+### 転送プロトコル
+- MTP（メディア転送プロトコル）：パソコン/スマートフォン ↔ デバイスのメインディスク
+- UMS（仮想ディスク）：パソコン/スマートフォン ↔ 仮想USB ↔ デバイスのメインディスク
+
+|  互換性   | Windows  | MacOS  | Android  | IOS  |
+|  :----:  | :----:  | :----:  | :----:  | :----:  |
+|  MTP  | ✅ | ✅<br />OpenMTPをインストール | ✅ | ❌ |
+|  UMS | ✅ | ✅ | ✅ | ✅ |
+
+### 接続有効期間
+- 長期有効：手動でオフにするまで有効のまま維持
+- 単回有効：接続を切断すると自動的にオフ
+
+## デバイスデータへのアクセス
+
+### 接続方法
+- デバイスは電源オンの状態である必要があります。そうでないと認識されません
+- ケーブル接続
+    - Type-C to Type-C：スマートフォン、タブレット、ノートパソコンなどに対応
+    - Type-C to Type-A：デスクトップパソコンなどに対応
+    - 注意：純正標準ケーブル または 公式推奨ケーブルを使用してください
+
+   <img src="/images/ja/portable/guides/usb-drive-mode/screen-1.png" width="60%" />
+
+   <img src="/images/ja/portable/guides/usb-drive-mode/connect-to-mobile.webp" width="45%" />
+
+   <img src="/images/ja/portable/guides/usb-drive-mode/connect-to-computer.webp" width="45%" />
+
+- 接続に成功した後
+    - デバイスの小型画面にU ディスクモードが表示されないのは正常です（PocketCloud とは少し異なります）
+    - パソコンやスマートフォンで認識に成功すると、APP上のU ディスクモード関連の設定がグレーアウトされます
+
+       <img src="/images/ja/portable/guides/usb-drive-mode/mobile-3.jpg" width="25%" />
+
+### MTP && MacOS
+- MacOSにOpenMTPをインストール：[OpenMTP](https://openmtp.ganeshrvel.com/)
+- MacOSでOpenMTPを開く：デバイスデータにアクセスでき、左側はパソコンのファイル、右側はデバイスのファイルです
+
+   <img src="/images/ja/portable/guides/usb-drive-mode/mtp-mac.png" />
+
+### MTP && Windows
+- Windowsで【PC】を開く
+
+   <img src="/images/ja/portable/guides/usb-drive-mode/mtp-windows.png" />
+
+### MTP && Android
+- スマートフォンが認識に成功すると【開く方法】のダイアログが自動的に表示されるので、【Files】を選択します
+
+   <img src="/images/ja/portable/guides/usb-drive-mode/mtp-android-1.jpg" width="25%" />
+
+   <img src="/images/ja/portable/guides/usb-drive-mode/mtp-android-2.jpg" width="25%" />
+
+### UMS && MacOS
+- MacOSで【Finder】を開く、またはデスクトップから入口を見つける
+   <img src="/images/ja/portable/guides/usb-drive-mode/ums-mac.png" />
+
+### UMS && Windows
+- Windowsで【PC】を開く
+
+   <img src="/images/ja/portable/guides/usb-drive-mode/ums-windows.png" />
+
+### UMS && IOS
+- スマートフォンの【ファイル】Appを開く
+
+   <img src="/images/ja/portable/guides/usb-drive-mode/ums-ios-1.png" width="25%" />
+
+   <img src="/images/ja/portable/guides/usb-drive-mode/ums-ios-2.png" width="25%" />
+
+### UMS && Android
+- スマートフォンの【ファイルマネージャー】Appを開く
+
+   <img src="/images/ja/portable/guides/usb-drive-mode/ums-android-1.jpg" width="25%" />
+
+   <img src="/images/ja/portable/guides/usb-drive-mode/ums-android-2.jpg" width="25%" />
+
+</Tab>
+
+<Tab>
+
+## 使用説明
+- PocketCloud はU ディスクモードへの切り替えに対応しています。Type-C ケーブルでパソコンやスマートフォンに接続すると、デバイスは外付けストレージとして認識され、ファイルマネージャーから直接ディスク内のデータにアクセスできます。
+- 注意：PA100 Pro と PocketCloud の2つのモデルはU ディスクモードの使い方が異なります。タブを切り替えて正しいモデルのドキュメントを見つけてください。
+
+## U ディスクモードを有効にする
+
+### 開き方
+- APP/PCクライアント：【Hardware & System】->【Enable USB Drive Mode】-> オン
+
+    <img src="/images/ja/portable/guides/usb-drive-mode/mobile-1.png" width="25%" />
+
+    <img src="/images/ja/portable/guides/usb-drive-mode/mobile-2.png" width="25%" />
+
+### 互換性
+
+|  互換性   | Windows  | MacOS  | Android  | IOS  |
+|  :----:  | :----:  | :----:  | :----:  | :----:  |
+|  対応可否  | ✅ | ✅ | ✅ | ✅ |
+
+## デバイスデータへのアクセス
+
+### 接続方法
+- デバイスは電源オフの状態である必要があります。そうでないと認識されません
+- ケーブル接続
+    - Type-C to Type-C：スマートフォン、タブレット、ノートパソコンなどに対応
+    - Type-C to Type-A：デスクトップパソコンなどに対応
+    - 注意：純正標準ケーブル または 公式推奨ケーブルを使用してください
+
+   <img src="/images/ja/portable/guides/usb-drive-mode/screen-1.png" width="60%" />
+
+   <img src="/images/ja/portable/guides/usb-drive-mode/connect-to-mobile.webp" width="45%" />
+
+   <img src="/images/ja/portable/guides/usb-drive-mode/connect-to-computer.webp" width="45%" />
+
+- 接続に成功すると、デバイスの小型画面に【USB Drive Mode】と表示されます
+
+    <img src="/images/ja/portable/guides/usb-drive-mode/usb-drive-mode-uboot.png" />
+
+### MacOS
+- MacOSで【Finder】を開く
+
+   <img src="/images/ja/portable/guides/usb-drive-mode/usb-mac.png" />
+
+### Windows
+- Windowsで【PC】を開く
+
+   <img src="/images/ja/portable/guides/usb-drive-mode/usb-windows.png" />
+
+### IOS
+- スマートフォンの【ファイル】Appを開く
+
+   <img src="/images/ja/portable/guides/usb-drive-mode/usb-ios-1.png" width="25%" />
+
+   <img src="/images/ja/portable/guides/usb-drive-mode/usb-ios-2.png" width="25%" />
+
+### Android
+- スマートフォンの【ファイルマネージャー】Appを開く
+
+   <img src="/images/ja/portable/guides/usb-drive-mode/usb-android-1.jpg" width="25%" />
+
+   <img src="/images/ja/portable/guides/usb-drive-mode/usb-android-2.jpg" width="25%" />
+
+</Tab>
+
+</Tabs>

@@ -9,6 +9,7 @@
     "windows-webdav-filelimit",
     "windows-webdav-incorrect-capacity",
     "windows-webdav-block",
-    "windows-webdav-mount"
+    "windows-webdav-mount",
+    "windows-nfs-garbled-code"
   ]
 }

@@ -16,9 +16,11 @@ import type { Metadata } from 'next';
 import { createRelativeLink } from 'fumadocs-ui/mdx';
 import { gitConfig } from '@/lib/shared';
 import { localeConfigs } from '@/lib/i18n';
-import { baseOptions } from '@/lib/layout.shared';
+import { baseOptions, homeUrl as getHomeUrl } from '@/lib/layout.shared';
 import { Feedback } from '@/components/feedback-adapter';
 import { ProductLanding } from '@/components/product-nav';
+import { ChangelogTimeline } from '@/components/changelog-timeline';
+import { RoadmapBoard } from '@/components/roadmap-board';
 import {
   isProductSlug,
   productName,
@@ -46,7 +48,7 @@ export default async function Page(props: PageProps<'/[lang]/[...slug]'>) {
   const MDX = page.data.body;
   const markdownUrl = getPageMarkdownUrl(page).url;
   const labels = getProductLabels(params.lang);
-  const homeUrl = source.getPage([], params.lang)?.url ?? '/';
+  const homeUrl = getHomeUrl(params.lang);
   const productSlug = isProductSlug(slug[0]) ? slug[0] : undefined;
   // 产品根路径（/desktop、/portable）渲染代码生成的落地页；其余走 MDX
   const isLanding = !!productSlug && slug.length === 1;
@@ -113,6 +115,10 @@ export default async function Page(props: PageProps<'/[lang]/[...slug]'>) {
               components={getMDXComponents({
                 // this allows you to link to other pages with relative file paths
                 a: createRelativeLink(source, page),
+                // 更新日志索引页用时间轴组件聚合各版本说明，locale 由页面注入
+                ChangelogTimeline: () => <ChangelogTimeline locale={params.lang} />,
+                // 路线图索引页用看板组件聚合下个版本与季度条目
+                RoadmapBoard: () => <RoadmapBoard locale={params.lang} />,
               })}
             />
           )}

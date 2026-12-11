@@ -16,28 +16,28 @@ title: "如何使用 DDNS"
 
 1. 登录[Cloudflare](https://dash.cloudflare.com/)，点击左侧栏的`Domains` -> `Registrations`，寻找并购买你的域名
 
-![image-20260817091122396](/images/common/portable/remote-access/ddns/image-20260817091122396.png)
+![image-20260817091122396](/images/zh/portable/remote-access/ddns/image-20260817091122396.png)
 
 2. 通过这个链接获取Cloudflare令牌信息: [Cloudflare API-Token](https://dash.cloudflare.com/profile/api-tokens)
 2. 点击 `Create Token`
 
-![image-20260817091856430](/images/common/portable/remote-access/ddns/image-20260817091856430.png)
+![image-20260817091856430](/images/zh/portable/remote-access/ddns/image-20260817091856430.png)
 
 4. 选择`Edit zone DNS`
 
-![image-20260817092033969](/images/common/portable/remote-access/ddns/image-20260817092033969.png)
+![image-20260817092033969](/images/zh/portable/remote-access/ddns/image-20260817092033969.png)
 
 5. 在`Zone Resources`下拉菜单中，选择您刚刚购买的域名，并点击`Continuue to summary`
 
-![image-20260817092336158](/images/common/portable/remote-access/ddns/image-20260817092336158.png)
+![image-20260817092336158](/images/zh/portable/remote-access/ddns/image-20260817092336158.png)
 
 6. 点击`Create Token`
 
-![image-20260817092454271](/images/common/portable/remote-access/ddns/image-20260817092454271.png)
+![image-20260817092454271](/images/zh/portable/remote-access/ddns/image-20260817092454271.png)
 
 7. 复制**API Token**（此 API Token 会在NAS DDNS 配置中使用）
 
-![image-20260817092814598](/images/common/portable/remote-access/ddns/image-20260817092814598.png)
+![image-20260817092814598](/images/zh/portable/remote-access/ddns/image-20260817092814598.png)
 
 ### 2. FreeDNS
 
@@ -45,15 +45,15 @@ title: "如何使用 DDNS"
 
 1. 点击`Subdomains`
 
-![image-20260814165825310](/images/common/portable/remote-access/ddns/image-20260814165825310.png)
+![image-20260814165825310](/images/zh/portable/remote-access/ddns/image-20260814165825310.png)
 
 2. 输入你的账号密码进行登录（如果没有账号请先点击`Sign up Free`创建一个账号）
 
-![image-20260814165908860](/images/common/portable/remote-access/ddns/image-20260814165908860.png)
+![image-20260814165908860](/images/zh/portable/remote-access/ddns/image-20260814165908860.png)
 
 3. 输入相关信息，并点击`Save`
 
-![image-20260818095014297](/images/common/portable/remote-access/ddns/image-20260818095014297.png)
+![image-20260818095014297](/images/zh/portable/remote-access/ddns/image-20260818095014297.png)
 
 - **Type**：A（表示这个记录是ipv4记录）
 - **Subdomain**：输入一个自定义的子域名
@@ -61,26 +61,26 @@ title: "如何使用 DDNS"
 
 4.  点击`Dynamic DNS` -> `quick cron example`
 
-![image-20260818095206426](/images/common/portable/remote-access/ddns/image-20260818095206426.png)
+![image-20260818095206426](/images/zh/portable/remote-access/ddns/image-20260818095206426.png)
 
 5. 记住并保存图中框选的密钥信息（`?`后面的key，不包括`?`），后续会在`PocketCloud DDNS`配置中进行使用
 
-![image-20260814171842858](/images/common/portable/remote-access/ddns/image-20260814171842858.png)
+![image-20260814171842858](/images/zh/portable/remote-access/ddns/image-20260814171842858.png)
 
 ### 3. Duck DNS
 
 1. 访问[Duck DNS](https://www.duckdns.org/)
 2. 选择一种登录方式进行登录
 
-![image-20260814173457409](/images/common/portable/remote-access/ddns/image-20260814173457409.png)
+![image-20260814173457409](/images/zh/portable/remote-access/ddns/image-20260814173457409.png)
 
 3. 点击`reCaptcha`注册一个域名
 
-![image-20260814173644397](/images/common/portable/remote-access/ddns/image-20260814173644397.png)
+![image-20260814173644397](/images/zh/portable/remote-access/ddns/image-20260814173644397.png)
 
 4. 在`domains`中输入一个子域名进行创建，输入完成后点击`add domain`
 
-![image-20260814174542622](/images/common/portable/remote-access/ddns/image-20260814174542622.png)
+![image-20260814174542622](/images/zh/portable/remote-access/ddns/image-20260814174542622.png)
 
 5. 同时保存并记住`Token`，这将会在后续配置`PocketCloud DDNS`中使用
 
@@ -88,12 +88,12 @@ title: "如何使用 DDNS"
 
 1. 在`Device`  -> `Remote Access` -> `DDNS`中，可以点击右上角`Add`或中间`Add Configuration`增加一条配置
 
-![image-20260817093613450](/images/common/portable/remote-access/ddns/image-20260817093613450.png)
+![image-20260817093613450](/images/zh/portable/remote-access/ddns/image-20260817093613450.png)
 
 2. 选择您所购域名平台的服务商，并按照服务商提供的规范填写各项密钥与域名信息
 2. 填写完成后，点击`Test`。确认系统连接状态为`Normal`后，点击`Confirm`保存配置信息。NAS 将在后台自动将变动的 IP 实步更新到该域名上。
 
-![image-20260817094239125](/images/common/portable/remote-access/ddns/image-20260817094239125.png)
+![image-20260817094239125](/images/zh/portable/remote-access/ddns/image-20260817094239125.png)
 
 ## 创建路由器端口映射
 
@@ -129,7 +129,7 @@ title: "如何使用 DDNS"
 
 在设备登录界面可以通过输入`域名:路由器映射端口`进行访问。
 
-![image-20260817172227254](/images/common/portable/remote-access/ddns/image-20260817172227254.png)
+![image-20260817172227254](/images/zh/portable/remote-access/ddns/image-20260817172227254.png)
 
 > 注：PocketCloud PC 客户端、Web 浏览器端、APP 端均适用以下登录规则。
 

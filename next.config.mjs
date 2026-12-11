@@ -5,16 +5,16 @@ const withMDX = createMDX();
 
 // 语言清单单一来源：locales.json
 const {
-  source: SOURCE_LOCALE,
   default: DEFAULT_LOCALE,
   languages,
 } = JSON.parse(readFileSync(new URL('./locales.json', import.meta.url), 'utf8'));
 
-// 译文语言（源语言直引 /images/common/，不在列表内）。
-// 译文 MDX 统一引用 /images/<语言>/...；图片在 public/images/<语言>/ 下不存在时
-// 由 afterFiles rewrite 自动回退到 /images/common/——本地化某张图只需把文件
-// 放进 public/images/<语言>/，无需改动任何 MDX。
-const TRANSLATED_LOCALES = languages.filter((l) => l !== SOURCE_LOCALE);
+// 图片本地化：各语言 MDX 按自身语言引用 /images/<语言>/...（如 /images/zh-Hant/...）。
+// 英文基准图库放在 public/images/common/，每种语言的本地化图放在 public/images/<语言>/。
+// afterFiles rewrite 保证物理文件优先：本语言目录有图就用本地化图，缺图则回退到 common。
+// 所有语言（含默认语言 en，其图片都在 common 下）都参与回退；
+// 本地化某张图只需把文件放进 public/images/<语言>/，无需改动任何 MDX。
+const IMAGE_LOCALES = languages;
 
 // 历史 URL：帮助中心曾经挂在 `/docs` 前缀下（/docs/desktop/... 与 /docs/policies/...）。
 // 去掉前缀后需要把老链接 301 到新地址。规则顺序敏感：精确路径在通配之前。
@@ -150,7 +150,7 @@ const config = {
       // afterFiles：public 静态文件优先命中，未命中才走 rewrite 回退
       afterFiles: [
         {
-          source: `/images/:lang(${TRANSLATED_LOCALES.join('|')})/:path*`,
+          source: `/images/:lang(${IMAGE_LOCALES.join('|')})/:path*`,
           destination: '/images/common/:path*',
         },
       ],

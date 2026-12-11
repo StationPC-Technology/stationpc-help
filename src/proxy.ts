@@ -58,16 +58,28 @@ function firstRewrite(writers: Rewriter[], pathname: string): string | undefined
 export function proxy(request: NextRequest, event: NextFetchEvent) {
   const { pathname } = request.nextUrl;
 
-  // Copy and view links include the locale, including English. Serve these
-  // routes before locale hiding and the document Markdown suffix rewrite.
-  const [, locale, root] = pathname.split('/', 3);
-  if (`/${root}` === docsContentRoute && i18n.languages.includes(locale)) {
+  // `/llms.mdx/...` 是 markdown 内容路由本身（"View as markdown" 的落地地址），
+  // 必须跳过下面的 `.md` rewrite，否则会被二次匹配：
+  //   `/llms.mdx/portable/roadmap/content.md` 命中 `/:lang/portable{/*path}.md`
+  //   后，:lang 吃掉 `llms.mdx`，rewrite 成
+  //   `/llms.mdx/llms.mdx/portable/roadmap/content/content.md` → 404。
+  const contentRoutePrefixes = [
+    docsContentRoute, // 默认语言无前缀：/llms.mdx/...
+    ...i18n.languages.map((l) => `/${l}${docsContentRoute}`), // /zh/llms.mdx/... 等
+  ];
+  const isContentRoute = contentRoutePrefixes.some(
+    (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`),
+  );
+
+  if (isContentRoute) {
+    // 默认语言无前缀时补成 /en/llms.mdx/...，正好命中
+    // `[lang]/llms.mdx/[[...slug]]/route.ts`；带显式语言前缀的直接放行。
+    if (pathname.startsWith(`${docsContentRoute}/`)) {
+      const url = request.nextUrl.clone();
+      url.pathname = `/${i18n.defaultLanguage}${pathname}`;
+      return NextResponse.rewrite(url);
+    }
     return NextResponse.next();
-  }
-  if (pathname.startsWith(`${docsContentRoute}/`)) {
-    const url = request.nextUrl.clone();
-    url.pathname = `/${i18n.defaultLanguage}${pathname}`;
-    return NextResponse.rewrite(url);
   }
 
   // 1. Handle `.md` suffix and markdown-preferred requests (e.g. LLM crawlers).

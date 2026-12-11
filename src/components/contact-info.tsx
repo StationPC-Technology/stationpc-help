@@ -1,8 +1,13 @@
 import { getContactStrings, type ContactItem } from '@/lib/contact-copy';
 
 function Item({ item }: { item: ContactItem }) {
-  // 中文文案里 `pre` 常常是「访问」「加入」，直接拼链接会粘在一起，这里补一个空格
-  const needsSpace = item.pre.length > 0 && !/\s$/.test(item.pre);
+  // `pre` 以拉丁字母结尾（如「访问」「Join the」）且链接是英文时才补空格；
+  // 中文/日文/韩文链接直接贴上去，避免「加入 内测组」这种多余空格。
+  const cjk = /[\u3040-\u9fff\uac00-\ud7af]/;
+  const needsSpace =
+    item.pre.length > 0 &&
+    !/\s$/.test(item.pre) &&
+    !cjk.test(item.linkText?.charAt(0) ?? '');
   const tail = (
     <>
       {item.pre}

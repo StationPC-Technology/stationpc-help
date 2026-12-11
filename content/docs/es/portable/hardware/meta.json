@@ -1,8 +1,8 @@
 {
   "title": "Instalación del hardware",
   "pages": [
-    "battery-install",
+    "...ssd-install",
     "dock",
-    "...ssd-install"
+    "battery-install"
   ]
 }

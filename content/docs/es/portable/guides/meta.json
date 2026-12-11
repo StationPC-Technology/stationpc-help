@@ -3,12 +3,12 @@
   "pages": [
     "install-app",
     "initialize-pocketcloud",
+    "device-connection",
     "remote-access",
     "web",
     "create-user",
     "device-indicator-led",
     "usb-drive-mode",
-    "device-connection",
     "manual",
     "!beta-version-update",
     "!install-tv-app",

@@ -1,5 +1,5 @@
 ---
-sourceHash: 5df5499a65a1
+sourceHash: f5bb4a44fd86
 title: "How to Access PocketCloud Files via NFS?"
 ---
 
@@ -26,9 +26,9 @@ NFS is disabled by default and needs to be manually enabled. Please follow these
 1. Open the **File Services** section in the app.<br />
 2. Tap **NFS Service**.<br />
 3. Toggle the **switch** to turn on the **NFS service**.<br />
-<img src="/images/common/portable/file-service/access-nfs-service/2-1.png" width="230" height="500" />
-<img src="/images/common/portable/file-service/access-nfs-service/2-2.png" width="230" height="500" />
-<img src="/images/common/portable/file-service/access-nfs-service/2-3.png" width="230" height="500" />
+<img src="/images/en/portable/file-service/access-nfs-service/2-1.png" width="230" height="500" />
+<img src="/images/en/portable/file-service/access-nfs-service/2-2.png" width="230" height="500" />
+<img src="/images/en/portable/file-service/access-nfs-service/2-3.png" width="230" height="500" />
 
 ---
 
@@ -41,37 +41,37 @@ NFS is disabled by default and needs to be manually enabled. Please follow these
 1. Open **Control Panel**
 
 2. Click **Programs**
-<img src="/images/common/portable/file-service/access-nfs-service/3-1.png" width="100%" height="100%" />
+<img src="/images/en/portable/file-service/access-nfs-service/3-1.png" width="100%" height="100%" />
 
 3. Click **Turn Windows features on or off**
-<img src="/images/common/portable/file-service/access-nfs-service/3-2.png" width="100%" height="100%" />
+<img src="/images/en/portable/file-service/access-nfs-service/3-2.png" width="100%" height="100%" />
 
 4. Select all options for **Services for NFS** and click **OK**.
-<img src="/images/common/portable/file-service/access-nfs-service/3-3.png" width="100%" height="100%" />
+<img src="/images/en/portable/file-service/access-nfs-service/3-3.png" width="100%" height="100%" />
 
 5. Return to the desktop and press the **Win + R** key combination.
 
 6. Type **regedit** and click **OK**.
-<img src="/images/common/portable/file-service/access-nfs-service/4-2.png" width="100%" height="100%" />
+<img src="/images/en/portable/file-service/access-nfs-service/4-2.png" width="100%" height="100%" />
 
 7. Navigate to **HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\ClientForNFS\CurrentVersion\Default**.
-<img src="/images/common/portable/file-service/access-nfs-service/4-3.png" width="100%" height="100%" />
+<img src="/images/en/portable/file-service/access-nfs-service/4-3.png" width="100%" height="100%" />
 
 8. Right-click on an empty area, click New, and select **DWORD (32-bit) Value**.
-<img src="/images/common/portable/file-service/access-nfs-service/4-4.png" width="100%" height="100%" />
+<img src="/images/en/portable/file-service/access-nfs-service/4-4.png" width="100%" height="100%" />
 
 9. Create **AnonymousGid** and **AnonymousUid**
-<img src="/images/common/portable/file-service/access-nfs-service/4-5.png" width="100%" height="100%" />
+<img src="/images/en/portable/file-service/access-nfs-service/4-5.png" width="100%" height="100%" />
 
 10. Then right-click them and click **Modify...**
-<img src="/images/common/portable/file-service/access-nfs-service/4-6.png" width="100%" height="100%" />
+<img src="/images/en/portable/file-service/access-nfs-service/4-6.png" width="100%" height="100%" />
 
 11. Change the **Value data** to **251c**, and click **OK**<br />
-<img src="/images/common/portable/file-service/access-nfs-service/4-7-1.png" width="45%" height="100%" />
-<img src="/images/common/portable/file-service/access-nfs-service/4-7-2.png" width="45%" height="100%" />
+<img src="/images/en/portable/file-service/access-nfs-service/4-7-1.png" width="45%" height="100%" />
+<img src="/images/en/portable/file-service/access-nfs-service/4-7-2.png" width="45%" height="100%" />
 
 12. After the following page is displayed, **restart your computer**.
-<img src="/images/common/portable/file-service/access-nfs-service/4-8.png" width="100%" height="100%" />
+<img src="/images/en/portable/file-service/access-nfs-service/4-8.png" width="100%" height="100%" />
 
 ---
 > After completing the above steps, Windows You can now access the **NFS** service. Here are the steps:
@@ -79,32 +79,32 @@ NFS is disabled by default and needs to be manually enabled. Please follow these
 1. Open **File Explorer**
 
 2. Right-click **Network** and select **Map network drive**
-<img src="/images/common/portable/file-service/access-nfs-service/5-1.png" width="100%" height="100%" />
+<img src="/images/en/portable/file-service/access-nfs-service/5-1.png" width="100%" height="100%" />
 
 3. In the pop-up window, enter the **NFS** service address: **\\\NAS device IP\mnt\nfs\storage**, and click **Finish**.
-<img src="/images/common/portable/file-service/access-nfs-service/5-2.png" width="100%" height="100%" />
+<img src="/images/en/portable/file-service/access-nfs-service/5-2.png" width="100%" height="100%" />
 
 4. Enter the **username** and **password**, and click **OK**.
-<img src="/images/common/portable/file-service/access-nfs-service/5-3.png" width="100%" height="100%" />
+<img src="/images/en/portable/file-service/access-nfs-service/5-3.png" width="100%" height="100%" />
 
 5. Now you can browse and manage files on your **NAS** just like you would a local folder.
-<img src="/images/common/portable/file-service/access-nfs-service/5-4.png" width="100%" height="100%" />
+<img src="/images/en/portable/file-service/access-nfs-service/5-4.png" width="100%" height="100%" />
 
 ---
 
 ## Accessing on macOS
 
 1. Right-click **Finder**, then in the menu bar select **Connect to Server...**  
-<img src="/images/common/portable/file-service/access-nfs-service/6-1.png" height="20%" />
+<img src="/images/en/portable/file-service/access-nfs-service/6-1.png" height="20%" />
 
 2. In the server address field, enter: **nfs://NAS设备IP/mnt/nfs/storage**, Then click **Connect**.  
-<img src="/images/common/portable/file-service/access-nfs-service/6-2.png" width="100%" height="100%" />
+<img src="/images/en/portable/file-service/access-nfs-service/6-2.png" width="100%" height="100%" />
 
 3. Enter your **username** and **password**, then click **Connect**.  
-<img src="/images/common/portable/file-service/access-nfs-service/6-3.png" width="100%" height="100%" />
+<img src="/images/en/portable/file-service/access-nfs-service/6-3.png" width="100%" height="100%" />
 
 4. You can now browse and manage NAS files in Finder just like local folders.  
-<img src="/images/common/portable/file-service/access-nfs-service/6-4.png" width="100%" height="100%" />
+<img src="/images/en/portable/file-service/access-nfs-service/6-4.png" width="100%" height="100%" />
 
 ---
 

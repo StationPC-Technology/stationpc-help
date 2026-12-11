@@ -237,16 +237,16 @@ for (const locale of [SOURCE_LOCALE, ...TARGET_LOCALES]) {
 
 // ---------- 检查 5：图片引用存在性 ----------
 //
-// 译文统一引用 /images/<语言>/...，缺失的本地化图片由 next.config 的
-// afterFiles rewrite 自动回退到 /images/common/。此处校验引用的图片
-// 至少在 <语言>/ 或 common/ 之一中存在，两个位置都没有即死图。
+// 各语言 MDX 按自身语言引用 /images/<语言>/...（如 /images/zh-Hant/...）。
+// 本语言目录有图时直接用本地化截图，缺图时由 next.config 的 afterFiles rewrite
+// 回退到英文基准图库 public/images/common/。因此图片只要在本语言目录或 common/
+// 之一存在即可，两个位置都不存在才是死图。
 
-function imageExists(locale, imagePath) {
-  // imagePath 形如 /images/<lang>/quick-start/.../x.png
+function imageExists(imagePath) {
   const rel = imagePath.replace(/^\/+/, ''); // images/<lang>/...
-  if (existsSync(join(ROOT, 'public', rel))) return true;
-  const commonRel = rel.replace(`images/${locale}/`, 'images/common/');
-  return existsSync(join(ROOT, 'public', commonRel));
+  if (existsSync(join(ROOT, 'public', rel))) return true; // 本语言本地化图
+  const commonRel = rel.replace(/^images\/[^/]+\//, 'images/common/');
+  return existsSync(join(ROOT, 'public', commonRel)); // 回退英文基准图
 }
 
 const mdImageRe = /!\[[^\]]*\]\(([^)\s]+)\)/g;
@@ -263,8 +263,8 @@ for (const locale of [SOURCE_LOCALE, ...TARGET_LOCALES]) {
         warn(`[图片] ${locale}/${f}.mdx 引用了 /images/ 之外的路径: "${src}"`);
         continue;
       }
-      if (!imageExists(locale, src)) {
-        err(`[图片] ${locale}/${f}.mdx 死图: "${src}"（${locale}/ 与 common/ 下均不存在）`);
+      if (!imageExists(src)) {
+        err(`[图片] ${locale}/${f}.mdx 死图: "${src}"（本语言目录与 common/ 均不存在）`);
       }
     }
   }

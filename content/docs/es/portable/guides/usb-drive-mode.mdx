@@ -1,5 +1,165 @@
 ---
-sourceHash: 18e48e29e397
+sourceHash: 3f7926528721
 title: Modo de unidad flash USB
 ---
 
+<Tabs variant="line" items={["PA100 Pro", "PocketCloud"]}>
+<Tab>
+
+## Uso
+- El PA100 Pro admite cambiar al modo de unidad flash. Tras conectar un ordenador o un teléfono mediante un cable Type-C, puede acceder directamente a los datos del disco del dispositivo, ya sea como dispositivo multimedia MTP o como disco externo virtual UMS.
+- Nota: el PA100 Pro y el PocketCloud usan el modo de unidad flash de forma distinta. Cambie de pestaña para consultar la documentación del modelo correcto.
+
+## Activar el modo de unidad flash
+
+### Cómo activarlo
+- Cliente APP/PC: 【Hardware & System】->【Enable USB Drive Mode】-> Activar
+
+    <img src="/images/es/portable/guides/usb-drive-mode/mobile-1.png" width="25%" />
+
+    <img src="/images/es/portable/guides/usb-drive-mode/mobile-2.png" width="25%" />
+
+### Protocolo de transferencia
+- MTP (Media Transfer Protocol): ordenador/teléfono ↔ disco principal del dispositivo
+- UMS (disco virtual): ordenador/teléfono ↔ USB virtual ↔ disco principal del dispositivo
+
+|  Compatibilidad   | Windows  | MacOS  | Android  | IOS  |
+|  :----:  | :----:  | :----:  | :----:  | :----:  |
+|  MTP  | ✅ | ✅<br />Instalar OpenMTP | ✅ | ❌ |
+|  UMS | ✅ | ✅ | ✅ | ✅ |
+
+### Duración de la conexión
+- Larga duración: permanece activado hasta que se desactiva manualmente
+- Un solo uso: se desactiva automáticamente al desconectar
+
+## Acceso a los datos del dispositivo
+
+### Método de conexión
+- El dispositivo debe estar encendido; de lo contrario, no se podrá reconocer
+- Conexión por cable
+    - Type-C a Type-C: apto para teléfonos, tabletas, portátiles, etc.
+    - Type-C a Type-A: apto para ordenadores de escritorio, etc.
+    - Nota: use el cable estándar oficial o un cable recomendado por el fabricante
+
+   <img src="/images/es/portable/guides/usb-drive-mode/screen-1.png" width="60%" />
+
+   <img src="/images/es/portable/guides/usb-drive-mode/connect-to-mobile.webp" width="45%" />
+
+   <img src="/images/es/portable/guides/usb-drive-mode/connect-to-computer.webp" width="45%" />
+
+- Tras una conexión correcta
+    - Es normal que el modo de unidad flash no aparezca en la pantalla pequeña del dispositivo (ligeramente distinto del PocketCloud)
+    - Una vez que el ordenador o el teléfono reconoce el dispositivo, los ajustes relacionados con el modo de unidad flash en la APP aparecen atenuados
+
+       <img src="/images/es/portable/guides/usb-drive-mode/mobile-3.jpg" width="25%" />
+
+### MTP && MacOS
+- Instalar OpenMTP en MacOS: [OpenMTP](https://openmtp.ganeshrvel.com/)
+- Abrir OpenMTP en MacOS: para acceder a los datos del dispositivo, los archivos del ordenador están a la izquierda y los del dispositivo a la derecha
+
+   <img src="/images/es/portable/guides/usb-drive-mode/mtp-mac.png" />
+
+### MTP && Windows
+- Abrir 【Este equipo】 en Windows
+
+   <img src="/images/es/portable/guides/usb-drive-mode/mtp-windows.png" />
+
+### MTP && Android
+- Cuando el teléfono reconoce el dispositivo, se muestra automáticamente el diálogo 【Abrir con】; seleccione 【Files】
+
+   <img src="/images/es/portable/guides/usb-drive-mode/mtp-android-1.jpg" width="25%" />
+
+   <img src="/images/es/portable/guides/usb-drive-mode/mtp-android-2.jpg" width="25%" />
+
+### UMS && MacOS
+- Abrir 【Finder】 en MacOS o encontrar el acceso en el escritorio
+   <img src="/images/es/portable/guides/usb-drive-mode/ums-mac.png" />
+
+### UMS && Windows
+- Abrir 【Este equipo】 en Windows
+
+   <img src="/images/es/portable/guides/usb-drive-mode/ums-windows.png" />
+
+### UMS && IOS
+- Abrir la aplicación 【Archivos】 en el teléfono
+
+   <img src="/images/es/portable/guides/usb-drive-mode/ums-ios-1.png" width="25%" />
+
+   <img src="/images/es/portable/guides/usb-drive-mode/ums-ios-2.png" width="25%" />
+
+### UMS && Android
+- Abrir la aplicación 【Gestor de archivos】 en el teléfono
+
+   <img src="/images/es/portable/guides/usb-drive-mode/ums-android-1.jpg" width="25%" />
+
+   <img src="/images/es/portable/guides/usb-drive-mode/ums-android-2.jpg" width="25%" />
+
+</Tab>
+
+<Tab>
+
+## Uso
+- El PocketCloud admite cambiar al modo de unidad flash. Tras conectar un ordenador o un teléfono mediante un cable Type-C, el dispositivo se reconoce como almacenamiento externo y puede acceder directamente a los datos del disco mediante el gestor de archivos.
+- Nota: el PA100 Pro y el PocketCloud usan el modo de unidad flash de forma distinta. Cambie de pestaña para consultar la documentación del modelo correcto.
+
+## Activar el modo de unidad flash
+
+### Cómo activarlo
+- Cliente APP/PC: 【Hardware & System】->【Enable USB Drive Mode】-> Activar
+
+    <img src="/images/es/portable/guides/usb-drive-mode/mobile-1.png" width="25%" />
+
+    <img src="/images/es/portable/guides/usb-drive-mode/mobile-2.png" width="25%" />
+
+### Compatibilidad
+
+|  Compatibilidad   | Windows  | MacOS  | Android  | IOS  |
+|  :----:  | :----:  | :----:  | :----:  | :----:  |
+|  Compatible  | ✅ | ✅ | ✅ | ✅ |
+
+## Acceso a los datos del dispositivo
+
+### Método de conexión
+- El dispositivo debe estar apagado; de lo contrario, no se podrá reconocer
+- Conexión por cable
+    - Type-C a Type-C: apto para teléfonos, tabletas, portátiles, etc.
+    - Type-C a Type-A: apto para ordenadores de escritorio, etc.
+    - Nota: use el cable estándar oficial o un cable recomendado por el fabricante
+
+   <img src="/images/es/portable/guides/usb-drive-mode/screen-1.png" width="60%" />
+
+   <img src="/images/es/portable/guides/usb-drive-mode/connect-to-mobile.webp" width="45%" />
+
+   <img src="/images/es/portable/guides/usb-drive-mode/connect-to-computer.webp" width="45%" />
+
+- Tras una conexión correcta, la pantalla pequeña del dispositivo muestra 【USB Drive Mode】
+
+    <img src="/images/es/portable/guides/usb-drive-mode/usb-drive-mode-uboot.png" />
+
+### MacOS
+- Abrir 【Finder】 en MacOS
+
+   <img src="/images/es/portable/guides/usb-drive-mode/usb-mac.png" />
+
+### Windows
+- Abrir 【Este equipo】 en Windows
+
+   <img src="/images/es/portable/guides/usb-drive-mode/usb-windows.png" />
+
+### IOS
+- Abrir la aplicación 【Archivos】 en el teléfono
+
+   <img src="/images/es/portable/guides/usb-drive-mode/usb-ios-1.png" width="25%" />
+
+   <img src="/images/es/portable/guides/usb-drive-mode/usb-ios-2.png" width="25%" />
+
+### Android
+- Abrir la aplicación 【Gestor de archivos】 en el teléfono
+
+   <img src="/images/es/portable/guides/usb-drive-mode/usb-android-1.jpg" width="25%" />
+
+   <img src="/images/es/portable/guides/usb-drive-mode/usb-android-2.jpg" width="25%" />
+
+</Tab>
+
+</Tabs>

@@ -1,5 +1,5 @@
 ---
-sourceHash: b4a5dab8e386
+sourceHash: 6b86ab4205be
 title: "DDNS の使用方法"
 ---
 
@@ -16,28 +16,28 @@ title: "DDNS の使用方法"
 
 1. [Cloudflare](https://dash.cloudflare.com/) にログインし、左側の `Domains` > `Registrations` を開いて、ドメインを購入します。
 
-![Cloudflare のドメイン登録](/images/common/portable/remote-access/ddns/image-20260817091122396.png)
+![Cloudflare のドメイン登録](/images/ja/portable/remote-access/ddns/image-20260817091122396.png)
 
 2. [Cloudflare API Token](https://dash.cloudflare.com/profile/api-tokens) を開きます。
 3. `Create Token` をクリックします。
 
-![Cloudflare API Token の作成](/images/common/portable/remote-access/ddns/image-20260817091856430.png)
+![Cloudflare API Token の作成](/images/ja/portable/remote-access/ddns/image-20260817091856430.png)
 
 4. `Edit zone DNS` を選択します。
 
-![Edit zone DNS の選択](/images/common/portable/remote-access/ddns/image-20260817092033969.png)
+![Edit zone DNS の選択](/images/ja/portable/remote-access/ddns/image-20260817092033969.png)
 
 5. `Zone Resources` のドロップダウンから購入したドメインを選択し、`Continue to summary` をクリックします。
 
-![Cloudflare ゾーンの選択](/images/common/portable/remote-access/ddns/image-20260817092336158.png)
+![Cloudflare ゾーンの選択](/images/ja/portable/remote-access/ddns/image-20260817092336158.png)
 
 6. `Create Token` をクリックします。
 
-![Token の作成](/images/common/portable/remote-access/ddns/image-20260817092454271.png)
+![Token の作成](/images/ja/portable/remote-access/ddns/image-20260817092454271.png)
 
 7. **API Token** をコピーします。この Token は NAS の DDNS 設定で使用します。
 
-![API Token のコピー](/images/common/portable/remote-access/ddns/image-20260817092814598.png)
+![API Token のコピー](/images/ja/portable/remote-access/ddns/image-20260817092814598.png)
 
 ### 2. FreeDNS
 
@@ -45,15 +45,15 @@ title: "DDNS の使用方法"
 
 1. `Subdomains` をクリックします。
 
-![Subdomains を開く](/images/common/portable/remote-access/ddns/image-20260814165825310.png)
+![Subdomains を開く](/images/ja/portable/remote-access/ddns/image-20260814165825310.png)
 
 2. アカウント情報を入力してログインします。アカウントがない場合は、先に `Sign up Free` をクリックして作成します。
 
-![FreeDNS にログイン](/images/common/portable/remote-access/ddns/image-20260814165908860.png)
+![FreeDNS にログイン](/images/ja/portable/remote-access/ddns/image-20260814165908860.png)
 
 3. 必要な情報を入力し、`Save` をクリックします。
 
-![FreeDNS サブドメインの作成](/images/common/portable/remote-access/ddns/image-20260818095014297.png)
+![FreeDNS サブドメインの作成](/images/ja/portable/remote-access/ddns/image-20260818095014297.png)
 
 - **Type**：IPv4 レコードを表す `A` を選択します。
 - **Subdomain**：任意のサブドメインを入力します。
@@ -61,26 +61,26 @@ title: "DDNS の使用方法"
 
 4. `Dynamic DNS` > `quick cron example` をクリックします。
 
-![quick cron example を開く](/images/common/portable/remote-access/ddns/image-20260818095206426.png)
+![quick cron example を開く](/images/ja/portable/remote-access/ddns/image-20260818095206426.png)
 
 5. 画像で囲まれているキーを保存します。`?` の後ろにある key の値（`?` 自体は含めません）を PocketCloud DDNS の設定で使用します。
 
-![FreeDNS キーのコピー](/images/common/portable/remote-access/ddns/image-20260814171842858.png)
+![FreeDNS キーのコピー](/images/ja/portable/remote-access/ddns/image-20260814171842858.png)
 
 ### 3. Duck DNS
 
 1. [Duck DNS](https://www.duckdns.org/) を開きます。
 2. ログイン方法を選択してログインします。
 
-![Duck DNS にログイン](/images/common/portable/remote-access/ddns/image-20260814173457409.png)
+![Duck DNS にログイン](/images/ja/portable/remote-access/ddns/image-20260814173457409.png)
 
 3. `reCaptcha` を完了してドメインを登録します。
 
-![reCaptcha の完了](/images/common/portable/remote-access/ddns/image-20260814173644397.png)
+![reCaptcha の完了](/images/ja/portable/remote-access/ddns/image-20260814173644397.png)
 
 4. `domains` にサブドメインを入力し、`add domain` をクリックします。
 
-![Duck DNS ドメインの追加](/images/common/portable/remote-access/ddns/image-20260814174542622.png)
+![Duck DNS ドメインの追加](/images/ja/portable/remote-access/ddns/image-20260814174542622.png)
 
 5. `Token` を保存します。PocketCloud DDNS の設定で使用します。
 
@@ -88,12 +88,12 @@ title: "DDNS の使用方法"
 
 1. `Device` > `Remote Access` > `DDNS` を開き、右上の `Add` または中央の `Add Configuration` をクリックします。
 
-![DDNS 設定の追加](/images/common/portable/remote-access/ddns/image-20260817093613450.png)
+![DDNS 設定の追加](/images/ja/portable/remote-access/ddns/image-20260817093613450.png)
 
 2. 利用するドメインサービスプロバイダーを選択し、プロバイダーの指定に従ってドメインと認証情報を入力します。
 3. `Test` をクリックします。接続状態が `Normal` になったら、`Confirm` をクリックして保存します。NAS は IP アドレスが変更されると、ドメインレコードを自動的に更新します。
 
-![DDNS 設定のテストと保存](/images/common/portable/remote-access/ddns/image-20260817094239125.png)
+![DDNS 設定のテストと保存](/images/ja/portable/remote-access/ddns/image-20260817094239125.png)
 
 ## ルーターのポート転送を設定する
 
@@ -128,7 +128,7 @@ title: "DDNS の使用方法"
 
 デバイスのログイン画面で、`ドメイン名:ルーターの転送ポート` を入力してアクセスします。
 
-![image-20260817172227254](/images/common/portable/remote-access/ddns/image-20260817172227254.png)
+![image-20260817172227254](/images/ja/portable/remote-access/ddns/image-20260817172227254.png)
 
 > **注意：** 以下のログイン方法は、PocketCloud PC クライアント、Web ブラウザー、アプリのすべてに適用されます。
 

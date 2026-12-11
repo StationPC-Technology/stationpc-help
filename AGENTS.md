@@ -15,7 +15,7 @@
 | --- | --- |
 | `content/docs/zh/` | 唯一人工编写的文档源，包含 MDX 页面和导航 `meta.json` |
 | `content/docs/{zh-Hant,en,ja,ko,de,fr,es}/` | 翻译流程生成的七种译文，与中文树保持一致 |
-| `public/images/common/`、`public/images/<lang>/` | 公共图片与对应语言的本地化图片 |
+| `public/images/common/`、`public/images/<lang>/` | 英文基准图片与各语言的本地化图片（中文在 `zh/`） |
 | `locales.json` | 源语言、默认语言、语言清单的唯一数据源 |
 | `src/lib/i18n.ts` | Fumadocs i18n 配置、语言显示名、HTML 语言标签和搜索分词配置 |
 | `source.config.ts` | MDX 集合、frontmatter schema、processed markdown 和最后更新时间插件 |
@@ -27,7 +27,7 @@
 | `src/app/api/feedback/route.ts`、`src/lib/feedback.ts` | 校验并转发文档反馈到外部 API |
 | `src/app/llms.txt/`、`src/app/llms-full.txt/` | 全站 LLM 文本入口 |
 | `src/app/[lang]/llms.mdx/`、`src/app/[lang]/og/` | 单页 Markdown 和 Open Graph 图片路由 |
-| `src/components/mdx.tsx` | 全局 MDX 组件注册，默认图片使用 ImageZoom |
+| `src/components/mdx.tsx` | 全局 MDX 组件注册，默认图片使用 ImageZoom；渲染层不做图片路径改写 |
 | `src/components/feedback/`、`src/components/feedback-adapter.tsx` | 反馈交互、数据结构和站点适配 |
 | `src/components/analytics.tsx` | PostHog 初始化、浏览记录与交互事件 |
 | `src/app/global.css` | Tailwind/Fumadocs 主题导入与全局样式 |
@@ -53,8 +53,8 @@
 
 ## 图片、路由与语言约定
 
-- 中文源使用 `/images/common/...`；译文使用 `/images/<lang>/...`。新增公共图片放到 `public/images/common/`，本地化图片放到相同相对路径的 `public/images/<lang>/`，无需改动译文 MDX。
-- `next.config.mjs` 的 `afterFiles` rewrite 保证本地化图片优先，缺失时回退到公共图片。保留 `source.config.ts` 的 `remarkImageOptions: { useImport: false, onError: 'ignore' }`，不要强制构建时导入尚未存在的译文图片。
+- 各语言 MDX 按自身语言引用 `/images/<lang>/...`（如中文 `/images/zh/...`、繁中 `/images/zh-Hant/...`、英文 `/images/en/...`）。**必须在 MDX 写对应语言前缀**，不要用 common。英文基准图库放在 `public/images/common/`，各语言本地化图放在相同相对路径的 `public/images/<lang>/`（中文为 `zh/`）。
+- `next.config.mjs` 的 `afterFiles` rewrite 保证物理文件优先：本语言目录存在该图就用本地化截图，缺失则回退到 common（英文基准）——所以只有 `zh/` 有实际中文图，其他语言目录为空时自动显示英文图。本地化一张图 = 往 `public/images/<lang>/` 增删文件，无需改 MDX。渲染层（`src/components/mdx.tsx`）不做任何图片路径改写。保留 `remarkImageOptions: { useImport: false, onError: 'ignore' }`，不要强制构建时导入尚未存在的本地化图片。
 - 默认语言是 **en**，公开 URL 不带语言前缀：`/docs` 内部重写至 `/en/docs`；`/en/docs` 重定向至 `/docs`；`/zh/docs` 等其他语言路径保留前缀。新增链接遵循此规则；保持已有相对链接和 `createRelativeLink` 的解析能力。
 - `src/proxy.ts` 必须留在 `src/` 下。先处理 `.md` 后缀及 Markdown 内容协商，再处理 i18n；修改顺序会影响 Markdown 入口。
 - proxy matcher 排除 `/api/`、`/images/`、Next 静态资源和全站 LLM 文本入口。文档 `.md` 请求必须仍进入 matcher，图片不能进入语言协商。

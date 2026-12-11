@@ -22,9 +22,9 @@ NFS 默认处于关闭状态，需要手动启用。请按照以下步骤操作�
 1. 打开 App 的 **文件共享协议** 页面。<br />
 2. 点击 **NFS 服务**。<br />
 3. 打开 **开关按钮**，即可启用 **NFS 服务**。<br />
-<img src="/images/common/portable/file-service/access-nfs-service/2-1.png" width="230" height="500" />
-<img src="/images/common/portable/file-service/access-nfs-service/2-2.png" width="230" height="500" />
-<img src="/images/common/portable/file-service/access-nfs-service/2-3.png" width="230" height="500" />
+<img src="/images/zh/portable/file-service/access-nfs-service/2-1.png" width="230" height="500" />
+<img src="/images/zh/portable/file-service/access-nfs-service/2-2.png" width="230" height="500" />
+<img src="/images/zh/portable/file-service/access-nfs-service/2-3.png" width="230" height="500" />
 
 ---
 
@@ -36,66 +36,66 @@ NFS 默认处于关闭状态，需要手动启用。请按照以下步骤操作�
 
 1. 打开 **控制面板**
 2. 点击 **程序**
-<img src="/images/common/portable/file-service/access-nfs-service/3-1.png" width="100%" height="100%" />
+<img src="/images/zh/portable/file-service/access-nfs-service/3-1.png" width="100%" height="100%" />
 
 3. 点击 **启用或关闭 Windows 功能**
-<img src="/images/common/portable/file-service/access-nfs-service/3-2.png" width="100%" height="100%" />
+<img src="/images/zh/portable/file-service/access-nfs-service/3-2.png" width="100%" height="100%" />
 
 4. 选择 **NFS 服务**的所有选项，并点击 **确定**
-<img src="/images/common/portable/file-service/access-nfs-service/3-3.png" width="100%" height="100%" />
+<img src="/images/zh/portable/file-service/access-nfs-service/3-3.png" width="100%" height="100%" />
 
 5. 回到桌面，按下 **Win + R** 组合键
 6. 输入 **regedit**，并点击 **确定**
-<img src="/images/common/portable/file-service/access-nfs-service/4-2.png" width="100%" height="100%" />
+<img src="/images/zh/portable/file-service/access-nfs-service/4-2.png" width="100%" height="100%" />
 
 7. 进入 **HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\ClientForNFS\CurrentVersion\Default**
 8. 右键空白处，点击新建，选中 **DWORD(32位)值(D)**
-<img src="/images/common/portable/file-service/access-nfs-service/4-4.png" width="100%" height="100%" />
+<img src="/images/zh/portable/file-service/access-nfs-service/4-4.png" width="100%" height="100%" />
 
 9. 新建 **AnonymousGid** 和 **AnonymousUid**
-<img src="/images/common/portable/file-service/access-nfs-service/4-5.png" width="100%" height="100%" />
+<img src="/images/zh/portable/file-service/access-nfs-service/4-5.png" width="100%" height="100%" />
 
 10. 随后右键它们，点击 **修改**
-<img src="/images/common/portable/file-service/access-nfs-service/4-6.png" width="100%" height="100%" />
+<img src="/images/zh/portable/file-service/access-nfs-service/4-6.png" width="100%" height="100%" />
 
 11. 分别将 **数值数据** 改为 **251c**，点击 **确定**<br />
-<img src="/images/common/portable/file-service/access-nfs-service/4-7-1.png" width="45%" height="100%" />
-<img src="/images/common/portable/file-service/access-nfs-service/4-7-2.png" width="45%" height="100%" />
+<img src="/images/zh/portable/file-service/access-nfs-service/4-7-1.png" width="45%" height="100%" />
+<img src="/images/zh/portable/file-service/access-nfs-service/4-7-2.png" width="45%" height="100%" />
 
 12. 显示如下页面后，**重启电脑**
-<img src="/images/common/portable/file-service/access-nfs-service/4-8.png" width="100%" height="100%" />
+<img src="/images/zh/portable/file-service/access-nfs-service/4-8.png" width="100%" height="100%" />
 
 ---
 > 执行完以上步骤后，Windows 就可以访问 **NFS** 服务了，步骤如下：
 
 1. 打开 **文件资源管理器**
 2. 右键 **网络**，选择 **映射网络驱动器**
-<img src="/images/common/portable/file-service/access-nfs-service/5-1.png" width="100%" height="100%" />
+<img src="/images/zh/portable/file-service/access-nfs-service/5-1.png" width="100%" height="100%" />
 
 3. 在弹出的窗口中，输入 **NFS** 服务的地址 **\\\NAS设备IP\mnt\nfs\storage**，并点击 **完成**
-<img src="/images/common/portable/file-service/access-nfs-service/5-2.png" width="100%" height="100%" />
+<img src="/images/zh/portable/file-service/access-nfs-service/5-2.png" width="100%" height="100%" />
 
 4. 输入 **用户名** 和 **密码**，点击 **确定**
-<img src="/images/common/portable/file-service/access-nfs-service/5-3.png" width="100%" height="100%" />
+<img src="/images/zh/portable/file-service/access-nfs-service/5-3.png" width="100%" height="100%" />
 
 5. 现在，你可以像访问本地文件夹一样浏览和管理 **NAS** 上的文件
-<img src="/images/common/portable/file-service/access-nfs-service/5-4.png" width="100%" height="100%" />
+<img src="/images/zh/portable/file-service/access-nfs-service/5-4.png" width="100%" height="100%" />
 
 ---
 
 ## 在 macOS 上访问
 
 1. 右键 **访达（Finder）**，在菜单栏中选择 **连接服务器...**
-<img src="/images/common/portable/file-service/access-nfs-service/6-1.png" height="20%" />
+<img src="/images/zh/portable/file-service/access-nfs-service/6-1.png" height="20%" />
 
 2. 在服务器地址栏输入：**nfs://NAS设备IP/mnt/nfs/storage**，然后点击 **连接**  
-<img src="/images/common/portable/file-service/access-nfs-service/6-2.png" width="100%" height="100%" />
+<img src="/images/zh/portable/file-service/access-nfs-service/6-2.png" width="100%" height="100%" />
 
 3. 输入用户名和密码，点击 **连接**  
-<img src="/images/common/portable/file-service/access-nfs-service/6-3.png" width="100%" height="100%" />
+<img src="/images/zh/portable/file-service/access-nfs-service/6-3.png" width="100%" height="100%" />
 
 4. 现在，你可以在访达中像访问本地文件夹一样浏览和管理 **NAS** 上的文件
-<img src="/images/common/portable/file-service/access-nfs-service/6-4.png" width="100%" height="100%" />
+<img src="/images/zh/portable/file-service/access-nfs-service/6-4.png" width="100%" height="100%" />
 
 ---
 

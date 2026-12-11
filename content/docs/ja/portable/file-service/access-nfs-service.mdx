@@ -1,5 +1,5 @@
 ---
-sourceHash: 5df5499a65a1
+sourceHash: f5bb4a44fd86
 title: "NFS で PocketCloud 内のファイルにアクセスするには？"
 ---
 
@@ -23,9 +23,9 @@ NFS デフォルトではオフになっており、手動で有効にする必�
 1. Appの**ファイル共有プロトコル**のページを開きます。<br />
 2. **NFS サービス**をクリックします。<br />
 3. **スイッチボタン**をオンにすると、**NFS サービス**を有効にできます。<br />
-<img src="/images/common/portable/file-service/access-nfs-service/2-1.png" width="230" height="500" />
-<img src="/images/common/portable/file-service/access-nfs-service/2-2.png" width="230" height="500" />
-<img src="/images/common/portable/file-service/access-nfs-service/2-3.png" width="230" height="500" />
+<img src="/images/ja/portable/file-service/access-nfs-service/2-1.png" width="230" height="500" />
+<img src="/images/ja/portable/file-service/access-nfs-service/2-2.png" width="230" height="500" />
+<img src="/images/ja/portable/file-service/access-nfs-service/2-3.png" width="230" height="500" />
 
 ---
 
@@ -37,66 +37,66 @@ NFS デフォルトではオフになっており、手動で有効にする必�
 
 1. **コントロールパネル**を開く
 2. **プログラム** をクリック
-<img src="/images/common/portable/file-service/access-nfs-service/3-1.png" width="100%" height="100%" />
+<img src="/images/ja/portable/file-service/access-nfs-service/3-1.png" width="100%" height="100%" />
 
 3. **Windows 機能をオンまたはオフにする**をクリック
-<img src="/images/common/portable/file-service/access-nfs-service/3-2.png" width="100%" height="100%" />
+<img src="/images/ja/portable/file-service/access-nfs-service/3-2.png" width="100%" height="100%" />
 
 4. **NFS サービス**のすべてのオプションを選択し、**確定**をクリックします
-<img src="/images/common/portable/file-service/access-nfs-service/3-3.png" width="100%" height="100%" />
+<img src="/images/ja/portable/file-service/access-nfs-service/3-3.png" width="100%" height="100%" />
 
 デスクトップに戻り、**Win R** の組み合わせキーを押します
 6。**regedit** を入力して、**OK** をクリックしてください
-<img src="/images/common/portable/file-service/access-nfs-service/4-2.png" width="100%" height="100%" />
+<img src="/images/ja/portable/file-service/access-nfs-service/4-2.png" width="100%" height="100%" />
 
 7. **HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\ClientForNFS\CurrentVersion\Default** に入る
 8. 空白の部分で右クリックし、新規作成をクリックして、**DWORD(32ビット)の値(D)** を選択します
-<img src="/images/common/portable/file-service/access-nfs-service/4-4.png" width="100%" height="100%" />
+<img src="/images/ja/portable/file-service/access-nfs-service/4-4.png" width="100%" height="100%" />
 
 9. 新しく **AnonymousGid** と **AnonymousUid** を作成
-<img src="/images/common/portable/file-service/access-nfs-service/4-5.png" width="100%" height="100%" />
+<img src="/images/ja/portable/file-service/access-nfs-service/4-5.png" width="100%" height="100%" />
 
 10. その後、それらを右クリックして、**変更** をクリックします
-<img src="/images/common/portable/file-service/access-nfs-service/4-6.png" width="100%" height="100%" />
+<img src="/images/ja/portable/file-service/access-nfs-service/4-6.png" width="100%" height="100%" />
 
 11. それぞれ **数値データ** を **251c** に変更し、**OK** をクリックする<br />
-<img src="/images/common/portable/file-service/access-nfs-service/4-7-1.png" width="45%" height="100%" />
-<img src="/images/common/portable/file-service/access-nfs-service/4-7-2.png" width="45%" height="100%" />
+<img src="/images/ja/portable/file-service/access-nfs-service/4-7-1.png" width="45%" height="100%" />
+<img src="/images/ja/portable/file-service/access-nfs-service/4-7-2.png" width="45%" height="100%" />
 
 12. 次のページが表示されたら、**コンピュータを再起動**
-<img src="/images/common/portable/file-service/access-nfs-service/4-8.png" width="100%" height="100%" />
+<img src="/images/ja/portable/file-service/access-nfs-service/4-8.png" width="100%" height="100%" />
 
 ---
 > 上記の手順を実行した後、Windows は **NFS** サービスにアクセスできるようになります。手順は以下の通りです：
 
 1. **ファイルエクスプローラー** を開く
 2. 右クリックで **ネットワーク** を選び、**ネットワークドライブの割り当て** を選択
-<img src="/images/common/portable/file-service/access-nfs-service/5-1.png" width="100%" height="100%" />
+<img src="/images/ja/portable/file-service/access-nfs-service/5-1.png" width="100%" height="100%" />
 
 3。ポップアップウィンドウで、**NFS** サービスのアドレス **\\\NASデバイスIP\mnt\nfs\storage** を入力し、**完了** をクリックします
-<img src="/images/common/portable/file-service/access-nfs-service/5-2.png" width="100%" height="100%" />
+<img src="/images/ja/portable/file-service/access-nfs-service/5-2.png" width="100%" height="100%" />
 
 4. **ユーザー名** と **パスワード** を入力し、**確認** をクリックします
-<img src="/images/common/portable/file-service/access-nfs-service/5-3.png" width="100%" height="100%" />
+<img src="/images/ja/portable/file-service/access-nfs-service/5-3.png" width="100%" height="100%" />
 
 5. これで、ローカルフォルダをアクセスするのと同じように **NAS** 上のファイルを閲覧および管理できます
-<img src="/images/common/portable/file-service/access-nfs-service/5-4.png" width="100%" height="100%" />
+<img src="/images/ja/portable/file-service/access-nfs-service/5-4.png" width="100%" height="100%" />
 
 ---
 
 ## macOS 上でアクセス
 
 1. 右クリックで **Finder（Finder）** を選び、メニューバーで **サーバへ接続...** を選択します
-<img src="/images/common/portable/file-service/access-nfs-service/6-1.png" height="20%" />
+<img src="/images/ja/portable/file-service/access-nfs-service/6-1.png" height="20%" />
 
 サーバーのアドレスバーに **nfs://NASデバイスIP/mnt/nfs/storage** を入力し、次に **接続** をクリックします
-<img src="/images/common/portable/file-service/access-nfs-service/6-2.png" width="100%" height="100%" />
+<img src="/images/ja/portable/file-service/access-nfs-service/6-2.png" width="100%" height="100%" />
 
 3. ユーザー名とパスワードを入力し、**接続**をクリックします
-<img src="/images/common/portable/file-service/access-nfs-service/6-3.png" width="100%" height="100%" />
+<img src="/images/ja/portable/file-service/access-nfs-service/6-3.png" width="100%" height="100%" />
 
 4. これで、Finderでローカルフォルダを訪問するのと同じように **NAS** 上のファイルを閲覧および管理できます
-<img src="/images/common/portable/file-service/access-nfs-service/6-4.png" width="100%" height="100%" />
+<img src="/images/ja/portable/file-service/access-nfs-service/6-4.png" width="100%" height="100%" />
 
 ---
 
