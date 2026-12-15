@@ -1,0 +1,26 @@
+workflow:
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+
+stages:
+  - deploy
+
+deploy-preview:
+  stage: deploy
+  image: docker:28-cli
+  tags:
+    - stationpc-preview
+  resource_group: stationpc-help-preview
+  interruptible: false
+  environment:
+    name: preview
+    url: 'http://$PREVIEW_IP:3002'
+  script:
+    - |
+      set -eu
+      : "${PREVIEW_IP:?Set PREVIEW_IP in GitLab CI/CD variables}"
+
+      docker compose --progress plain -p stationpc-help-preview -f compose.preview.yaml build
+      docker compose -p stationpc-help-preview -f compose.preview.yaml up -d --no-build --pull never --wait --wait-timeout 90
+      docker image prune --force --filter 'label=com.docker.compose.project=stationpc-help-preview'
+      echo "Preview ready: http://$PREVIEW_IP:3002 ($CI_COMMIT_SHA)"

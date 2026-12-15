@@ -1,0 +1,84 @@
+---
+sourceHash: d09f21bfb245
+title: OSTree 永続アンロック
+description: ostree-overlay で /usr に永続的な書き込み可能 overlay を設定する
+---
+
+StationOS Pro は OSTree でシステム更新を管理します。`/usr` は通常、現在の OSTree デプロイメントから提供されます。`ostree-overlay` は共有 overlayfs upperdir を設定し、デプロイメントを切り替えても変更を保持します。
+
+この手順は、`/var` が独立パーティションで systemd によりマウントされるシステム向けです。overlay は initramfs ではなく、`/var` が利用可能になった後に systemd サービスでマウントされます。
+
+<Callout title="操作上の注意" type="warn">
+  永続アンロックによりシステム保護が弱くなります。重要なデータをバックアップしてから実行してください。
+</Callout>
+
+## 前提条件
+
+1. 管理者権限のあるアカウントで SSH ログインする。
+2. `/var` が正常にマウントされていることを確認する。
+3. overlay 用の空き容量を確保する。
+4. 変更前に対象ファイルをバックアップする。
+
+```bash
+sudo ostree-overlay <command>
+```
+
+## 重要なパス
+
+| 項目 | パス |
+| --- | --- |
+| 有効化マーカー | `/var/lib/.ostree-usr-overlay.enabled` |
+| 状態ディレクトリ | `/var/lib/ostree-usr-overlay` |
+| Upper ディレクトリ | `/var/lib/ostree-usr-overlay/upper` |
+| Work ディレクトリ | `/var/lib/ostree-usr-overlay/work` |
+
+## overlay の作成と有効化
+
+初回は次を実行します。
+
+```bash
+sudo ostree-overlay create
+sudo ostree-overlay status
+```
+
+変更前にマーカー、状態ディレクトリ、マウント状態、`/usr` の書き込み状態を確認します。
+
+## コマンド
+
+| コマンド | 説明 |
+| --- | --- |
+| `create` | 状態ディレクトリを作成し、サービスとマーカーを有効化して `/usr` を書き込み可能にする。 |
+| `enable` | 既存のサービスとマーカーを再度有効化する。 |
+| `disable` | 有効化マーカーを削除する。 |
+| `destroy` | 無効化され非アクティブな overlay の状態ディレクトリを削除する。 |
+| `rw` | アクティブな overlay の `/usr` を書き込み可能にする。 |
+| `ro` | アクティブな overlay の `/usr` を読み取り専用にする。 |
+| `status` | マーカー、状態、マウント状態、`/usr` の書き込み状態を表示する。 |
+
+## 一時的にロックする
+
+```bash
+sudo ostree-overlay ro
+sudo ostree-overlay rw
+```
+
+変更が終わったら `ro` を実行し、誤操作を減らします。
+
+## 無効化と削除
+
+```bash
+sudo ostree-overlay disable
+sudo ostree-overlay destroy
+```
+
+`destroy` は overlay が無効かつ非アクティブである場合だけ実行してください。
+
+## 競合処理と再実行
+
+マウント前に `.wh.*` ファイルと現在の `/usr` と競合する upper の内容を処理します。一致するディレクトリは保持されます。opaque directory の xattr は確認または削除されません。
+
+`create`、`enable`、`disable`、`mount-rw`、`mount-ro`、`rw`、`ro`、`status`、`destroy` は繰り返し実行できます。管理対象外の外部 overlay は引き継ぎません。
+
+<Callout title="トラブルシューティング" type="error">
+  起動、サービス、更新、変更の保持に問題がある場合は操作を停止し、`status` の出力と直前のコマンドを保存してソフトウェアサポートへ連絡してください。
+</Callout>

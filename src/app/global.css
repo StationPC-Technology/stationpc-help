@@ -1,6 +1,12 @@
 @import 'tailwindcss';
+@import '@fontsource-variable/manrope';
 @import 'fumadocs-ui/css/neutral.css';
 @import 'fumadocs-ui/css/preset.css';
+
+@theme {
+  --font-sans: 'Manrope Variable', system-ui, sans-serif, 'Apple Color Emoji',
+    'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+}
 
 html {
   scrollbar-gutter: stable;
@@ -9,4 +15,344 @@ html {
 html > body[data-scroll-locked] {
   margin-right: 0px !important;
   --removed-body-scroll-bar-size: 0px !important;
+}
+
+/* Tab 面板内是表格时（如兼容性列表）：面板内边距与滚动容器外边距归零，
+   并去掉表格自身外框，由 Tabs 容器统一提供边框，避免框中框。
+   line 变体（整页内容）不走这套卡片规则，保持表格自然铺开 */
+.prose div:not(.tabs-line):has(> [role='tabpanel'] table) > [role='tabpanel'] {
+  padding: 0;
+}
+
+.prose [role='tabpanel'] > div:has(> table) {
+  margin: 0;
+}
+
+.prose [role='tabpanel'] table {
+  border: none;
+}
+
+/* ================= 整页内容 Tab（variant="line"）=================
+   对齐旧站 tab.styl 的 tabs-line：通栏下划线、无卡片外框、内容铺开。
+   用法：<Tabs variant="line" items={[...]}>…</Tabs>
+   局部内容板块仍用默认 card 变体，不受这里影响 */
+.tabs-line {
+  margin: 0 0 1.5rem 0;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+/* 标签栏：整条通栏下划线。底部不留 padding，让激活下划线与通栏线贴合 */
+.tabs-line > [role='tablist'] {
+  gap: 0;
+  padding: 0;
+  border-bottom: 1px solid var(--color-fd-border, #e5e7eb);
+}
+
+/* 单个标签 */
+.tabs-line > [role='tablist'] > [role='tab'] {
+  height: 2.5rem;
+  padding: 0 0.875rem;
+  font-size: 1rem;
+  font-weight: 400;
+  border: 0;
+  border-radius: 0;
+  color: var(--color-fd-muted-foreground);
+}
+
+/* 激活标签：主色文字 + 压在通栏线上的高亮条 */
+.tabs-line > [role='tablist'] > [role='tab'][data-state='active'] {
+  color: var(--color-fd-primary);
+  font-weight: 500;
+  box-shadow: inset 0 -3px 0 0 var(--color-fd-primary);
+}
+
+/* 内容区：去掉卡片内边距与背景，表格自然铺开 */
+.tabs-line > [role='tabpanel'] {
+  padding: 1rem 0 0 0;
+  background: transparent;
+  border-radius: 0;
+}
+
+/* ================= 更新日志时间轴（对齐旧站 VuePress ChangelogList） ================= */
+/* 见 src/components/changelog-timeline.tsx：PC 日期在左带圆点竖线，移动端日期移入卡片顶部 */
+.changelog-timeline {
+  padding-top: 1px;
+}
+
+.changelog-timeline-empty {
+  padding: 24px;
+  border: 1px dashed #e5e6eb;
+  border-radius: 8px;
+  font-size: 14px;
+  color: #86909c;
+  text-align: center;
+}
+
+.changelog-item {
+  display: flex;
+  gap: 28px;
+  margin: 28px 0;
+  position: relative;
+}
+
+.changelog-date--pc {
+  width: 110px;
+  flex-shrink: 0;
+  position: relative;
+  padding-top: 4px;
+  font-weight: 600;
+}
+
+.changelog-date--pc::before {
+  content: '';
+  position: absolute;
+  left: calc(100% + 7px);
+  top: 4px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #3b82f6;
+  z-index: 2;
+}
+
+.changelog-item:not(:last-child) .changelog-date--pc::after {
+  content: '';
+  position: absolute;
+  left: calc(100% + 11px);
+  top: 14px;
+  bottom: -28px;
+  width: 1px;
+  background: #e5e7eb;
+}
+
+.changelog-date--mobile {
+  display: none;
+  font-weight: 700;
+  margin-bottom: 12px;
+  color: var(--changelog-title-color, #1f2937);
+  line-height: 1.35;
+}
+
+.changelog-card {
+  flex: 1;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 20px;
+  border-radius: 8px;
+  /* 页面底色是 hsl(0,0%,96%)≈#f5f5f5，卡片需比它深一档才能拉开层次 */
+  background: #eef0f4;
+}
+
+.changelog-card h2 {
+  margin-top: 0;
+  margin-bottom: 12px;
+}
+
+.changelog-card h3 {
+  margin-top: 16px;
+  margin-bottom: 8px;
+}
+
+/* dark 主题：卡片底色与竖线跟随暗色，日期文字交给主题前景色 */
+.dark .changelog-card {
+  background: #2b313a;
+}
+
+.dark .changelog-item:not(:last-child) .changelog-date--pc::after {
+  background: #373e47;
+}
+
+.dark .changelog-date--mobile {
+  color: var(--changelog-title-color-dark, #e5e7eb);
+}
+
+@media (max-width: 768px) {
+  .changelog-item {
+    flex-direction: column;
+    gap: 0;
+    margin: 20px 0;
+    box-sizing: border-box;
+  }
+
+  .changelog-date--pc {
+    display: none !important;
+  }
+
+  .changelog-date--mobile {
+    display: block;
+    font-size: 1.35rem;
+    margin-bottom: 8px;
+  }
+
+  .changelog-card {
+    padding: 18px;
+    border-radius: 10px;
+  }
+}
+
+/* ============================================================
+   产品路线图 RoadmapBoard
+   结构：顶部 nextVer 高亮（默认收缩、点击展开）+ 下方季度时间轴。
+   季度时间轴复用 .changelog-* 类（见 changelog-timeline.tsx），
+   两套时间轴共用一份样式方案，这里只定义下个版本区块独有样式。
+   见 src/components/roadmap-board.tsx / roadmap-board-client.tsx
+   ============================================================ */
+.roadmap {
+  padding-top: 4px;
+}
+
+/* 下个版本：可展开卡片，交互对齐历史 RoadmapBoardClient */
+.roadmap-next {
+  padding: 14px 16px;
+  margin-bottom: 20px;
+  border: 1px solid #c9d8ff;
+  border-radius: 10px;
+  background: #f0f5ff;
+}
+
+.roadmap-next__head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.roadmap-next__label {
+  font-size: 15px;
+  font-weight: 600;
+  color: #215ae5;
+}
+
+.roadmap-next__version {
+  padding: 1px 7px;
+  border-radius: 4px;
+  background: #fff;
+  color: #215ae5;
+  font-size: 11px;
+  line-height: 18px;
+  white-space: nowrap;
+}
+
+.roadmap-next__count {
+  font-size: 12px;
+  color: #6d7278;
+}
+
+.roadmap-next__toggle {
+  margin-left: auto;
+  font-size: 12px;
+  color: #215ae5;
+  white-space: nowrap;
+}
+
+.roadmap-next__arrow {
+  font-size: 18px;
+  line-height: 1;
+  color: #215ae5;
+  transition: transform 0.2s ease;
+}
+
+.roadmap-next__arrow--open {
+  transform: rotate(90deg);
+}
+
+.roadmap-next__detail {
+  margin-top: 12px;
+  padding: 12px 14px;
+  background: #fff;
+  border: 1px solid #d9e4ff;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.8;
+  color: #4e5969;
+}
+
+.roadmap-next__detail :is(h3, h4) {
+  margin: 10px 0 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #1d2129;
+}
+
+.roadmap-next__detail :is(h3, h4):first-child {
+  margin-top: 0;
+}
+
+.roadmap-next__detail p {
+  margin: 4px 0;
+}
+
+.roadmap-next__detail :is(ul, ol) {
+  margin: 4px 0;
+  padding-left: 20px;
+}
+
+.roadmap-next__detail li {
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* dark 主题 */
+.dark .roadmap-next {
+  border-color: #3a4a72;
+  background: #1c2436;
+}
+
+.dark .roadmap-next__label {
+  color: #91b4ff;
+}
+
+.dark .roadmap-next__version {
+  background: #2b3448;
+  color: #91b4ff;
+}
+
+.dark .roadmap-next__detail {
+  background: #232a38;
+  border-color: #3a4a72;
+  color: #c9d1dc;
+}
+
+/* 正文链接对齐旧站 VuePress：accentColor #215AE5、无下划线、normal 字重。
+   只作用于段落/列表/引用/表格里的链接，标题、导航、卡片等其他位置的链接不受影响。
+   旧站加粗来自 `**文字**`（strong），不是链接本身，见下方 .prose strong */
+.prose :is(p, li, blockquote, td, th, figcaption) a {
+  font-weight: 400;
+  color: #215ae5;
+  text-decoration: none;
+}
+
+/* Fumadocs 默认悬停是变淡（opacity 80%），旧站是出现下划线，这里覆盖回来 */
+.prose :is(p, li, blockquote, td, th, figcaption) a:hover {
+  text-decoration: underline;
+  opacity: 1;
+}
+
+/* Fumadocs typography 预设把 strong 设为 500，与正文 400 几乎看不出差别；
+   旧站是 600，这里覆盖回来，让 **加粗** 真正明显 */
+.prose strong {
+  font-weight: 600;
+}
+
+/* 站首页设备线稿的各个面与描边，跟随亮暗主题；见 src/components/device-art.tsx */
+.home-art {
+  --art-front: #fff;
+  --art-side: #e4e8ee;
+  --art-top: #f4f6f8;
+  --art-band: #e4e8ee;
+  --art-line: #3d434d;
+}
+
+.dark .home-art {
+  --art-front: #22262d;
+  --art-side: #171a1f;
+  --art-top: #2c313a;
+  --art-band: #171a1f;
+  --art-line: #b6bec9;
 }

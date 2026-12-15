@@ -1,0 +1,55 @@
+---
+sourceHash: 44bc485f6818
+title: 'Erklärung zur Beantragung und Nutzung von App-Berechtigungen'
+description: Erklärung von StationHub zur Beantragung und Nutzung von App-Berechtigungen
+---
+
+Aktualisierungsdatum: 20. Oktober 2026
+
+StationHub fordert die erforderlichen Berechtigungen erst an, wenn Sie die entsprechende Funktion aufrufen. Die in Systemdialogen angezeigten Berechtigungsnamen können sich je nach iOS-, Android-, Windows- oder macOS-Version unterscheiden. Sie entscheiden, ob Sie eine Berechtigung erlauben; die Ablehnung beeinträchtigt keine grundlegenden Funktionen, die nicht von dieser Berechtigung abhängen.
+
+## 1. Grundsätze der Berechtigungsverarbeitung
+
+- Eine Berechtigung wird erst beim ersten Aufruf der dafür erforderlichen Funktion angefordert; beim Start werden nicht alle Berechtigungen auf einmal beantragt.
+- Berechtigungen dienen dem klaren Zweck der aktuellen Funktion. Nach dem Deaktivieren kann die betreffende Funktion nicht verfügbar sein; andere Daten werden dadurch nicht automatisch gelesen.
+- Drittanbieter-Plug-ins oder Systemdienste können zusätzliche Genehmigungsdialoge anzeigen. Ob Sie diese erteilen, entscheiden weiterhin Sie.
+- Die Standortberechtigung dient nur dazu, während der Netzwerkkonfiguration den WLAN-Namen zu lesen und den Ländercode abzuleiten. Wir führen keine Standortbestimmung im Hintergrund durch und übermitteln oder speichern keine Koordinaten.
+
+## 2. iPhone und iPad
+
+| Systemberechtigung | Auslösende Funktion | Was wir tun | Auswirkung bei Deaktivierung |
+| --- | --- | --- | --- |
+| Kamera | QR-Code-Scan zum Binden, Schnellzugriff, Avatar festlegen | Kamerabild auf dem Gerät lesen, um QR-Codes zu erkennen oder einen Avatar aufzunehmen | QR-Code-Scan oder Aufnahme eines Avatars nicht möglich |
+| Fotos und Videos | Album-Sicherung, Medienauswahl zum Hochladen, Avatar festlegen | Von Ihnen ausgewählte Medien lesen; eingeschränkter iOS-Fotobereich wird unterstützt | Entsprechende Medien können nicht gesichert oder hochgeladen werden |
+| Lokales Netzwerk | NAS im selben lokalen Netzwerk suchen und verbinden | Geräte im lokalen Netzwerk erkennen und lokale Verbindung herstellen | NAS im lokalen Netzwerk kann nicht gefunden oder verbunden werden |
+| Benachrichtigungen | Gerätestatus, Sicherungsfortschritt und Kontosicherheitshinweise | Von Ihnen erlaubte Systembenachrichtigungen senden | Entsprechende Hinweise werden nicht empfangen |
+| Bluetooth | Gerät binden und Netzwerk konfigurieren | Geräte in der Nähe finden und Netzwerkinformationen übertragen | Binden oder Konfigurieren über Bluetooth nicht möglich |
+| Standort während der Nutzung | WLAN-Region bei der Netzwerkkonfiguration bestimmen | WLAN-Namen vorübergehend lesen und Ländercode ableiten | WLAN und Region müssen manuell gewählt werden |
+
+## 3. Android-Telefone und -Tablets
+
+| Systemberechtigung | Auslösende Funktion | Verwendungsumfang | Auswirkung bei Deaktivierung |
+| --- | --- | --- | --- |
+| Kamera | QR-Code-Scan zum Binden und Schnellzugriff | QR-Code auf dem Gerät erkennen | Binden oder Anmeldung per QR-Code nicht möglich |
+| Fotos, Videos oder lokaler Speicher | Dateien hoch-/herunterladen, automatische Albumsicherung | Von Ihnen ausgewählte Dateien und Medien aufrufen | Entsprechende Dateivorgänge nicht möglich |
+| Geräte in der Nähe, lokales Netzwerk und WLAN | Geräte finden, lokale Verbindung herstellen und Netzwerk konfigurieren | Für die Verbindung erforderlichen Netzwerkstatus lesen | Geräte können nicht gefunden oder lokal verbunden werden |
+| Benachrichtigungen | Aufgabenfortschritt, Gerätestörungen und Kontosicherheitshinweise | Push- oder lokale Benachrichtigungen senden | Entsprechende Hinweise werden nicht empfangen |
+| Bluetooth | Geräte koppeln und Netzwerk initialisieren | Konfigurationsgerät finden und verbinden | Konfiguration über Bluetooth nicht möglich |
+| Netzwerkstandort | Konfiguration unterstützen | Nur während der Konfiguration die WLAN-Region ermitteln | Region muss manuell gewählt werden |
+| Automatischer Start im Hintergrund | Vom Nutzer aktivierte fortlaufende Sicherung | Sicherungsaufgabe weiter ausführen | Sicherung kann vom System unterbrochen werden |
+| Zwischenablage | Freigabelink erkennen und Dateiübertragung öffnen | Nur beim Aufruf der Freigabelink-Funktion lesen | Freigabelinks werden nicht automatisch erkannt |
+
+## 4. Windows- und macOS-Clients
+
+| Plattform | Berechtigung oder Systemfunktion | Verwendung | Auswirkung bei Deaktivierung |
+| --- | --- | --- | --- |
+| Windows | Desktopbenachrichtigungen | Aufgabenfortschritt, Gerätestatus und Fehler anzeigen | Keine Desktop-Hinweise |
+| Windows | Lokales Dateisystem | Hochladen, Herunterladen und Ordnersynchronisierung | Lokale Dateivorgänge nicht möglich |
+| macOS | Systembenachrichtigungen | Sicherungsfortschritt und Gerätestatus melden | Keine Systembenachrichtigungen |
+| macOS | Lokales Verzeichnis | Dateien verwalten, hoch-/herunterladen und synchronisieren | Entsprechende Dateiaufgaben nicht möglich |
+
+## 5. Weitere Hinweise
+
+Die Erteilung einer Berechtigung bedeutet keine dauerhafte Erhebung personenbezogener Daten. Ohne Ihre ausdrückliche Genehmigung lesen oder laden wir keine privaten Dateien auf dem NAS aktiv und beantragen weder Standortzugriff im Hintergrund noch Werbekennungen. Sie können Berechtigungen jederzeit in den Systemeinstellungen des Geräts widerrufen; bei der nächsten Nutzung erläutert die Funktion den Grund und mögliche Alternativen.
+
+Wenn eine Funktion von einer Drittanbieter-App oder einem externen Dienst bereitgestellt wird, lesen Sie bitte auch die [Liste der Weitergabe personenbezogener Daten an Dritte](./third-party-sdk-list) und die Datenschutzrichtlinie des Dienstanbieters. Eine Gesamtübersicht der Informationsverarbeitung finden Sie in der [Datenschutzrichtlinie](./privacy-policy).

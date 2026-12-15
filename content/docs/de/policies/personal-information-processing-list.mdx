@@ -1,0 +1,67 @@
+---
+sourceHash: 38bb8f41d5fa
+title: 'Liste der Verarbeitung personenbezogener Daten'
+description: Liste der Verarbeitung personenbezogener Daten von StationHub
+---
+
+Aktualisierungsdatum: 20. Oktober 2026
+
+Diese Liste gliedert die in der mobilen, Web- und PC-Anwendung von StationHub möglichen Verarbeitungsvorgänge in „Auslöseszenario – Informationskategorie – Speicherort“. So können Sie besser beurteilen, ob eine Funktion eine Netzwerkübertragung auslöst. Wenn Cloud-Funktionen nicht aktiviert sind, werden lokale Konten und NAS-Dateien hauptsächlich lokal auf dem Gerät verarbeitet.
+
+## I. Konten und Mitgliedsbeziehungen
+
+| Auslöseszenario | Zweck der Verarbeitung | Mögliche Informationen | Hauptspeicherort |
+| --- | --- | --- | --- |
+| Lokales Offline-Konto erstellen | Geräte ohne Cloud-Konto verwalten | Lokales Konto, lokales Passwort | Lokales NAS des Nutzers |
+| Zwei-Faktor-Verifizierung für lokales Konto aktivieren | Verifizierungscode senden und Konto schützen | Verifizierungs-E-Mail, Status des Verifizierungscodes | Lokales NAS des Nutzers |
+| Cloud-Konto registrieren oder anmelden | Identität prüfen, Anmeldung und Kontoverwaltung abschließen | Telefonnummer (Festlandchina), E-Mail-Adresse (andere Regionen), Verifizierungscode, Passwort, Spitzname, Profilbild, Konto-ID | Cloud-Kontodienst |
+| Passwort wiederherstellen oder Kontoinhaberschaft prüfen | Sicherheitsanfragen des Kontos bearbeiten | Kontoinformationen, Geräte-SN-Seriennummer | Kontodienst und Sicherheitsprotokolle |
+| Mitglieder einladen oder Organisationsbereich beitreten | Freigegebene Geräte und Verzeichnisse verwalten | Organisations-ID, Mitgliedsrolle, Gerätezuordnung, Einladung, Berechtigungsänderungsprotokoll | Gerät lokal oder Organisationsdienst |
+
+## II. Gerätezugang und Netzwerkdienste
+
+| Funktionsaktion | Zweck der Verarbeitung | Mögliche Informationen | Hauptspeicherort |
+| --- | --- | --- | --- |
+| NAS binden, entbinden oder verwalten | Gerätebeziehung herstellen und Betriebsfunktionen bereitstellen | Geräte-SN, Modell, Firmwareversion, MAC, IP, Gerätename, Onlinezustand, Garantieinformationen | Gerät lokal und Cloud-Gerätedienst |
+| Geräte im lokalen Netzwerk suchen | Verfügbare Geräte im selben Netzwerk finden | Gerätename, IP, MAC, SN, Firmwareversion, Gerätezustand, Wake-on-LAN-Status | Normalerweise vorübergehend nur im lokalen Netzwerk |
+| Gerätestatus anzeigen | Berechtigungen und Betriebszustand bereitstellen | Online-, Offline- und Ruhezustand, Besitzer-/Freigabemitgliedsrolle | Gerät lokal oder Gerätedienst |
+| Fernverbindung verwenden | Gerät aus dem Internet aufrufen oder verwalten | Fernverbindungs-ID, Geräte-SN, IP, Routerport, Domain, Verbindungsstatus | Fernverbindungsdienst und notwendige Protokolle |
+| Gerätekonfiguration sichern oder wiederherstellen | Gerät migrieren, reparieren oder Konfiguration wiederherstellen | Benutzerberechtigungen, Dateidienst-, Netzwerk-, Sicherheits- und Systemkonfiguration | Vom Nutzer bestimmtes NAS oder Sicherungsort |
+
+## III. Betrieb, Analyse und Sicherheit
+
+| Auslöseszenario | Zweck der Verarbeitung | Mögliche Informationen | Hinweise |
+| --- | --- | --- | --- |
+| Absturz, Fehler oder Leistungsproblem | Probleme lokalisieren, Schwachstellen beheben und Stabilität verbessern | Absturzprotokolle, Gerätemodell, System-/Softwareversion, Betriebsprotokolle | OAID, GAID und IDFA werden nicht erhoben |
+| Produktnutzungsanalyse | Funktionsnutzung und Wege innerhalb der App verstehen | Konto-ID, Nutzertyp, Gerätename, Geräte-SN, Gerätemodell, App- und Systemversion, Funktionsereignisse | Verarbeitung über Drittanbieter-Analysedienst, je nach Funktionseinstellung aktiviert |
+| Anmeldung und Sicherheitsprüfung | Ungewöhnliche Anmeldungen und unbefugten Zugriff erkennen | Anmeldezeit, IP, Standort auf Stadtebene, Systemtyp, Anmeldemethode, Vorgangsprotokoll | Sicherheitsprotokolle |
+| Vertrauenswürdige Geräte verwalten | Wiederholte Prüfungen reduzieren und Konto schützen | Modell vertrauenswürdiger Geräte, Anmeldeort, letzte Anmeldung, Geräteliste | Konto- oder Gerätedienst |
+| Systemupdates, Benachrichtigungen und Gerätebetrieb | Gerätestatus-, Sicherungs-, Kontosicherheits- und Updatehinweise senden | Gerätestatus, Aufgabenfortschritt, Version und notwendige Benachrichtigungskennung | Gerät lokal, Benachrichtigungs- oder Kontodienst |
+
+## IV. Kundenservice, App Center und Verbindungen zu Dritten
+
+| Auslöseszenario | Zweck der Verarbeitung | Mögliche Informationen | Speicher- oder Verarbeitungshinweise |
+| --- | --- | --- | --- |
+| Online-Kundenservice, Fehlerdiagnose und Reparatur | Probleme lokalisieren und Kundendienst leisten | Kontaktdaten, Geräte-SN, Betriebs-/Fehlerprotokolle, Netzwerkinformationen, freiwillig eingereichte Screenshots und Beschreibungen | Nur im Umfang der Einreichung oder Genehmigung |
+| Ausländisches Ticket oder technische Anfrage | Probleme von Nutzern außerhalb Chinas bearbeiten | Region, Geräte-SN, Problembeschreibung, optionaler Spitzname und Gerätetyp | Im Supportprozess verwendet |
+| Apps im App Center abgleichen | Passende Drittanbieter-Apps für Geräte bereitstellen | Geräte-SN, Modell, Firmwareversion, IP | An den für das App Center erforderlichen Dienst |
+| Meldung oder Einspruch zu Drittanbieter-App | App-Ökosystem pflegen und Feedback bearbeiten | App-Name, Problembeschreibung, Screenshotbelege, Nutzer-E-Mail | Durch Kundenservice und App-Verwaltung bearbeitet |
+| Drittanbieter-Cloud-Dienst verbinden | NAS mit Dateien eines Drittanbieter-Clouds synchronisieren | Temporäres Token des Drittanbieter-Clouds, Aufgabenstatus | Token nur funktionsbedingt; Löschung nach Regeln des Drittanbieters |
+| Telefonkontakte sichern und wiederherstellen | Kontakte auf dem eigenen NAS speichern | Kontaktname, Telefonnummer, E-Mail, Gruppe | Nur auf dem vom Nutzer bestimmten NAS lokal |
+
+## V. Optionale Umfragen und Geräteoptimierung
+
+| Teilnahmeart | Zweck der Verarbeitung | Mögliche Informationen | Geltungsbereich |
+| --- | --- | --- | --- |
+| Freiwillige Teilnahme an Erfahrungserhebung im Ausland | Meinungen sammeln und Produkt verbessern | Vom Nutzer bereitgestellte E-Mail, Cloud-Konto | Außerhalb des chinesischen Festlands |
+| Freiwillige Teilnahme am Geräteoptimierungsprogramm | Nutzungsgewohnheiten und Stabilität analysieren | Konto-ID, Geräte-ID, IP, Verhaltensstatistiken, Absturzprotokolle, Standort- und Netzwerkinformationen | Festlandchina; Teilnahme nach Seitenhinweis |
+
+## VI. Grenzen für Dateiinhalte und Standortdaten
+
+1. Ein lokales Offline-Konto lädt personenbezogene Daten nicht in die Cloud hoch; die Daten werden lokal auf dem NAS des Nutzers gespeichert.
+2. Ohne Ihre aktive Genehmigung lesen, scannen, analysieren oder laden wir keine privaten Dateien auf dem NAS hoch.
+3. Wir erheben oder speichern keine präzisen Standortdaten. Während der Netzwerkkonfiguration kann der WLAN-Name vorübergehend gelesen und ein Ländercode abgeleitet werden; Koordinaten werden weder übermittelt noch dauerhaft gespeichert.
+4. Außerhalb des chinesischen Festlands werden keine Werbekennungen erhoben. Absturzdiagnose und Produktanalyse erfolgen nur in den in dieser Liste beschriebenen Szenarien.
+5. Sie können in den App-Einstellungen personenbezogene Daten, die Sie kontrollieren, abfragen, berichtigen oder löschen und die Kontolöschung beantragen. Für Anfragen in einem Organisationsbereich müssen Sie sich möglicherweise zuerst an den Organisationsadministrator wenden.
+
+Diese Liste ist zusammen mit der [Datenschutzrichtlinie](./privacy-policy), der [Erklärung zur Beantragung und Nutzung von App-Berechtigungen](./permission-usage-statement) und der [Liste der Weitergabe personenbezogener Daten an Dritte](./third-party-sdk-list) zu lesen. Wir aktualisieren die Liste, wenn sich Funktionen, Komponenten oder gesetzliche Anforderungen ändern.

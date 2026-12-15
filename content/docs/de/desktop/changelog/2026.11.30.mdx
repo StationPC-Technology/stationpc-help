@@ -1,0 +1,138 @@
+---
+sourceHash: d8e6ddb8045c
+title: 'Systemaktualisierungshinweise 2026.11.30'
+---
+
+## Vor der Aktualisierung lesen
+
+### Betroffene Produkte
+
+Diese Aktualisierung gilt für Produkte mit StationOS Pro. Prüfen Sie vor dem Upgrade anhand Ihres Produkts die zugehörige Prozessorarchitektur.
+
+- DA-Serie: DA400-Serie
+
+### Hinweise zum Upgrade
+
+1. Um die hier beschriebenen Funktionen zu nutzen, aktualisieren Sie die System-Firmware, App-Suite oder den Client auf die angegebene oder eine höhere Version.
+2. Einige neue Funktionen der App-Suite erfordern eine bestimmte Version der System-Firmware. Liegt die Firmware unter der minimal kompatiblen Version, erhalten Sie möglicherweise keine App-Updates oder können die zugehörigen Funktionen nicht normal nutzen.
+
+## StationOS Pro System-Firmware und Apps
+### Versionsinformationen
+
+System-Firmware-Version: v1.4.1.5
+
+Diese Aktualisierung fügt Geschwindigkeitstests für das Gerätenetzwerk, automatische App-Updates, MCP-Zugriff für externe KI-Tools, die TV-Anmeldung per QR-Code und HDMI-Bildschirmübertragung hinzu. Sie verbessert die Stabilität von Remote-Mounts, Dateiübertragung und Docker sowie die Verwaltung angemeldeter Geräte, Security-Center-Benachrichtigungen und das KI-Erlebnis. Um alle Funktionen sicher zu nutzen, aktualisieren Sie Firmware, App-Suite und zugehörige Clients auf die neueste Version.
+
+### System und Aktualisierungen
+
+- Neu: Geschwindigkeitstest für das Gerätenetzwerk; Upload- und Downloadraten lassen sich im Web-Client und PC-Client messen. Das Dashboard unterstützt eine dynamische Skala und zeigt den letzten Testzeitpunkt.
+- Neu: Administrator-Anmeldeverwaltung zum Anzeigen aller angemeldeten Geräte sowie zum Abmelden von Sitzungen nach Benutzer, Gerät oder IP-Adresse.
+- Optimiert: Der PC-Desktop-Client merkt sich die letzte Fensterposition und -größe.
+- Optimiert: Eingabefelder für Anmeldung und Registrierung im PC-Client unterstützen jetzt das Leeren bei Fokus; die Zwei-Faktor-Authentifizierung und der Ablauf zum Zurücksetzen des Passworts folgen dem PC-Design, und beim Zurücksetzen des Passworts kann die IP-Adresse des Geräts eingegeben werden.
+- Optimiert: Der interaktive Guide des kleinen Einrichtungsbildschirms wurde als neue grafische Oberfläche neu gestaltet; die Behandlung der Power-Taste während der Einrichtung wurde verbessert.
+- Optimiert: Automatische Upgrades werden zeitlich zufällig verteilt; die Beschreibung der automatischen Installation erklärt das Aktualisierungsfenster und die manuelle Upgrade-Methode.
+- Behoben: Der Status der Einrichtungsaufgabe für neue Geräte wurde nach dem Aktivieren des Fernzugriffs während der Initialisierung nicht korrekt als abgeschlossen markiert.
+- Behoben: Der PC-Client wechselte nach einer erfolgreichen erneuten Anmeldung nach erzwungener Abmeldung nicht zur Startseite, und Neustart-Upgrades des macOS-Clients funktionierten nicht.
+- Behoben: Die globale Suche wurde im Dunkelmodus fehlerhaft dargestellt.
+
+### Netzwerk und Fernzugriff
+
+- Neu: TV-Anmeldung per QR-Code. Nach Bestätigung über die mobile App bleibt der TV 30 Tage angemeldet, wird zentral in der Anmeldegeräteverwaltung geführt und kann widerrufen werden.
+- Optimiert: Stabilität von Remote-Mounts: Timeouts der SMB-Backend-Erkennung werden automatisch wiederholt, Leerlauferkennungen melden keine falschen Verbindungsabbrüche mehr, aktive Freigaben nutzen ein Neuladen der Konfiguration zur Vermeidung von Unterbrechungen, und Mounts werden nach dem Neustart parallel wiederhergestellt, um die Wartezeit zu verkürzen. Die Backend-Wiederherstellung ist auf einen Wiederholungsversuch begrenzt und prüft das bisherige Mount-Backend.
+- Behoben: Verbindungsfehler sowie Lese- und Schreibfehler in Verzeichnissen bei FTP- und SMB-Remote-Mounts.
+- Optimiert: Nach Änderung des Gerätezugriffsports erhalten Clients eine Änderungsbenachrichtigung und werden zur erneuten Anmeldung aufgefordert.
+- Behoben: Blockierte Anmeldung im PC-Client durch das native Tunnel-SDK sowie fehlgeschlagene Anmeldungen bei erzwungenem HTTPS durch nicht wirksame CORS-Header.
+- Behoben: Das Timeout der LAN-Anmeldeerkennung im PC-Client wurde auf 5 Sekunden erhöht; Karten in der LAN-Gerätesuche zeigen keinen internen Port mehr an.
+
+### Speicher und Festplatten
+
+- Optimiert: Warnungen bei Festplattenproblemen nennen den betroffenen Speicherort; beim sicheren Auswerfen erscheinen keine doppelten Benachrichtigungen mehr.
+- Optimiert: Benachrichtigungen über angeschlossene externe Festplatten verschwinden nach 30 Sekunden automatisch und belegen den Schreibtisch nicht länger.
+- Behoben: Neu angelegte Benutzer erben keine Speicherquoten-Reste eines gelöschten Benutzers mit derselben UID.
+
+### Dateien und Übertragung
+
+- Optimiert: Wiederholungsmechanismus für Downloads und Fehlerbehandlung für ZIP-Streaming verbessern die Stabilität beim Download großer Dateien und Archive.
+- Verbessert: Die Dateinamenprüfung lehnt von Windows reservierte Namen, unzulässige Zeichen und bidirektionale Steuerzeichen ab und verhindert Risiken durch getarnte Dateierweiterungen.
+- Behoben: Leerzeichen in Pfaden wurden beim Erstellen von Ordnern fälschlich entfernt.
+- Behoben: Einstellungen für benutzerdefinierte sichtbare SMB-Ordner gehen nach Änderungen nicht mehr verloren.
+- Geändert: Beim Upload einer Datei mit gleichem Namen ist jetzt standardmäßig „Hochladen und überschreiben“ ausgewählt.
+- Behoben: Kontrollkästchen der Dateiliste zeigten Beispieltext aus der Entwicklung.
+
+### Medien und Wiedergabe
+
+- Neu: Die Videowiedergabe bietet eine vollständige VOD-Playlist mit automatisch startender Transkodierung und unterstützt Picture-in-Picture sowie die Übernahme durch Screen-Casting. Die HDMI-Casting-Oberfläche wurde mit neuer grafischer Anleitung und Echtzeit-Verbindungsstatus neu gestaltet und aktualisiert sich nach Hot-Plug automatisch.
+- Neu: Bridge und Öffnen-Ablauf für den eigenständigen Theater-Player mit Überwachung von Wiedergabesitzungen; die Erkennung der Player-Fähigkeiten wurde optimiert.
+- Behoben: Eingebettete MKV-Untertitel wurden bei der Wiedergabe im Web nicht angezeigt, und das Untertitelmenü erschien nicht.
+
+### App-Center und Docker
+
+- Neu: Apps unterstützen automatische Updates mit globaler Option und Prüfzeitfenster; einzelne Apps lassen sich in ihrer Konfiguration separat deaktivieren, und ausgelastete Apps werden automatisch übersprungen. Mehrere Probleme bei automatischen Updates wurden behoben: zurückgestufte Apps können automatisch aktualisiert werden.
+- Neu: Die App-Center-Liste lässt sich nach Wiedergabeplattform filtern; neue Kategorie-Icons für KI, Leben und Spiele wurden hinzugefügt.
+- Optimiert: Beschreibungen und mehrsprachige Anzeigenamen integrierter Apps wurden überarbeitet.
+- Optimiert: Bei Problemen mit dem festen Speicherort erscheint beim Öffnen des App-Centers automatisch ein Hinweisdialog, damit die Speichereinstellung schnell behoben werden kann.
+- Behoben: Desktop-Verknüpfungen wurden nach erfolgreicher App-Installation nicht rechtzeitig erstellt.
+- Behoben: Beim Beenden des Docker-Dienstes mit laufenden Containern erscheint jetzt zuerst ein Bestätigungsdialog, um laufende Apps nicht versehentlich zu beeinträchtigen.
+- Behoben: Die Update-Anzeige installierter Apps veränderte sich beim Wechsel der Kategorie.
+
+### Sicherheit und Datenschutz
+
+- Optimiert: Wird eine IP-Adresse auf die Blockliste gesetzt, werden aktive Sitzungen dieser IP gleichzeitig abgemeldet; nach Aktivierung der Zwei-Faktor-Authentifizierung werden bestehende Anmeldungen nach der neuen Richtlinie behandelt.
+- Optimiert: Push-Nachrichten zum erzwungenen Abmelden werden präzise nach Gerät gefiltert, damit andere Geräte desselben Kontos nicht versehentlich abgemeldet werden.
+
+### AI und Wissensdatenbank
+- Neu: MCP-Zugriff für externe KI-Tools. Externe KI-Tools und CLIs lassen sich über OAuth autorisieren, mit feingranularen Berechtigungen je Modul und Funktion; gefährliche Operationen erfordern eine Zweitbestätigung, und alle Vorgänge werden im Logcenter geprüft.
+
+- Optimiert: Die KI-Dokumentübersetzung teilt Dokumente entsprechend dem Modellkontext in Blöcke und verkürzt die Wartezeit für lange Dokumente deutlich.
+- Behoben: Explizite Übersetzungsanweisungen wurden von der Antwortsprachen-Richtlinie überschrieben, sodass Übersetzungen die gewünschte Zielsprache ignorierten.
+- Behoben: Der Kontext von Gesprächen mit mehreren Runden wurde falsch fortgesetzt, und allgemeine englische Fragen wurden fälschlich zu Festplatteninformationen weitergeleitet.
+
+## Client
+### iOS- und Android-Client
+
+App-Version: v1.4.0
+
+- Neu: Automatische App-Updates im App-Center mit konfigurierbarem Prüfzeitfenster; einzelne Apps lassen sich in der App-Konfiguration deaktivieren.
+- Neu: Beim Auswählen von Ordnern für den Fotos-Import gibt es jetzt einen Einstieg für Favoriten.
+- Neu: optimiertes zweispaltiges iPad-Startlayout mit konfigurierbaren Widgets wie Fotos-Backup.
+- Optimiert: Geteilte Alben: Nach Aktivierung des Teilens für alle werden Bereichskennzeichnungen und der Avatar des Eigentümers angezeigt; Details geteilter Alben anderer Nutzer zeigen Avatare von Eigentümer und Mitgliedern mit Kennzeichnungen für öffentlich bzw. bestimmt, und die Mitgliederliste der Freigabeeinstellungen zeigt den Eigentümer.
+- Optimiert: Monats-Alterskennzeichnungen im Baby-Album verbergen Null-Werte für Jahre, Monate und Tage, zeigen nach dem ersten Geburtstag die Tage und entsprechen jetzt dem Text der Web-Version am Geburtstag.
+- Optimiert: Hat ein Album bereits externe Linkfreigaben, bietet der Erstellungsdialog das Ansehen vorhandener Freigaben oder das Erstellen einer neuen Freigabe an.
+- Optimiert: Die Änderungsprotokolle der Systemaktualisierungsseite werden als Markdown dargestellt, und Paketgrößen erscheinen in lesbaren Einheiten.
+- Optimiert: Geschwindigkeitstests werden beim Wechseln in den Hintergrund, bei der Rückkehr zur Seite oder beim Zuklappen der Navigation nicht mehr abgebrochen.
+- Optimiert: Die Erkennung doppelter Fotos zeigt den Fortschritt in Echtzeit.
+- Optimiert: Details auf Startseite, in Alben und in der unteren Leiste wurden an das Design angeglichen.
+- Behoben: Teamordner zeigen nach dem Verschieben aus einem Team einen Hinweis auf ungültige Berechtigungen und können entfernt werden.
+- Behoben: Stammlisten von Remote-Mounts zeigen keine Strichplatzhalter mehr an, wenn kein Datum vorhanden ist.
+- Behoben: Fehlerzustände bei Fotos-Suche und Ortung gingen verloren.
+- Behoben: Das Cover flackerte beim Start der Fotos-Videowiedergabe.
+
+## Apps
+### Fotos
+
+App-Version: v1.9.3
+
+- Suche nach Ort und Zeit in Chinesisch und Englisch verbessert.
+- Zuschnitt von Personen-Covern und Rendering von Personen verbessert.
+- Darstellung bei intelligenter Erkennung sowie Duplikat- und Ähnlichkeitserkennung angepasst.
+- Aktualisieren einzelner oder mehrerer Miniaturbilder unterstützt.
+- Verwandte-Suche hinzugefügt.
+- Anzeige benutzerdefinierter Alben-Freigaben, Galerie-UI und Kategorien-UI angepasst.
+
+### Kino
+
+App-Version: v1.6.11
+
+- An das eingebettete Desktop-Fenster angepasst: Das Fenster lässt sich über die obere Leiste verschieben, und die Oberfläche weicht den Fenstersteuerungen automatisch aus.
+- Untertitelwahl wird pro Serie gemerkt: Beim Episodenwechsel derselben Serie wird der zuvor gewählte Untertitel beibehalten.
+- Medienkarten und Startseite zeigen jetzt Staffel-Tags (z. B. Staffel 2, Specials) mit kompakteren Seriennamen.
+- Der Status der Medienbibliothek-Suche wird in Phasen angezeigt: Dateien durchsuchen, Dateien erkennen (mit Fortschritt) und Bibliothek organisieren – der Task-Fortschritt ist auf einen Blick erkennbar.
+- Details der Scan-Aufgaben wurden neu geordnet: Anzahlen zu ausstehend, erkannt, übersprungen, fehlgeschlagen und gefiltert werden klar angezeigt; während des Scans werden keine bedeutungslosen Statistiken mehr gezeigt.
+- Gefiltert zählt nur sehr kleine Dateien und kurze Videos; bei null fehlgeschlagenen Erkennungen wird der Eintrag ausgeblendet.
+- Anzeige der scanbezogenen Texte in allen unterstützten Sprachen verbessert.
+- Der Fortschritt springt erst nach dem Loslassen, die Zeitblase passt sich der Ausrichtung an und wird durch horizontales Wischen nicht mehr versehentlich unterbrochen.
+- Durch Ziehen ausgelöste Neuerstellungen der Transkodierung in gleicher Qualität zeigen nicht mehr fälschlich einen Qualitätswechsel an.
+- Die Untertitelposition lässt sich jetzt nichtlinear anpassen: an beiden Enden fein, in der Mitte schnell.
+- Die Scrollposition der Wiedergabeliste springt nach dem Laden der Laufzeiten nicht mehr zurück; bei Einzelinhalten wird die Episodenauswahl ausgeblendet.
+- Pufferanzeigen verwenden einheitlich einen Ladekreis; die iOS-Lautstärke nutzt das System-HUD.
+- Die Auswahl der Casting-Geräte wurde neu gestaltet und bietet einen Eintrag für kabelgebundene HDMI-Ausgabe.

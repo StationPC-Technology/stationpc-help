@@ -1,0 +1,55 @@
+---
+sourceHash: 44bc485f6818
+title: 'Solicitud y uso de permisos de la aplicación'
+description: Descripción de la solicitud y el uso de permisos de la aplicación StationHub
+---
+
+Fecha de actualización: 20 de octubre de 2026
+
+StationHub solo solicita los permisos necesarios cuando usted accede a la función correspondiente. El nombre del permiso que muestra la ventana del sistema puede variar según la versión de iOS, Android, Windows o macOS; usted decide si lo concede. Denegar un permiso no afecta a las funciones básicas que no estén relacionadas con él.
+
+## 1. Principios de tratamiento de permisos
+
+- El permiso se solicita únicamente la primera vez que utiliza una función que lo necesita, y no todos los permisos al iniciar la aplicación.
+- Cada permiso se utiliza para la finalidad explícita de la función actual. Al desactivarlo, la función correspondiente puede dejar de estar disponible, pero no se leen automáticamente otros datos.
+- Los complementos de terceros o los servicios del sistema pueden mostrar solicitudes de autorización adicionales; usted sigue controlando si las concede.
+- El permiso de ubicación solo se utiliza durante la configuración de red para leer el nombre del WiFi y deducir el código de país. No realizamos localización en segundo plano ni enviamos o almacenamos coordenadas.
+
+## 2. iPhone y iPad
+
+| Permiso del sistema | Función que lo activa | Qué hacemos | Efecto de desactivarlo |
+| --- | --- | --- | --- |
+| Cámara | Escanear códigos, vincular dispositivos, inicio de sesión rápido y configurar el avatar | Leer la imagen de la cámara en el dispositivo para reconocer códigos QR o tomar una foto del avatar | No se pueden escanear códigos ni tomar fotos del avatar |
+| Fotos y vídeos | Copia de seguridad del álbum, selección de contenido para cargar y configuración del avatar | Leer los contenidos multimedia que usted seleccione; compatible con el acceso limitado a fotos de iOS | No se pueden copiar ni cargar los contenidos correspondientes |
+| Red local | Buscar y conectar un NAS en la misma red local | Detectar dispositivos de la red local y establecer una conexión local | No se puede descubrir ni conectar un NAS de la red local |
+| Notificaciones | Estado del dispositivo, progreso de copias de seguridad y avisos de seguridad de la cuenta | Enviar las notificaciones del sistema que usted autorice | No se reciben los avisos correspondientes |
+| Bluetooth | Vinculación del dispositivo y configuración de red | Detectar dispositivos cercanos y transmitir la información de configuración de red | No se puede vincular ni configurar el dispositivo mediante Bluetooth |
+| Ubicación durante el uso | Determinar la región del WiFi durante la configuración de red | Leer temporalmente el nombre del WiFi y deducir el código de país | Debe seleccionar manualmente el WiFi y la región |
+
+## 3. Teléfonos y tabletas Android
+
+| Permiso del sistema | Función que lo activa | Ámbito de uso | Efecto de desactivarlo |
+| --- | --- | --- | --- |
+| Cámara | Escanear códigos para vincular dispositivos e iniciar sesión rápidamente | Reconocer códigos QR en el dispositivo | No se puede vincular el dispositivo ni iniciar sesión mediante escaneo |
+| Fotos, vídeos o almacenamiento local | Cargar y descargar archivos, copia de seguridad automática del álbum | Acceder a los archivos y contenidos multimedia que usted seleccione | No se pueden realizar las operaciones correspondientes |
+| Dispositivos cercanos, red local y WiFi | Descubrir dispositivos, establecer conexiones locales y configurar la red | Leer el estado de red necesario para la conexión | No se pueden descubrir dispositivos ni establecer conexiones locales |
+| Notificaciones | Progreso de tareas, anomalías del dispositivo y avisos de seguridad de la cuenta | Enviar notificaciones push o locales | No se reciben los avisos correspondientes |
+| Bluetooth | Emparejar dispositivos e inicializar la red | Detectar y conectar dispositivos que se van a configurar | No se puede configurar la red mediante Bluetooth |
+| Información de ubicación de red | Ayudar a configurar la red | Determinar la región del WiFi solo durante la configuración | Debe seleccionar manualmente la región |
+| Inicio automático en segundo plano | Copia de seguridad continua activada por el usuario | Mantener en ejecución la tarea de copia de seguridad | El sistema puede interrumpir la copia de seguridad |
+| Portapapeles | Reconocer un enlace compartido y abrir la transferencia de archivos | Leerlo solo cuando se activa la función de enlace compartido | No se reconocen automáticamente los enlaces compartidos |
+
+## 4. Clientes de Windows y macOS
+
+| Plataforma | Permiso o capacidad del sistema | Uso | Efecto de desactivarlo |
+| --- | --- | --- | --- |
+| Windows | Notificaciones de escritorio | Mostrar el progreso de las tareas, el estado del dispositivo y las anomalías | No se muestran avisos en el escritorio |
+| Windows | Sistema de archivos local | Cargar, descargar y sincronizar carpetas | No se pueden realizar operaciones con archivos locales |
+| macOS | Notificaciones del sistema | Avisar del progreso de las copias de seguridad y del estado del dispositivo | No se reciben notificaciones del sistema |
+| macOS | Directorios locales | Gestionar, cargar, descargar y sincronizar archivos | No se pueden realizar las tareas de archivos correspondientes |
+
+## 5. Información adicional
+
+Autorizar un permiso no equivale a recopilar datos personales de forma continua. Sin su autorización expresa, no leemos, cargamos ni solicitamos activamente archivos privados del NAS, ni pedimos permisos de ubicación en segundo plano o identificadores de dispositivo con fines publicitarios. Puede revocar un permiso en cualquier momento desde los ajustes del sistema; la próxima vez que utilice la función, se explicará el motivo y se ofrecerá una alternativa.
+
+Si una función la proporciona una aplicación o servicio de terceros, consulte también la [«Lista de compartición de datos personales con terceros»](./third-party-sdk-list) y la política de privacidad de ese proveedor. Para conocer el tratamiento general de la información, consulte la [«Política de privacidad»](./privacy-policy).

@@ -1,0 +1,67 @@
+---
+sourceHash: 38bb8f41d5fa
+title: 'Liste de traitement des informations personnelles'
+description: Liste de traitement des informations personnelles de StationHub
+---
+
+Date de mise à jour : 20 octobre 2026
+
+La présente liste répartit les traitements d’informations susceptibles d’être effectués par StationHub sur mobile, sur le Web et dans le client PC en trois parties : « scénario déclencheur – catégorie d’informations – lieu de conservation ». Elle vous aide à déterminer si une fonction entraîne une transmission réseau. Lorsque les fonctions cloud ne sont pas activées, le compte local et les fichiers du NAS sont principalement traités sur l’appareil local.
+
+## I. Comptes et relations entre membres
+
+| Scénario déclencheur | Finalité du traitement | Informations susceptibles d’être concernées | Lieu principal de conservation |
+| --- | --- | --- | --- |
+| Créer un compte local hors ligne | Gérer l’appareil sans compte cloud | Compte local, mot de passe local | NAS local de l’utilisateur |
+| Activer la double authentification d’un compte local | Envoyer un code de vérification et protéger le compte | Adresse e-mail de vérification, état du code | NAS local de l’utilisateur |
+| S’inscrire ou se connecter à un compte cloud | Vérifier l’identité, se connecter et gérer le compte | Numéro de téléphone (Chine continentale), adresse e-mail (autres régions), code de vérification, mot de passe, pseudonyme, avatar, ID de compte | Service de compte cloud |
+| Récupérer un mot de passe ou vérifier la propriété d’un compte | Traiter une demande de sécurité du compte | Informations du compte, numéro de série SN de l’appareil | Service de compte et journaux de sécurité |
+| Inviter un membre ou rejoindre un espace d’organisation | Gérer les appareils et répertoires partagés | ID d’organisation, rôle du membre, appartenance de l’appareil, relation d’invitation, historique des changements d’autorisation | Appareil local ou service d’organisation |
+
+## II. Accès à l’appareil et services réseau
+
+| Action de la fonction | Finalité du traitement | Informations susceptibles d’être concernées | Lieu principal de conservation |
+| --- | --- | --- | --- |
+| Associer, dissocier ou gérer un NAS | Établir la relation avec l’appareil et fournir les fonctions de maintenance | SN de l’appareil, modèle, version du micrologiciel, MAC, IP, nom de l’appareil, état en ligne, informations de garantie | Appareil local et service cloud de l’appareil |
+| Rechercher des appareils sur le réseau local | Découvrir les appareils disponibles sur le même réseau | Nom de l’appareil, IP, MAC, SN, version du micrologiciel, état de l’appareil, état du réveil réseau | Généralement utilisé temporairement sur le réseau local |
+| Consulter l’état de l’appareil | Fournir la gestion des autorisations et l’état de fonctionnement | États en ligne, hors ligne ou en veille, rôle du propriétaire/partagé | Appareil local ou service de l’appareil |
+| Utiliser une connexion à distance | Accéder ou gérer l’appareil depuis Internet | ID de connexion à distance, SN de l’appareil, IP, port du routeur, nom de domaine, état de la connexion | Service de connexion à distance et journaux nécessaires |
+| Sauvegarder ou restaurer la configuration de l’appareil | Migrer, réparer ou restaurer la configuration | Autorisations utilisateur, services de fichiers, configuration réseau, sécurité et système | NAS ou emplacement de sauvegarde indiqué par l’utilisateur |
+
+## III. Fonctionnement, analyse et maintenance de la sécurité
+
+| Scénario déclencheur | Finalité du traitement | Informations susceptibles d’être concernées | Description |
+| --- | --- | --- | --- |
+| Plantage, anomalie ou problème de performances | Identifier les problèmes, corriger les vulnérabilités et améliorer la stabilité | Journaux de plantage, modèle de l’appareil, versions du système et des logiciels, journaux des opérations | Aucun OAID, GAID ou IDFA n’est collecté |
+| Analyse de l’utilisation du produit | Comprendre l’utilisation des fonctions et le parcours dans l’application | ID de compte, type d’utilisateur, nom de l’appareil, SN de l’appareil, modèles de l’appareil, versions de l’application et du système, événements de fonction | Traitée par un service d’analyse tiers et activée selon les paramètres de la fonction |
+| Audit de connexion et de sécurité | Identifier les connexions anormales et les accès non autorisés | Heure de connexion, IP, localisation au niveau de la ville, type de système, méthode de connexion, historique des opérations | Journaux de sécurité |
+| Gestion des appareils de confiance | Réduire les vérifications répétées et protéger le compte | Modèle de l’appareil de confiance, lieu de connexion, dernière connexion, liste des appareils | Service du compte ou de l’appareil |
+| Mises à jour système, notifications et maintenance de l’appareil | Envoyer les alertes d’état, de sauvegarde, de sécurité du compte et de mise à jour | État de l’appareil, progression des tâches, version et identifiants de notification nécessaires | Appareil local, service de notifications ou service du compte |
+
+## IV. Service client, centre d’applications et connexions tierces
+
+| Scénario déclencheur | Finalité du traitement | Informations susceptibles d’être concernées | Conservation ou traitement |
+| --- | --- | --- | --- |
+| Service client en ligne, diagnostic et réparation | Identifier les problèmes et fournir une assistance après-vente | Coordonnées, SN de l’appareil, journaux d’opération ou d’erreur, informations réseau, captures d’écran et descriptions fournies volontairement | Traité uniquement dans l’étendue soumise ou autorisée |
+| Ticket ou demande technique depuis l’étranger | Traiter les problèmes des utilisateurs situés à l’étranger | Région, SN de l’appareil, description du problème, pseudonyme et type d’appareil facultatifs | Utilisé par le processus d’assistance |
+| Mise en correspondance d’une application dans le centre d’applications | Fournir à l’appareil une application tierce compatible | SN de l’appareil, modèle, version du micrologiciel, IP | Transmis aux services nécessaires du centre d’applications |
+| Signalement ou recours concernant une application tierce | Maintenir l’écosystème d’applications et traiter les retours | Nom de l’application, description du problème, captures d’écran, adresse e-mail de l’utilisateur | Traité par le service client et le personnel chargé des applications |
+| Connexion à un service cloud tiers | Synchroniser le NAS avec les fichiers du cloud tiers | Jeton temporaire du cloud tiers, état des tâches | Le jeton temporaire n’est conservé que si la fonction l’exige ; la suppression dépend du service tiers |
+| Sauvegarde et restauration des contacts du téléphone | Enregistrer les contacts sur le NAS de l’utilisateur | Nom, téléphone, e-mail et groupes des contacts | Conservé uniquement sur le NAS local indiqué par l’utilisateur |
+
+## V. Études facultatives et optimisation de l’appareil
+
+| Mode de participation | Finalité du traitement | Informations susceptibles d’être concernées | Champ d’application |
+| --- | --- | --- | --- |
+| Participer volontairement à une étude d’expérience à l’étranger | Recueillir des avis et améliorer le produit | Adresse e-mail et compte cloud fournis volontairement par l’utilisateur | Régions situées hors de Chine continentale |
+| Participer volontairement au programme d’optimisation de l’appareil | Analyser les habitudes d’utilisation et la stabilité | ID de compte, ID d’appareil, IP, statistiques de comportement, journaux de plantage, informations de localisation et de réseau | Chine continentale, avec participation selon les instructions de la page |
+
+## VI. Limites concernant le contenu des fichiers et les données de localisation
+
+1. Un compte local hors ligne n’envoie pas les données personnelles vers le cloud ; les données concernées sont conservées sur le NAS local de l’utilisateur.
+2. Sans votre autorisation active, nous ne lisons, n’analysons, ne parcourons ni ne téléversons les fichiers privés du NAS.
+3. Nous ne collectons ni ne conservons la localisation précise. Pendant la configuration réseau, le nom du WiFi peut être lu temporairement pour déduire le code pays ; les coordonnées ne sont ni transmises ni conservées de façon persistante.
+4. En dehors de la Chine continentale, nous ne collectons pas d’identifiants publicitaires. Les diagnostics de plantage et l’analyse du produit sont traités uniquement dans les scénarios décrits dans la présente liste.
+5. Vous pouvez consulter, corriger ou supprimer dans les paramètres de l’application les informations personnelles que vous contrôlez et demander la clôture de votre compte ; pour un espace d’organisation, il peut être nécessaire de contacter d’abord l’administrateur.
+
+Cette liste doit être lue avec la [« Politique de confidentialité »](./privacy-policy), la [« Demande et utilisation des autorisations de l’application »](./permission-usage-statement) et la [« Liste de partage des informations personnelles avec des tiers »](./third-party-sdk-list). Nous la mettrons à jour si les fonctions, les composants ou les exigences légales évoluent.

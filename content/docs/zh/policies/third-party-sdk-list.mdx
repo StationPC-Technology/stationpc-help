@@ -1,0 +1,43 @@
+---
+title: '第三方个人信息共享清单'
+description: StationHub 第三方个人信息共享清单
+---
+
+更新日期：2026 年 10 月 20 日
+
+StationHub 的移动端会使用部分开源组件和第三方服务来完成通知、媒体播放、扫码、崩溃诊断、产品分析和远程连接。本清单按“组件做什么、何时运行、处理哪些信息、信息是否离开设备”列出当前移动端集成情况。组件版本和服务商政策变化后，处理范围可能随之调整；请以服务商公开的最新政策为准。
+
+## 1. 本地运行的组件
+
+下列组件主要在手机本地执行，不把个人信息发送到组件维护者的服务器：
+
+| 组件 | 使用场景 | 可能访问的信息 | 处理方式 |
+| --- | --- | --- | --- |
+| `flutter_local_notifications` 19.4.1 / `com.dexterous.flutterlocalnotifications` | 备份进度、剩余数量和任务完成提醒 | 通知权限、待展示的通知内容 | 在设备本地生成通知 |
+| `audio_service` / `com.ryanheise.audioservice` | 备份期间后台播放或维持任务运行 | 通知和后台运行相关权限 | 本地集成，不向第三方服务器传输 |
+| `flutter_vlc_player` 7.4.2 / `MobileVLCKit` 3.6.1b1 | 在 App 内播放 NAS 视频、根据旋转切换方向 | 视频播放状态、加速度传感器和陀螺仪 | 在设备端播放，视频不上传给组件维护者 |
+| `flutter_scankit` 2.0.3 / `com.huawei.hms:scanplus:2.12.0.301` | 添加设备、扫码登录或绑定 | 相机画面、运行所需的基础设备信息 | 二维码/条码优先在设备端识别；HMS 可用性和处理规则见[华为 HMS Core 隐私声明](https://consumer.huawei.com/cn/privacy/hms-core-statement/) |
+| `mobile_scanner` 6.x / iOS `GoogleMLKit/BarcodeScanning` 7.0.0 / Android `com.google.mlkit:barcode-scanning` 17.3.0 | iOS 扫码，Android 备用扫码 | 相机画面、服务商隐私政策所述的设备或诊断信息 | 图像在端侧识别；Google 服务的适用范围和规则见[Google 隐私政策](https://policies.google.com/privacy) |
+
+## 2. 需要向服务商传输信息的组件
+
+| 服务或 SDK | 触发条件 | 传输或处理的信息 | 目的与公开政策 |
+| --- | --- | --- | --- |
+| Sentry（`sentry_flutter` 8.14.2 / Sentry HybridSDK 8.46.0） | App 崩溃或出现异常 | 设备型号、系统版本、设备标识、错误与崩溃日志、IP 等联网信息 | 故障定位和稳定性分析；见 [Sentry 隐私政策](https://sentry.io/legal/privacy/) |
+| PostHog（`posthog_flutter` 5.0.0 / PostHog iOS 3.30.1） | 使用 App 功能并产生统计事件 | 设备标识（ulid/设备 SN）、设备和网络信息、功能事件 | 了解功能使用和操作路径；会话回放已关闭，见 [PostHog 隐私政策](https://posthog.com/privacy) |
+| peergine P2P 隧道（`pg_lib_tunnel`，Android `pgjnitunnel.jar` / iOS 原生库） | 您开启远程连接并通过 P2P 或中继访问 NAS | 设备 SN/标识（SN、UDID）、IP、端口及链路协商所需的网络信息 | 建立内网穿透或中继通道；中继地址为 `p2p.t-firefly.net` 和 `us.p2prelay.t-firefly.net`，无公开独立隐私政策 |
+
+Sentry、PostHog 和 peergine 只在相应功能启用或事件发生时处理信息。我们不会因为安装 App 就主动读取 NAS 私有文件；文件内容是否传输取决于您开启的功能、授权范围和目标服务的规则。
+
+## 3. 共享边界和您的选择
+
+1. 第三方组件只为实现本清单列出的功能处理必要信息，不用于与功能无关的独立商业目的。
+2. 您可以关闭通知、产品分析、远程连接或相关系统权限；关闭后，对应功能可能无法使用。
+3. 第三方服务可能因版本、地区、基础设施或政策变化调整处理方式，届时以其官方公告为准。
+4. 如您需要行使个人信息权利，请先查看对应服务商的公开政策；涉及 StationHub 账户、设备或 App 功能的请求，可以通过 `service@spcnasos.com` 联系我们。
+
+## 4. 相关文档
+
+- [《隐私政策》](./privacy-policy)
+- [《个人信息处理清单》](./personal-information-processing-list)
+- [《应用权限申请与使用情况说明》](./permission-usage-statement)

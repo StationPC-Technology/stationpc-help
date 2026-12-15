@@ -1,0 +1,44 @@
+---
+sourceHash: ff6cf8221e91
+title: 'Liste der Weitergabe personenbezogener Daten an Dritte'
+description: Liste der Weitergabe personenbezogener Daten von StationHub an Dritte
+---
+
+Aktualisierungsdatum: 20. Oktober 2026
+
+Die mobile StationHub-App verwendet einige Open-Source-Komponenten und Dienste Dritter für Benachrichtigungen, Medienwiedergabe, QR-Scans, Absturzdiagnose, Produktanalyse und Fernverbindungen. Diese Liste beschreibt die derzeitige mobile Integration nach dem Muster „Was tut die Komponente, wann läuft sie, welche Informationen verarbeitet sie und verlassen die Informationen das Gerät?“. Nach Änderungen an Versionen oder Richtlinien von Anbietern kann sich der Umfang ändern; maßgeblich sind die jeweils aktuellen öffentlichen Richtlinien der Anbieter.
+
+## 1. Lokal ausgeführte Komponenten
+
+Die folgenden Komponenten laufen hauptsächlich auf dem Telefon und senden keine personenbezogenen Daten an Server ihrer Maintainer:
+
+| Komponente | Verwendungsszenario | Mögliche aufgerufene Informationen | Verarbeitungsweise |
+| --- | --- | --- | --- |
+| `flutter_local_notifications` 19.4.1 / `com.dexterous.flutterlocalnotifications` | Sicherungsfortschritt, verbleibende Anzahl und Abschlussmeldungen | Benachrichtigungsberechtigung, anzuzeigender Benachrichtigungstext | Benachrichtigung lokal auf dem Gerät erzeugen |
+| `audio_service` / `com.ryanheise.audioservice` | Hintergrundwiedergabe oder Aufrechterhaltung der Aufgabe während einer Sicherung | Berechtigungen für Benachrichtigungen und Hintergrundbetrieb | Lokale Integration, keine Übertragung an Server Dritter |
+| `flutter_vlc_player` 7.4.2 / `MobileVLCKit` 3.6.1b1 | NAS-Videos in der App abspielen und Ausrichtung nach Drehung wechseln | Wiedergabestatus, Beschleunigungssensor und Gyroskop | Wiedergabe auf dem Gerät; Videos werden nicht an den Maintainer hochgeladen |
+| `flutter_scankit` 2.0.3 / `com.huawei.hms:scanplus:2.12.0.301` | Gerät hinzufügen, Anmeldung oder Bindung per QR-Code | Kamerabild, grundlegende für den Betrieb erforderliche Gerätedaten | QR-/Strichcode vorrangig auf dem Gerät erkennen; Verfügbarkeit und Verarbeitung von HMS siehe [Datenschutzerklärung von Huawei HMS Core](https://consumer.huawei.com/cn/privacy/hms-core-statement/) |
+| `mobile_scanner` 6.x / iOS `GoogleMLKit/BarcodeScanning` 7.0.0 / Android `com.google.mlkit:barcode-scanning` 17.3.0 | QR-Scan unter iOS, Ersatz-Scan unter Android | Kamerabild, Geräte- oder Diagnoseinformationen nach der Datenschutzrichtlinie des Anbieters | Bild auf dem Gerät erkennen; Geltungsbereich und Regeln der Google-Dienste siehe [Datenschutzrichtlinie von Google](https://policies.google.com/privacy) |
+
+## 2. Komponenten, die Informationen an Anbieter übertragen
+
+| Dienst oder SDK | Auslösende Bedingung | Übertragene oder verarbeitete Informationen | Zweck und öffentliche Richtlinie |
+| --- | --- | --- | --- |
+| Sentry (`sentry_flutter` 8.14.2 / Sentry HybridSDK 8.46.0) | App stürzt ab oder meldet einen Fehler | Gerätemodell, Systemversion, Gerätekennung, Fehler- und Absturzprotokolle, IP und andere Netzwerkdaten | Fehlerdiagnose und Stabilitätsanalyse; siehe [Datenschutzrichtlinie von Sentry](https://sentry.io/legal/privacy/) |
+| PostHog (`posthog_flutter` 5.0.0 / PostHog iOS 3.30.1) | Nutzung einer App-Funktion erzeugt ein Analyseereignis | Gerätekennung (ulid/Geräte-SN), Geräte- und Netzwerkdaten, Funktionsereignisse | Funktionsnutzung und Bedienpfade verstehen; Sitzungswiedergabe ist deaktiviert, siehe [Datenschutzrichtlinie von PostHog](https://posthog.com/privacy) |
+| peergine-P2P-Tunnel (`pg_lib_tunnel`, Android `pgjnitunnel.jar` / native iOS-Bibliothek) | Sie aktivieren Fernzugriff und greifen per P2P oder Relais auf das NAS zu | Geräte-SN/Kennungen (SN, UDID), IP, Port und für die Aushandlung der Verbindung erforderliche Netzwerkdaten | NAT-Durchdringung oder Relaiskanal herstellen; Relaisadressen sind `p2p.t-firefly.net` und `us.p2prelay.t-firefly.net`, keine eigenständige öffentliche Datenschutzrichtlinie |
+
+Sentry, PostHog und peergine verarbeiten Informationen nur, wenn die jeweilige Funktion aktiviert ist oder ein Ereignis eintritt. Allein durch die Installation der App lesen wir keine privaten NAS-Dateien aktiv. Ob Dateiinhalte übertragen werden, hängt von der aktivierten Funktion, dem Berechtigungsumfang und den Regeln des Zieldienstes ab.
+
+## 3. Grenzen der Weitergabe und Ihre Wahlmöglichkeiten
+
+1. Komponenten Dritter verarbeiten nur die für die in dieser Liste genannten Funktionen erforderlichen Informationen und verwenden sie nicht für unabhängige kommerzielle Zwecke ohne Funktionsbezug.
+2. Sie können Benachrichtigungen, Produktanalyse, Fernzugriff oder entsprechende Systemberechtigungen deaktivieren. Danach sind die jeweiligen Funktionen möglicherweise nicht verfügbar.
+3. Drittanbieterdienste können ihre Verarbeitung aufgrund von Version, Region, Infrastruktur oder Richtlinien ändern. Maßgeblich sind dann ihre offiziellen Mitteilungen.
+4. Wenn Sie Datenschutzrechte ausüben möchten, lesen Sie zuerst die öffentliche Richtlinie des betreffenden Anbieters. Bei Anfragen zu StationHub-Konto, Gerät oder App-Funktionen erreichen Sie uns über `service@spcnasos.com`.
+
+## 4. Verwandte Dokumente
+
+- [Datenschutzrichtlinie](./privacy-policy)
+- [Liste der Verarbeitung personenbezogener Daten](./personal-information-processing-list)
+- [Erklärung zur Beantragung und Nutzung von App-Berechtigungen](./permission-usage-statement)

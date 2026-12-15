@@ -1,0 +1,44 @@
+---
+sourceHash: ff6cf8221e91
+title: '제3자 개인정보 공유 목록'
+description: StationHub 제3자 개인정보 공유 목록
+---
+
+업데이트 날짜: 2026년 10월 20일
+
+StationHub 모바일 앱은 알림, 미디어 재생, QR 코드 스캔, 충돌 진단, 제품 분석 및 원격 연결을 위해 일부 오픈 소스 구성 요소와 제3자 서비스를 사용합니다. 본 목록은 “구성 요소의 기능, 실행 시점, 처리 정보 및 정보가 기기 밖으로 나가는지”의 기준으로 현재 모바일 앱 통합 현황을 설명합니다. 구성 요소 버전과 서비스 제공자의 정책이 변경되면 처리 범위도 바뀔 수 있으므로 서비스 제공자가 공개한 최신 정책을 확인하십시오.
+
+## 1. 로컬에서 실행되는 구성 요소
+
+다음 구성 요소는 주로 휴대전화에서 실행되며 개인정보를 구성 요소 관리자의 서버로 보내지 않습니다.
+
+| 구성 요소 | 사용 상황 | 접근할 수 있는 정보 | 처리 방식 |
+| --- | --- | --- | --- |
+| `flutter_local_notifications` 19.4.1 / `com.dexterous.flutterlocalnotifications` | 백업 진행 상황, 남은 수량 및 작업 완료 알림 | 알림 권한, 표시 대기 중인 알림 내용 | 기기 로컬에서 알림 생성 |
+| `audio_service` / `com.ryanheise.audioservice` | 백업 중 백그라운드 재생 또는 작업 유지 | 알림 및 백그라운드 실행 관련 권한 | 로컬 통합, 제3자 서버로 전송하지 않음 |
+| `flutter_vlc_player` 7.4.2 / `MobileVLCKit` 3.6.1b1 | 앱에서 NAS 동영상 재생 및 회전에 따른 방향 전환 | 동영상 재생 상태, 가속도 센서 및 자이로스코프 | 기기에서 재생하며 동영상을 구성 요소 관리자에게 업로드하지 않음 |
+| `flutter_scankit` 2.0.3 / `com.huawei.hms:scanplus:2.12.0.301` | 기기 추가, QR 로그인 또는 연결 | 카메라 화면, 실행에 필요한 기본 기기 정보 | QR 코드/바코드는 우선 기기에서 인식합니다. HMS 이용 가능성과 처리 규칙은 [Huawei HMS Core 개인정보 보호 성명](https://consumer.huawei.com/cn/privacy/hms-core-statement/)을 참조하십시오 |
+| `mobile_scanner` 6.x / iOS `GoogleMLKit/BarcodeScanning` 7.0.0 / Android `com.google.mlkit:barcode-scanning` 17.3.0 | iOS QR 스캔, Android 보조 스캔 | 카메라 화면, 서비스 제공자 방침에 기재된 기기 또는 진단 정보 | 이미지는 단말에서 인식합니다. Google 서비스 적용 범위와 규칙은 [Google 개인정보 처리방침](https://policies.google.com/privacy)을 참조하십시오 |
+
+## 2. 서비스 제공자에게 정보를 전송하는 구성 요소
+
+| 서비스 또는 SDK | 실행 조건 | 전송 또는 처리 정보 | 목적 및 공개 정책 |
+| --- | --- | --- | --- |
+| Sentry (`sentry_flutter` 8.14.2 / Sentry HybridSDK 8.46.0) | 앱 충돌 또는 이상 발생 시 | 기기 모델, 시스템 버전, 기기 식별자, 오류·충돌 로그, IP 등 네트워크 정보 | 장애 파악과 안정성 분석. [Sentry 개인정보 보호정책](https://sentry.io/legal/privacy/) |
+| PostHog (`posthog_flutter` 5.0.0 / PostHog iOS 3.30.1) | 앱 기능 사용으로 통계 이벤트가 발생할 때 | 기기 식별자(ulid/기기 SN), 기기 및 네트워크 정보, 기능 이벤트 | 기능 사용과 작업 경로 파악. 세션 재생은 꺼져 있습니다. [PostHog 개인정보 보호정책](https://posthog.com/privacy) |
+| peergine P2P 터널 (`pg_lib_tunnel`, Android `pgjnitunnel.jar` / iOS 네이티브 라이브러리) | 원격 연결을 켜고 P2P 또는 릴레이로 NAS에 접근할 때 | 기기 SN/식별자(SN, UDID), IP, 포트 및 링크 협상에 필요한 네트워크 정보 | NAT 관통 또는 릴레이 통로 구축. 릴레이 주소는 `p2p.t-firefly.net` 및 `us.p2prelay.t-firefly.net`이며 독립적으로 공개된 개인정보 처리방침은 없습니다 |
+
+Sentry, PostHog 및 peergine은 해당 기능이 활성화되거나 이벤트가 발생할 때만 정보를 처리합니다. 앱을 설치했다는 이유만으로 당사가 NAS의 개인 파일을 능동적으로 읽지는 않습니다. 파일 내용의 전송 여부는 귀하가 켠 기능, 권한 범위 및 대상 서비스의 규칙에 따라 결정됩니다.
+
+## 3. 공유 범위 및 귀하의 선택
+
+1. 제3자 구성 요소는 본 목록에 기재된 기능을 구현하는 데 필요한 정보만 처리하며 기능과 관계없는 독립적인 상업 목적에 사용하지 않습니다.
+2. 알림, 제품 분석, 원격 연결 또는 관련 시스템 권한을 끌 수 있습니다. 끄면 해당 기능을 사용하지 못할 수 있습니다.
+3. 제3자 서비스는 버전, 지역, 인프라 또는 정책 변경에 따라 처리 방식을 조정할 수 있으며, 이 경우 공식 공지를 기준으로 합니다.
+4. 개인정보 권리를 행사하려면 먼저 해당 서비스 제공자의 공개 정책을 확인하십시오. StationHub 계정, 기기 또는 앱 기능과 관련한 요청은 `service@spcnasos.com`으로 문의할 수 있습니다.
+
+## 4. 관련 문서
+
+- [《개인정보 처리방침》](./privacy-policy)
+- [《개인정보 처리 목록》](./personal-information-processing-list)
+- [《앱 권한 신청 및 사용 현황 안내》](./permission-usage-statement)

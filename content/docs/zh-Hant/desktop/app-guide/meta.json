@@ -1,0 +1,13 @@
+{
+  "title": "應用教學",
+  "pages": [
+    "overview",
+    "app-center",
+    "files",
+    "backup",
+    "docker",
+    "log-center",
+    "monitor",
+    "station-ai"
+  ]
+}

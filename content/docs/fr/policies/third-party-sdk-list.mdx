@@ -1,0 +1,44 @@
+---
+sourceHash: ff6cf8221e91
+title: 'Liste de partage des informations personnelles avec des tiers'
+description: Liste de partage des informations personnelles de StationHub avec des tiers
+---
+
+Date de mise à jour : 20 octobre 2026
+
+L’application mobile StationHub utilise certains composants open source et services tiers pour assurer les notifications, la lecture multimédia, le scan de codes, le diagnostic des plantages, l’analyse du produit et la connexion à distance. La présente liste décrit l’intégration mobile actuelle selon ce que fait chaque composant, le moment où il s’exécute, les informations traitées et le fait que ces informations quittent ou non l’appareil. Le périmètre de traitement peut évoluer lorsque les versions des composants ou les politiques des prestataires changent ; veuillez vous référer à la politique publique la plus récente de chaque prestataire.
+
+## 1. Composants exécutés localement
+
+Les composants suivants s’exécutent principalement sur le téléphone et n’envoient pas d’informations personnelles aux serveurs de leurs mainteneurs :
+
+| Composant | Scénario d’utilisation | Informations susceptibles d’être consultées | Mode de traitement |
+| --- | --- | --- | --- |
+| `flutter_local_notifications` 19.4.1 / `com.dexterous.flutterlocalnotifications` | Progression des sauvegardes, nombre restant et rappel de fin de tâche | Autorisation de notification, contenu de la notification à afficher | Notification générée localement sur l’appareil |
+| `audio_service` / `com.ryanheise.audioservice` | Lecture en arrière-plan ou maintien de la tâche pendant une sauvegarde | Autorisations liées aux notifications et à l’exécution en arrière-plan | Intégration locale, sans transmission à un serveur tiers |
+| `flutter_vlc_player` 7.4.2 / `MobileVLCKit` 3.6.1b1 | Lecture de vidéos du NAS dans l’application et changement d’orientation lors de la rotation | État de lecture, accéléromètre et gyroscope | Lecture sur l’appareil ; les vidéos ne sont pas téléversées au mainteneur |
+| `flutter_scankit` 2.0.3 / `com.huawei.hms:scanplus:2.12.0.301` | Ajouter un appareil, se connecter ou associer un appareil par scan | Image de la caméra, informations de base nécessaires à l’exécution | Les codes QR/barres sont reconnus en priorité sur l’appareil ; la disponibilité et les règles de traitement de HMS sont indiquées dans la [Déclaration de confidentialité de Huawei HMS Core](https://consumer.huawei.com/cn/privacy/hms-core-statement/) |
+| `mobile_scanner` 6.x / iOS `GoogleMLKit/BarcodeScanning` 7.0.0 / Android `com.google.mlkit:barcode-scanning` 17.3.0 | Scan sur iOS et solution de secours sur Android | Image de la caméra, informations sur l’appareil ou le diagnostic décrites dans la politique du prestataire | Image reconnue sur l’appareil ; le champ d’application et les règles de Google sont indiqués dans la [Politique de confidentialité de Google](https://policies.google.com/privacy) |
+
+## 2. Composants transmettant des informations aux prestataires
+
+| Service ou SDK | Condition de déclenchement | Informations transmises ou traitées | Finalité et politique publique |
+| --- | --- | --- | --- |
+| Sentry (`sentry_flutter` 8.14.2 / Sentry HybridSDK 8.46.0) | L’application plante ou rencontre une anomalie | Modèle de l’appareil, version du système, identifiant de l’appareil, journaux d’erreurs et de plantage, IP et autres informations réseau | Identifier les problèmes et analyser la stabilité ; voir la [Politique de confidentialité de Sentry](https://sentry.io/legal/privacy/) |
+| PostHog (`posthog_flutter` 5.0.0 / PostHog iOS 3.30.1) | Utilisation d’une fonction de l’application et génération d’un événement statistique | Identifiant de l’appareil (ulid/SN de l’appareil), informations de l’appareil et du réseau, événements de fonction | Comprendre l’utilisation des fonctions et le parcours dans l’application ; la relecture de session est désactivée, voir la [Politique de confidentialité de PostHog](https://posthog.com/privacy) |
+| Tunnel P2P peergine (`pg_lib_tunnel`, `pgjnitunnel.jar` sur Android / bibliothèque native iOS) | Vous activez la connexion à distance et accédez au NAS par P2P ou relais | SN/identifiant de l’appareil (SN, UDID), IP, port et informations réseau nécessaires à la négociation de la liaison | Établir un tunnel entre réseaux privés ou un relais ; les adresses de relais sont `p2p.t-firefly.net` et `us.p2prelay.t-firefly.net`, sans politique de confidentialité publique distincte |
+
+Sentry, PostHog et peergine ne traitent les informations que lorsque la fonction correspondante est activée ou que l’événement se produit. L’installation de l’application ne nous autorise pas à lire activement les fichiers privés du NAS ; la transmission du contenu dépend de la fonction activée, de l’étendue des autorisations et des règles du service destinataire.
+
+## 3. Limites du partage et vos choix
+
+1. Les composants tiers traitent uniquement les informations nécessaires aux fonctions répertoriées dans la présente liste et ne les utilisent pas à des fins commerciales indépendantes sans rapport avec ces fonctions.
+2. Vous pouvez désactiver les notifications, l’analyse du produit, la connexion à distance ou les autorisations système concernées ; la fonction correspondante peut alors devenir indisponible.
+3. Les services tiers peuvent modifier leur traitement en fonction de la version, de la région, de l’infrastructure ou de leur politique ; leurs annonces officielles s’appliquent alors.
+4. Pour exercer vos droits sur vos informations personnelles, consultez d’abord la politique publique du prestataire concerné. Pour une demande relative au compte StationHub, à l’appareil ou aux fonctions de l’application, contactez-nous à `service@spcnasos.com`.
+
+## 4. Documents associés
+
+- [« Politique de confidentialité »](./privacy-policy)
+- [« Liste de traitement des informations personnelles »](./personal-information-processing-list)
+- [« Demande et utilisation des autorisations de l’application »](./permission-usage-statement)

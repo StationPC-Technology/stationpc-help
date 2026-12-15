@@ -1,15 +1,12 @@
 import { RootProvider } from 'fumadocs-ui/provider/next';
 import '../global.css';
-import { Inter } from 'next/font/google';
 import { i18nProvider } from 'fumadocs-ui/i18n';
 import { translations } from '@/lib/layout.shared';
-import { getLocaleConfig } from '@/lib/locales.generated';
+import { getLocaleConfig } from '@/lib/i18n';
 import type { Metadata } from 'next';
 import { siteUrl } from '@/lib/shared';
-
-const inter = Inter({
-  subsets: ['latin'],
-});
+import { Analytics } from '@/components/analytics';
+import { ScopedSearchDialog } from '@/components/search-dialog';
 
 export const metadata: Metadata = {
   metadataBase: siteUrl,
@@ -23,11 +20,17 @@ export default async function Layout({ params, children }: LayoutProps<'/[lang]'
     <html
       lang={locale.tag}
       dir={locale.direction}
-      className={inter.className}
+      className="font-sans"
       suppressHydrationWarning
     >
       <body className="flex flex-col min-h-screen">
-        <RootProvider i18n={i18nProvider(translations, lang)}>{children}</RootProvider>
+        <RootProvider
+          i18n={i18nProvider(translations, lang)}
+          search={{ SearchDialog: ScopedSearchDialog }}
+        >
+          <Analytics locale={lang} />
+          {children}
+        </RootProvider>
       </body>
     </html>
   );

@@ -1,0 +1,84 @@
+---
+sourceHash: d09f21bfb245
+title: Desbloqueo permanente de OSTree
+description: Configura un overlay persistente con escritura para /usr mediante ostree-overlay
+---
+
+StationOS Pro usa OSTree para administrar las actualizaciones del sistema. `/usr` normalmente procede del despliegue OSTree actual. `ostree-overlay` configura un upperdir overlayfs compartido para conservar los cambios al cambiar de despliegue.
+
+Este tutorial se aplica a sistemas donde `/var` es una partición independiente montada por systemd. El overlay se monta mediante un servicio systemd cuando `/var` está disponible.
+
+<Callout title="Riesgo" type="warn">
+  El desbloqueo permanente reduce la protección del sistema. Haz una copia de seguridad de los datos importantes antes de continuar.
+</Callout>
+
+## Requisitos previos
+
+1. Inicia sesión por SSH con una cuenta administradora.
+2. Confirma que `/var` está montado correctamente.
+3. Asegúrate de tener espacio libre suficiente para el overlay.
+4. Haz una copia de seguridad de los archivos antes de modificarlos.
+
+```bash
+sudo ostree-overlay <command>
+```
+
+## Rutas importantes
+
+| Elemento | Ruta |
+| --- | --- |
+| Marca de activación | `/var/lib/.ostree-usr-overlay.enabled` |
+| Directorio de estado | `/var/lib/ostree-usr-overlay` |
+| Directorio Upper | `/var/lib/ostree-usr-overlay/upper` |
+| Directorio Work | `/var/lib/ostree-usr-overlay/work` |
+
+## Crear y activar el overlay
+
+En el primer uso, ejecuta:
+
+```bash
+sudo ostree-overlay create
+sudo ostree-overlay status
+```
+
+Comprueba la marca, el directorio de estado, el montaje y el estado de escritura de `/usr` antes de modificar archivos del sistema.
+
+## Comandos
+
+| Comando | Descripción |
+| --- | --- |
+| `create` | Crea el directorio de estado, activa el servicio y la marca, y monta `/usr` con escritura. |
+| `enable` | Vuelve a activar un servicio y una marca existentes. |
+| `disable` | Elimina la marca de activación. |
+| `destroy` | Elimina el directorio de estado de un overlay desactivado e inactivo. |
+| `rw` | Vuelve a montar `/usr` del overlay activo con escritura. |
+| `ro` | Vuelve a montar `/usr` del overlay activo como solo lectura. |
+| `status` | Muestra la marca, el directorio de estado, el montaje y si `/usr` permite escritura. |
+
+## Bloquear temporalmente
+
+```bash
+sudo ostree-overlay ro
+sudo ostree-overlay rw
+```
+
+Después de terminar las modificaciones, ejecuta `ro` para reducir cambios accidentales.
+
+## Desactivar y eliminar
+
+```bash
+sudo ostree-overlay disable
+sudo ostree-overlay destroy
+```
+
+Ejecuta `destroy` solo cuando el overlay esté desactivado e inactivo.
+
+## Conflictos y repetición
+
+Antes del montaje, `ostree-overlay` procesa los archivos `.wh.*` y el contenido Upper que entra en conflicto con `/usr`. Los directorios coincidentes se conservan. No se comprueban ni eliminan los xattr de directorios opacos.
+
+`create`, `enable`, `disable`, `mount-rw`, `mount-ro`, `rw`, `ro`, `status` y `destroy` se pueden ejecutar varias veces. La herramienta no adopta un overlay externo que no gestione el directorio de estado.
+
+<Callout title="Solución de problemas" type="error">
+  Si falla el arranque, un servicio, una actualización o la persistencia de los cambios, detén la operación, conserva la salida de `status` y los últimos comandos, y contacta con el soporte de software.
+</Callout>

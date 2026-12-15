@@ -1,0 +1,142 @@
+---
+sourceHash: 60a11b088902
+title: Local Model API
+description: Call the local large language model on your NAS from third-party clients and scripts through OpenAI- and Anthropic-compatible APIs
+---
+
+The local large language model enabled on the NAS can be called through an API by third-party AI clients, scripts, and automation tools. The API is compatible with both the OpenAI and Anthropic (Messages) formats. Inference runs on the device, so conversation content is not sent to the cloud. The API address and API Key are managed in **Settings → AI Models → Model Management → API Access** and require an administrator account.
+
+## Prerequisites
+
+- Sign in with an administrator account.
+- Download and enable at least one local model under Model Management in [AI Models](./ai-models). The API uses the model that is currently enabled.
+- The caller (a client or script on a computer) can reach the NAS, usually on the same LAN.
+
+![AI Model Management](/images/en/settings-img/local-model-api-models.png)
+
+## Get the API address and API Key
+
+1. Open **Settings → AI Models → Model Management** and click **API Access**.
+2. **API Access Address** is the API address. Click the icon on the right to copy it.
+3. Under **API Key**, click **Add** to create a Key. The name is for telling Keys apart. The Key is generated randomly by default, or you can set your own: it must start with `sk-` followed by 32 letters or digits, and must not duplicate an existing Key.
+4. Click the copy icon next to the Key to copy the full Key. The list shows only the first and last few characters.
+
+![API Access](/images/en/settings-img/local-model-api-access.png)
+
+| Icon | Function |
+| --- | --- |
+| Copy | Copies the full Key or the API address. |
+| Edit | Changes the Key's name or value. |
+| Delete | Deletes the Key. Clients using it immediately lose access. |
+
+<Callout title="Caution" type="warn">
+  An API Key works as a credential. Do not put it in a public code repository or share it with others. If you suspect it has leaked, delete it and create a new one immediately.
+</Callout>
+
+## API reference
+
+The API address ends with `/v1`: `http://192.168.1.100:9500/v1` over HTTP or `https://192.168.1.100:9501/v1` over HTTPS. Use the address shown in the API Access dialog.
+
+| Method | Path | Description |
+| --- | --- | --- |
+| GET | `<API address>/models` | Lists the available models. |
+| POST | `<API address>/chat/completions` | Chat endpoint in OpenAI format, with streaming support. |
+| POST | `<API address>/messages` | Chat endpoint in Anthropic Messages format, with streaming support. |
+
+Send `Authorization: Bearer <API Key>` in the request header, or use `x-api-key: <API Key>`.
+
+## Examples
+
+When the device is accessed over HTTPS by IP, it uses a self-signed certificate. The `-k` in the examples skips certificate verification. You can also use the HTTP address on a LAN.
+
+```bash title="List available models"
+curl -k https://192.168.1.100:9501/v1/models \
+  -H "Authorization: Bearer sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+```
+
+The response returns the currently enabled model. `context_length` and `max_model_len` are the context length of the model and vary by model:
+
+```json
+{
+  "object": "list",
+  "data": [
+    {
+      "id": "Qwen3.5-4B",
+      "object": "model",
+      "owned_by": "stationpc",
+      "created": 0,
+      "context_length": 16384,
+      "max_model_len": 16384
+    }
+  ]
+}
+```
+
+```bash title="Chat (OpenAI format)"
+curl -k https://192.168.1.100:9501/v1/chat/completions \
+  -H "Authorization: Bearer sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "Qwen3.5-4B",
+    "messages": [{"role": "user", "content": "Introduce yourself in one sentence."}]
+  }'
+```
+
+Add `"stream": true` to the request body to receive the result progressively as SSE.
+
+```bash title="Chat (Anthropic Messages format)"
+curl -k https://192.168.1.100:9501/v1/messages \
+  -H "x-api-key: sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "max_tokens": 512,
+    "messages": [{"role": "user", "content": "Introduce yourself in one sentence."}]
+  }'
+```
+
+To use the official OpenAI SDK, point `base_url` at the API address:
+
+```python title="OpenAI Python SDK"
+from openai import OpenAI
+
+client = OpenAI(
+    base_url="http://192.168.1.100:9500/v1",
+    api_key="sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+)
+response = client.chat.completions.create(
+    model="Qwen3.5-4B",
+    messages=[{"role": "user", "content": "Introduce yourself in one sentence."}],
+)
+print(response.choices[0].message.content)
+```
+
+## Connect third-party clients
+
+Any client that supports custom OpenAI-compatible services, such as Open WebUI or Cherry Studio, can connect:
+
+1. Add an OpenAI-compatible model provider.
+2. Enter the API Access Address as the API address and the new Key as the API Key.
+3. Enter the model ID returned by `/models` as the model name, or refresh the model list in the client and select it.
+
+For clients that support the Anthropic protocol, enter the API Access Address as well. If the client or SDK appends `/v1/messages` to the address automatically, remove the trailing `/v1`.
+
+## Limits
+
+| Item | Description |
+| --- | --- |
+| Model | The API uses only the local model that is currently enabled under Model Management. Leave `model` empty to use it automatically; any other model ID returns 503. After you switch the enabled model in Model Management, the API switches too. |
+| Context length | If `max_tokens` (or `max_completion_tokens`) exceeds half of the model's context length, it is reduced to half to leave room for the prompt. |
+| Concurrency | The local model handles one chat request at a time. While the model is busy with another request, a new request waits up to 30 seconds and returns 503 after that. |
+| Anthropic format | Only text content is supported (text in `system` and `messages`). Images and tool calls are not supported. |
+| Endpoints | Only the model list and chat endpoints are provided. Embeddings, image generation, and other endpoints are not available yet. |
+
+## Troubleshooting
+
+| Symptom | Cause and solution |
+| --- | --- |
+| 401 `invalid api key` | The Key is incorrect or has been deleted. Copy the Key again or create a new one. |
+| 503 | No local model is downloaded or enabled, the model failed to load, `model` does not match the enabled model, or the model is busy. Check the model status in Model Management and retry. |
+| 502 | The local inference service is temporarily unavailable. Retry later; if it persists, check Log Center. |
+| 400 | A request parameter was rejected, for example because the conversation exceeds the context length of the model. Shorten the conversation or reduce `max_tokens` and retry. |
+| The client reports an invalid certificate | The device uses a self-signed certificate when accessed over HTTPS by IP. Trust the certificate or disable certificate verification in the client, or use the HTTP address. |
+| The address changed | After the access port is changed under Security, the API Access Address changes too. Update it in your clients. |

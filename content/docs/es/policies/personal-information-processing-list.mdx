@@ -1,0 +1,67 @@
+---
+sourceHash: 38bb8f41d5fa
+title: 'Lista de tratamiento de datos personales'
+description: Lista de tratamiento de datos personales de StationHub
+---
+
+Fecha de actualización: 20 de octubre de 2026
+
+Esta lista divide el tratamiento de información que StationHub puede realizar en el móvil, la web y el cliente para PC en tres partes: «escenario que lo activa – categoría de información – ubicación de almacenamiento». Así podrá determinar si una función genera una transmisión por red. Cuando no se habilitan las funciones en la nube, la cuenta local y los archivos del NAS se tratan principalmente en el dispositivo local.
+
+## I. Cuentas y relaciones entre miembros
+
+| Escenario que lo activa | Finalidad del tratamiento | Información que puede estar implicada | Ubicación principal de almacenamiento |
+| --- | --- | --- | --- |
+| Crear una cuenta local sin conexión | Gestionar el dispositivo sin una cuenta en la nube | Cuenta local, contraseña local | NAS local del usuario |
+| Habilitar la verificación en dos pasos de una cuenta local | Enviar un código de verificación y proteger la cuenta | Correo de verificación, estado del código | NAS local del usuario |
+| Registrar o iniciar sesión en una cuenta en la nube | Verificar la identidad, iniciar sesión y gestionar la cuenta | Número de teléfono (China continental), correo electrónico (otras regiones), código de verificación, contraseña, apodo, avatar, ID de cuenta | Servicio de cuentas en la nube |
+| Recuperar la contraseña o verificar la titularidad de la cuenta | Gestionar una solicitud de seguridad de la cuenta | Información de la cuenta, número de serie SN del dispositivo | Servicio de cuentas y registros de seguridad |
+| Invitar a un miembro o unirse a un espacio de organización | Gestionar dispositivos y directorios compartidos | ID de organización, rol del miembro, pertenencia del dispositivo, relación de invitación, historial de cambios de permisos | Dispositivo local o servicio de la organización |
+
+## II. Acceso al dispositivo y servicios de red
+
+| Acción de la función | Finalidad del tratamiento | Información que puede estar implicada | Ubicación principal de almacenamiento |
+| --- | --- | --- | --- |
+| Vincular, desvincular o gestionar un NAS | Establecer la relación con el dispositivo y proporcionar funciones de mantenimiento | SN del dispositivo, modelo, versión del firmware, MAC, IP, nombre del dispositivo, estado en línea, información de garantía | Dispositivo local y servicio en la nube del dispositivo |
+| Buscar dispositivos en la red local | Descubrir dispositivos disponibles en la misma red | Nombre del dispositivo, IP, MAC, SN, versión del firmware, estado del dispositivo, estado de activación por red | Normalmente se utiliza de forma temporal en la red local |
+| Consultar el estado del dispositivo | Proporcionar gestión de permisos y estado de funcionamiento | Estado en línea, desconectado o en suspensión; rol del propietario/usuario compartido | Dispositivo local o servicio del dispositivo |
+| Usar una conexión remota | Acceder al dispositivo o gestionarlo desde Internet | ID de conexión remota, SN del dispositivo, IP, puerto del enrutador, nombre de dominio, estado de conexión | Servicio de conexión remota y registros necesarios |
+| Copiar o restaurar la configuración del dispositivo | Migrar, reparar o recuperar la configuración | Permisos de usuario, servicios de archivos y configuraciones de red, seguridad y sistema | NAS o ubicación de copia de seguridad indicada por el usuario |
+
+## III. Funcionamiento, análisis y mantenimiento de la seguridad
+
+| Escenario que lo activa | Finalidad del tratamiento | Información que puede estar implicada | Descripción |
+| --- | --- | --- | --- |
+| Fallo, anomalía o problema de rendimiento | Localizar problemas, corregir vulnerabilidades y mejorar la estabilidad | Registros de fallos, modelo del dispositivo, versiones del sistema y del software, registros de operaciones | No se recopilan OAID, GAID ni IDFA |
+| Análisis del uso del producto | Conocer el uso de las funciones y las rutas dentro de la aplicación | ID de cuenta, tipo de usuario, nombre del dispositivo, SN del dispositivo, modelo del dispositivo, versiones de la aplicación y del sistema, eventos de funciones | Lo trata un servicio de análisis de terceros y se habilita según la configuración de la función |
+| Auditoría de inicio de sesión y seguridad | Identificar inicios de sesión anómalos y accesos no autorizados | Hora de inicio de sesión, IP, ubicación a nivel de ciudad, tipo de sistema, método de inicio de sesión, registros de operaciones | Registros de seguridad |
+| Gestión de dispositivos de confianza | Reducir verificaciones repetidas y proteger la cuenta | Modelo del dispositivo de confianza, lugar de inicio de sesión, hora del último inicio de sesión, lista de dispositivos | Servicio de la cuenta o del dispositivo |
+| Actualizaciones del sistema, notificaciones y mantenimiento del dispositivo | Enviar avisos del estado del dispositivo, copias de seguridad, seguridad de la cuenta y actualizaciones | Estado del dispositivo, progreso de tareas, versión e identificadores de notificación necesarios | Dispositivo local, servicio de notificaciones o servicio de cuentas |
+
+## IV. Atención al cliente, centro de aplicaciones y conexiones de terceros
+
+| Escenario que lo activa | Finalidad del tratamiento | Información que puede estar implicada | Conservación o tratamiento |
+| --- | --- | --- | --- |
+| Atención al cliente en línea, diagnóstico y reparación | Localizar problemas y prestar asistencia posventa | Datos de contacto, SN del dispositivo, registros de operaciones o errores, información de red, capturas y descripciones enviadas voluntariamente | Solo se trata en el ámbito enviado o autorizado |
+| Ticket o solicitud técnica desde el extranjero | Gestionar problemas de usuarios de fuera del país | Región, SN del dispositivo, descripción del problema, apodo y tipo de dispositivo opcionales | Lo utiliza el proceso de soporte |
+| Emparejar una aplicación en el centro de aplicaciones | Proporcionar al dispositivo una aplicación de terceros compatible | SN del dispositivo, modelo, versión del firmware, IP | Se envía a los servicios necesarios del centro de aplicaciones |
+| Denuncia o reclamación sobre una aplicación de terceros | Mantener el ecosistema de aplicaciones y gestionar comentarios | Nombre de la aplicación, descripción del problema, pruebas en forma de capturas, correo del usuario | Lo tratan el servicio de atención y el personal de gestión de aplicaciones |
+| Conectar con un servicio en la nube de terceros | Sincronizar el NAS con archivos de la nube de terceros | Token temporal de la nube de terceros, estado de la tarea | El token temporal solo se conserva cuando la función lo necesita; la eliminación depende del servicio tercero |
+| Copia de seguridad y restauración de contactos del teléfono | Guardar los contactos en el NAS del propio usuario | Nombre, teléfono, correo electrónico y grupos de los contactos | Solo se guarda en el NAS local indicado por el usuario |
+
+## V. Estudios opcionales y optimización del dispositivo
+
+| Forma de participación | Finalidad del tratamiento | Información que puede estar implicada | Ámbito de aplicación |
+| --- | --- | --- | --- |
+| Participar voluntariamente en un estudio de experiencia en el extranjero | Recopilar opiniones y mejorar el producto | Correo electrónico y cuenta en la nube que el usuario proporcione voluntariamente | Regiones fuera de China continental |
+| Participar voluntariamente en un plan de optimización del dispositivo | Analizar hábitos de uso y estabilidad | ID de cuenta, ID del dispositivo, IP, estadísticas de comportamiento, registros de fallos, información de ubicación y red | China continental; requiere participar según las indicaciones de la página |
+
+## VI. Límites del contenido de los archivos y los datos de ubicación
+
+1. Una cuenta local sin conexión no carga datos personales en la nube; los datos correspondientes se conservan en el NAS local del usuario.
+2. Sin su autorización activa, no leemos, escaneamos, analizamos ni cargamos archivos privados del NAS.
+3. No recopilamos ni almacenamos la ubicación precisa. Durante la configuración de red podemos leer temporalmente el nombre del WiFi para deducir el código de país; las coordenadas no se envían ni se almacenan de forma persistente.
+4. Fuera de China continental no recopilamos identificadores publicitarios. Los diagnósticos de fallos y el análisis del producto solo se tratan en los escenarios descritos en esta lista.
+5. Puede consultar, corregir o eliminar desde los ajustes de la App los datos personales que controla y solicitar el cierre de la cuenta; para una solicitud relativa a un espacio de organización, es posible que primero deba contactar con el administrador.
+
+Esta lista debe leerse junto con la [«Política de privacidad»](./privacy-policy), la [«Solicitud y uso de permisos de la aplicación»](./permission-usage-statement) y la [«Lista de compartición de datos personales con terceros»](./third-party-sdk-list). Actualizaremos esta lista cuando cambien las funciones, los componentes o los requisitos legales.

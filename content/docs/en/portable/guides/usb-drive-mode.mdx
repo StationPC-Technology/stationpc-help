@@ -1,0 +1,165 @@
+---
+sourceHash: 3f7926528721
+title: "USB Drive Mode"
+---
+
+<Tabs variant="line" items={["PA100 Pro", "PocketCloud"]}>
+<Tab>
+
+## Usage
+- PA100 Pro supports switching to USB Drive Mode. After connecting to a computer or mobile phone via a Type-C cable, you can access device disk data as either an MTP media device or a UMS virtual external disk.
+- Note: PA100 Pro and PocketCloud use USB Drive Mode differently. Please switch tabs to find the correct model documentation.
+
+## Enable USB Drive Mode
+
+### How to Enable
+- APP/PC client: 【Hardware & System】->【Enable USB Drive Mode】-> On
+
+    <img src="/images/en/portable/guides/usb-drive-mode/mobile-1.png" width="25%" />
+
+    <img src="/images/en/portable/guides/usb-drive-mode/mobile-2.png" width="25%" />
+
+### Transfer Protocol
+- MTP (Media Transfer Protocol): computer/phone ↔ device main disk
+- UMS (virtual disk): computer/phone ↔ virtual USB ↔ device main disk
+
+|  Compatibility   | Windows  | MacOS  | Android  | IOS  |
+|  :----:  | :----:  | :----:  | :----:  | :----:  |
+|  MTP  | ✅ | ✅<br />Install OpenMTP | ✅ | ❌ |
+|  UMS | ✅ | ✅ | ✅ | ✅ |
+
+### Connection Duration
+- Long-term valid: stays enabled until manually disabled
+- One-time valid: automatically disabled after disconnecting
+
+## Device Data Access
+
+### Connection Method
+- The device must be powered on, otherwise it cannot be recognized
+- Cable connection
+    - Type-C to Type-C: Suitable for mobile phones, tablets, laptops, etc.
+    - Type-C to Type-A: Suitable for desktop PCs, etc.
+    - Note: Use the official standard cable or an officially recommended cable
+
+   <img src="/images/en/portable/guides/usb-drive-mode/screen-1.png" width="60%" />
+
+   <img src="/images/en/portable/guides/usb-drive-mode/connect-to-mobile.webp" width="45%" />
+
+   <img src="/images/en/portable/guides/usb-drive-mode/connect-to-computer.webp" width="45%" />
+
+- After a successful connection
+    - It is normal that USB Drive Mode is not shown on the device's small screen (slightly different from PocketCloud)
+    - Once the computer or phone recognizes the device, the USB Drive Mode related settings in the APP will be grayed out
+
+       <img src="/images/en/portable/guides/usb-drive-mode/mobile-3.jpg" width="25%" />
+
+### MTP && MacOS
+- Install OpenMTP on MacOS: [OpenMTP](https://openmtp.ganeshrvel.com/)
+- Open OpenMTP on MacOS: to access device data, the left side shows computer files and the right side shows device files
+
+   <img src="/images/en/portable/guides/usb-drive-mode/mtp-mac.png" />
+
+### MTP && Windows
+- Open 【This PC】 in Windows
+
+   <img src="/images/en/portable/guides/usb-drive-mode/mtp-windows.png" />
+
+### MTP && Android
+- After the phone recognizes the device, the 【Open with】 dialog pops up automatically; select 【Files】
+
+   <img src="/images/en/portable/guides/usb-drive-mode/mtp-android-1.jpg" width="25%" />
+
+   <img src="/images/en/portable/guides/usb-drive-mode/mtp-android-2.jpg" width="25%" />
+
+### UMS && MacOS
+- Open 【Finder】 in MacOS or find the entry on the desktop
+   <img src="/images/en/portable/guides/usb-drive-mode/ums-mac.png" />
+
+### UMS && Windows
+- Open 【This PC】 in Windows
+
+   <img src="/images/en/portable/guides/usb-drive-mode/ums-windows.png" />
+
+### UMS && IOS
+- Open the 【Files】 app on your phone
+
+   <img src="/images/en/portable/guides/usb-drive-mode/ums-ios-1.png" width="25%" />
+
+   <img src="/images/en/portable/guides/usb-drive-mode/ums-ios-2.png" width="25%" />
+
+### UMS && Android
+- Open the 【File Manager】 app on your phone
+
+   <img src="/images/en/portable/guides/usb-drive-mode/ums-android-1.jpg" width="25%" />
+
+   <img src="/images/en/portable/guides/usb-drive-mode/ums-android-2.jpg" width="25%" />
+
+</Tab>
+
+<Tab>
+
+## Usage
+- PocketCloud supports switching to USB Drive Mode. After connecting to a computer or mobile phone via a Type-C cable, the device is recognized as external storage, and you can access disk data directly through the file manager.
+- Note: PA100 Pro and PocketCloud use USB Drive Mode differently. Please switch tabs to find the correct model documentation.
+
+## Enable USB Drive Mode
+
+### How to Enable
+- APP/PC client: 【Hardware & System】->【Enable USB Drive Mode】-> On
+
+    <img src="/images/en/portable/guides/usb-drive-mode/mobile-1.png" width="25%" />
+
+    <img src="/images/en/portable/guides/usb-drive-mode/mobile-2.png" width="25%" />
+
+### Compatibility
+
+|  Compatibility   | Windows  | MacOS  | Android  | IOS  |
+|  :----:  | :----:  | :----:  | :----:  | :----:  |
+|  Supported  | ✅ | ✅ | ✅ | ✅ |
+
+## Device Data Access
+
+### Connection Method
+- The device must be powered off, otherwise it cannot be recognized
+- Cable connection
+    - Type-C to Type-C: Suitable for mobile phones, tablets, laptops, etc.
+    - Type-C to Type-A: Suitable for desktop PCs, etc.
+    - Note: Use the official standard cable or an officially recommended cable
+
+   <img src="/images/en/portable/guides/usb-drive-mode/screen-1.png" width="60%" />
+
+   <img src="/images/en/portable/guides/usb-drive-mode/connect-to-mobile.webp" width="45%" />
+
+   <img src="/images/en/portable/guides/usb-drive-mode/connect-to-computer.webp" width="45%" />
+
+- After a successful connection, the device's small screen displays 【USB Drive Mode】
+
+    <img src="/images/en/portable/guides/usb-drive-mode/usb-drive-mode-uboot.png" />
+
+### MacOS
+- Open 【Finder】 in MacOS
+
+   <img src="/images/en/portable/guides/usb-drive-mode/usb-mac.png" />
+
+### Windows
+- Open 【This PC】 in Windows
+
+   <img src="/images/en/portable/guides/usb-drive-mode/usb-windows.png" />
+
+### IOS
+- Open the 【Files】 app on your phone
+
+   <img src="/images/en/portable/guides/usb-drive-mode/usb-ios-1.png" width="25%" />
+
+   <img src="/images/en/portable/guides/usb-drive-mode/usb-ios-2.png" width="25%" />
+
+### Android
+- Open the 【File Manager】 app on your phone
+
+   <img src="/images/en/portable/guides/usb-drive-mode/usb-android-1.jpg" width="25%" />
+
+   <img src="/images/en/portable/guides/usb-drive-mode/usb-android-2.jpg" width="25%" />
+
+</Tab>
+
+</Tabs>

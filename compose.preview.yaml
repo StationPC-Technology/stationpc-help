@@ -1,0 +1,28 @@
+services:
+  docs:
+    image: stationpc-preview:local
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        NPM_REGISTRY: "${NPM_REGISTRY:-https://registry.npmjs.org}"
+        NEXT_PUBLIC_SITE_URL: "http://${PREVIEW_IP:?set PREVIEW_IP}:3002"
+        NEXT_PUBLIC_POSTHOG_KEY: ""
+    environment:
+      FEEDBACK_API_URL: "${FEEDBACK_API_URL:-}"
+      FEEDBACK_API_TOKEN: "${FEEDBACK_API_TOKEN:-}"
+    ports:
+      - "${PREVIEW_IP:?set PREVIEW_IP}:3002:3000"
+    restart: unless-stopped
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - >-
+          fetch('http://127.0.0.1:3000/zh/desktop', { redirect: 'manual', signal: AbortSignal.timeout(3000) })
+          .then(response => process.exit(response.status === 200 ? 0 : 1), () => process.exit(1))
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 10s

@@ -1,0 +1,165 @@
+---
+sourceHash: 3f7926528721
+title: "USB-Stick-Modus"
+---
+
+<Tabs variant="line" items={["PA100 Pro", "PocketCloud"]}>
+<Tab>
+
+## Verwendungshinweise
+- Der PA100 Pro unterstützt den Wechsel in den USB-Stick-Modus. Nach dem Verbinden mit einem Computer oder Smartphone über ein Type-C-Kabel können Sie als MTP-Mediengerät oder im UMS-Modus als virtuelles externes Laufwerk direkt auf die Gerätedaten zugreifen
+- Hinweis: PA100 Pro und PocketCloud verwenden den USB-Stick-Modus unterschiedlich. Bitte wechseln Sie den Tab, um die richtige Modelldokumentation zu finden.
+
+## USB-Stick-Modus aktivieren
+
+### So aktivieren Sie ihn
+- APP/PC-Client: 【Hardware & System】->【Enable USB Drive Mode】-> Ein
+
+    <img src="/images/de/portable/guides/usb-drive-mode/mobile-1.png" width="25%" />
+
+    <img src="/images/de/portable/guides/usb-drive-mode/mobile-2.png" width="25%" />
+
+### Übertragungsprotokoll
+- MTP (Media Transfer Protocol): Computer/Smartphone ↔ Hauptfestplatte des Geräts
+- UMS (virtuelle Festplatte): Computer/Smartphone ↔ virtuelles USB ↔ Hauptfestplatte des Geräts
+
+|  Kompatibilität   | Windows  | MacOS  | Android  | IOS  |
+|  :----:  | :----:  | :----:  | :----:  | :----:  |
+|  MTP  | ✅ | ✅<br />OpenMTP installieren | ✅ | ❌ |
+|  UMS | ✅ | ✅ | ✅ | ✅ |
+
+### Verbindungsdauer
+- Langfristig gültig: bleibt aktiviert, bis er manuell deaktiviert wird
+- Einmalig gültig: wird nach dem Trennen der Verbindung automatisch deaktiviert
+
+## Zugriff auf Gerätedaten
+
+### Verbindungsmethode
+- Das Gerät muss eingeschaltet sein, sonst wird es nicht erkannt
+- Kabelverbindung
+    - Type-C auf Type-C: Geeignet für Smartphones, Tablets, Laptops usw.
+    - Type-C auf Type-A: Geeignet für Desktop-PCs usw.
+    - Hinweis: Verwenden Sie das originale Standardkabel oder ein offiziell empfohlenes Kabel
+
+   <img src="/images/de/portable/guides/usb-drive-mode/screen-1.png" width="60%" />
+
+   <img src="/images/de/portable/guides/usb-drive-mode/connect-to-mobile.webp" width="45%" />
+
+   <img src="/images/de/portable/guides/usb-drive-mode/connect-to-computer.webp" width="45%" />
+
+- Nach erfolgreicher Verbindung
+    - Es ist normal, dass der USB-Stick-Modus auf dem kleinen Display des Geräts nicht angezeigt wird (unterscheidet sich etwas von PocketCloud)
+    - Nach erfolgreicher Erkennung durch den Computer oder das Smartphone werden die USB-Stick-Modus-bezogenen Einstellungen in der APP ausgegraut
+
+       <img src="/images/de/portable/guides/usb-drive-mode/mobile-3.jpg" width="25%" />
+
+### MTP && MacOS
+- Installieren Sie OpenMTP unter MacOS: [OpenMTP](https://openmtp.ganeshrvel.com/)
+- Öffnen Sie OpenMTP unter MacOS: für den Zugriff auf Gerätedaten; links werden die Computerdateien angezeigt, rechts die Gerätedateien
+
+   <img src="/images/de/portable/guides/usb-drive-mode/mtp-mac.png" />
+
+### MTP && Windows
+- Öffnen Sie 【Dieser PC】 in Windows
+
+   <img src="/images/de/portable/guides/usb-drive-mode/mtp-windows.png" />
+
+### MTP && Android
+- Nach erfolgreicher Erkennung durch das Smartphone wird automatisch der Dialog 【Öffnen mit】 angezeigt; wählen Sie 【Files】
+
+   <img src="/images/de/portable/guides/usb-drive-mode/mtp-android-1.jpg" width="25%" />
+
+   <img src="/images/de/portable/guides/usb-drive-mode/mtp-android-2.jpg" width="25%" />
+
+### UMS && MacOS
+- Öffnen Sie den 【Finder】 in MacOS oder finden Sie den Zugang über den Desktop
+   <img src="/images/de/portable/guides/usb-drive-mode/ums-mac.png" />
+
+### UMS && Windows
+- Öffnen Sie 【Dieser PC】 in Windows
+
+   <img src="/images/de/portable/guides/usb-drive-mode/ums-windows.png" />
+
+### UMS && IOS
+- Öffnen Sie die App 【Dateien】 auf dem Smartphone
+
+   <img src="/images/de/portable/guides/usb-drive-mode/ums-ios-1.png" width="25%" />
+
+   <img src="/images/de/portable/guides/usb-drive-mode/ums-ios-2.png" width="25%" />
+
+### UMS && Android
+- Öffnen Sie die App 【Dateimanager】 auf dem Smartphone
+
+   <img src="/images/de/portable/guides/usb-drive-mode/ums-android-1.jpg" width="25%" />
+
+   <img src="/images/de/portable/guides/usb-drive-mode/ums-android-2.jpg" width="25%" />
+
+</Tab>
+
+<Tab>
+
+## Verwendungshinweise
+- PocketCloud unterstützt den Wechsel in den USB-Stick-Modus. Nach dem Verbinden mit einem Computer oder Smartphone über ein Type-C-Kabel wird das Gerät als externes Speichergerät erkannt, und Sie können direkt über den Dateimanager auf die Festplattendaten zugreifen.
+- Hinweis: PA100 Pro und PocketCloud verwenden den USB-Stick-Modus unterschiedlich. Bitte wechseln Sie den Tab, um die richtige Modelldokumentation zu finden.
+
+## USB-Stick-Modus aktivieren
+
+### So aktivieren Sie ihn
+- APP/PC-Client: 【Hardware & System】->【Enable USB Drive Mode】-> Ein
+
+    <img src="/images/de/portable/guides/usb-drive-mode/mobile-1.png" width="25%" />
+
+    <img src="/images/de/portable/guides/usb-drive-mode/mobile-2.png" width="25%" />
+
+### Kompatibilität
+
+|  Kompatibilität   | Windows  | MacOS  | Android  | IOS  |
+|  :----:  | :----:  | :----:  | :----:  | :----:  |
+|  Unterstützt  | ✅ | ✅ | ✅ | ✅ |
+
+## Zugriff auf Gerätedaten
+
+### Verbindungsmethode
+- Das Gerät muss ausgeschaltet sein, sonst wird es nicht erkannt
+- Kabelverbindung
+    - Type-C auf Type-C: Geeignet für Smartphones, Tablets, Laptops usw.
+    - Type-C auf Type-A: Geeignet für Desktop-PCs usw.
+    - Hinweis: Verwenden Sie das originale Standardkabel oder ein offiziell empfohlenes Kabel
+
+   <img src="/images/de/portable/guides/usb-drive-mode/screen-1.png" width="60%" />
+
+   <img src="/images/de/portable/guides/usb-drive-mode/connect-to-mobile.webp" width="45%" />
+
+   <img src="/images/de/portable/guides/usb-drive-mode/connect-to-computer.webp" width="45%" />
+
+- Nach erfolgreicher Verbindung zeigt das kleine Display des Geräts 【USB Drive Mode】 an
+
+    <img src="/images/de/portable/guides/usb-drive-mode/usb-drive-mode-uboot.png" />
+
+### MacOS
+- Öffnen Sie den 【Finder】 in MacOS
+
+   <img src="/images/de/portable/guides/usb-drive-mode/usb-mac.png" />
+
+### Windows
+- Öffnen Sie 【Dieser PC】 in Windows
+
+   <img src="/images/de/portable/guides/usb-drive-mode/usb-windows.png" />
+
+### IOS
+- Öffnen Sie die App 【Dateien】 auf dem Smartphone
+
+   <img src="/images/de/portable/guides/usb-drive-mode/usb-ios-1.png" width="25%" />
+
+   <img src="/images/de/portable/guides/usb-drive-mode/usb-ios-2.png" width="25%" />
+
+### Android
+- Öffnen Sie die App 【Dateimanager】 auf dem Smartphone
+
+   <img src="/images/de/portable/guides/usb-drive-mode/usb-android-1.jpg" width="25%" />
+
+   <img src="/images/de/portable/guides/usb-drive-mode/usb-android-2.jpg" width="25%" />
+
+</Tab>
+
+</Tabs>

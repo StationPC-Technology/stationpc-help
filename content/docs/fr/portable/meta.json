@@ -1,0 +1,26 @@
+{
+  "title": "PocketCloud",
+  "pages": [
+    "video_tutorial",
+    "hardware",
+    "guides",
+    "remote-access",
+    "photos",
+    "cinema",
+    "file",
+    "file-service",
+    "backup",
+    "docker",
+    "setting",
+    "compatible-list",
+    "performance",
+    "troubleshooting",
+    "faq",
+    "roadmap",
+    "changelog",
+    "!backup-center",
+    "!syncthing",
+    "!policies",
+    "contact"
+  ]
+}

@@ -1,0 +1,138 @@
+---
+sourceHash: d8e6ddb8045c
+title: '2026.11.30 System Update Notes'
+---
+
+## Read Before Updating
+
+### Applicable Products
+
+This update applies to products running StationOS Pro. Before upgrading, confirm the processor architecture for your product model.
+
+- DA Series: DA400 Series
+
+### Upgrade Notes
+
+1. To use the features described here, upgrade the system firmware, app suite, or client to the listed version or later.
+2. Some new app-suite features require a specified system firmware version. If the firmware is below the minimum compatible version, you may not receive app update notifications or be able to use the related features normally.
+
+## StationOS Pro System Firmware and Apps
+### Version Information
+
+System firmware version: v1.4.1.5
+
+This update adds device network speed testing, automatic app updates, MCP access for external AI tools, TV QR-code login, and HDMI casting. It improves the stability of remote mounts, file transfer, and Docker, and refines login-device management, Security Center notifications, and the AI experience. To ensure features work correctly, upgrade the firmware, app suite, and related clients to the latest versions.
+
+### System and Updates
+
+- Added a device network speed test that measures upload and download rates from the Web and PC clients. The dashboard supports a dynamic scale and shows the last test time.
+- Added administrator login management to view all signed-in devices and end sessions by user, device, or IP address.
+- Improved the PC desktop client to remember the last window position and size.
+- Improved the PC sign-in and sign-up fields with a focus-clear button, a two-factor authentication interface adapted to the PC design, a redesigned forgot-password flow, and support for entering the device IP address.
+- Improved the initial small-screen setup guide with a new visual design and better power-key handling during setup.
+- Improved automatic upgrades by randomly staggering execution times and clarifying the automatic update window and manual upgrade method.
+- Fixed the new-device setup task not being marked complete after remote access was enabled during initialization.
+- Fixed the PC client not returning to the home page after a successful re-login following a forced logout, and macOS client restart upgrades not working.
+- Fixed the global search interface displaying incorrectly in dark mode.
+
+### Network and Remote Access
+
+- Added TV QR-code login: after confirmation from the mobile app, the TV stays signed in for 30 days, joins unified login-device management, and can be revoked.
+- Improved remote-mount stability: SMB backend probe timeouts now retry automatically, idle probes no longer report false disconnections, active shares use configuration reloads to avoid interruptions, and mounts are restored concurrently after restart to shorten waits. Backend recovery is limited to a single retry and validates the previous mount backend.
+- Fixed FTP and SMB remote-mount connection failures and read/write directory errors.
+- Improved access-port changes to push a notification to clients and prompt them to sign in again.
+- Fixed PC client login hangs caused by the tunnel native SDK, and login failures under enforced HTTPS caused by ineffective CORS headers.
+- Increased the PC LAN login probe timeout to 5 seconds, and LAN device-search cards no longer show the internal port.
+
+### Storage and Disks
+
+- Improved disk exception alerts to identify the affected storage location, and safe eject no longer shows repeated duplicate notifications.
+- Improved external disk insertion notifications to disappear automatically after 30 seconds so they no longer occupy the desktop.
+- Fixed newly created users inheriting storage quota residue from a deleted user with the same UID.
+
+### Files and Transfer
+
+- Improved download retries and ZIP streaming error handling for more stable large-file and archive downloads.
+- Strengthened filename validation to reject Windows reserved names, illegal characters, and bidirectional control characters, preventing extension-spoofing risks.
+- Fixed spaces in paths being incorrectly trimmed when creating folders.
+- Fixed SMB custom visible-folder settings being lost after changes.
+- Changed the default selection when uploading a file with the same name to Upload and Overwrite.
+- Fixed file-list checkboxes showing development sample label text.
+
+### Media and Playback
+
+- Added a complete VOD playlist with automatic transcode startup for video playback, supporting Picture-in-Picture and casting takeover. The HDMI casting interface has a new visual guide, real-time connection status, and automatic refresh after hot-plugging.
+- Added a Theater standalone-player bridge and opening flow with playback session monitoring, and optimized player capability detection.
+- Fixed embedded MKV subtitles not appearing during Web playback and subtitle menus not showing.
+
+### App Center and Docker
+
+- Added automatic app updates with a global switch and detection time window. Individual apps can be disabled separately in their configuration, and busy apps are skipped automatically. Fixed multiple automatic-update issues: rolled-back apps can be automatically upgraded again.
+- Added viewing-platform filtering for the App Center list and new AI, Lifestyle, and Games category icons.
+- Improved built-in app descriptions and multilingual display names.
+- Improved the App Center to show a warning dialog automatically when the fixed storage location is abnormal.
+- Fixed desktop shortcuts not appearing promptly after successful app installations.
+- Changed closing the Docker service while containers are running to show a confirmation dialog first, avoiding accidental impact on running apps.
+- Fixed the pending-update badge of installed apps changing when switching categories.
+
+### Security and Privacy
+
+- Improved IP blocking to also end active sessions for a blocked IP address; existing sessions are handled under the new policy after two-factor authentication is enabled.
+- Improved forced sign-out pushes to filter precisely by device, preventing other devices of the same account from being signed out by mistake.
+
+### AI and Knowledge Base
+- Added MCP access for external AI tools. External AI tools and CLIs can be authorized through OAuth with fine-grained module and capability permissions; dangerous operations require secondary confirmation, and all operations are audited in the log center.
+
+- Improved AI document translation by splitting documents into model-context chunks, greatly reducing wait times for long documents.
+- Fixed explicit translation instructions being overridden by the reply-language policy, which caused translations to ignore the requested target language.
+- Fixed multi-turn conversation follow-ups switching context incorrectly and English general-knowledge questions being misrouted to disk information.
+
+## Clients
+### iOS & Android Client
+
+App version: v1.4.0
+
+- Added automatic app updates in the App Center, with a configurable detection time window and per-app opt-out in app configuration.
+- Added a Favorites entry when selecting folders for Photos import.
+- Added an optimized two-column iPad home layout with configurable widgets such as album backup.
+- Improved shared albums: enabling share-with-all shows sharing-scope labels and the owner's avatar; other people's shared album details show owner and member avatars with public or designated badges; and the sharing settings member list now shows the owner.
+- Improved Baby Album month-age labels by hiding zero year/month/day segments, showing days after the first birthday, and aligning birth-day text with the Web version.
+- Improved album sharing prompts: when an album already has external-link shares, the creation dialog offers to view existing shares or create a new one.
+- Improved the system update page: changelogs are rendered as Markdown, and package sizes are shown in readable units.
+- Improved network speed tests to continue when switching to the background, returning to the page, or pulling down navigation.
+- Improved duplicate photo detection to show real-time progress.
+- Aligned home screen, album, and bottom bar details with the design.
+- Fixed team folders showing a permission-invalid prompt and supporting removal after being moved out of a team.
+- Fixed remote-mount root lists showing dash placeholders when no date is available.
+- Fixed Photos search and location error states being lost.
+- Fixed cover flickering when starting Photos video playback.
+
+## Apps
+### Photos
+
+App version: v1.9.3
+
+- Improved location and time searches in Chinese and English.
+- Improved people-cover cropping and people rendering.
+- Refined styles for smart recognition and duplicate and similar-photo detection.
+- Supported refreshing one or multiple thumbnails.
+- Added related-item search.
+- Adjusted custom-album sharing display, gallery UI, and category UI.
+
+### Theater
+
+App version: v1.6.11
+
+- Adapted to the desktop embedded window: drag the top bar to move the window, and the interface automatically avoids window control buttons.
+- TV-series subtitle selection is remembered per series: switching episodes in the same series keeps the previously selected subtitle.
+- Media cards and the home page now show season tags (such as Season 2 and Specials), with cleaner series titles.
+- Library scanning status is shown by stage: scanning files, recognizing files (with progress), and organizing the library, so task progress is clear at a glance.
+- Reorganized scan-task details: pending, recognized, skipped, failed, and filtered counts are clearly shown, and meaningless statistics are no longer displayed during scanning.
+- Filtered counts only include tiny files and short videos; the failed-recognition entry is hidden when the count is zero.
+- Improved scan-related text display in all supported languages.
+- Progress now seeks only after releasing the drag, the time tooltip adapts to orientation, and horizontal swipes no longer interrupt it.
+- Same-quality transcode rebuilds triggered by dragging no longer show a false quality-switch notice.
+- Subtitle position adjustment is now nonlinear: fine-tuning at both ends and fast adjustment in the middle.
+- Playlist scrolling no longer jumps back after durations load, and single-episode content hides the episode picker.
+- Buffer indicators use a unified spinner, and iOS volume uses the system HUD.
+- Redesigned the casting device picker and added a wired HDMI output entry.

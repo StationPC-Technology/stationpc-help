@@ -1,4 +1,10 @@
 {
   "title": "帮助中心",
-  "pages": ["index", "quick-start", "tutorials", "troubleshooting", "changelog", "support"]
+  "pages": [
+    "desktop",
+    "portable",
+    "faq",
+    "policies",
+    "contact"
+  ]
 }

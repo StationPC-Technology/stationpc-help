@@ -1,0 +1,142 @@
+---
+sourceHash: 60a11b088902
+title: API du modèle local
+description: Appeler le grand modèle local de votre NAS depuis des clients tiers et des scripts via des API compatibles OpenAI et Anthropic
+---
+
+Le grand modèle local activé sur le NAS peut être appelé via une API par des clients IA tiers, des scripts et des outils d'automatisation. L'API est compatible avec les formats OpenAI et Anthropic (Messages). L'inférence s'effectue sur l'appareil, le contenu des conversations n'est donc pas envoyé dans le cloud. L'adresse API et la clé API se gèrent dans **Paramètres système → Modèles IA → Model Management → API Access** et nécessitent un compte administrateur.
+
+## Conditions préalables
+
+- Connectez-vous avec un compte administrateur.
+- Dans [Modèles IA](./ai-models), téléchargez et activez au moins un modèle local dans « Model Management ». L'API utilise le modèle actuellement activé.
+- L'appelant (un client ou un script sur un ordinateur) doit pouvoir accéder au NAS, généralement sur le même réseau local.
+
+![Model Management](/images/fr/settings-img/local-model-api-models.png)
+
+## Obtenir l'adresse API et la clé API
+
+1. Ouvrez **Paramètres système → Modèles IA → Model Management** et cliquez sur **Accès API**.
+2. **Adresse d'accès API** est l'adresse de l'API. Cliquez sur l'icône à droite pour la copier.
+3. Dans la zone **Clé API**, cliquez sur **Ajouter** pour créer une clé. Le nom permet de distinguer les usages. La clé est générée aléatoirement par défaut, mais vous pouvez définir la vôtre : elle doit commencer par `sk-`, suivi de 32 lettres ou chiffres, et ne pas dupliquer une clé existante.
+4. Cliquez sur l'icône de copie à droite de la clé pour copier la clé complète. La liste n'en montre que les premiers et derniers caractères.
+
+![Accès API](/images/fr/settings-img/local-model-api-access.png)
+
+| Icône | Fonction |
+| --- | --- |
+| Copier | Copie la clé complète ou l'adresse API. |
+| Modifier | Modifie le nom ou la valeur de la clé. |
+| Supprimer | Supprime la clé. Les clients qui l'utilisent perdent immédiatement l'accès. |
+
+<Callout title="Attention" type="warn">
+  Une clé API est un identifiant d'accès. Ne l'écrivez pas dans un dépôt de code public et ne la partagez pas. En cas de suspicion de fuite, supprimez-la et créez-en une nouvelle immédiatement.
+</Callout>
+
+## Description de l'API
+
+L'adresse API se termine par `/v1` : `http://192.168.1.100:9500/v1` en HTTP ou `https://192.168.1.100:9501/v1` en HTTPS. Utilisez l'adresse affichée dans la boîte de dialogue Accès API.
+
+| Méthode | Chemin | Description |
+| --- | --- | --- |
+| GET | `<Adresse API>/models` | Liste les modèles disponibles. |
+| POST | `<Adresse API>/chat/completions` | Point de terminaison de chat au format OpenAI, avec prise en charge du streaming. |
+| POST | `<Adresse API>/messages` | Point de terminaison de chat au format Anthropic Messages, avec prise en charge du streaming. |
+
+Envoyez `Authorization: Bearer <Clé API>` dans l'en-tête de requête, ou utilisez `x-api-key: <Clé API>`.
+
+## Exemples d'appel
+
+En cas d'accès HTTPS par IP, l'appareil utilise un certificat auto-signé. L'option `-k` des exemples permet d'ignorer la vérification du certificat. Sur le réseau local, vous pouvez aussi utiliser l'adresse HTTP.
+
+```bash title="Lister les modèles disponibles"
+curl -k https://192.168.1.100:9501/v1/models \
+  -H "Authorization: Bearer sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+```
+
+La réponse renvoie le modèle actuellement activé. `context_length` et `max_model_len` sont la longueur de contexte du modèle et varient selon le modèle :
+
+```json
+{
+  "object": "list",
+  "data": [
+    {
+      "id": "Qwen3.5-4B",
+      "object": "model",
+      "owned_by": "stationpc",
+      "created": 0,
+      "context_length": 16384,
+      "max_model_len": 16384
+    }
+  ]
+}
+```
+
+```bash title="Chat (format OpenAI)"
+curl -k https://192.168.1.100:9501/v1/chat/completions \
+  -H "Authorization: Bearer sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "Qwen3.5-4B",
+    "messages": [{"role": "user", "content": "Présentez-vous en une phrase."}]
+  }'
+```
+
+Ajoutez `"stream": true` au corps de la requête pour recevoir le résultat progressivement en SSE.
+
+```bash title="Chat (format Anthropic Messages)"
+curl -k https://192.168.1.100:9501/v1/messages \
+  -H "x-api-key: sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "max_tokens": 512,
+    "messages": [{"role": "user", "content": "Présentez-vous en une phrase."}]
+  }'
+```
+
+Pour utiliser le SDK officiel OpenAI, pointez `base_url` vers l'adresse API :
+
+```python title="SDK Python OpenAI"
+from openai import OpenAI
+
+client = OpenAI(
+    base_url="http://192.168.1.100:9500/v1",
+    api_key="sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+)
+response = client.chat.completions.create(
+    model="Qwen3.5-4B",
+    messages=[{"role": "user", "content": "Présentez-vous en une phrase."}],
+)
+print(response.choices[0].message.content)
+```
+
+## Connecter des clients tiers
+
+Tout client permettant d'ajouter un service compatible OpenAI (par exemple Open WebUI ou Cherry Studio) peut se connecter :
+
+1. Ajoutez un fournisseur de modèles compatible OpenAI.
+2. Renseignez l'API Access Address comme adresse API et la nouvelle clé comme clé API.
+3. Renseignez l'ID de modèle renvoyé par `/models` comme nom de modèle, ou actualisez la liste des modèles dans le client et sélectionnez-le.
+
+Pour les clients prenant en charge le protocole Anthropic, renseignez également l'API Access Address comme adresse API. Si le client ou le SDK ajoute automatiquement `/v1/messages` à l'adresse, retirez le `/v1` final.
+
+## Limites
+
+| Élément | Description |
+| --- | --- |
+| Modèle | L'API n'utilise que le modèle local actuellement activé dans « Model Management ». Laissez `model` vide pour l'utiliser automatiquement ; tout autre ID de modèle renvoie 503. Si vous changez de modèle activé, l'API change aussi. |
+| Longueur de contexte | Si `max_tokens` (ou `max_completion_tokens`) dépasse la moitié de la longueur de contexte du modèle, la valeur est ramenée à la moitié pour laisser de la place à la question. |
+| Concurrence | Le modèle local ne traite qu'une requête de chat à la fois. Si le modèle est occupé par une autre requête, une nouvelle requête attend au maximum 30 secondes, puis renvoie 503. |
+| Format Anthropic | Seul le contenu texte est pris en charge (texte dans `system` et `messages`) ; les images et les appels d'outils ne sont pas pris en charge. |
+| Points de terminaison | Seuls les points de terminaison de liste de modèles et de chat sont fournis. Embeddings, génération d'images et autres ne sont pas encore disponibles. |
+
+## Dépannage
+
+| Symptôme | Cause et solution |
+| --- | --- |
+| 401 `invalid api key` | La clé est incorrecte ou a été supprimée. Recopiez la clé ou créez-en une nouvelle. |
+| 503 | Aucun modèle local n'est téléchargé ou activé, le modèle n'a pas pu être chargé, `model` ne correspond pas au modèle activé, ou le modèle est occupé. Vérifiez l'état du modèle dans Model Management, puis réessayez. |
+| 502 | Le service d'inférence local est temporairement indisponible. Réessayez plus tard ; si le problème persiste, consultez le Centre des journaux. |
+| 400 | Un paramètre de la requête a été refusé, par exemple parce que la conversation dépasse la longueur de contexte du modèle. Raccourcissez la conversation ou réduisez `max_tokens`, puis réessayez. |
+| Le client signale un certificat non valide | En cas d'accès HTTPS par IP, l'appareil utilise un certificat auto-signé. Faites confiance au certificat dans le client ou désactivez la vérification du certificat, ou utilisez l'adresse HTTP. |
+| L'adresse a changé | Après modification du port d'accès dans Sécurité, l'API Access Address change aussi ; mettez à jour l'adresse dans vos clients. |

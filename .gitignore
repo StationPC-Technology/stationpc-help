@@ -10,6 +10,8 @@
 /out/
 /build
 *.tsbuildinfo
+/.playwright-mcp/
+/reports/url-verify/
 
 # misc
 .DS_Store
@@ -22,6 +24,6 @@ yarn-error.log*
 
 # others
 .env*.local
-localization/weblate/environment
+.env
 .vercel
 next-env.d.ts

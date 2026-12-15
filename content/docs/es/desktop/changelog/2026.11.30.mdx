@@ -1,0 +1,138 @@
+---
+sourceHash: d8e6ddb8045c
+title: 'Notas de la actualización del sistema del 30.11.2026'
+---
+
+## Lea antes de actualizar
+
+### Productos aplicables
+
+Esta actualización se aplica a los productos que ejecutan StationOS Pro. Antes de actualizar, confirme la arquitectura del procesador correspondiente al modelo de su producto.
+
+- Serie DA: serie DA400
+
+### Recordatorios de actualización
+
+1. Para utilizar las funciones descritas aquí, actualice el firmware del sistema, la suite de aplicaciones o el cliente a la versión indicada o a una posterior.
+2. Algunas funciones nuevas de la suite de aplicaciones requieren una versión específica del firmware del sistema. Si el firmware es inferior a la versión mínima compatible, es posible que no reciba notificaciones de actualización de aplicaciones o que no pueda utilizar normalmente las funciones relacionadas.
+
+## Firmware del sistema y aplicaciones de StationOS Pro
+### Información de la versión
+
+Versión del firmware del sistema: v1.4.1.5
+
+Esta actualización añade la prueba de velocidad de red del dispositivo, las actualizaciones automáticas de aplicaciones, el acceso MCP para herramientas de IA externas, el inicio de sesión en TV por código QR y la proyección HDMI. Mejora la estabilidad del montaje remoto, la transferencia de archivos y Docker, y perfecciona la gestión de dispositivos con sesión iniciada, las notificaciones del Centro de seguridad y la experiencia de IA. Para garantizar el funcionamiento correcto, actualice el firmware, la suite de aplicaciones y los clientes relacionados a las últimas versiones.
+
+### Sistema y actualizaciones
+
+- Nuevo: prueba de velocidad de red del dispositivo para medir las velocidades de carga y descarga desde la web y el cliente para PC. El panel admite una escala dinámica y muestra la hora de la última prueba.
+- Nuevo: gestión de inicio de sesión del administrador para ver todos los dispositivos con sesión iniciada y cerrar sesiones por usuario, dispositivo o IP.
+- Optimización: el cliente de escritorio para PC recuerda la posición y el tamaño de la ventana.
+- Optimización: los campos de inicio de sesión y registro en PC permiten borrar el contenido al enfocar; la interfaz de verificación en dos pasos y el flujo de contraseña olvidada se adaptan al diseño de PC y permiten introducir la IP del dispositivo.
+- Optimización: la guía interactiva de la pantalla pequeña de inicialización se actualiza con un nuevo diseño gráfico y mejora la gestión del botón de encendido durante la configuración.
+- Optimización: las horas de actualización automática se distribuyen de forma aleatoria y la descripción de la instalación automática aclara la franja de actualización y el método manual.
+- Corrección: la tarea de configuración del dispositivo nuevo no se marcaba como completada tras activar el acceso remoto durante la inicialización.
+- Corrección: el cliente para PC no volvía a la página principal tras iniciar sesión de nuevo tras un cierre forzado, y la actualización al reiniciar del cliente de macOS no funcionaba.
+- Corrección: la interfaz de búsqueda global se mostraba incorrectamente en modo oscuro.
+
+### Red y acceso remoto
+
+- Nuevo: inicio de sesión en TV por código QR; tras confirmar con la aplicación móvil, la TV mantiene la sesión 30 días, se gestiona de forma unificada entre los dispositivos con sesión iniciada y puede revocarse.
+- Optimización: estabilidad del montaje remoto: reintento automático ante tiempos de espera del sondeo SMB, sin falsas desconexiones en sondeos de inactividad, recarga de configuración para recursos compartidos activos a fin de evitar interrupciones y restauración en paralelo de los montajes tras reiniciar para reducir la espera; la recuperación del backend se limita a un solo reintento y verifica el backend de montaje anterior.
+- Corrección: errores de conexión y de lectura o escritura de directorios en montajes remotos FTP y SMB.
+- Optimización: al cambiar el puerto de acceso del dispositivo, los clientes reciben una notificación de cambio y se les pide iniciar sesión de nuevo.
+- Corrección: bloqueo de inicio de sesión del cliente para PC causado por el SDK nativo del túnel, y fallos de inicio de sesión con HTTPS forzado por encabezados CORS sin efecto.
+- Corrección: el tiempo de espera del sondeo de inicio de sesión en LAN del PC aumenta a 5 segundos y las tarjetas de búsqueda de dispositivos en LAN ya no muestran el puerto interno.
+
+### Almacenamiento y discos
+
+- Optimización: las alertas de anomalías de disco indican la ubicación de almacenamiento afectada y la extracción segura ya no muestra notificaciones duplicadas.
+- Optimización: la notificación de inserción de un disco externo desaparece automáticamente tras 30 segundos y deja de ocupar el escritorio.
+- Corrección: los usuarios nuevos ya no heredan cuotas de almacenamiento residuales de un usuario eliminado con el mismo UID.
+
+### Archivos y transferencia
+
+- Optimización: mecanismo de reintento de descarga y gestión de errores de transmisión ZIP para descargas más estables de archivos grandes y comprimidos.
+- Mejora: la validación de nombres de archivo rechaza nombres reservados de Windows, caracteres no válidos y caracteres de control bidireccionales, y evita la suplantación de extensiones.
+- Corrección: los espacios de las rutas se recortaban incorrectamente al crear carpetas.
+- Corrección: la configuración de carpetas visibles personalizadas de SMB ya no se pierde tras los cambios.
+- Corrección: al subir un archivo con el mismo nombre, la selección predeterminada pasa a ser «Subir y sobrescribir».
+- Corrección: las casillas de la lista de archivos mostraban texto de etiqueta de ejemplo de desarrollo.
+
+### Multimedia y reproducción
+
+- Nuevo: la reproducción de vídeo ofrece una lista VOD completa con inicio automático de transcodificación y admite imagen en imagen y la transferencia de la proyección; la interfaz de proyección HDMI se actualiza con una nueva guía gráfica y estado de conexión en tiempo real, y se actualiza automáticamente tras conectarla en caliente.
+- Nuevo: canal de conexión y flujo de apertura del reproductor independiente de Cine con supervisión de sesiones de reproducción, y detección optimizada de capacidades del reproductor.
+- Corrección: los subtítulos integrados de MKV no se mostraban al reproducirlos en la web y el menú de subtítulos no aparecía.
+
+### Centro de aplicaciones y Docker
+
+- Nuevo: las aplicaciones admiten actualizaciones automáticas con interruptor global y franja horaria de detección; cada aplicación puede desactivarse por separado en su configuración y las aplicaciones ocupadas se omiten automáticamente; se corrigieron varios problemas de actualización automática: las aplicaciones revertidas pueden volver a actualizarse automáticamente.
+- Nuevo: la lista del Centro de aplicaciones permite filtrar por plataforma de visualización y añade iconos de las categorías IA, Vida y Juegos.
+- Optimización: se revisaron las descripciones y los nombres multilingües de las aplicaciones integradas.
+- Optimización: si la ubicación de almacenamiento fija es anómala, el Centro de aplicaciones muestra automáticamente un aviso emergente para gestionar la configuración a tiempo.
+- Corrección: los accesos directos del escritorio no se generaban a tiempo tras instalar correctamente una aplicación.
+- Corrección: al cerrar el servicio Docker con contenedores en ejecución ahora se muestra primero un diálogo de confirmación para no afectar a las aplicaciones en curso.
+- Corrección: la insignia de actualización pendiente de las aplicaciones instaladas cambiaba al cambiar de categoría.
+
+### Seguridad y privacidad
+
+- Optimización: al añadir una IP a la lista de bloqueo se cierran también sus sesiones activas; tras activar la verificación en dos pasos, las sesiones existentes se tratan según la nueva política.
+- Optimización: los envíos de cierre de sesión forzado se filtran con precisión por dispositivo y evitan cerrar por error otras sesiones de la misma cuenta.
+
+### IA y base de conocimiento
+- Nuevo: acceso MCP para herramientas de IA externas. Las herramientas de IA externas y las CLI pueden autorizarse mediante OAuth con permisos finos por módulo y función; las operaciones peligrosas requieren confirmación doble y todas las operaciones se auditan en el centro de registros.
+
+- Optimización: la traducción de documentos de IA se divide en bloques según el contexto del modelo, reduciendo considerablemente la espera en documentos largos.
+- Corrección: las instrucciones de traducción explícitas se sobrescribían con la política de idioma de respuesta y no se respetaba el idioma de destino indicado.
+- Corrección: el contexto de las conversaciones de varios turnos se continuaba incorrectamente y las preguntas generales en inglés se dirigían por error a la información del disco.
+
+## Cliente
+### Cliente de iOS y Android
+
+Versión de la aplicación: v1.4.0
+
+- Nuevo: el Centro de aplicaciones admite actualizaciones automáticas, con franja horaria de detección configurable y desactivación individual por aplicación.
+- Nuevo: al seleccionar carpetas para la importación en Fotos se incluye el acceso a «Mis favoritos».
+- Nuevo: diseño de inicio del iPad en dos columnas optimizado, con widgets configurables como la copia de seguridad de álbumes.
+- Optimización: experiencia de álbumes compartidos: al activar compartir con todos se muestran la etiqueta de alcance y el avatar del propietario; los detalles de álbumes compartidos por otros muestran avatares del propietario y miembros con distintivos público o designado; la lista de miembros de la configuración de uso compartido muestra el propietario.
+- Optimización: las etiquetas de edad mensual del álbum de bebé ocultan tramos de años, meses y días en cero, muestran los días tras el primer cumpleaños y se alinean con el texto de la web para el día de nacimiento.
+- Optimización: si el álbum ya tiene enlaces externos compartidos, el diálogo de creación ofrece ver los enlaces existentes o crear uno nuevo.
+- Optimización: los registros de actualización de la página del sistema se muestran en Markdown y el tamaño de los paquetes se muestra en unidades legibles.
+- Optimización: la prueba de velocidad ya no se interrumpe al pasar a segundo plano, volver a la página o desplegar la navegación.
+- Optimización: la detección de fotos duplicadas muestra el progreso en tiempo real.
+- Optimización: los detalles de la pantalla de inicio, los álbumes y la barra inferior se alinean con el diseño.
+- Corrección: las carpetas de equipo movidas fuera del equipo avisan de permisos no válidos y pueden eliminarse.
+- Corrección: las listas raíz de montaje remoto ya no muestran guiones de marcador cuando no hay fecha.
+- Corrección: se perdían los estados de error de búsqueda y ubicación de Fotos.
+- Corrección: la portada parpadeaba al iniciar la reproducción de vídeo en Fotos.
+
+## Aplicaciones
+### Fotos
+
+Versión de la aplicación: v1.9.3
+
+- Búsqueda por lugar y hora mejorada en chino e inglés.
+- Recorte de portadas de personas y renderizado de personas mejorados.
+- Ajuste de estilos en el reconocimiento inteligente y la detección de duplicados y similares.
+- Compatibilidad con la actualización de una o varias miniaturas.
+- Adición de búsqueda relacionada.
+- Ajuste de la visualización del uso compartido de álbumes personalizados, la interfaz de la galería y las categorías.
+
+### Cine
+
+Versión de la aplicación: v1.6.11
+
+- Adaptación a la ventana integrada del escritorio: arrastra la barra superior para mover la ventana y la interfaz evita automáticamente los botones de control.
+- La selección de subtítulos se recuerda por serie: al cambiar de episodio en la misma serie se mantiene el subtítulo elegido anteriormente.
+- Las tarjetas multimedia y la página de inicio muestran etiquetas de temporada (como «Temporada 2», «Especiales») con títulos de series más concisos.
+- El estado del análisis de la biblioteca se muestra por fases: analizando archivos, reconociendo archivos (con progreso) y organizando la biblioteca, para ver la tarea de un vistazo.
+- Detalles de las tareas de análisis reorganizados: muestra con claridad los recuentos de pendientes, reconocidos, omitidos, fallidos y filtrados, y ya no muestra estadísticas sin sentido durante el análisis.
+- «Filtrados» solo cuenta archivos muy pequeños y vídeos cortos; la entrada de reconocimientos fallidos se oculta cuando el recuento es 0.
+- Visualización de los textos de análisis mejorada en todos los idiomas compatibles.
+- El progreso solo salta al soltar, el bocadillo de tiempo se adapta a la orientación y ya no se interrumpe al deslizar horizontalmente.
+- Las reconstrucciones de transcodificación de la misma calidad al arrastrar ya no muestran un aviso falso de cambio de calidad.
+- El ajuste de posición de subtítulos pasa a ser no lineal: fino en los extremos y rápido en el centro.
+- La posición de desplazamiento de la lista de reproducción ya no vuelve atrás tras cargar las duraciones; los contenidos de un solo episodio ocultan el selector de episodios.
+- Indicadores de búfer unificados en círculo de carga; el volumen de iOS usa el HUD del sistema.
+- Selector de dispositivos de proyección rediseñado, con una entrada de salida HDMI por cable.
