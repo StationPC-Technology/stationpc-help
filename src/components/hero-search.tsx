@@ -49,7 +49,7 @@ export function HeroSearch({
   const [active, setActive] = useState(0);
   // 输入法组字期间不展示结果、也不响应回车：中文按回车是「选字」，不能当成跳转
   const [composing, setComposing] = useState(false);
-  // 面板先给 6 条，点「完整搜索」后在同一处展开全部命中
+  // 首屏优先展示标题匹配，展开后保留全文搜索结果
   const [expanded, setExpanded] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -83,7 +83,13 @@ export function HeroSearch({
 
   const hasQuery = search.trim().length > 0;
   const showPanel = open && hasQuery && !composing;
-  const visible = expanded ? results : results.slice(0, 6);
+  const keyword = search.trim().toLocaleLowerCase(locale);
+  const titleMatches = results.filter(
+    (item) => item.isPage && item.title.toLocaleLowerCase(locale).includes(keyword),
+  );
+  const visible = expanded
+    ? [...titleMatches, ...results.filter((item) => !titleMatches.includes(item))]
+    : (titleMatches.length ? titleMatches : results).slice(0, 6);
 
   useEffect(() => {
     setActive(0);
@@ -318,8 +324,7 @@ export function HeroSearch({
               <p className="px-4 py-3 text-sm text-neutral-500">{noResults}</p>
             )}
           </div>
-          {/* 命中条数封顶在 6 条，其余在同一块面板里就地展开，query 不会丢 */}
-          {!expanded && results.length > 6 && (
+          {visible.length < results.length && (
             <button
               type="button"
               onClick={expand}

@@ -8,6 +8,7 @@ import type { Locale } from './i18n';
  * 模块卡片的标题与热门文档都取自页面树，不在这里手写。
  */
 interface HomeStrings {
+  metaTitleSuffix: string;
   /** Hero 大标题（无品牌前缀的短版站名，品牌词在顶栏 logo 上） */
   heroTitle: string;
   searchPlaceholder: string;
@@ -32,6 +33,7 @@ interface HomeStrings {
 
 const homeStrings: Record<Locale, HomeStrings> = {
   en: {
+    metaTitleSuffix: 'User Guides, Setup & Technical Support',
     heroTitle: 'Help Center',
     searchPlaceholder: 'Search all docs, e.g.”initialize”',
     searchButton: 'Search',
@@ -45,6 +47,7 @@ const homeStrings: Record<Locale, HomeStrings> = {
     emailLabel: 'Email',
   },
   zh: {
+    metaTitleSuffix: '使用指南、安装设置与技术支持',
     heroTitle: '帮助中心',
     searchPlaceholder: '搜索全部文档，例如「初始化」',
     searchButton: '搜索',
@@ -58,6 +61,7 @@ const homeStrings: Record<Locale, HomeStrings> = {
     emailLabel: '邮箱',
   },
   'zh-Hant': {
+    metaTitleSuffix: '使用指南、安裝設定與技術支援',
     heroTitle: '說明中心',
     searchPlaceholder: '搜尋全部文件，例如「初始化」',
     searchButton: '搜尋',
@@ -71,6 +75,7 @@ const homeStrings: Record<Locale, HomeStrings> = {
     emailLabel: '信箱',
   },
   ja: {
+    metaTitleSuffix: 'ユーザーガイド・初期設定・テクニカルサポート',
     heroTitle: 'ヘルプセンター',
     searchPlaceholder: 'ドキュメントを検索（例:「初期化」）',
     searchButton: '検索',
@@ -84,6 +89,7 @@ const homeStrings: Record<Locale, HomeStrings> = {
     emailLabel: 'メール',
   },
   ko: {
+    metaTitleSuffix: '사용 가이드, 초기 설정 및 기술 지원',
     heroTitle: '도움말 센터',
     searchPlaceholder: '문서 검색 (예: "초기화")',
     searchButton: '검색',
@@ -97,6 +103,7 @@ const homeStrings: Record<Locale, HomeStrings> = {
     emailLabel: '이메일',
   },
   de: {
+    metaTitleSuffix: 'Benutzerhandbücher, Einrichtung und technischer Support',
     heroTitle: 'Hilfe-Center',
     searchPlaceholder: 'Alle Dokumente durchsuchen, z. B. „Initialisierung"',
     searchButton: 'Suchen',
@@ -110,6 +117,7 @@ const homeStrings: Record<Locale, HomeStrings> = {
     emailLabel: 'E-Mail',
   },
   fr: {
+    metaTitleSuffix: 'Guides d’utilisation, configuration et assistance technique',
     heroTitle: 'Centre d’aide',
     searchPlaceholder: 'Rechercher dans les documents, ex. « initialisation »',
     searchButton: 'Rechercher',
@@ -123,6 +131,7 @@ const homeStrings: Record<Locale, HomeStrings> = {
     emailLabel: 'E-mail',
   },
   es: {
+    metaTitleSuffix: 'Guías de usuario, configuración y soporte técnico',
     heroTitle: 'Centro de ayuda',
     searchPlaceholder: 'Buscar en los documentos, p. ej. «inicialización»',
     searchButton: 'Buscar',

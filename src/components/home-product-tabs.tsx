@@ -88,7 +88,7 @@ export function HomeProductTabs({ tabs }: HomeProductTabsProps) {
                 aria-selected={selected}
                 aria-controls="home-product-panel"
                 onClick={() => setActiveSlug(item.slug)}
-                className={`-mb-px flex min-h-[29px] cursor-pointer items-start justify-center gap-2 border-b text-center text-[14px] leading-[19px] lg:mb-0 lg:flex-1 lg:items-center no-underline transition-colors duration-200 ease-out motion-reduce:transition-none lg:min-h-[125px] lg:justify-between lg:gap-2 lg:rounded-[20px] lg:border-b-0 lg:px-[50px] lg:text-left lg:text-[22px] ${focusRing} ${
+                className={`-mb-px flex min-h-[29px] cursor-pointer items-start justify-center gap-2 border-b text-center text-[14px] leading-[19px] lg:mb-0 lg:flex-1 lg:items-center no-underline transition-colors duration-200 ease-out motion-reduce:transition-none lg:min-h-[125px] lg:justify-between lg:gap-2 lg:rounded-[20px] lg:border-b-0 lg:px-[50px] lg:text-left lg:text-[22px] lg:leading-[30px] ${focusRing} ${
                   selected
                     ? 'border-[#282828] font-bold text-[#282828] lg:border-b-0 lg:bg-white'
                     : 'border-transparent font-medium text-[#626262] lg:bg-white lg:hover:bg-white/60 lg:hover:text-[#282828]'

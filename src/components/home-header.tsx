@@ -8,6 +8,7 @@ import { defaultLanguage, languages, localeConfigs } from '@/lib/i18n';
 import { getProductLabels } from '@/lib/product-labels';
 import { productUrl } from '@/lib/products';
 import type { Product } from '@/lib/products';
+import { gitConfig } from '@/lib/shared';
 
 /**
  * 语言切换的地球图标（首页改版设计稿切图，16×16 实心大陆风格）。
@@ -71,6 +72,8 @@ export function HomeHeader({ lang }: { lang: string }) {
   const focusRing =
     'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600';
 
+  const githubUrl = `https://github.com/${gitConfig.user}/${gitConfig.repo}`;
+
   return (
     <header className="sticky top-0 z-40 bg-white">
       <div className="mx-auto flex h-[50px] w-full max-w-[1400px] items-center px-4 lg:h-[60px] lg:px-6 2xl:px-0">
@@ -105,6 +108,17 @@ export function HomeHeader({ lang }: { lang: string }) {
         </nav>
 
         <div className="ml-auto flex items-center gap-1">
+          {/* GitHub 入口（桌面设计稿）：距语言切换的地球图标 40px，
+              由 mr-8 + 容器 gap-1 + 语言按钮 px-1 组成 */}
+          <a
+            href={githubUrl}
+            target="_blank"
+            rel="noreferrer"
+            className={`mr-8 hidden text-[16px] font-semibold text-[#060606] no-underline transition-colors hover:text-[#309af4] motion-reduce:transition-none lg:inline ${focusRing}`}
+          >
+            Github
+          </a>
+
           {/* 移动端产品线导航的折叠箭头（设计稿 8176-12/204：收起 ∨，展开 ∧） */}
           <button
             type="button"
@@ -183,6 +197,14 @@ export function HomeHeader({ lang }: { lang: string }) {
               {item.label}
             </Link>
           ))}
+          <a
+            href={githubUrl}
+            target="_blank"
+            rel="noreferrer"
+            className={`text-[15px] font-medium text-[#282828] no-underline transition-colors hover:text-[#060606] motion-reduce:transition-none ${focusRing}`}
+          >
+            Github
+          </a>
         </nav>
       )}
     </header>

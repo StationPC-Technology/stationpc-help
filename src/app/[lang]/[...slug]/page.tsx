@@ -6,7 +6,6 @@ import {
   DocsDescription,
   DocsPage,
   DocsTitle,
-  MarkdownCopyButton,
   PageLastUpdate,
   ViewOptionsPopover,
 } from 'fumadocs-ui/layouts/docs/page';
@@ -20,6 +19,7 @@ import { gitConfig } from '@/lib/shared';
 import { localeConfigs } from '@/lib/i18n';
 import { baseOptions, homeUrl as getHomeUrl } from '@/lib/layout.shared';
 import { Feedback } from '@/components/feedback-adapter';
+import { MarkdownCopyButton } from '@/components/markdown-copy-button';
 import { ProductLanding } from '@/components/product-nav';
 import { ChangelogTimeline } from '@/components/changelog-timeline';
 import { RoadmapBoard } from '@/components/roadmap-board';
@@ -30,6 +30,7 @@ import {
   products,
 } from '@/lib/products';
 import { getProductLabels } from '@/lib/product-labels';
+import { getMarkdownCopyLabels } from '@/lib/markdown-copy';
 import { countProductDocs, getProductScopedTree } from '@/lib/product-tree';
 
 /**
@@ -50,6 +51,7 @@ export default async function Page(props: PageProps<'/[lang]/[...slug]'>) {
   const MDX = page.data.body;
   const markdownUrl = getPageMarkdownUrl(page).url;
   const labels = getProductLabels(params.lang);
+  const copyLabels = getMarkdownCopyLabels(params.lang);
   const homeUrl = getHomeUrl(params.lang);
   const productSlug = isProductSlug(slug[0]) ? slug[0] : undefined;
   // 产品根路径（/desktop、/portable）渲染代码生成的落地页；其余走 MDX
@@ -110,7 +112,7 @@ export default async function Page(props: PageProps<'/[lang]/[...slug]'>) {
         </DocsDescription>
         {!isLanding && (
           <div className="flex flex-row gap-2 items-center border-b pb-6">
-            <MarkdownCopyButton markdownUrl={markdownUrl} />
+            <MarkdownCopyButton markdownUrl={markdownUrl} {...copyLabels} />
             <ViewOptionsPopover
               markdownUrl={markdownUrl}
               githubUrl={`https://github.com/${gitConfig.user}/${gitConfig.repo}/blob/${gitConfig.branch}/content/docs/${page.path}`}

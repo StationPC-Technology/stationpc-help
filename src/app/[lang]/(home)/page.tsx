@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import {
@@ -27,6 +28,13 @@ import { getContactStrings } from '@/lib/contact-copy';
 import { appName, socialLinks } from '@/lib/shared';
 
 const SUPPORT_EMAIL = 'support@stationpc.com';
+
+export async function generateMetadata({ params }: PageProps<'/[lang]'>): Promise<Metadata> {
+  const { lang } = await params;
+  return {
+    title: `${getProductLabels(lang).hub.title} | ${getHomeStrings(lang).metaTitleSuffix}`,
+  };
+}
 
 /** 底栏法务入口：标题取本地页面树（各语言已翻译），链接指向主站正式条款页 */
 const FOOTER_LEGAL_LINKS: { slug: string; href: string }[] = [
@@ -172,7 +180,7 @@ export default async function HomePage({ params }: PageProps<'/[lang]'>) {
   return (
     <div className="flex flex-1 flex-col">
       {/* Hero：照片背景 + 标题、搜索与热门搜索（移动端居中，桌面端左对齐） */}
-      <section className="relative overflow-hidden bg-[#85848d]">
+      <section className="relative bg-[#85848d]">
         <Image
           src="/images/home/hero-bg-desktop.jpg"
           alt=""

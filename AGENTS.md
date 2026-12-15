@@ -104,5 +104,7 @@ PORT=3458 node .next/standalone/server.js
 - 生产部署参考 `docs/deployment/DEPLOYMENT.md`，实际流程以 `.github/workflows/deploy.yml` 和 `Dockerfile` 为准。
 - 推送 `main` 自动构建并推送 GHCR 镜像，再通过 GitHub OIDC 换取阿里云 STS 临时凭证、由云助手 RunCommand 部署到 ECS（无需公网 SSH）；应用端口映射至宿主机 `127.0.0.1:3000`，由 nginx 提供 HTTPS。不要将推送 `main` 当作普通验证步骤。
 - Docker 构建需要先复制源码再运行 `npm ci`，因为 postinstall 依赖 `source.config.ts` 和内容文件；运行镜像需包含 standalone、`.next/static` 和 `public`。
+- 所有新 Git 提交的标题和正文必须使用英文。保留已推送的提交历史，不为统一语言而改写历史提交。
+- 新克隆的仓库运行一次 `git config --local core.hooksPath .githooks` 启用提交检查。如已使用其他钩子，请从现有 commit-msg 钩子调用 `node scripts/check-commit-message.mjs "$1"` 并传递失败状态。PR 和推送到 main 时 CI 复查新增提交。检查只允许 A–Z、a–z 作为字母，允许数字、符号和标点，无法识别仅使用这些字符的其他语言。
 - 提交保持单一主题，使用简短祈使句，可沿用历史中的 `docs:`、`feat:`、`fix:`、`refactor:` 前缀。保留用户已有改动，只暂存本次任务相关文件。
 - PR 说明具体变更与验证结果；视觉调整附截图，新增路由、配置变化、翻译缺口需明确说明。完成报告简洁说明修改内容及任何未完成的验证。

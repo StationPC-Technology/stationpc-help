@@ -2,9 +2,9 @@
 
 [简体中文](./README.zh-CN.md) | **English**
 
-Welcome to the official help center for **StationOS Pro**, the operating system that powers StationPC NAS devices.
+Welcome to the official help center for StationPC, your resource for StationPC NAS and server devices.
 
-This repository contains the user documentation for our NAS products — from unboxing and hardware setup to day-to-day usage, troubleshooting, and the latest system updates.
+This repository contains the user documentation for our products — from unboxing and hardware setup to day-to-day usage, troubleshooting, and the latest system updates.
 
 ## Online Documentation
 
@@ -17,10 +17,10 @@ The help center is available at: **https://help.stationpc.com**
 
 | Section | What you'll find |
 | --- | --- |
-| Quick Start | Unboxing, hardware installation, and first-time setup for DA400 and other NAS devices |
+| Quick Start | Unboxing, hardware installation, and initial setup for all StationPC NAS devices and servers |
 | Tutorials | Step-by-step tutorials on common features and advanced usage |
 | Troubleshooting | Solutions to common issues and error messages |
-| Changelog | Release notes and system updates for StationOS Pro |
+| Changelog | Release notes, firmware updates, and software changelogs for all StationPC products |
 | Support | How to get in touch with our support team |
 
 ## Getting Support
@@ -29,7 +29,7 @@ If you need help beyond the documentation:
 
 - **Help Center**: <https://help.stationpc.com>
 - **Website**: <https://www.stationpc.com>
-- **StationNAS App**: available on the App Store, Google Play, and the StationPC website
+- **StationPC NAS APP**: available on the App Store, Google Play, and the StationPC website
 - **Support Email**: service@stationipc.com
 
 ## Contributing & Local Development

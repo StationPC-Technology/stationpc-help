@@ -12,6 +12,15 @@ html {
   scrollbar-gutter: stable;
 }
 
+/* Tailwind v4 的 preflight 把 button 的 cursor 重置为 default，
+   交互按钮统一显示手型；禁用态保持默认光标。 */
+@layer base {
+  button:not(:disabled),
+  [role='button']:not([aria-disabled='true']) {
+    cursor: pointer;
+  }
+}
+
 html > body[data-scroll-locked] {
   margin-right: 0px !important;
   --removed-body-scroll-bar-size: 0px !important;
