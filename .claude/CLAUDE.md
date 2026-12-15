@@ -64,4 +64,11 @@ npm start              # 运行生产构建
 
 ## 部署
 
-详见 `docs/deployment/DEPLOYMENT.md`。要点：推送 `main` 自动触发 GitHub Actions 构建 Docker 镜像 → 推送 GHCR → GitHub OIDC 换取阿里云 STS 临时凭证 → 云助手 RunCommand 在 ECS 上执行 `scripts/deploy-remote.sh`（Next.js standalone，监听 `127.0.0.1:3000`，宿主机 nginx 反代 + HTTPS）。部署链路不需要服务器开放公网 22。回滚 = 用旧 commit sha 的镜像重新部署，或 revert 对应 commit 重新构建。
+**两段式发布**：仓库有两个远程仓库，`origin` 是内网 GitLab（`git.t-firefly.com:8022/stationpc/stationpc-nas-help-v2`），`github` 是 GitHub（`github.com:StationPC-Technology/stationpc-help`）。
+
+1. `git push origin main`（默认 `git push` 只推这里）→ GitLab CI 构建并更新内网预览站，供产品与运营评审；生产不变。
+2. 评审通过后 `git push github main` → GitHub Actions 构建生产镜像并部署。
+
+GitHub 侧要点：推送 `main` 自动触发 GitHub Actions 构建 Docker 镜像 → 推送 GHCR → GitHub OIDC 换取阿里云 STS 临时凭证 → 云助手 RunCommand 在 ECS 上执行 `scripts/deploy-remote.sh`（Next.js standalone，监听 `127.0.0.1:3000`，宿主机 nginx 反代 + HTTPS）。部署链路不需要服务器开放公网 22。回滚 = 用旧 commit sha 的镜像重新部署，或 revert 对应 commit 重新构建。
+
+详见 `docs/deployment/DEPLOYMENT.md` 和 `docs/writing-workflow.md`。

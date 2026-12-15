@@ -101,8 +101,9 @@ PORT=3458 node .next/standalone/server.js
 
 ## 部署与交付
 
+- 发布是两段式：`origin` 为内网 GitLab，`github` 为 GitHub（`StationPC-Technology/stationpc-help`）。先 `git push origin main` 触发 GitLab CI 更新内网预览站供产品/运营评审；评审通过后才 `git push github main` 发布生产。默认 `git push` 只推 `origin`。
 - 生产部署参考 `docs/deployment/DEPLOYMENT.md`，实际流程以 `.github/workflows/deploy.yml` 和 `Dockerfile` 为准。
-- 推送 `main` 自动构建并推送 GHCR 镜像，再通过 GitHub OIDC 换取阿里云 STS 临时凭证、由云助手 RunCommand 部署到 ECS（无需公网 SSH）；应用端口映射至宿主机 `127.0.0.1:3000`，由 nginx 提供 HTTPS。不要将推送 `main` 当作普通验证步骤。
+- 推送到 GitHub `main` 会自动构建并推送 GHCR 镜像，再通过 GitHub OIDC 换取阿里云 STS 临时凭证、由云助手 RunCommand 部署到 ECS（无需公网 SSH）；应用端口映射至宿主机 `127.0.0.1:3000`，由 nginx 提供 HTTPS。不要将推送 GitHub `main` 当作普通验证步骤。
 - Docker 构建需要先复制源码再运行 `npm ci`，因为 postinstall 依赖 `source.config.ts` 和内容文件；运行镜像需包含 standalone、`.next/static` 和 `public`。
 - 所有新 Git 提交的标题和正文必须使用英文。保留已推送的提交历史，不为统一语言而改写历史提交。
 - 新克隆的仓库运行一次 `git config --local core.hooksPath .githooks` 启用提交检查。如已使用其他钩子，请从现有 commit-msg 钩子调用 `node scripts/check-commit-message.mjs "$1"` 并传递失败状态。PR 和推送到 main 时 CI 复查新增提交。检查只允许 A–Z、a–z 作为字母，允许数字、符号和标点，无法识别仅使用这些字符的其他语言。
