@@ -1,4 +1,4 @@
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 
 function check(message, label) {
@@ -18,10 +18,19 @@ if (mode === '--range') {
     throw new Error('Expected base and head commit hashes.');
   }
   const git = (...args) => execFileSync('git', args, { encoding: 'utf8' });
-  const range = /^0+$/.test(base) ? head : `${base}..${head}`;
-  // Exclude all ancestors of the last commit before enforcement began.
-  const baseline = '8fe95a7d5465113d5ad676a13348283d521711c4';
-  const commits = git('rev-list', range, `^${baseline}`);
+  // A new branch has no base. A force push can also leave the old tip
+  // unreachable in a fresh checkout. In both cases check all of HEAD.
+  let range = head;
+  if (!/^0+$/.test(base)) {
+    const result = spawnSync('git', ['cat-file', '-e', `${base}^{commit}`], { stdio: 'ignore' });
+    if (result.error) throw result.error;
+    if (result.status === 0) {
+      range = `${base}..${head}`;
+    } else {
+      console.warn(`Base ${base} is unavailable. Checking all commits reachable from ${head}.`);
+    }
+  }
+  const commits = git('rev-list', range);
   for (const sha of commits.split('\n').filter(Boolean)) {
     check(git('show', '-s', '--format=%B', sha), sha.slice(0, 12));
   }
