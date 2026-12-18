@@ -1,0 +1,142 @@
+---
+sourceHash: 60a11b088902
+title: 本機模型 API
+description: 透過 OpenAI 或 Anthropic 相容介面，用第三方用戶端和指令碼呼叫 NAS 上的本機大型模型
+---
+
+NAS 上已啟用的本機大型模型可以透過 API 呼叫，供第三方 AI 用戶端、指令碼和自動化工具使用。介面相容 OpenAI 和 Anthropic（Messages）兩種格式，推論在裝置上完成，對話內容不會傳送到雲端。API 地址和 API Key 在 **系統設定 → AI 模型 → 模型管理 → API 訪問** 中管理，需要管理員帳號。
+
+## 前置條件
+
+- 使用管理員帳號登入。
+- 在[AI 模型](./ai-models)的「模型管理」中下載並啟用至少一個本機模型。介面使用的就是目前啟用的這個模型。
+- 呼叫方（電腦上的用戶端或指令碼）能存取 NAS，通常在同一個區域網路內。
+
+![AI Model Management](/images/zh-Hant/settings-img/local-model-api-models.png)
+
+## 取得 API 地址和 API Key
+
+1. 開啟 **系統設定 → AI 模型 → 模型管理**，點擊 **API 訪問**。
+2. **API 訪問地址** 就是介面地址，點擊右側圖示複製。
+3. 在 **API Key** 區域點擊 **新增**，建立一個 Key。名稱用於區分用途；Key 預設隨機產生，也可以換成自訂值：以 `sk-` 開頭，後接 32 位英文字母或數字，且不能與已有 Key 重複。
+4. 點擊 Key 右側的複製圖示，複製完整的 Key。清單中只顯示 Key 的首尾幾位。
+
+![API Access](/images/zh-Hant/settings-img/local-model-api-access.png)
+
+| 圖示 | 作用 |
+| --- | --- |
+| 複製 | 複製完整的 Key 或 API 地址。 |
+| 編輯 | 修改 Key 的名稱或內容。 |
+| 刪除 | 刪除該 Key，使用它的用戶端會立即失去存取權限。 |
+
+<Callout title="注意" type="warn">
+  API Key 等同於呼叫憑證。不要把它寫進公開的程式碼儲存庫或分享給他人；懷疑外洩時立即刪除並新建。
+</Callout>
+
+## 介面說明
+
+API 地址以 `/v1` 結尾，透過 HTTP 存取時形如 `http://192.168.1.100:9500/v1`，透過 HTTPS 存取時形如 `https://192.168.1.100:9501/v1`，以 API Access 彈窗中顯示的為準。
+
+| 方法 | 路徑 | 說明 |
+| --- | --- | --- |
+| GET | `<API 地址>/models` | 列出可用模型。 |
+| POST | `<API 地址>/chat/completions` | 對話介面，OpenAI 格式，支援串流輸出。 |
+| POST | `<API 地址>/messages` | 對話介面，Anthropic Messages 格式，支援串流輸出。 |
+
+請求標頭攜帶 `Authorization: Bearer <API Key>`，或使用 `x-api-key: <API Key>`。
+
+## 呼叫範例
+
+透過 IP 以 HTTPS 存取時，裝置使用自我簽署憑證，範例中的 `-k` 用於跳過憑證驗證。區域網路內也可以改用 HTTP 地址。
+
+```bash title="查看可用模型"
+curl -k https://192.168.1.100:9501/v1/models \
+  -H "Authorization: Bearer sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+```
+
+傳回目前啟用的模型。`context_length` 和 `max_model_len` 是該模型的上下文長度，因模型而異：
+
+```json
+{
+  "object": "list",
+  "data": [
+    {
+      "id": "Qwen3.5-4B",
+      "object": "model",
+      "owned_by": "stationpc",
+      "created": 0,
+      "context_length": 16384,
+      "max_model_len": 16384
+    }
+  ]
+}
+```
+
+```bash title="對話（OpenAI 格式）"
+curl -k https://192.168.1.100:9501/v1/chat/completions \
+  -H "Authorization: Bearer sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "Qwen3.5-4B",
+    "messages": [{"role": "user", "content": "用一句話介紹你自己"}]
+  }'
+```
+
+在請求主體中加入 `"stream": true`，介面會以 SSE 方式逐段傳回結果。
+
+```bash title="對話（Anthropic Messages 格式）"
+curl -k https://192.168.1.100:9501/v1/messages \
+  -H "x-api-key: sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "max_tokens": 512,
+    "messages": [{"role": "user", "content": "用一句話介紹你自己"}]
+  }'
+```
+
+使用 OpenAI 官方 SDK 時，把 `base_url` 指向 API 地址即可：
+
+```python title="OpenAI Python SDK"
+from openai import OpenAI
+
+client = OpenAI(
+    base_url="http://192.168.1.100:9500/v1",
+    api_key="sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+)
+response = client.chat.completions.create(
+    model="Qwen3.5-4B",
+    messages=[{"role": "user", "content": "用一句話介紹你自己"}],
+)
+print(response.choices[0].message.content)
+```
+
+## 接入第三方用戶端
+
+支援自訂 OpenAI 相容服務的用戶端（如 Open WebUI、Cherry Studio）都可以接入：
+
+1. 新增一個 OpenAI 相容的模型提供者。
+2. API 地址填 API Access Address，API Key 填新建的 Key。
+3. 模型名稱填 `/models` 傳回的模型 ID，或在用戶端中重新整理模型清單後選取。
+
+支援 Anthropic 協定的用戶端，API 地址同樣填 API Access Address。用戶端或 SDK 會自動在地址後拼接 `/v1/messages` 時，去掉地址結尾的 `/v1`。
+
+## 使用限制
+
+| 項目 | 說明 |
+| --- | --- |
+| 模型 | 介面只使用「模型管理」中目前啟用的本機模型。請求中的 `model` 留空時自動使用；填寫其他模型 ID 會傳回 503。在模型管理中切換啟用的模型後，介面隨之切換。 |
+| 上下文長度 | `max_tokens`（或 `max_completion_tokens`）超過模型上下文長度一半時，會自動壓到一半，為提問內容留出空間。 |
+| 並行 | 本機模型同一時間只處理一個對話請求。模型正被其他請求佔用時，新請求最多等待 30 秒，逾時傳回 503。 |
+| Anthropic 格式 | 只支援文字內容（`system` 和 `messages` 中的文字），不支援圖片和工具呼叫。 |
+| 介面範圍 | 提供模型清單和對話兩類介面，暫不提供 Embeddings、圖片產生等介面。 |
+
+## 疑難排解
+
+| 現象 | 原因與處理 |
+| --- | --- |
+| 401 `invalid api key` | Key 不正確或已被刪除。重新複製 Key，或新建一個。 |
+| 503 | 未下載或未啟用本機模型、模型載入失敗、`model` 與目前啟用的模型不一致，或模型正被佔用。到模型管理確認模型狀態後重試。 |
+| 502 | 本機推論服務暫時無法使用。稍後重試；持續出現時查看日誌中心。 |
+| 400 | 請求參數不被接受，例如對話內容超出模型的上下文長度。縮短對話內容或減小 `max_tokens` 後重試。 |
+| 用戶端提示憑證無效 | 透過 IP 以 HTTPS 存取時使用自我簽署憑證。在用戶端中信任該憑證或關閉憑證驗證，也可以改用 HTTP 地址。 |
+| 地址發生變化 | 在「安全性」中修改存取連接埠後，API Access Address 會隨之變化，需要同步更新用戶端中的地址。 |

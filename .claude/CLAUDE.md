@@ -34,7 +34,7 @@ npm start              # 运行生产构建
 - 所有语言的目录结构和文件名**必须与 zh 完全一致**；`meta.json` 的 `pages` 数组跨语言一致，仅 `title` 本地化。
 - **翻译过期检测**：每篇译文 frontmatter 有 `sourceHash`（中文源 sha256 前 12 位），中文修改后 hash 不匹配即报错，需重跑 `/translate-docs`。相关脚本：`scripts/check-content.mjs`（校验）、`scripts/update-sourcehash.mjs`（同步 hash）。
 - 术语表与分语言风格注意点在 `.agents/skills/translate-docs/glossary.json`（品牌名永不翻译、各语言固定译法）。
-- **图片引用**：`zh/` 源直引 `/images/common/...`；译文统一引用 `/images/<语言>/...`。**本地化一张图 = 把文件放进 `public/images/<语言>/`，永远不需要改 MDX**（缺失图由 `next.config.mjs` 的 afterFiles rewrite 回退到 common）。图片不做构建期静态导入（`source.config.ts`），不参与语言协商（已从 `src/proxy.ts` matcher 排除）。
+- **图片引用**：各语言 MDX 按自身语言写 `/images/<语言>/...`（如 `/images/zh-Hant/...`、`/images/en/...`），**禁止写 `/images/common/...`**。英文基准图库在 `public/images/common/`，本地化图在 `public/images/<语言>/`（中文为 `zh/`）。`next.config.mjs` 的 afterFiles rewrite 保证本语言目录有图就用本地化截图，缺图自动回退 common（默认语言 en 无专属目录，全部回退 common）。**本地化/替换一张图 = 增删 `public/images/<语言>/` 下的文件，永远不需要改 MDX**。渲染层不做路径改写，`getMDXComponents` 无需传语言。图片不做构建期静态导入（`source.config.ts`），不参与语言协商（已从 `src/proxy.ts` matcher 排除）。
 - 默认语言 `en` 的 URL **不带前缀**：`/docs` 内部 rewrite 到 `/en/docs`，`/en/docs` 会 301 到 `/docs`，`/zh/docs` 等保持原样（`hideLocale: 'default-locale'`）。
 - 内容检查：`npm run check:content`（结构对齐 + meta.json + 过期检测 + 死链），CI 中在 types:check 之前运行。
 - 新增语言：语言清单单一来源是根目录 `locales.json`（站点脚本与 next.config 均从它派生），另需补充 `src/lib/i18n.ts` 的 localeConfigs 元数据和 glossary.json，再跑 `/translate-docs`。
@@ -64,4 +64,11 @@ npm start              # 运行生产构建
 
 ## 部署
 
-详见 `docs/deployment/DEPLOYMENT.md`。要点：推送 `main` 自动触发 GitHub Actions 构建 Docker 镜像 → 推送 GHCR → GitHub OIDC 换取阿里云 STS 临时凭证 → 云助手 RunCommand 在 ECS 上执行 `scripts/deploy-remote.sh`（Next.js standalone，监听 `127.0.0.1:3000`，宿主机 nginx 反代 + HTTPS）。部署链路不需要服务器开放公网 22。回滚 = 用旧 commit sha 的镜像重新部署，或 revert 对应 commit 重新构建。
+**两段式发布**：仓库有两个远程仓库，`origin` 是内网 GitLab（`git.t-firefly.com:8022/stationpc/stationpc-nas-help-v2`），`github` 是 GitHub（`github.com:StationPC-Technology/stationpc-help`）。
+
+1. `git push origin main`（默认 `git push` 只推这里）→ GitLab CI 构建并更新内网预览站，供产品与运营评审；生产不变。
+2. 评审通过后 `git push github main` → GitHub Actions 构建生产镜像并部署。
+
+GitHub 侧要点：推送 `main` 自动触发 GitHub Actions 构建 Docker 镜像 → 推送 GHCR → GitHub OIDC 换取阿里云 STS 临时凭证 → 云助手 RunCommand 在 ECS 上执行 `scripts/deploy-remote.sh`（Next.js standalone，监听 `127.0.0.1:3000`，宿主机 nginx 反代 + HTTPS）。部署链路不需要服务器开放公网 22。回滚 = 用旧 commit sha 的镜像重新部署，或 revert 对应 commit 重新构建。
+
+详见 `docs/deployment/DEPLOYMENT.md` 和 `docs/writing-workflow.md`。

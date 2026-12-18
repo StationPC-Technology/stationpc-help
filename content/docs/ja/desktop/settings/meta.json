@@ -1,0 +1,21 @@
+{
+  "title": "システム設定",
+  "pages": [
+    "device-info",
+    "users",
+    "storage",
+    "disk",
+    "file-sharing-protocol",
+    "ai-models",
+    "local-model-api",
+    "ai-access",
+    "network-settings",
+    "remote-access",
+    "ssh",
+    "security",
+    "notification-settings",
+    "hardware-power",
+    "time-timezone",
+    "update-restore"
+  ]
+}

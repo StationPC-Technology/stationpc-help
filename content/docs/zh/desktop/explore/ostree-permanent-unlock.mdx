@@ -1,0 +1,136 @@
+---
+title: OSTree 永久解锁
+description: 使用 ostree-overlay 为系统 /usr 配置持久化可写 overlay
+---
+
+StationOS Pro 使用 OSTree 管理系统更新。`/usr` 通常由当前 OSTree 部署版本提供，默认不适合直接长期写入。`ostree-overlay` 会为 `/usr` 配置共享的 overlayfs upperdir，让写入内容在 OSTree 部署切换后继续保留。
+
+本教程适用于 `/var` 为独立分区，并由 systemd 挂载的系统。overlay 不会在 initramfs 阶段挂载，而是在 `/var` 可用后由 systemd 服务挂载。
+
+<Callout title="操作风险" type="warn">
+  永久解锁会降低系统保护能力。修改系统文件可能导致系统服务异常、更新失败或设备无法启动。执行前请备份重要数据，并确认你熟悉 Linux 命令行和系统维护。
+</Callout>
+
+## 前置条件
+
+1. 通过 SSH 登录设备，并使用具有管理员权限的账号执行命令。
+2. 确认 `/var` 已正常挂载。
+3. 确认设备有足够的可用空间保存 overlay 内容。
+4. 记录需要修改的系统文件，并在操作前备份原文件。
+
+执行命令时使用以下格式：
+
+```bash
+sudo ostree-overlay <command>
+```
+
+## 关键路径
+
+| 项目 | 路径 |
+| --- | --- |
+| 启用标记 | `/var/lib/.ostree-usr-overlay.enabled` |
+| 状态目录 | `/var/lib/ostree-usr-overlay` |
+| Upper 目录 | `/var/lib/ostree-usr-overlay/upper` |
+| Work 目录 | `/var/lib/ostree-usr-overlay/work` |
+
+## 创建并启用 overlay
+
+首次使用时执行：
+
+```bash
+sudo ostree-overlay create
+```
+
+`create` 会创建 overlay 状态目录，启用服务和标记，启动服务，并将 `/usr` 重新挂载为可写。
+
+执行完成后查看状态：
+
+```bash
+sudo ostree-overlay status
+```
+
+确认输出中的启用标记、状态目录、挂载状态和 `/usr` 可写状态均符合预期，再进行系统文件修改。
+
+## 管理 overlay
+
+| 命令 | 说明 |
+| --- | --- |
+| `create` | 创建 overlay 状态目录，启用服务和标记，启动服务，并将 `/usr` 重新挂载为可写。 |
+| `enable` | 重新启用已有的服务和标记，启动服务，并将 `/usr` 重新挂载为可写。 |
+| `disable` | 删除启用标记。只有当前 overlay 正在使用时才需要重启。 |
+| `destroy` | 删除 overlay 状态目录。仅在 overlay 已禁用且未处于活动状态时执行。 |
+| `rw` | 将当前活动的 overlay `/usr` 重新挂载为可写。 |
+| `ro` | 将当前活动的 overlay `/usr` 重新挂载为只读。 |
+| `status` | 显示启用标记、状态目录、挂载状态以及 `/usr` 是否可写。 |
+
+## 临时锁定系统分区
+
+启用 overlay 后，如果暂时不需要修改 `/usr`，可以将当前活动的 overlay 重新挂载为只读：
+
+```bash
+sudo ostree-overlay ro
+```
+
+需要再次修改 `/usr` 时，重新挂载为可写：
+
+```bash
+sudo ostree-overlay rw
+```
+
+修改完成后，建议再次执行 `ro`，减少误操作风险。
+
+## 开机行为
+
+启用标记存在时，`ostree-usr-overlay.service` 会调用 `mount-rw`，设备开机后默认以可写方式挂载 overlay。
+
+如果设备重启后 `/usr` 没有按预期挂载，请先查看状态：
+
+```bash
+sudo ostree-overlay status
+```
+
+确认服务状态和 `/var/lib/ostree-usr-overlay` 是否正常，再联系软件技术协助。不要在状态不明确时重复创建或删除状态目录。
+
+## 禁用和删除
+
+如果只想停止开机自动启用，执行：
+
+```bash
+sudo ostree-overlay disable
+```
+
+如果确认不再需要 overlay，并且当前 overlay 已禁用、未处于活动状态，再执行：
+
+```bash
+sudo ostree-overlay destroy
+```
+
+`destroy` 会删除 overlay 状态目录及其中的内容。执行前请确认不再需要保留的系统修改。
+
+## 冲突处理
+
+挂载 overlay 前，`ostree-overlay` 会清理 upper 目录中的 `.wh.*` whiteout 文件，并删除与当前 `/usr` 冲突的 upper 内容。
+
+如果冲突项是匹配的目录，脚本会保留该目录并继续向下检查，因此目录中新增的子内容仍可能保留。脚本不会检查或清除 opaque directory 的 xattr 属性。
+
+## 可重复执行
+
+以下命令可以安全重复执行，即使系统已经处于目标状态，也不会产生额外影响：
+
+```text
+create
+enable
+disable
+mount-rw
+mount-ro
+rw
+ro
+status
+destroy
+```
+
+出于安全考虑，如果当前 `/usr` 使用的是外部 overlay，且该 overlay 不是由上述状态目录管理，`ostree-overlay` 会拒绝接管。
+
+<Callout title="故障处理" type="error">
+  如果出现启动失败、服务异常、更新失败或修改内容意外消失，请停止继续修改，保留 `status` 输出和最近执行的命令，联系软件技术协助处理。
+</Callout>

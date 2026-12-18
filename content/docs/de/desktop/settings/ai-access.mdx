@@ -1,0 +1,208 @@
+---
+sourceHash: 449f4eeb14c6
+title: KI-Zugriffsberechtigung
+description: StationOS CLI oder KI-Clients den Zugriff auf Ihre NAS autorisieren und gewährte Zugriffsrechte verwalten, anpassen oder widerrufen
+---
+
+Mit der KI-Zugriffsberechtigung öffnen Sie einen Teil der Funktionen Ihrer NAS für externe KI-Clients wie Claude Code, Codex, Cursor und WorkBuddy. Die Clients verbinden sich über StationOS CLI mit der NAS; was sie tun dürfen, legen Sie beim Autorisieren über die Auswahl der Module fest. Alle Autorisierungen werden unter **Persönliche Einstellungen → Autorisierung** gesammelt, wo Sie Berechtigungen jederzeit anpassen oder widerrufen können. Klicken Sie oben rechts auf dem Desktop auf das Kontosymbol und dann auf **Persönliche Einstellungen**, um die persönlichen Einstellungen zu öffnen.
+
+<Callout title="Autorisierungen gelten pro Konto" type="info">
+  Der Client greift mit dem NAS-Konto auf die NAS zu, das die Autorisierungsseite bestätigt hat. Was er erreichen kann, richtet sich nach den Berechtigungen dieses Kontos.
+</Callout>
+
+## Voraussetzungen
+
+1. **Zugriffsadresse der NAS**: die Adresse in der Adressleiste des Browsers, wenn Sie sich an der NAS anmelden, einschließlich Protokoll und Port, beispielsweise `https://192.168.1.100:9501`. Bei HTTPS-Zugriff über die IP verwendet das Gerät ein selbstsigniertes Zertifikat; der Befehl braucht dann `--tls-insecure`.
+2. **NAS-Konto**: Module wie Speicher, Benutzerverwaltung, Docker und App Manager kann nur ein Administratorkonto autorisieren. Ein normales Konto kann nur die Module autorisieren, die es selbst nutzen darf.
+3. **Ein Computer mit Internetzugang**: Für die Installation über die Befehlszeile müssen npm oder GitHub erreichbar sein.
+
+## StationOS CLI und Skills installieren
+
+StationOS CLI ist das Befehlszeilenprogramm zum Verbinden mit der NAS; Skills sind die Beschreibungsdateien, die einem KI-Client die Verwendung des Programms beibringen. Beide werden im selben Paket ausgeliefert. Wählen Sie eine der folgenden drei Methoden.
+
+### Methode 1: Den KI-Client installieren lassen (empfohlen)
+
+1. Öffnen Sie **Persönliche Einstellungen → Autorisierung** und klicken Sie auf **Autorisierung hinzufügen**.
+2. Kopieren Sie den im Dialog angezeigten Satz und senden Sie ihn zusammen mit der Zugriffsadresse der NAS an Ihren KI-Client. Er wählt selbst einen geeigneten Weg zur Installation:
+
+   > Installiere mir die StationOS Skills (npm-Paket: `npx @stationos/cli`). Danach möchte ich dir den Zugriff auf meine NAS erlauben.
+
+![KI-Zugriffsberechtigung](/images/de/settings-img/ai-access-guide.png)
+
+Klappen Sie **Weitere Methoden** auf, um das GitHub-Repository mit Installationshinweisen zu öffnen oder das Installationspaket herunterzuladen.
+
+![Weitere Installationsmethoden](/images/de/settings-img/ai-access-guide-other.png)
+
+![Der KI-Client hat den Skill installiert und fragt nach der NAS-Adresse](/images/de/settings-img/ai-access-agent-install.png)
+
+### Methode 2: Befehlszeile
+
+Führen Sie die folgenden Befehle in einem Terminal auf Ihrem Computer aus und ersetzen Sie die Adresse durch die Zugriffsadresse Ihrer NAS. `setup` installiert die Skills, startet die Autorisierung und prüft die Verbindung. Claude Code, Codex, Cursor und WorkBuddy werden automatisch erkannt.
+
+<Tabs items={["npm", "macOS / Linux Installationsskript", "Windows PowerShell"]}>
+
+<Tab>
+
+```bash
+npm install -g @stationos/cli@latest
+stationos-cli setup --server https://192.168.1.100:9501
+```
+
+</Tab>
+
+<Tab>
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/StationPC-Technology/stationospro-cli/main/install.sh | sh
+stationos-cli setup --server https://192.168.1.100:9501
+```
+
+</Tab>
+
+<Tab>
+
+```powershell
+Invoke-WebRequest https://raw.githubusercontent.com/StationPC-Technology/stationospro-cli/main/install.ps1 -OutFile install.ps1
+.\install.ps1
+stationos-cli setup --server https://192.168.1.100:9501
+```
+
+</Tab>
+
+</Tabs>
+
+### Methode 3: Installationspaket
+
+Wenn der Computer npm nicht erreichen kann, klicken Sie im Dialog unter **Weitere Methoden** auf **Herunterladen**, um `stationos-skill.zip` herunterzuladen, und geben Sie das Paket Ihrem KI-Client zur Installation. Nach einem CLI-Update laden Sie das Paket erneut herunter und geben es wieder weiter.
+
+### Installationsort des Skills je KI-Client
+
+| KI-Client | Speicherort des Skills | Automatisch erkannt |
+| --- | --- | --- |
+| Claude Code | `~/.claude/skills/` | Ja |
+| Codex | `~/.agents/skills/` | Ja |
+| Cursor | `~/.cursor/skills/` | Ja |
+| WorkBuddy | `~/.workbuddy/skills/` | Ja |
+
+`setup` installiert den Skill in die oben aufgeführten, auf diesem Computer installierten Clients. Um nur einen Client zu versorgen, fügen Sie `--client` hinzu, z. B. `--client claude`. Für einen nicht aufgeführten Client installieren Sie den Skill mit dem folgenden Befehl manuell in dessen Skills-Verzeichnis:
+
+```bash
+stationos-cli skills install --dir <Skills-Verzeichnis>
+```
+
+## Autorisierungsablauf
+
+Es gibt zwei Wege: Lassen Sie den KI-Client starten (empfohlen) oder starten Sie selbst im Terminal. Die Schritte im Browser sind bei beiden gleich; siehe den letzten Teil dieses Abschnitts.
+
+### Methode 1: Den KI-Client starten lassen (empfohlen)
+
+1. Nennen Sie dem KI-Client Ihre NAS-Adresse, zum Beispiel `https://192.168.1.100:9501`. Bei HTTPS-Zugriff über eine IP-Adresse überspringt der Client die Zertifikatsprüfung automatisch; Sie müssen sich danach nicht mehr um das Zertifikat kümmern.
+
+![Dem KI-Client die NAS-Adresse nennen](/images/de/settings-img/ai-access-agent-address.png)
+
+2. Der Client zeigt den Autorisierungslink und öffnet ein Terminal, das auf den Code wartet. Nachdem Sie wie unter „Im Browser autorisieren“ beschrieben autorisiert haben, fügen Sie den einmaligen Autorisierungscode von der Seite im Terminal hinter `Authorization code:` ein und drücken Sie die Eingabetaste. Kehren Sie dann zur Unterhaltung zurück und teilen Sie dem Client mit, dass der Code eingefügt wurde. Der Client kann den Code nicht für Sie eingeben.
+
+3. Der Client prüft die Verbindung und teilt Ihnen mit, welche Module tatsächlich autorisiert wurden und wie viele Werkzeuge verfügbar sind.
+
+### Methode 2: Manuell im Terminal autorisieren
+
+1. Führen Sie den folgenden Befehl in einem Terminal aus und ersetzen Sie die Adresse durch die Zugriffsadresse Ihrer NAS. Bei HTTPS-Zugriff über die IP hängen Sie `--tls-insecure` an; spätere Befehle brauchen es nicht mehr.
+
+   ```bash
+   stationos-cli setup --server https://192.168.1.100:9501 --tls-insecure
+   ```
+
+
+2. Im Terminal wird ein Autorisierungslink angezeigt, und es wird versucht, ihn im Browser zu öffnen. Hat der Computer, auf dem der Befehl läuft, keinen Browser (zum Beispiel bei einer SSH-Verbindung), kopieren Sie den Link und öffnen Sie ihn auf einem Smartphone oder einem anderen Gerät, das die NAS erreichen kann. Nachdem Sie wie unter „Im Browser autorisieren“ beschrieben autorisiert haben, fügen Sie den Code wieder im Terminal ein.
+3. Im Terminal erscheinen die Verbindungsinformationen; die Autorisierung ist abgeschlossen. Mit dem folgenden Befehl können Sie sich jederzeit die aktuelle Verbindung und den autorisierten Umfang anzeigen lassen:
+
+   ```bash
+   stationos-cli auth status
+   ```
+
+### Im Browser autorisieren
+
+1. Melden Sie sich im Browser mit Ihrem NAS-Konto an.
+
+   ![Geräteanmeldung](/images/de/settings-img/ai-access-login.jpg)
+
+
+2. Prüfen Sie, ob die Seite Ihr Gerät und Ihr Konto anzeigt, und klicken Sie auf **Zulassen**. Um mit einem anderen Konto zu autorisieren, klicken Sie auf **Anderes Konto verwenden**.
+
+   ![Zustimmung zur Autorisierung](/images/de/settings-img/ai-access-consent.jpg)
+
+
+3. Legen Sie unter **Zugriffseinstellungen** fest, was der Client nutzen darf, und klicken Sie auf **Bestätigen**:
+
+   - Wählen Sie die Module, die der Client nutzen darf. Häufig verwendete Funktionen eines Moduls sind standardmäßig ausgewählt; Funktionen mit der Markierung **Sensibel** sind es nicht.
+   - Klicken Sie auf das Einstellungssymbol neben einem Modul, um dessen Funktionen einzeln anzupassen.
+   - Scrollen Sie nach unten und wählen Sie unter **Gültigkeitsdauer** einen Wert: Dauerhaft, 90 Tage, 30 Tage oder 7 Tage.
+
+   ![Zugriffseinstellungen](/images/de/settings-img/ai-access-permissions.jpg)
+
+   ![Feineinstellungen](/images/de/settings-img/ai-access-fine-settings.jpg)
+
+
+4. Die Seite erzeugt einen einmaligen Autorisierungscode. Klicken Sie auf **Autorisierungscode kopieren** und fügen Sie ihn innerhalb von 5 Minuten im Terminal ein. Der Code kann nur einmal verwendet werden.
+
+   ![Autorisierungscode](/images/de/settings-img/ai-access-code.jpg)
+
+
+<Callout title="Wenn der Autorisierungscode abgelaufen ist" type="info">
+  Der Autorisierungscode ist 5 Minuten gültig. Ist er abgelaufen, führen Sie `stationos-cli setup` oder `stationos-cli auth login` erneut aus, um einen neuen Code zu erhalten.
+</Callout>
+
+## Autorisierungen verwalten
+
+Öffnen Sie **Persönliche Einstellungen → Autorisierung**. Autorisierte Clients werden als Karten aufgelistet.
+
+![Autorisierungen](/images/de/settings-img/ai-access-authorizations.png)
+
+| Aktion | Beschreibung |
+| --- | --- |
+| Autorisierung ansehen | Die Karte zeigt Name, Client-Typ, Autorisierungszeit, letzte Nutzung sowie die Anzahl der autorisierten Module und Funktionen. |
+| Namen bearbeiten | Klicken Sie auf das Stiftsymbol neben dem Namen, um der Autorisierung einen leicht erkennbaren Namen wie „Bürocomputer“ zu geben. |
+| Zugriffsrechte bearbeiten | Klicken Sie auf der Karte auf **···**, wählen Sie **Zugriffsrechte bearbeiten**, treffen Sie die Auswahl der Module oder Funktionen erneut und klicken Sie auf **Autorisieren**. Mindestens ein Modul muss ausgewählt bleiben. |
+| Autorisierung widerrufen | Klicken Sie auf **···**, wählen Sie **Autorisierung widerrufen** und bestätigen Sie. Der Client verliert sofort den Zugriff. |
+
+![Menü der Autorisierung](/images/de/settings-img/ai-access-menu.png)
+
+![Zugriffsrechte bearbeiten](/images/de/settings-img/ai-access-edit-permissions.png)
+
+Nach Ablauf der Gültigkeitsdauer muss der Client erneut autorisiert werden.
+
+## Bestätigung bei sensiblen Vorgängen
+
+Auch nach der Autorisierung benötigt der KI-Client Ihre Bestätigung, bevor er folgende Vorgänge ausführt:
+
+- **Destruktive Vorgänge wie das Löschen von Dateien**: Der KI-Client beschreibt zuerst den Vorgang und sein Ziel und fährt erst nach Ihrer Zustimmung fort.
+- **Vorgänge der Speicherverwaltung und das Löschen von Teamordnern**: zum Beispiel das Erstellen eines Speicherpools oder das Anpassen von RAID. Der KI-Client fragt Sie nach dem Passwort des NAS-Kontos, und das Gerät führt den Vorgang erst nach erfolgreicher Prüfung aus. Nach einem falschen Passwort können Sie es erneut versuchen; zu viele Fehlversuche führen zu einer vorübergehenden Sperrung.
+
+## Was nach der Verbindung möglich ist
+
+Nach der Autorisierung nennen Sie einfach, was Sie tun möchten. Beispiel: Status der Speicherbereiche anzeigen.
+
+> Zeig mir den Status der Speicherbereiche
+
+![Status der Speicherbereiche](/images/de/settings-img/ai-access-agent-demo.png)
+
+## Häufige Fragen
+
+| Symptom | Vorgehen |
+| --- | --- |
+| Im Terminal wird ein Zertifikatsfehler angezeigt (x509) | Bei HTTPS-Zugriff über die IP verwendet das Gerät ein selbstsigniertes Zertifikat. Hängen Sie `--tls-insecure` an den Befehl an. |
+| Die Autorisierungsseite öffnet sich nicht | Stellen Sie sicher, dass das Gerät, auf dem der Link geöffnet wird, die NAS erreichen kann, beispielsweise im selben LAN. |
+| Der Autorisierungscode kann nicht verwendet werden | Der Code ist 5 Minuten gültig und kann nur einmal verwendet werden. Führen Sie `stationos-cli setup` erneut aus, um einen neuen Code zu erhalten. |
+| Das Terminal endet, ohne auf den Autorisierungscode zu warten | In nicht interaktiven Umgebungen wie Skripten lässt sich der Code nicht einfügen. Führen Sie den Befehl in einem normalen Terminal erneut aus. |
+| Der KI-Client meldet fehlende Berechtigungen oder findet ein Werkzeug nicht | Bearbeiten Sie unter Autorisierung die Zugriffsrechte dieser Autorisierung und wählen Sie das betreffende Modul. Module, die von einer App aus dem App Manager abhängen (zum Beispiel Photos), lassen sich nicht auswählen, solange die App nicht installiert ist. |
+| Der Client meldet 401 | Die Autorisierung wurde widerrufen oder ist abgelaufen. Führen Sie `stationos-cli setup` mit der Zugriffsadresse erneut aus. |
+| CLI und Skills aktualisieren | Skills werden zusammen mit dem CLI veröffentlicht. Bei einer npm-Installation führen Sie `npm install -g @stationos/cli@latest` aus, bei einer Installation per Skript `stationos-cli upgrade`. Führen Sie danach `stationos-cli setup` erneut aus, um die neuen Skills in jeden KI-Client zu installieren. Bestehende Anmeldungen bleiben erhalten. |
+
+## Sicherheitsempfehlungen
+
+<Callout title="Sicherheitsempfehlungen" type="warn">
+  - Autorisieren Sie nur KI-Clients, denen Sie vertrauen, und wählen Sie nur die benötigten Module. Wählen Sie sensible Funktionen nur, wenn es nötig ist.
+  - Leiten Sie Autorisierungscodes oder Terminalausgaben nicht an andere weiter.
+  - Widerrufen Sie nicht mehr benötigte Autorisierungen und beachten Sie die Zeit der letzten Nutzung auf den Karten. Wirkt etwas ungewöhnlich, widerrufen Sie sofort.
+  - Bevor Sie einem KI-Client das NAS-Passwort mitteilen, prüfen Sie, welchen Vorgang es ausführen will.
+</Callout>

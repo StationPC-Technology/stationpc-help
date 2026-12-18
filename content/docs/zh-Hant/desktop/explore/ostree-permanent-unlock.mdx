@@ -1,0 +1,86 @@
+---
+sourceHash: d09f21bfb245
+title: OSTree 永久解鎖
+description: 使用 ostree-overlay 為系統 /usr 設定持久化可寫入 overlay
+---
+
+StationOS Pro 使用 OSTree 管理系統更新。`/usr` 通常由目前的 OSTree 部署版本提供。`ostree-overlay` 會為 `/usr` 設定共享的 overlayfs upperdir，讓寫入內容在 OSTree 部署切換後仍然保留。
+
+本教學適用於 `/var` 為獨立分割區並由 systemd 掛載的系統。overlay 會在 `/var` 可用後由 systemd 服務掛載。
+
+<Callout title="操作風險" type="warn">
+  永久解鎖會降低系統保護能力。錯誤修改可能導致服務異常、更新失敗或裝置無法啟動。繼續前請備份重要資料。
+</Callout>
+
+## 前置條件
+
+1. 透過 SSH 登入裝置，並使用具有管理員權限的帳號。
+2. 確認 `/var` 已正常掛載。
+3. 確認有足夠空間保存 overlay 內容。
+4. 修改前備份原始檔案。
+
+使用以下格式執行命令：
+
+```bash
+sudo ostree-overlay <command>
+```
+
+## 關鍵路徑
+
+| 項目 | 路徑 |
+| --- | --- |
+| 啟用標記 | `/var/lib/.ostree-usr-overlay.enabled` |
+| 狀態目錄 | `/var/lib/ostree-usr-overlay` |
+| Upper 目錄 | `/var/lib/ostree-usr-overlay/upper` |
+| Work 目錄 | `/var/lib/ostree-usr-overlay/work` |
+
+## 建立並啟用 overlay
+
+首次使用時執行：
+
+```bash
+sudo ostree-overlay create
+sudo ostree-overlay status
+```
+
+修改系統檔案前，確認啟用標記、狀態目錄、掛載狀態及 `/usr` 可寫入狀態均符合預期。
+
+## 命令說明
+
+| 命令 | 說明 |
+| --- | --- |
+| `create` | 建立狀態目錄、啟用服務和標記、啟動服務，並將 `/usr` 重新掛載為可寫入。 |
+| `enable` | 重新啟用既有服務和標記，啟動服務，並將 `/usr` 重新掛載為可寫入。 |
+| `disable` | 刪除啟用標記。只有目前 overlay 正在使用時才需要重新啟動。 |
+| `destroy` | 刪除 overlay 狀態目錄。僅在 overlay 已停用且未使用時執行。 |
+| `rw` | 將目前啟用的 overlay `/usr` 重新掛載為可寫入。 |
+| `ro` | 將目前啟用的 overlay `/usr` 重新掛載為唯讀。 |
+| `status` | 顯示啟用標記、狀態目錄、掛載狀態及 `/usr` 是否可寫入。 |
+
+## 暫時鎖定系統分割區
+
+```bash
+sudo ostree-overlay ro
+sudo ostree-overlay rw
+```
+
+修改完成後執行 `ro`，降低誤操作風險。
+
+## 停用和刪除
+
+```bash
+sudo ostree-overlay disable
+sudo ostree-overlay destroy
+```
+
+只有在 overlay 已停用且未使用時才執行 `destroy`。此命令會刪除狀態目錄及其中內容。
+
+## 衝突處理
+
+掛載前，`ostree-overlay` 會清理 `.wh.*` whiteout 檔案，並刪除與目前 `/usr` 衝突的 upper 內容。相符的目錄會保留並繼續檢查。工具不會檢查或清除 opaque directory 的 xattr。
+
+`create`、`enable`、`disable`、`mount-rw`、`mount-ro`、`rw`、`ro`、`status` 和 `destroy` 可以重複執行。如果目前使用的是未由狀態目錄管理的外部 overlay，工具會拒絕接管。
+
+<Callout title="故障處理" type="error">
+  如果啟動、服務、更新或持久化修改失敗，請停止操作，保留 `status` 輸出及最近執行的命令，並聯絡軟體技術支援。
+</Callout>

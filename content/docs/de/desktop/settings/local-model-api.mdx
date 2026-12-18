@@ -1,0 +1,142 @@
+---
+sourceHash: 60a11b088902
+title: Lokale Modell-API
+description: Das lokale große Sprachmodell auf Ihrer NAS über OpenAI- und Anthropic-kompatible Schnittstellen von Drittanbieter-Clients und Skripten aus aufrufen
+---
+
+Das auf der NAS aktivierte lokale große Sprachmodell lässt sich über eine API von Drittanbieter-KI-Clients, Skripten und Automatisierungswerkzeugen aufrufen. Die Schnittstelle ist sowohl mit dem OpenAI- als auch mit dem Anthropic-Format (Messages) kompatibel. Die Inferenz läuft auf dem Gerät, sodass die Gesprächsinhalte nicht an die Cloud gesendet werden. API-Adresse und API Key werden unter **Systemeinstellungen → KI-Modelle → Model Management → API Access** verwaltet und erfordern ein Administratorkonto.
+
+## Voraussetzungen
+
+- Melden Sie sich mit einem Administratorkonto an.
+- Laden Sie unter Model Management in [KI-Modelle](./ai-models) mindestens ein lokales Modell herunter und aktivieren Sie es. Die API verwendet das aktuell aktivierte Modell.
+- Der Aufrufer (ein Client oder Skript auf einem Computer) muss die NAS erreichen können, normalerweise im selben LAN.
+
+![Model Management](/images/de/settings-img/local-model-api-models.png)
+
+## API-Adresse und API Key abrufen
+
+1. Öffnen Sie **Systemeinstellungen → KI-Modelle → Model Management** und klicken Sie auf **API-Zugriff**.
+2. **API-Zugriffsadresse** ist die API-Adresse. Klicken Sie auf das Symbol rechts daneben, um sie zu kopieren.
+3. Klicken Sie im Bereich **API-Schlüssel** auf **Hinzufügen**, um einen Key zu erstellen. Der Name dient zur Unterscheidung der Verwendungszwecke. Der Key wird standardmäßig zufällig erzeugt; Sie können auch einen eigenen festlegen: Er muss mit `sk-` beginnen, gefolgt von 32 Buchstaben oder Ziffern, und darf keinen vorhandenen Key duplizieren.
+4. Klicken Sie auf das Kopiersymbol neben dem Key, um den vollständigen Key zu kopieren. In der Liste sind nur die ersten und letzten Zeichen des Keys sichtbar.
+
+![API-Zugriff](/images/de/settings-img/local-model-api-access.png)
+
+| Symbol | Funktion |
+| --- | --- |
+| Kopieren | Kopiert den vollständigen Key oder die API-Adresse. |
+| Bearbeiten | Ändert Name oder Wert des Keys. |
+| Löschen | Löscht den Key. Clients, die ihn verwenden, verlieren sofort den Zugriff. |
+
+<Callout title="Hinweis" type="warn">
+  Ein API Key ist ein Zugangsnachweis. Schreiben Sie ihn nicht in ein öffentliches Code-Repository und teilen Sie ihn nicht mit anderen. Bei Verdacht auf ein Leck löschen Sie ihn sofort und legen einen neuen an.
+</Callout>
+
+## Schnittstellen
+
+Die API-Adresse endet auf `/v1`: über HTTP beispielsweise `http://192.168.1.100:9500/v1`, über HTTPS `https://192.168.1.100:9501/v1`. Verwenden Sie die im Dialog „API-Zugriff“ angezeigte Adresse.
+
+| Methode | Pfad | Beschreibung |
+| --- | --- | --- |
+| GET | `<API-Adresse>/models` | Listet die verfügbaren Modelle auf. |
+| POST | `<API-Adresse>/chat/completions` | Chat-Schnittstelle im OpenAI-Format, mit Streaming-Unterstützung. |
+| POST | `<API-Adresse>/messages` | Chat-Schnittstelle im Anthropic-Messages-Format, mit Streaming-Unterstützung. |
+
+Senden Sie `Authorization: Bearer <API Key>` im Anforderungsheader oder verwenden Sie `x-api-key: <API Key>`.
+
+## Aufrufbeispiele
+
+Bei HTTPS-Zugriff über die IP verwendet das Gerät ein selbstsigniertes Zertifikat. Das `-k` in den Beispielen überspringt die Zertifikatsprüfung. Im LAN können Sie auch die HTTP-Adresse verwenden.
+
+```bash title="Verfügbare Modelle anzeigen"
+curl -k https://192.168.1.100:9501/v1/models \
+  -H "Authorization: Bearer sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+```
+
+Als Antwort wird das aktuell aktivierte Modell zurückgegeben. `context_length` und `max_model_len` sind die Kontextlänge des Modells und unterscheiden sich je nach Modell:
+
+```json
+{
+  "object": "list",
+  "data": [
+    {
+      "id": "Qwen3.5-4B",
+      "object": "model",
+      "owned_by": "stationpc",
+      "created": 0,
+      "context_length": 16384,
+      "max_model_len": 16384
+    }
+  ]
+}
+```
+
+```bash title="Chat (OpenAI-Format)"
+curl -k https://192.168.1.100:9501/v1/chat/completions \
+  -H "Authorization: Bearer sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "Qwen3.5-4B",
+    "messages": [{"role": "user", "content": "Stell dich in einem Satz vor."}]
+  }'
+```
+
+Fügen Sie `"stream": true` zum Anforderungstext hinzu, um das Ergebnis schrittweise als SSE zu erhalten.
+
+```bash title="Chat (Anthropic-Messages-Format)"
+curl -k https://192.168.1.100:9501/v1/messages \
+  -H "x-api-key: sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "max_tokens": 512,
+    "messages": [{"role": "user", "content": "Stell dich in einem Satz vor."}]
+  }'
+```
+
+Wenn Sie das offizielle OpenAI-SDK verwenden, setzen Sie `base_url` auf die API-Adresse:
+
+```python title="OpenAI Python SDK"
+from openai import OpenAI
+
+client = OpenAI(
+    base_url="http://192.168.1.100:9500/v1",
+    api_key="sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+)
+response = client.chat.completions.create(
+    model="Qwen3.5-4B",
+    messages=[{"role": "user", "content": "Stell dich in einem Satz vor."}],
+)
+print(response.choices[0].message.content)
+```
+
+## Drittanbieter-Clients anbinden
+
+Jeder Client, der benutzerdefinierte OpenAI-kompatible Dienste unterstützt (zum Beispiel Open WebUI oder Cherry Studio), lässt sich anbinden:
+
+1. Fügen Sie einen OpenAI-kompatiblen Modellanbieter hinzu.
+2. Tragen Sie als API-Adresse die API Access Address und als API Key den neu erstellten Key ein.
+3. Tragen Sie als Modellnamen die von `/models` zurückgegebene Modell-ID ein oder aktualisieren Sie die Modellliste im Client und wählen Sie das Modell aus.
+
+Für Clients, die das Anthropic-Protokoll unterstützen, tragen Sie ebenfalls die API Access Address als API-Adresse ein. Hängt der Client oder das SDK automatisch `/v1/messages` an die Adresse an, entfernen Sie das abschließende `/v1`.
+
+## Einschränkungen
+
+| Punkt | Beschreibung |
+| --- | --- |
+| Modell | Die API verwendet nur das unter Model Management aktuell aktivierte lokale Modell. Lassen Sie `model` leer, wird es automatisch verwendet; jede andere Modell-ID liefert 503. Wechseln Sie das aktivierte Modell in der Model Management, wechselt auch die API. |
+| Kontextlänge | Übersteigt `max_tokens` (oder `max_completion_tokens`) die Hälfte der Kontextlänge des Modells, wird der Wert auf die Hälfte begrenzt, damit für die Anfrage Platz bleibt. |
+| Parallelität | Das lokale Modell verarbeitet gleichzeitig nur eine Chat-Anfrage. Ist das Modell mit einer anderen Anfrage beschäftigt, wartet eine neue Anfrage höchstens 30 Sekunden und liefert danach 503. |
+| Anthropic-Format | Es wird nur Text unterstützt (Text in `system` und `messages`); Bilder und Werkzeugaufrufe werden nicht unterstützt. |
+| Schnittstellen | Es werden nur die Schnittstellen für Modellliste und Chat bereitgestellt. Embeddings, Bildgenerierung und weitere Schnittstellen gibt es noch nicht. |
+
+## Fehlerbehebung
+
+| Symptom | Ursache und Lösung |
+| --- | --- |
+| 401 `invalid api key` | Der Key ist falsch oder wurde gelöscht. Kopieren Sie den Key erneut oder erstellen Sie einen neuen. |
+| 503 | Es ist kein lokales Modell heruntergeladen oder aktiviert, das Modell konnte nicht geladen werden, `model` passt nicht zum aktivierten Modell oder das Modell ist belegt. Prüfen Sie den Modellstatus in der Model Management und versuchen Sie es erneut. |
+| 502 | Der lokale Inferenzdienst ist vorübergehend nicht verfügbar. Versuchen Sie es später erneut; hält das Problem an, prüfen Sie das Protokollzentrum. |
+| 400 | Ein Anforderungsparameter wurde abgelehnt, zum Beispiel weil das Gespräch die Kontextlänge des Modells überschreitet. Kürzen Sie das Gespräch oder verkleinern Sie `max_tokens` und versuchen Sie es erneut. |
+| Der Client meldet ein ungültiges Zertifikat | Bei HTTPS-Zugriff über die IP verwendet das Gerät ein selbstsigniertes Zertifikat. Vertrauen Sie dem Zertifikat im Client oder deaktivieren Sie die Zertifikatsprüfung, oder verwenden Sie die HTTP-Adresse. |
+| Die Adresse hat sich geändert | Wenn Sie unter Sicherheit den Zugriffsport ändern, ändert sich auch die API Access Address. Aktualisieren Sie die Adresse in Ihren Clients. |

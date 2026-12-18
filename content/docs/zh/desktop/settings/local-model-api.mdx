@@ -1,0 +1,141 @@
+---
+title: 本地模型 API
+description: 通过 OpenAI 或 Anthropic 兼容接口，用第三方客户端和脚本调用 NAS 上的本地大模型
+---
+
+NAS 上已启用的本地大模型可以通过 API 调用，供第三方 AI 客户端、脚本和自动化工具使用。接口兼容 OpenAI 和 Anthropic（Messages）两种格式，推理在设备上完成，对话内容不会发送到云端。API 地址和 API Key 在 **系统设置 → AI 模型 → 模型管理 → API 访问** 中管理，需要管理员账号。
+
+## 前提条件
+
+- 使用管理员账号登录。
+- 在[AI 模型](./ai-models)的「模型管理」中下载并启用至少一个本地模型。接口使用的就是当前启用的这个模型。
+- 调用方（电脑上的客户端或脚本）能访问 NAS，通常在同一局域网内。
+
+![AI Model Management](/images/common/settings-img/local-model-api-models.png)
+
+## 获取 API 地址和 API Key
+
+1. 打开 **系统设置 → AI 模型 → 模型管理**，点击 **API 访问**。
+2. **API 访问地址** 就是接口地址，点击右侧图标复制。
+3. 在 **API Key** 区域点击 **添加** 新建一个 Key。名称用于区分用途；Key 默认随机生成，也可以换成自定义值：以 `sk-` 开头，后接 32 位字母或数字，且不能与已有 Key 重复。
+4. 点击 Key 右侧的复制图标，复制完整的 Key。列表中只显示 Key 的首尾几位。
+
+![API Access](/images/common/settings-img/local-model-api-access.png)
+
+| 图标 | 作用 |
+| --- | --- |
+| 复制 | 复制完整的 Key 或 API 地址。 |
+| 编辑 | 修改 Key 的名称或内容。 |
+| 删除 | 删除该 Key，使用它的客户端会立即失去访问权限。 |
+
+<Callout title="注意" type="warn">
+  API Key 等同于调用凭证。不要把它写进公开的代码仓库或分享给他人；怀疑泄露时立即删除并新建。
+</Callout>
+
+## 接口说明
+
+API 地址以 `/v1` 结尾，通过 HTTP 访问时形如 `http://192.168.1.100:9500/v1`，通过 HTTPS 访问时形如 `https://192.168.1.100:9501/v1`，以 API Access 弹窗中显示的为准。
+
+| 方法 | 路径 | 说明 |
+| --- | --- | --- |
+| GET | `<API 地址>/models` | 列出可用模型。 |
+| POST | `<API 地址>/chat/completions` | 对话接口，OpenAI 格式，支持流式输出。 |
+| POST | `<API 地址>/messages` | 对话接口，Anthropic Messages 格式，支持流式输出。 |
+
+请求头携带 `Authorization: Bearer <API Key>`，或使用 `x-api-key: <API Key>`。
+
+## 调用示例
+
+通过 IP 以 HTTPS 访问时，设备使用自签名证书，示例中的 `-k` 用于跳过证书校验。局域网内也可以改用 HTTP 地址。
+
+```bash title="查看可用模型"
+curl -k https://192.168.1.100:9501/v1/models \
+  -H "Authorization: Bearer sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+```
+
+返回当前启用的模型。`context_length` 和 `max_model_len` 是该模型的上下文长度，因模型而异：
+
+```json
+{
+  "object": "list",
+  "data": [
+    {
+      "id": "Qwen3.5-4B",
+      "object": "model",
+      "owned_by": "stationpc",
+      "created": 0,
+      "context_length": 16384,
+      "max_model_len": 16384
+    }
+  ]
+}
+```
+
+```bash title="对话（OpenAI 格式）"
+curl -k https://192.168.1.100:9501/v1/chat/completions \
+  -H "Authorization: Bearer sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "Qwen3.5-4B",
+    "messages": [{"role": "user", "content": "用一句话介绍你自己"}]
+  }'
+```
+
+在请求体中加入 `"stream": true`，接口会以 SSE 方式逐段返回结果。
+
+```bash title="对话（Anthropic Messages 格式）"
+curl -k https://192.168.1.100:9501/v1/messages \
+  -H "x-api-key: sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "max_tokens": 512,
+    "messages": [{"role": "user", "content": "用一句话介绍你自己"}]
+  }'
+```
+
+使用 OpenAI 官方 SDK 时，把 `base_url` 指向 API 地址即可：
+
+```python title="OpenAI Python SDK"
+from openai import OpenAI
+
+client = OpenAI(
+    base_url="http://192.168.1.100:9500/v1",
+    api_key="sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+)
+response = client.chat.completions.create(
+    model="Qwen3.5-4B",
+    messages=[{"role": "user", "content": "用一句话介绍你自己"}],
+)
+print(response.choices[0].message.content)
+```
+
+## 接入第三方客户端
+
+支持自定义 OpenAI 兼容服务的客户端（如 Open WebUI、Cherry Studio）都可以接入：
+
+1. 新增一个 OpenAI 兼容的模型提供方。
+2. API 地址填 API Access Address，API Key 填新建的 Key。
+3. 模型名称填 `/models` 返回的模型 ID，或在客户端中刷新模型列表后选择。
+
+支持 Anthropic 协议的客户端，API 地址同样填 API Access Address。客户端或 SDK 会自动在地址后拼接 `/v1/messages` 时，去掉地址末尾的 `/v1`。
+
+## 使用限制
+
+| 项目 | 说明 |
+| --- | --- |
+| 模型 | 接口只使用「模型管理」中当前启用的本地模型。请求中的 `model` 留空时自动使用；填写其他模型 ID 会返回 503。在模型管理中切换启用的模型后，接口随之切换。 |
+| 上下文长度 | `max_tokens`（或 `max_completion_tokens`）超过模型上下文长度一半时，会自动压到一半，为提问内容留出空间。 |
+| 并发 | 本地模型同一时间只处理一个对话请求。模型正被其他请求占用时，新请求最多等待 30 秒，超时返回 503。 |
+| Anthropic 格式 | 只支持文本内容（`system` 和 `messages` 中的文本），不支持图片和工具调用。 |
+| 接口范围 | 提供模型列表和对话两类接口，暂不提供 Embeddings、图片生成等接口。 |
+
+## 排障
+
+| 现象 | 原因与处理 |
+| --- | --- |
+| 401 `invalid api key` | Key 不正确或已被删除。重新复制 Key，或新建一个。 |
+| 503 | 未下载或未启用本地模型、模型加载失败、`model` 与当前启用的模型不一致，或模型正被占用。到模型管理确认模型状态后重试。 |
+| 502 | 本地推理服务暂时不可用。稍后重试；持续出现时查看日志中心。 |
+| 400 | 请求参数不被接受，例如对话内容超出模型的上下文长度。缩短对话内容或减小 `max_tokens` 后重试。 |
+| 客户端提示证书无效 | 通过 IP 以 HTTPS 访问时使用自签名证书。在客户端中信任该证书或关闭证书校验，也可以改用 HTTP 地址。 |
+| 地址发生变化 | 在「安全性」中修改访问端口后，API Access Address 会随之变化，需要同步更新客户端中的地址。 |

@@ -1,0 +1,142 @@
+---
+sourceHash: 60a11b088902
+title: ローカルモデル API
+description: OpenAI / Anthropic 互換インターフェースから、サードパーティ製クライアントやスクリプトで NAS 上のローカル LLM を呼び出します
+---
+
+NAS で有効にしたローカル LLM は、API 経由でサードパーティ製の AI クライアント、スクリプト、自動化ツールから利用できます。インターフェースは OpenAI 形式と Anthropic（Messages）形式の両方に対応し、推論はデバイス上で行われるため、会話内容がクラウドに送られることはありません。API アドレスと API Key は **システム設定 → AI モデル → Model Management → API Access** で管理し、管理者アカウントが必要です。
+
+## 前提条件
+
+- 管理者アカウントでログインしていること。
+- [AI モデル](./ai-models)の「Model Management」で、ローカルモデルを 1 つ以上ダウンロードして有効にしていること。API で使われるのは、現在有効になっているモデルです。
+- 呼び出し元（コンピューター上のクライアントやスクリプト）が NAS にアクセスできること。通常は同一 LAN 内です。
+
+![AI Model Management](/images/ja/settings-img/local-model-api-models.png)
+
+## API アドレスと API Key の取得
+
+1. **システム設定 → AI モデル → Model Management** を開き、**API アクセス** をクリックします。
+2. **API アクセスアドレス** が API アドレスです。右側のアイコンをクリックしてコピーします。
+3. **API キー** 領域で **追加** をクリックし、Key を作成します。名前は用途の区別に使います。Key はデフォルトでランダムに生成されますが、独自の値に変更もできます。その場合は `sk-` で始まり、続けて英数字 32 文字で、既存の Key と重複しないものである必要があります。
+4. Key の右側のコピーアイコンをクリックすると、完全な Key をコピーできます。一覧には Key の先頭と末尾の数文字だけが表示されます。
+
+![API Access](/images/ja/settings-img/local-model-api-access.png)
+
+| アイコン | 機能 |
+| --- | --- |
+| コピー | 完全な Key または API アドレスをコピーします。 |
+| 編集 | Key の名前や内容を変更します。 |
+| 削除 | Key を削除します。その Key を使っているクライアントは直ちにアクセスできなくなります。 |
+
+<Callout title="注意" type="warn">
+  API Key は認証情報として扱われます。公開されているコードリポジトリに書き込んだり、他人と共有したりしないでください。漏えいが疑われる場合は、直ちに削除して作り直してください。
+</Callout>
+
+## インターフェース
+
+API アドレスは `/v1` で終わります。HTTP の場合 `http://192.168.1.100:9500/v1`、HTTPS の場合 `https://192.168.1.100:9501/v1` のようになり、API Access のダイアログに表示されるものを使用してください。
+
+| メソッド | パス | 説明 |
+| --- | --- | --- |
+| GET | `<API アドレス>/models` | 利用可能なモデルを一覧表示します。 |
+| POST | `<API アドレス>/chat/completions` | チャット用インターフェース（OpenAI 形式）。ストリーミング出力に対応します。 |
+| POST | `<API アドレス>/messages` | チャット用インターフェース（Anthropic Messages 形式）。ストリーミング出力に対応します。 |
+
+リクエストヘッダーに `Authorization: Bearer <API Key>` を指定します。`x-api-key: <API Key>` も使用できます。
+
+## 呼び出し例
+
+IP で HTTPS アクセスする場合、デバイスは自己署名証明書を使用します。例の `-k` は証明書の検証をスキップする指定です。LAN 内では HTTP アドレスを使うこともできます。
+
+```bash title="利用可能なモデルを確認"
+curl -k https://192.168.1.100:9501/v1/models \
+  -H "Authorization: Bearer sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+```
+
+現在有効なモデルが返ります。`context_length` と `max_model_len` はそのモデルのコンテキスト長で、モデルによって異なります。
+
+```json
+{
+  "object": "list",
+  "data": [
+    {
+      "id": "Qwen3.5-4B",
+      "object": "model",
+      "owned_by": "stationpc",
+      "created": 0,
+      "context_length": 16384,
+      "max_model_len": 16384
+    }
+  ]
+}
+```
+
+```bash title="チャット（OpenAI 形式）"
+curl -k https://192.168.1.100:9501/v1/chat/completions \
+  -H "Authorization: Bearer sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "Qwen3.5-4B",
+    "messages": [{"role": "user", "content": "あなた自身を一文で紹介してください。"}]
+  }'
+```
+
+リクエストボディに `"stream": true` を追加すると、結果が SSE 形式で少しずつ返ります。
+
+```bash title="チャット（Anthropic Messages 形式）"
+curl -k https://192.168.1.100:9501/v1/messages \
+  -H "x-api-key: sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "max_tokens": 512,
+    "messages": [{"role": "user", "content": "あなた自身を一文で紹介してください。"}]
+  }'
+```
+
+OpenAI 公式 SDK を使う場合は、`base_url` を API アドレスに指定します。
+
+```python title="OpenAI Python SDK"
+from openai import OpenAI
+
+client = OpenAI(
+    base_url="http://192.168.1.100:9500/v1",
+    api_key="sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+)
+response = client.chat.completions.create(
+    model="Qwen3.5-4B",
+    messages=[{"role": "user", "content": "あなた自身を一文で紹介してください。"}],
+)
+print(response.choices[0].message.content)
+```
+
+## サードパーティ製クライアントの接続
+
+OpenAI 互換サービスを追加できるクライアント（Open WebUI、Cherry Studio など）なら接続できます。
+
+1. OpenAI 互換のモデルプロバイダーを追加します。
+2. API アドレスに API Access Address を、API Key に作成した Key を入力します。
+3. モデル名に `/models` で返ったモデル ID を入力するか、クライアントのモデル一覧を更新して選択します。
+
+Anthropic プロトコルに対応したクライアントも、API アドレスには同じく API Access Address を入力します。クライアントや SDK がアドレスの末尾に `/v1/messages` を自動で補う場合は、アドレス末尾の `/v1` を省いてください。
+
+## 利用上の制限
+
+| 項目 | 説明 |
+| --- | --- |
+| モデル | API で使われるのは「Model Management」で現在有効になっているローカルモデルだけです。リクエストの `model` を空にすると自動的に使用されます。別のモデル ID を指定すると 503 が返ります。Model Managementで有効なモデルを切り替えると、API でも切り替わります。 |
+| コンテキスト長 | `max_tokens`（または `max_completion_tokens`）がモデルのコンテキスト長の半分を超える場合、質問のための領域を確保するため半分に抑えられます。 |
+| 同時実行 | ローカルモデルは同時に 1 つのチャットリクエストしか処理できません。モデルが他のリクエストで使用中の場合、新しいリクエストは最大 30 秒待機し、時間切れになると 503 を返します。 |
+| Anthropic 形式 | テキスト内容（`system` と `messages` のテキスト）のみ対応し、画像やツール呼び出しには対応していません。 |
+| 対応インターフェース | モデル一覧とチャットの 2 種類のインターフェースを提供します。Embeddings や画像生成などのインターフェースは現在ありません。 |
+
+## トラブルシューティング
+
+| 症状 | 原因と対処 |
+| --- | --- |
+| 401 `invalid api key` | Key が正しくないか、削除されています。Key をコピーし直すか、作り直してください。 |
+| 503 | ローカルモデルがダウンロード・有効化されていない、モデルの読み込みに失敗している、`model` が現在有効なモデルと一致しない、モデルが使用中、などの可能性があります。Model Managementでモデルの状態を確認してから再試行してください。 |
+| 502 | ローカルの推論サービスが一時的に利用できません。しばらくしてから再試行してください。続く場合はログセンターを確認してください。 |
+| 400 | リクエストパラメータが受け付けられませんでした。会話がモデルのコンテキスト長を超えている場合などが該当します。会話を短くするか `max_tokens` を小さくして再試行してください。 |
+| クライアントに証明書が無効と表示される | IP で HTTPS アクセスする場合、デバイスは自己署名証明書を使用します。クライアントで証明書を信頼するか証明書の検証を無効にするか、HTTP アドレスを使用してください。 |
+| アドレスが変わった | 「セキュリティ」でアクセスポートを変更すると、API Access Address も変わります。クライアントのアドレスを更新してください。 |

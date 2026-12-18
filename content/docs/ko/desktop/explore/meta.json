@@ -1,4 +1,4 @@
 {
   "title": "탐색",
-  "pages": ["overview"]
+  "pages": ["overview", "ostree-permanent-unlock"]
 }

@@ -12,6 +12,8 @@
     "difference-file-rw-speed-theoretical",
     "support-multi-login",
     "bind-account-1",
+    "network-requirement",
+    "incremental-backup",
     "factoryreset",
     "thirdparty-charger",
     "external-storage-filesys",

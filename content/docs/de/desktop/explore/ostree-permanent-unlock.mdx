@@ -1,0 +1,84 @@
+---
+sourceHash: d09f21bfb245
+title: Dauerhafte OSTree-Entsperrung
+description: Mit ostree-overlay ein dauerhaft beschreibbares Overlay für /usr einrichten
+---
+
+StationOS Pro verwaltet Systemupdates mit OSTree. `/usr` wird normalerweise von der aktuellen OSTree-Bereitstellung bereitgestellt. `ostree-overlay` richtet ein gemeinsames overlayfs-upperdir ein, damit Änderungen beim Wechsel der Bereitstellung erhalten bleiben.
+
+Diese Anleitung gilt für Systeme, auf denen `/var` eine eigene Partition ist und von systemd eingebunden wird. Das Overlay wird nach dem Einbinden von `/var` durch einen systemd-Dienst eingebunden.
+
+<Callout title="Risiko" type="warn">
+  Die dauerhafte Entsperrung verringert den Systemschutz. Sichern Sie wichtige Daten, bevor Sie fortfahren.
+</Callout>
+
+## Voraussetzungen
+
+1. Melden Sie sich per SSH mit einem Administratorkonto an.
+2. Prüfen Sie, dass `/var` korrekt eingebunden ist.
+3. Stellen Sie ausreichend freien Speicher für Overlay-Daten bereit.
+4. Sichern Sie Dateien vor Änderungen.
+
+```bash
+sudo ostree-overlay <command>
+```
+
+## Wichtige Pfade
+
+| Element | Pfad |
+| --- | --- |
+| Aktivierungsmarkierung | `/var/lib/.ostree-usr-overlay.enabled` |
+| Statusverzeichnis | `/var/lib/ostree-usr-overlay` |
+| Upper-Verzeichnis | `/var/lib/ostree-usr-overlay/upper` |
+| Work-Verzeichnis | `/var/lib/ostree-usr-overlay/work` |
+
+## Overlay erstellen und aktivieren
+
+Führen Sie beim ersten Einsatz Folgendes aus:
+
+```bash
+sudo ostree-overlay create
+sudo ostree-overlay status
+```
+
+Prüfen Sie die Markierung, das Statusverzeichnis, den Mount-Status und den Schreibstatus von `/usr`, bevor Sie Systemdateien ändern.
+
+## Befehle
+
+| Befehl | Beschreibung |
+| --- | --- |
+| `create` | Erstellt das Statusverzeichnis, aktiviert Dienst und Markierung und bindet `/usr` beschreibbar ein. |
+| `enable` | Aktiviert einen vorhandenen Dienst und die Markierung erneut. |
+| `disable` | Entfernt die Aktivierungsmarkierung. |
+| `destroy` | Löscht das Statusverzeichnis eines deaktivierten, inaktiven Overlays. |
+| `rw` | Bindet `/usr` des aktiven Overlays beschreibbar ein. |
+| `ro` | Bindet `/usr` des aktiven Overlays schreibgeschützt ein. |
+| `status` | Zeigt Markierung, Statusverzeichnis, Mount-Status und Schreibstatus von `/usr`. |
+
+## Vorübergehend sperren
+
+```bash
+sudo ostree-overlay ro
+sudo ostree-overlay rw
+```
+
+Führen Sie nach den Änderungen `ro` aus, um versehentliche Änderungen zu vermeiden.
+
+## Deaktivieren und löschen
+
+```bash
+sudo ostree-overlay disable
+sudo ostree-overlay destroy
+```
+
+Führen Sie `destroy` nur aus, wenn das Overlay deaktiviert und inaktiv ist.
+
+## Konflikte und wiederholte Ausführung
+
+Vor dem Mounten verarbeitet `ostree-overlay` `.wh.*`-Dateien und Upper-Inhalte, die mit dem aktuellen `/usr` kollidieren. Passende Verzeichnisse bleiben erhalten. Opaque-Directory-xattrs werden nicht geprüft oder entfernt.
+
+`create`, `enable`, `disable`, `mount-rw`, `mount-ro`, `rw`, `ro`, `status` und `destroy` können wiederholt ausgeführt werden. Ein externes, nicht vom Statusverzeichnis verwaltetes Overlay wird nicht übernommen.
+
+<Callout title="Fehlerbehebung" type="error">
+  Bei Problemen mit Start, Diensten, Updates oder gespeicherten Änderungen stoppen Sie die Arbeit. Bewahren Sie die Ausgabe von `status` und die letzten Befehle auf und wenden Sie sich an den Softwaresupport.
+</Callout>

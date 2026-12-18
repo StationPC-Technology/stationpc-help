@@ -1,4 +1,4 @@
 {
   "title": "Explore",
-  "pages": ["overview"]
+  "pages": ["overview", "ostree-permanent-unlock"]
 }

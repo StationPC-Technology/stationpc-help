@@ -101,17 +101,36 @@ git commit
 git push origin main
 ```
 
-## 五、推送后的自动化
+## 五、两段式发布：先 GitLab 预览，评审后再推 GitHub
+
+仓库配置了两个远程：
+
+| 远程 | 地址 | 作用 |
+|---|---|---|
+| `origin` | 内网 GitLab `git.t-firefly.com:8022/stationpc/stationpc-nas-help-v2` | 日常推送，触发内网预览站构建 |
+| `github` | `github.com:StationPC-Technology/stationpc-help` | 产品与运营评审通过后发布生产 |
+
+1. **推送 GitLab**：`git push origin main`（或直接 `git push`）。
+   - 触发 GitLab CI，构建镜像并更新内网预览站 `http://172.16.0.251:3002`。
+   - 不会触发 GitHub Actions，生产站点保持不变。
+2. **产品与运营评审**：在预览站检查 `/zh/docs`、`/docs`、搜索、链接和移动端布局。
+3. **确认后发布 GitHub**：`git push github main`。
+   - 触发 GitHub Actions 的质量门禁与生产部署，线上生效。
+
+> `main` 的上游是 `origin/main`，所以不带参数的 `git push` / `git pull` 只操作内网 GitLab。**发布 GitHub 必须显式写 `git push github main`**。如果之后在 GitHub 上产生了提交（例如通过 PR 合并），需 `git pull github main` 后再推回 GitLab，避免两边分叉。
+
+## 六、推送后的自动化
 
 | 阶段 | 机制 |
 |---|---|
-| 质量门禁 | `.github/workflows/quality.yml` 在 push / PR 时跑 `check:content` + `types:check` + `build` |
-| 自动部署 | `.github/workflows/deploy.yml`：push `main` 触发，构建 Docker 镜像（tag = commit sha）→ 推送 GHCR → 通过阿里云云助手 RunCommand 部署到 ECS（无需公网 22） |
+| 内网预览 | GitLab CI（`.gitlab-ci.yml`）：推送 GitLab `main` 后构建镜像并更新预览站，详见 [GitLab 内网预览站](./deployment/local-gitlab-preview.md) |
+| 质量门禁 | `.github/workflows/quality.yml` 在 GitHub 收到 push / PR 时跑 `check:content` + `types:check` + `build` |
+| 自动部署 | `.github/workflows/deploy.yml`：推送到 GitHub `main` 触发，构建 Docker 镜像（tag = commit sha）→ 推送 GHCR → 通过阿里云云助手 RunCommand 部署到 ECS（无需公网 22） |
 | 生效 | Next.js standalone 监听 `127.0.0.1:3000`，宿主机 nginx 反代 + HTTPS，约 1 个 workflow 周期后线上生效 |
 
 部署细节见 [部署指南](./deployment/DEPLOYMENT.md)。
 
-## 六、发布后验证
+## 七、发布后验证
 
 - `/docs`（英文）、`/zh/docs`（中文）页面正常
 - 站内搜索、内部链接、移动端布局
