@@ -52,6 +52,7 @@ export function HeroSearch({
   // 面板先给 6 条，点「完整搜索」后在同一处展开全部命中
   const [expanded, setExpanded] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   // 展开全部结果时指针会正好落在新出现的那一行上，
   // 这里短暂忽略 hover，避免选中项被光标抢走
@@ -100,11 +101,34 @@ export function HeroSearch({
     return () => document.removeEventListener('pointerdown', onPointerDown);
   }, [showPanel]);
 
-  // 展开全部命中后，键盘上下移动要把当前项滚进可见区域
+  // 软键盘会缩小可视区域，但布局视口的高度可能保持不变。
   useEffect(() => {
-    if (!expanded) return;
+    const panel = panelRef.current;
+    if (!showPanel || !panel) return;
+    const viewport = window.visualViewport;
+    function updateHeight() {
+      if (!panel) return;
+      const bottom = viewport ? viewport.offsetTop + viewport.height : window.innerHeight;
+      const available = bottom - panel.getBoundingClientRect().top - 8;
+      panel.style.maxHeight = `${Math.max(104, available)}px`;
+    }
+    updateHeight();
+    viewport?.addEventListener('resize', updateHeight);
+    viewport?.addEventListener('scroll', updateHeight);
+    window.addEventListener('scroll', updateHeight);
+    window.addEventListener('resize', updateHeight);
+    return () => {
+      viewport?.removeEventListener('resize', updateHeight);
+      viewport?.removeEventListener('scroll', updateHeight);
+      window.removeEventListener('scroll', updateHeight);
+      window.removeEventListener('resize', updateHeight);
+    };
+  }, [showPanel]);
+
+  useEffect(() => {
+    if (!showPanel) return;
     document.getElementById(`hero-search-option-${active}`)?.scrollIntoView({ block: 'nearest' });
-  }, [active, expanded]);
+  }, [active, expanded, showPanel]);
 
   // 服务端是「首次查询才建索引」，冷启动要一秒多。首页空闲时先把当前语言的
   // 索引焐热，用户真正输入时就不用等；同一会话只发一次。
@@ -262,15 +286,14 @@ export function HeroSearch({
       </div>
 
       {showPanel && (
-        <div className="absolute inset-x-0 top-[calc(100%+0.5rem)] z-30 overflow-hidden rounded-[20px] border border-neutral-200 bg-white text-neutral-900 shadow-xl">
+        <div
+          ref={panelRef}
+          className="absolute inset-x-0 top-[calc(100%+0.5rem)] z-30 flex flex-col overflow-hidden rounded-[20px] border border-neutral-200 bg-white text-left text-neutral-900 shadow-xl"
+        >
           <div
             id="hero-search-results"
             role="listbox"
-            className={
-              expanded
-                ? 'max-h-[min(70vh,560px)] overflow-y-auto overscroll-contain py-1.5'
-                : 'py-1.5'
-            }
+            className="max-h-[min(70vh,560px)] overflow-y-auto overscroll-contain py-1.5"
           >
             {visible.length > 0 ? (
               visible.map((result, index) => (
