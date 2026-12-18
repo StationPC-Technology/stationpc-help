@@ -1,0 +1,137 @@
+---
+sourceHash: fa738d52bdd2
+title: 'Notes de mise à jour du système 2026.12.21'
+---
+
+## À lire avant la mise à jour
+
+### Produits concernés
+
+Cette mise à jour concerne les produits exécutant StationOS Pro. Avant la mise à niveau, vérifiez l’architecture du processeur correspondant à votre modèle.
+
+- Série DA : série DA400
+
+### Rappels de mise à niveau
+
+1. Pour utiliser les fonctions décrites ici, mettez le micrologiciel système, la suite d’applications ou le client à la version indiquée ou ultérieure.
+2. Certaines nouvelles fonctions de la suite d’applications nécessitent une version minimale précise du micrologiciel. Si celle-ci est inférieure à la version compatible minimale, vous risquez de ne pas recevoir les notifications de mise à jour des applications ou de ne pas pouvoir utiliser les fonctions concernées normalement.
+
+## Micrologiciel système et applications StationOS Pro
+### Informations de version
+
+Version du micrologiciel système : v1.5.1.14
+
+Cette mise à jour ajoute la sauvegarde et la restauration de la configuration système, des améliorations Docker, le formatage des disques internes, les espaces de stockage migrables et le réveil LAN. Elle améliore le transfert de fichiers, la recherche globale et la lecture vidéo, ainsi que les réglages, les mises à jour et les téléchargements du client PC. Pour garantir le bon fonctionnement des fonctions, mettez à jour le micrologiciel, la suite d’applications et les clients associés vers les dernières versions.
+
+### Système et mises à jour
+
+- Nouveau : la base de connaissances du centre d’aide prend en charge les mises à jour en ligne ; les documents officiels sont synchronisés automatiquement et affichés dans la langue de l’interface.
+- Optimisé : messages de progression de la mise à niveau et de la réinitialisation traduits dans toutes les langues ; notifications de mise à jour différées.
+- Optimisé : contrôles de disponibilité au démarrage des services pour une meilleure fiabilité du démarrage du micrologiciel.
+- Corrigé : fenêtres fantômes après réduction de plusieurs applications et décalage des fenêtres après redimensionnement de la fenêtre principale.
+- Corrigé : la tâche de configuration d’un nouvel appareil n’était pas marquée comme terminée lorsque l’accès à distance était déjà activé.
+
+### Réseau et accès à distance
+
+- Nouveau : boîte de dialogue de conseils en cas d’échec de connexion et entrée de réveil LAN pour réveiller l’appareil en un geste.
+- Nouveau : instructions de connexion NFS sous Linux ajoutées.
+- Optimisé : stabilité SMB améliorée par le recyclage des connexions de partage obsolètes et l’attente du rechargement au niveau utilisateur.
+- Corrigé : échecs de reconnexion des connexions SMB obsolètes et échecs d’activation des partages.
+
+### Stockage et disques
+
+- Nouveau : formatage des disques internes, avec nettoyage automatique des arrays orphelins lors du formatage.
+- Nouveau : détection des espaces de stockage migrables avec rappels et flux de montage, visible par les administrateurs uniquement.
+- Corrigé : avant le remplacement d’un disque, l’occupation de l’ancien array du disque cible est confirmée et libérée ; correction du blocage de l’ajout d’un disque de réparation en RAID10.
+- Corrigé : démarrage dégradé du RAID1 et reprise anormale du disque de secours après redémarrage, et disques de secours en attente signalés à tort comme membres actifs.
+- Corrigé : points de montage résiduels non nettoyés lors de la suppression d’un espace de stockage dont le disque était absent.
+
+### Fichiers et transfert
+
+- Nouveau : onglet Téléchargements et moteur de téléchargement local dans le centre de transfert PC, avec traitements de répertoires par lots et entrées de téléchargement unifiées.
+- Nouveau : suivi précis de la progression des suppressions de fichiers à partir des octets réels, avec progression par fichier.
+- Optimisé : le sélecteur de fichiers prend en charge les répertoires montés à distance dans la détection de doublons, la configuration d’applications, l’archivage des journaux et le changement d’avatar.
+- Optimisé : classification des erreurs rsync affinée avec des messages supplémentaires en plusieurs langues.
+- Corrigé : problèmes d’écriture disque et de concurrence des tâches sous limite de quota de téléversement d’équipe.
+- Corrigé : reprises et nouvelles tentatives de téléchargement bloquées par des gardes d’état ; fichiers téléchargés comptés à tort dans les consultations récentes.
+
+### Médias et lecture
+
+- Nouveau : la position de lecture est enregistrée ; les vidéos reprennent là où elles se sont arrêtées.
+- Optimisé : fluidité de lecture et démarrage du lecteur intégré du Gestionnaire de fichiers.
+- Corrigé : la position affichait un code anormal après un glissement de la barre de progression.
+
+### Centre d’applications et Docker
+
+- Nouveau : mise à jour automatique des images Docker avec vérification planifiée, reconstruction des conteneurs selon la politique après mise à jour, mises à jour asynchrones par lots et notifications de résultat.
+- Nouveau : journaux de terminal des conteneurs enrichis : journaux structurés, export CSV, chronologie fusionnée, flux en direct et événements de conteneurs.
+- Nouveau : transfert de fichiers des conteneurs (liste, téléversement, téléchargement) et consultation de l’historique des ressources.
+- Nouveau : statistiques TOP5 des conteneurs et Compose dans la vue d’ensemble Docker ; les réglages d’affichage des statistiques et des journaux sont mémorisés par utilisateur.
+- Optimisé : la boîte de progression d’installation affiche la durée estimée ; l’API des catégories d’applications se filtre par plateforme.
+- Corrigé : la sélection de dossiers dans la configuration des applications accepte les points de montage avec caractères spéciaux.
+- Corrigé : lors de la suppression d’un projet Compose, le bouton de confirmation affiche un indicateur et reste désactivé jusqu’à la réponse de l’API.
+
+### Sécurité et confidentialité
+
+- Nouveau : vérification d’identité de l’utilisateur courant et double authentification couvrant les actions sensibles comme la réinitialisation du coffre-fort de fichiers et la suppression par lots.
+
+### AI et base de connaissances
+
+- Optimisé : récupération en ligne du corpus du centre d’aide avec permutation atomique de bibliothèque ; listes et compteurs de documents filtrés selon la langue de l’interface.
+- Corrigé : la reconnaissance intelligente renvoyait des résultats vides pour les fichiers montés à distance ou sur support externe.
+- Corrigé : les miniatures de l’index de recherche ne s’actualisaient pas après renommage d’un fichier.
+- Corrigé : le seuil de reconnaissance d’images de la recherche globale différait du calibrage de reconnaissance de Photos.
+
+## Client
+### Client iOS et Android
+
+Version de l’application : v1.5.0
+
+- Nouveau : accès aux données hors ligne avec chargement optimisé des listes et dossiers hors ligne, et glisser-zoomer dans l’aperçu d’images.
+- Nouveau : rappels des espaces de stockage migrables avec flux de montage, et formatage des disques internes dans la gestion des disques.
+- Optimisé : style unifié des pages de résultats de recherche de Photos et transition plus naturelle du chargement des avatars sur l’accueil.
+- Optimisé : disposition de la barre de progression inférieure du lecteur ; rétablissement du saut en touchant la piste.
+- Corrigé : l’invite de mise à jour de Cinéma réapparaissait après l’installation d’une mise à jour.
+- Corrigé : échec de remplacement lors du téléchargement de fichiers homonymes sous Android.
+- Corrigé : mise en pause automatique du Picture-in-Picture sur iOS après le démarrage.
+- Corrigé : scintillement et blocage de la barre de progression des téléchargements.
+
+## Applications
+### Photos
+
+Version de l’application : v1.9.9
+
+- Ajout de la lecture diaporama
+- Transitions d’images fluides avec passage des pages par tap sur les zones vides ; la rotation s’applique instantanément
+- Agrandissement par glissement et double-clic ; la barre supérieure du visualiseur évite les commandes de fenêtre
+- Prise en charge de la rotation, des étiquettes et d’autres actions ; la multi-sélection permet d’ajouter à des albums
+- Déplacement ou copie vers d’autres dossiers importés pris en charge
+- Correction du chevauchement du texte et des boutons dans la boîte de première configuration
+- Recherche dans la galerie par mots-clés de type de média en plusieurs langues
+- Correction des avatars manquant hors ligne sur les montages distants et du saut de page après renommage
+- Les tâches de compensation peuvent être annulées ; progression de tâche bloquée corrigée
+- Correction de l’emplacement de sauvegarde par défaut effacé et des couvertures cassées pendant le téléversement
+- Correction de la perte de fichiers homonymes dans les archives et des rappels hors ligne en double
+- Les tâches d’analyse des montages distants utilisent désormais le nom du montage
+
+### Cinéma
+
+Version de l’application : v1.7.3
+
+- Les actions de la page de détails « Ajouter à la série », « Dissocier » et « Retirer de la bibliothèque » permettent désormais de choisir l’étendue des fichiers
+- Les lignes candidates d’« Ajouter à la série » affichent le numéro de saison et le nombre de fichiers
+- Lorsqu’un même film est réparti sur plusieurs bibliothèques, les versions sont fusionnées ; la lecture est possible depuis n’importe quelle bibliothèque, avec progression, favoris et statut « vu » synchronisés
+- Style unifié des listes de fichiers dans les fenêtres comme la correspondance manuelle
+- L’entrée des sources de données des réglages devient une carte ; « Proxy cloud » est renommé « Services officiels »
+- Les chemins des montages distants sont étiquetés avec le nom du montage
+- Correction de l’échec d’enregistrement de la correspondance manuelle pour une série répartie sur plusieurs bibliothèques
+
+### Gestionnaire de téléchargement
+
+Version de l’application : v1.3.2
+
+- Ajout de l’autorisation pour la CLI
+- Ajout des mises à jour automatiques de l’application
+- Tri des tableaux amélioré
+- Correction de l’affichage anormal des noms de fichiers tronqués
+- Correction de l’utilisation mémoire élevée du processus qbittorrent-nox au repos

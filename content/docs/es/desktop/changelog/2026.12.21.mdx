@@ -1,0 +1,137 @@
+---
+sourceHash: fa738d52bdd2
+title: 'Notas de la actualización del sistema del 21.12.2026'
+---
+
+## Lea antes de actualizar
+
+### Productos aplicables
+
+Esta actualización se aplica a los productos que ejecutan StationOS Pro. Antes de actualizar, confirme la arquitectura del procesador correspondiente al modelo de su producto.
+
+- Serie DA: serie DA400
+
+### Recordatorios de actualización
+
+1. Para utilizar las funciones descritas aquí, actualice el firmware del sistema, la suite de aplicaciones o el cliente a la versión indicada o a una posterior.
+2. Algunas funciones nuevas de la suite de aplicaciones requieren una versión específica del firmware del sistema. Si el firmware es inferior a la versión mínima compatible, es posible que no reciba notificaciones de actualización de aplicaciones o que no pueda utilizar normalmente las funciones relacionadas.
+
+## Firmware del sistema y aplicaciones de StationOS Pro
+### Información de la versión
+
+Versión del firmware del sistema: v1.5.1.14
+
+Esta actualización añade la copia de seguridad y restauración de la configuración del sistema, mejoras de Docker, formateo de discos internos, espacios de almacenamiento migrables y despertar por LAN. Mejora la transferencia de archivos, la búsqueda global y la reproducción de vídeo, así como los ajustes, las actualizaciones y las descargas del cliente para PC. Para garantizar el funcionamiento correcto, actualice el firmware, la suite de aplicaciones y los clientes relacionados a las últimas versiones.
+
+### Sistema y actualizaciones
+
+- Nuevo: la base de conocimiento del centro de ayuda admite actualizaciones en línea; los documentos oficiales se sincronizan automáticamente de forma programada y se muestran en el idioma de la interfaz.
+- Optimización: mensajes de progreso de actualización y restablecimiento completados en todos los idiomas; notificaciones de actualización diferidas.
+- Optimización: comprobaciones de disponibilidad al iniciar los servicios para mejorar la fiabilidad del arranque del firmware.
+- Corrección: ventanas fantasma tras minimizar varias aplicaciones y desplazamiento de las ventanas tras cambiar el tamaño de la ventana principal.
+- Corrección: la tarea de configuración del dispositivo nuevo no se marcaba como completada cuando el acceso remoto ya estaba activado.
+
+### Red y acceso remoto
+
+- Nuevo: cuadro de sugerencias ante fallos de conexión de inicio de sesión y acceso al despertar por LAN para despertar el dispositivo con un toque.
+- Nuevo: instrucciones de conexión NFS para Linux añadidas.
+- Optimización: estabilidad de SMB mejorada recuperando las conexiones de recurso compartido caducadas y esperando la recarga a nivel de usuario.
+- Corrección: fallos de reconexión de conexiones SMB caducadas y fallos al activar recursos compartidos.
+
+### Almacenamiento y discos
+
+- Nuevo: formateo de discos internos, con limpieza automática de arrays huérfanos al formatear.
+- Nuevo: detección de espacios de almacenamiento migrables con avisos y flujo de montaje, visible solo para administradores.
+- Corrección: antes de sustituir un disco se confirma y libera la ocupación del array antiguo del disco de destino; se corrigió el bloqueo al añadir un disco de reparación en RAID10.
+- Corrección: arranque degradado de RAID1 y recuperación anómala del disco de reserva tras reiniciar, y discos de reserva en espera informados por error como miembros activos.
+- Corrección: puntos de montaje residuales no limpiados al eliminar un espacio de almacenamiento cuyo disco faltaba.
+
+### Archivos y transferencia
+
+- Nuevo: pestaña de descargas y motor de descarga local en el centro de transferencias para PC, con procesamiento de directorios por lotes y entradas de descarga unificadas.
+- Nuevo: seguimiento preciso del progreso de eliminación de archivos basado en bytes reales, con progreso por archivo.
+- Optimización: el selector de archivos admite de forma uniforme directorios montados en remoto en la búsqueda de duplicados, la configuración de aplicaciones, el archivo de registros y el cambio de avatar.
+- Optimización: clasificación de errores de rsync más detallada con mensajes adicionales en varios idiomas.
+- Corrección: problemas de escritura en disco y de concurrencia de tareas bajo el límite de cuota de subida de equipo.
+- Corrección: reanudaciones y reintentos de descarga bloqueados por guardas de estado; los archivos descargados se contaban por error en las vistas recientes.
+
+### Multimedia y reproducción
+
+- Nuevo: la posición de reproducción se guarda; los vídeos se reanudan donde se detuvieron.
+- Optimización: fluidez de reproducción y experiencia de inicio del reproductor integrado del Administrador de archivos.
+- Corrección: la posición actual mostraba un código anómalo después de arrastrar la barra de progreso.
+
+### Centro de aplicaciones y Docker
+
+- Nuevo: actualización automática de imágenes de Docker con comprobación programada, reconstrucción de contenedores según la política tras actualizar, actualizaciones asíncronas por lotes y notificaciones de resultado.
+- Nuevo: registros de terminal de contenedores mejorados, con registros estructurados, exportación CSV, línea de tiempo fusionada, transmisiones en vivo y eventos de contenedores.
+- Nuevo: transferencia de archivos de contenedores (lista, subida, descarga) y consulta del historial de recursos.
+- Nuevo: estadísticas TOP5 de contenedores y Compose en la vista general de Docker; la configuración de visualización de estadísticas y registros se recuerda por usuario.
+- Optimización: el cuadro de progreso de instalación muestra el tiempo estimado; la API de categorías de aplicaciones permite filtrar por plataforma.
+- Corrección: la selección de carpetas en la configuración de aplicaciones admite puntos de montaje con caracteres especiales.
+- Corrección: al eliminar un proyecto Compose, el botón de confirmación muestra un indicador de carga y permanece desactivado hasta que responde la API.
+
+### Seguridad y privacidad
+
+- Nuevo: verificación de identidad del usuario actual y verificación en dos pasos para acciones sensibles como restablecer la caja fuerte de archivos y la eliminación por lotes.
+
+### IA y base de conocimiento
+
+- Optimización: obtención en línea del corpus del centro de ayuda con intercambio atómico de biblioteca; listas y recuentos de documentos filtrados por el idioma de la interfaz.
+- Corrección: el reconocimiento inteligente devolvía resultados vacíos para archivos montados en remoto o en almacenamiento externo.
+- Corrección: las miniaturas del índice de búsqueda no se actualizaban tras renombrar archivos.
+- Corrección: el umbral de reconocimiento de imágenes de la búsqueda global no coincidía con la calibración de reconocimiento de Fotos.
+
+## Cliente
+### Cliente de iOS y Android
+
+Versión de la aplicación: v1.5.0
+
+- Nuevo: acceso a datos sin conexión con carga optimizada de listas y carpetas sin conexión, y arrastrar y hacer zoom en la vista previa de imágenes.
+- Nuevo: avisos de espacios de almacenamiento migrables con flujo de montaje y formateo de discos internos en la gestión de discos.
+- Optimización: estilo unificado de las páginas de resultados de búsqueda de Fotos y transición más natural al cargar el avatar en la página de inicio.
+- Optimización: distribución de la barra de progreso inferior del reproductor; se restaura el salto al tocar la pista.
+- Corrección: el aviso de actualización de Cine aparecía de nuevo tras instalar una actualización.
+- Corrección: fallo al sobrescribir archivos con el mismo nombre al descargarlos en Android.
+- Corrección: pausa automática de imagen en imagen en iOS tras el inicio.
+- Corrección: parpadeo y estancamiento de la barra de progreso de descargas.
+
+## Aplicaciones
+### Fotos
+
+Versión de la aplicación: v1.9.9
+
+- Se añadió la reproducción de diapositivas
+- Transiciones de imágenes más suaves con paso de página al tocar zonas en blanco; la rotación se aplica al instante
+- Maximizar arrastrando y con doble clic; la barra superior del visor evita los controles de la ventana
+- Rotación, etiquetas y más acciones; la multiselección permite añadir a álbumes
+- Mover o copiar a otras carpetas importadas
+- Se corrigió el solapamiento de texto y botones en el diálogo de configuración inicial
+- Búsqueda en la galería por palabras clave de tipo de medio en varios idiomas
+- Se corrigieron los avatares perdidos sin conexión en montajes remotos y el salto de página tras renombrar
+- Las tareas de compensación se pueden cancelar y se corrigió el progreso atascado
+- Se corrigió la ubicación de copia de seguridad predeterminada vacía y las portadas rotas durante la subida
+- Se corrigió la pérdida de archivos homónimos dentro de archivos comprimidos y los avisos sin conexión duplicados
+- Las tareas de análisis de montajes remotos usan ahora el nombre del montaje
+
+### Cine
+
+Versión de la aplicación: v1.7.3
+
+- Las acciones de la página de detalles «Añadir a serie», «Desvincular» y «Eliminar de la biblioteca» permiten elegir ahora el alcance de archivos
+- Las filas candidatas de «Añadir a serie» muestran el número de temporada y el número de archivos
+- Cuando una misma película se distribuye en varias bibliotecas, las versiones se fusionan; puede reproducirse desde cualquiera y el progreso, los favoritos y el estado de visto se mantienen sincronizados
+- Estilo unificado de las listas de archivos en ventanas como la coincidencia manual
+- La entrada de fuentes de datos de los ajustes pasa a formato tarjeta y «Proxy en la nube» pasa a llamarse «Servicios oficiales»
+- Las rutas de montajes remotos se etiquetan con el nombre del montaje
+- Se corrigió el fallo al guardar la coincidencia manual de una serie repartida en varias bibliotecas
+
+### Gestor de descargas
+
+Versión de la aplicación: v1.3.2
+
+- Se añadió la autorización para la CLI
+- Se añadieron las actualizaciones automáticas de la aplicación
+- Ordenación de tablas mejorada
+- Se corrigió la visualización anómala de nombres de archivo truncados
+- Se corrigió el alto uso de memoria del proceso qbittorrent-nox en reposo

@@ -1,0 +1,137 @@
+---
+sourceHash: fa738d52bdd2
+title: '2026.12.21 System Update Notes'
+---
+
+## Read Before Updating
+
+### Applicable Products
+
+This update applies to products running StationOS Pro. Before upgrading, confirm the processor architecture for your product model.
+
+- DA Series: DA400 Series
+
+### Upgrade Notes
+
+1. To use the features described here, upgrade the system firmware, app suite, or client to the listed version or later.
+2. Some new app-suite features require a specified system firmware version. If the firmware is below the minimum compatible version, you may not receive app update notifications or be able to use the related features normally.
+
+## StationOS Pro System Firmware and Apps
+### Version Information
+
+System firmware version: v1.5.1.14
+
+This update adds system configuration backup and restore, Docker improvements, internal disk formatting, migratable storage spaces, and LAN wake-up. It improves file transfer, global search, and media playback, and refines settings, updates, and downloads in the PC client. To ensure features work correctly, upgrade the firmware, app suite, and related clients to the latest versions.
+
+### System and Updates
+
+- Added online updates for the help-center knowledge base, with scheduled automatic syncing of official documents displayed in the interface language.
+- Improved firmware upgrade and factory-reset progress messages in all languages, and delayed update notifications.
+- Added service readiness checks at startup to improve firmware boot reliability.
+- Fixed window ghosting after minimizing multiple apps, and app windows drifting after the main window was resized.
+- Fixed the new-device setup task not being marked complete when remote access was already enabled.
+
+### Network and Remote Access
+
+- Added a login-connection-failure suggestion dialog and a LAN wake-up entry for one-tap device wake-up.
+- Added Linux connection instructions for NFS.
+- Improved SMB stability by reclaiming stale share connections and waiting for user-level reloads.
+- Fixed stale SMB connection reconnection failures and share startup failures.
+
+### Storage and Disks
+
+- Added internal disk formatting, with orphan-array cleanup during formatting.
+- Added migratable storage space detection, reminders, and a mount flow, visible to administrators only.
+- Fixed target-disk replacement to confirm and release the old array occupancy first, fixing blocked RAID10 repair disk additions.
+- Fixed RAID1 degraded startup and hot-spare takeover after restart, and standby hot-spares being misreported as active members.
+- Fixed leftover mount points not being cleaned up when deleting a storage space whose disk was missing.
+
+### Files and Transfer
+
+- Added a Downloads tab and local download engine to the PC transfer center, with directory batch orchestration and unified download entries.
+- Added precise byte-based progress tracking for file deletion tasks, with per-file progress.
+- Unified file pickers to support remote-mount directories across duplicate checks, app configuration, log archives, and avatar selection.
+- Improved rsync error classification with additional multilingual messages.
+- Fixed disk-write and task-concurrency issues under team upload capacity limits.
+- Fixed downloads being blocked by state guards during resume and retry, and downloaded files being incorrectly counted in recent views.
+
+### Media and Playback
+
+- Added playback progress saving with resume support for videos.
+- Improved playback smoothness and start experience of the File Manager’s built-in player.
+- Fixed the current playback position showing abnormal code after dragging the progress bar.
+
+### App Center and Docker
+
+- Added Docker image auto-updates with scheduled checks, policy-based container rebuilds after updates, batch asynchronous updates, and result notifications.
+- Added enhanced container terminal logs with structured logs, CSV export, merged timelines, live streams, and container events.
+- Added container file transfer (list, upload, download) and container resource history queries.
+- Added container and Compose TOP5 statistics to the Docker overview, with user-specific memory for statistics and log display settings.
+- Added estimated time remaining in the app installation progress dialog, and platform filtering for the app category API.
+- Fixed app configuration folder selection to allow special-character mount points.
+- Fixed the Delete Compose project confirm button to show a spinner and stay disabled until the API responds.
+
+### Security and Privacy
+
+- Added current-user identity verification and two-factor authentication covering sensitive actions such as File Safe resets and batch deletions.
+
+### AI and Knowledge Base
+
+- Improved help-center online corpus fetching with atomic library swaps, and filtered document lists and counts by interface language.
+- Fixed smart recognition returning empty results for remote and externally mounted files.
+- Fixed search-index thumbnails not refreshing after files were renamed.
+- Fixed the global search image-recognition threshold being inconsistent with Photos recognition calibration.
+
+## Clients
+### iOS & Android Client
+
+App version: v1.5.0
+
+- Added offline data access with optimized offline list and folder loading, and drag-and-zoom support in image preview.
+- Added migratable storage space reminders and the mount flow, plus internal disk formatting in disk management.
+- Unified Photos search result page styles and smoothed the home avatar loading transition.
+- Improved the player bottom progress bar layout and restored tap-to-seek on the track.
+- Fixed the Theater update prompt reappearing after an update was installed.
+- Fixed Android same-name file download overwrite failures.
+- Fixed iOS Picture-in-Picture pausing automatically after startup.
+- Fixed download progress bar flickering and stalling.
+
+## Apps
+### Photos
+
+App version: v1.9.9
+
+- Added slideshow playback
+- Smooth image transitions with tap-to-turn on blank areas, and rotation applied instantly
+- Supports drag-to-maximize and double-click maximize, with the viewer top bar avoiding window controls
+- Supports rotate, tags, and more actions; multi-select supports adding to albums
+- Supports moving or copying to other imported folders
+- Fixed onboarding dialog text overlapping buttons
+- Gallery search supports media-type keywords in multiple languages
+- Fixed avatars disappearing offline on remote mounts and page jumps after renaming
+- Compensation tasks can be canceled, and stuck task progress was fixed
+- Fixed the default backup location being cleared and broken upload-in-progress covers
+- Fixed duplicate-name files lost inside archives and repeated offline prompts
+- Remote-mount scan tasks are now named after the mount
+
+### Theater
+
+App version: v1.7.3
+
+- Details-page actions "Add to Series", "Unmatch", and "Remove from Library" now support choosing a file scope
+- Candidate rows for "Add to Series" show season numbers and file counts
+- When one movie spans multiple libraries, versions merge into one entry; play from any library with playback progress, favorites, and watched status kept in sync
+- Unified file list styling in windows such as manual matching
+- The settings data-source entry is now a card, and "Cloud Proxy" was renamed to "Official Services"
+- Remote-mount paths are labeled with the mount name
+- Fixed manual matching failing to save for a series spanning multiple libraries
+
+### Downloader
+
+App version: v1.3.2
+
+- Added authorization support for the CLI
+- Added automatic app updates
+- Improved table sorting
+- Fixed abnormal truncation of file names
+- Fixed high memory usage of the qbittorrent-nox process while idle

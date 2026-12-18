@@ -1,0 +1,137 @@
+---
+sourceHash: fa738d52bdd2
+title: 'Systemaktualisierungshinweise 2026.12.21'
+---
+
+## Vor der Aktualisierung lesen
+
+### Betroffene Produkte
+
+Diese Aktualisierung gilt für Produkte mit StationOS Pro. Prüfen Sie vor dem Upgrade anhand Ihres Produkts die zugehörige Prozessorarchitektur.
+
+- DA-Serie: DA400-Serie
+
+### Hinweise zum Upgrade
+
+1. Um die hier beschriebenen Funktionen zu nutzen, aktualisieren Sie die System-Firmware, App-Suite oder den Client auf die angegebene oder eine höhere Version.
+2. Einige neue Funktionen der App-Suite erfordern eine bestimmte Version der System-Firmware. Liegt die Firmware unter der minimal kompatiblen Version, erhalten Sie möglicherweise keine App-Updates oder können die zugehörigen Funktionen nicht normal nutzen.
+
+## StationOS Pro System-Firmware und Apps
+### Versionsinformationen
+
+System-Firmware-Version: v1.5.1.14
+
+Diese Aktualisierung fügt Backup und Wiederherstellung der Systemkonfiguration, Docker-Verbesserungen, Formatierung interner Festplatten, migrierbare Speicherbereiche und LAN-Aufweckung hinzu. Sie verbessert Dateiübertragung, globale Suche und Videowiedergabe sowie Einstellungen, Updates und Downloads im PC-Client. Um alle Funktionen sicher zu nutzen, aktualisieren Sie Firmware, App-Suite und zugehörige Clients auf die neueste Version.
+
+### System und Aktualisierungen
+
+- Neu: Die Wissensdatenbank des Hilfe-Centers unterstützt Online-Updates; offizielle Dokumente werden planmäßig automatisch synchronisiert und in der Oberflächensprache angezeigt.
+- Optimiert: Fortschrittsmeldungen für Firmware-Upgrade und Zurücksetzen in allen Sprachen vervollständigt; Update-Benachrichtigungen erscheinen verzögert.
+- Optimiert: Bereitschaftsprüfungen beim Dienststart verbessern die Zuverlässigkeit des Firmware-Boots.
+- Behoben: Geisterfenster nach dem Minimieren mehrerer Apps und verrutschte App-Fenster nach Größenänderung des Hauptfensters.
+- Behoben: Die Einrichtungsaufgabe für neue Geräte wurde nicht als abgeschlossen markiert, wenn der Fernzugriff bereits aktiviert war.
+
+### Netzwerk und Fernzugriff
+
+- Neu: Hinweisdialog bei fehlgeschlagener Anmeldeverbindung und Einstieg zur LAN-Aufweckung; das Gerät lässt sich mit einem Taps aufwecken.
+- Neu: Anleitung zum Verbinden per NFS unter Linux ergänzt.
+- Optimiert: SMB-Stabilität durch Freigabe veralteter Verbindungen und Warten auf das Neuladen auf Benutzerebene.
+- Behoben: Fehlgeschlagene Wiederverbindung veralteter SMB-Verbindungen und fehlgeschlagene Freigabeaktivierung.
+
+### Speicher und Festplatten
+
+- Neu: Formatierung interner Festplatten, mit automatischer Bereinigung verwaister Arrays beim Formatieren.
+- Neu: Erkennung migrierbarer Speicherbereiche mit Hinweisen und Mount-Ablauf, nur für Administratoren sichtbar.
+- Behoben: Vor dem Festplattentausch wird die alte Array-Belegung des Ziellaufwerks bestätigt und freigegeben; blockiertes Einsetzen von Ersatzplatten in RAID10 behoben.
+- Behoben: RAID1-Start im degradierten Zustand und fehlerhafte Hot-Spare-Übernahme nach Neustart sowie fälschlich als aktive Mitglieder gemeldete Standby-Hot-Spares.
+- Behoben: Zurückgebliebene Mount-Punkte beim Löschen eines Speicherbereichs mit fehlender Festplatte.
+
+### Dateien und Übertragung
+
+- Neu: Downloads-Tab und lokale Download-Engine im PC-Übertragungszentrum, mit stapelweisen Verzeichnisabläufen und einheitlichen Download-Einstiegen.
+- Neu: Genaue Fortschrittsverfolgung von Löschvorgängen auf Byte-Basis, mit Fortschritt pro Datei.
+- Optimiert: Dateiauswahl unterstützt durchgängig Remote-Mount-Verzeichnisse – Duplikatprüfung, App-Konfiguration, Log-Archivierung und Profilbild-Auswahl.
+- Optimiert: Feinere rsync-Fehlerklassifizierung mit zusätzlichen mehrsprachigen Hinweisen.
+- Behoben: Schreib- und Task-Concurrency-Probleme bei Team-Upload-Limiten.
+- Behoben: Fortsetzen und Wiederholen von Downloads wurden durch Statusschutz blockiert; heruntergeladene Dateien zählten fälschlich als kürzlich angesehen.
+
+### Medien und Wiedergabe
+
+- Neu: Wiedergabeposition wird gespeichert; Videos lassen sich an derselben Stelle fortsetzen.
+- Optimiert: Wiedergabefluss und Startverhalten des integrierten Players des Dateimanagers.
+- Behoben: Nach dem Ziehen der Progressleiste zeigte die aktuelle Position fehlerhaften Code.
+
+### App-Center und Docker
+
+- Neu: Automatische Docker-Image-Updates mit planmäßiger Prüfung, richtlinienbasierter Container-Neuerstellung nach Updates, stapelweisen asynchronen Updates und Ergebnisbenachrichtigungen.
+- Neu: Erweiterte Container-Terminalprotokolle mit strukturierten Protokollen, CSV-Export, zusammengeführter Zeitleiste, Live-Streams und Container-Ereignissen.
+- Neu: Container-Dateiübertragung (Liste, Upload, Download) und Abfrage des Ressourcenverlaufs.
+- Neu: Container- und Compose-TOP5-Statistiken in der Docker-Übersicht; Statistik- und Protokollanzeige wird pro Benutzer gemerkt.
+- Optimiert: Der Installationsfortschritt zeigt die voraussichtliche Dauer; die App-Kategorie-API lässt sich nach Plattform filtern.
+- Behoben: Bei der Ordnerauswahl der App-Konfiguration sind Mount-Punkte mit Sonderzeichen erlaubt.
+- Behoben: Beim Löschen eines Compose-Projekts zeigt der Bestätigungsbutton einen Spinner und bleibt deaktiviert, bis die API antwortet.
+
+### Sicherheit und Datenschutz
+
+- Neu: Identitätsprüfung des aktuellen Benutzers und Zwei-Faktor-Authentifizierung für sensible Aktionen wie Tresor-Reset und Batch-Löschung.
+
+### AI und Wissensdatenbank
+
+- Optimiert: Online-Bezug des Hilfe-Center-Korpus mit atomarem Bibliothekswechsel; Dokumentliste und Zählung werden in der Oberflächensprache gefiltert.
+- Behoben: Die intelligente Erkennung lieferte für Remote- und externe Mounts leere Ergebnisse.
+- Behoben: Suchindex-Miniaturansichten wurden nach Umbenennung nicht aktualisiert.
+- Behoben: Die Erkennungsschwelle der globalen Suche stimmte nicht mit der Fotos-Kalibrierung überein.
+
+## Client
+### iOS- und Android-Client
+
+App-Version: v1.5.0
+
+- Neu: Offline-Datenzugriff mit optimiertem Laden von Offline-Listen und Ordnern sowie Ziehen und Zoomen in der Bildvorschau.
+- Neu: Hinweise auf migrierbare Speicherbereiche mit Mount-Ablauf; interne Festplatten lassen sich in der Festplattenverwaltung formatieren.
+- Optimiert: Einheitliche Gestaltung der Fotos-Suchergebnisse und weichere Überblendung beim Laden des Profilbilds auf der Startseite.
+- Optimiert: Layout der unteren Progressleiste im Player; Sprung durch Antippen der Spur wiederhergestellt.
+- Behoben: Die Kino-Update-Aufforderung erschien nach abgeschlossener Installation erneut.
+- Behoben: Fehlgeschlagenes Überschreiben beim Download gleichnamiger Dateien unter Android.
+- Behoben: Automatisches Pausieren von Picture-in-Picture auf iOS nach dem Start.
+- Behoben: Flackern und Stocken der Download-Progressleiste.
+
+## Apps
+### Fotos
+
+App-Version: v1.9.9
+
+- Diashow-Wiedergabe hinzugefügt
+- Sanftere Bildwechsel mit Umblättern durch Tippen auf Freiflächen; Drehung greift sofort
+- Maximieren per Ziehen und Doppelklick; die obere Leiste des Betrachters umgeht Fenstersteuerelemente
+- Drehen, Tags und weitere Aktionen; Mehrfachauswahl kann zu Alben hinzufügen
+- Verschieben/Kopieren in andere importierte Ordner möglich
+- Überlappung von Text und Buttons im Einführungsdialog behoben
+- Galerie-Suche nach Medientyp-Begriffen in mehreren Sprachen
+- Fehlende Avatare bei Remote-Mounts im Offline-Modus und Sprünge nach Umbenennung behoben
+- Ausgleichsaufgaben lassen sich abbrechen; hängender Aufgabenfortschritt behoben
+- Geleerten Standard-Backup-Speicherort und beschädigte Cover während des Uploads behoben
+- Verlust gleichnamiger Dateien in Archiven und doppelte Offline-Hinweise behoben
+- Scan-Aufgaben von Remote-Mounts verwenden jetzt den Mount-Namen
+
+### Kino
+
+App-Version: v1.7.3
+
+- Aktionen der Detailseite „Zur Serie hinzufügen“, „Zuordnung lösen“ und „Aus Bibliothek entfernen“ unterstützen jetzt die Auswahl eines Dateibereichs
+- Kandidatenzeilen von „Zur Serie hinzufügen“ zeigen Staffelnummer und Dateianzahl
+- Verteilt sich ein Film auf mehrere Bibliotheken, werden die Versionen zusammengeführt; die Wiedergabe ist aus jeder Bibliothek möglich, Fortschritt, Favoriten und Gesehen-Status bleiben synchron
+- Einheitlicher Dateilistenstil in Fenstern wie dem manuellen Abgleich
+- Der Datenquellen-Einstieg der Einstellungsseite ist jetzt eine Karte; „Cloud-Proxy“ wurde in „Offizielle Dienste“ umbenannt
+- Remote-Mount-Pfade werden mit dem Mount-Namen beschriftet
+- Gescheitertes Speichern des manuellen Abgleichs für Serien über mehrere Bibliotheken behoben
+
+### Downloader
+
+App-Version: v1.3.2
+
+- Autorisierung für die CLI hinzugefügt
+- Automatische App-Updates hinzugefügt
+- Tabellensortierung verbessert
+- Fehlhafte Anzeige gekürzter Dateinamen behoben
+- Hohe Speichernutzung des Prozesses qbittorrent-nox im Leerlauf behoben
