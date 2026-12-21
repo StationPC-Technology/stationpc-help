@@ -238,7 +238,7 @@ export function HeroSearch({
       <div className="flex h-10 w-full overflow-hidden rounded-full bg-white shadow-[0_2px_10px_rgba(0,0,0,0.08)]">
         <Search
           aria-hidden
-          className="pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2 text-neutral-400"
+          className="pointer-events-none absolute top-0 bottom-0 left-4 my-auto size-4 text-neutral-400"
         />
         <input
           ref={inputRef}
