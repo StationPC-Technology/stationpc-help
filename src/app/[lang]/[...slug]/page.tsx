@@ -58,6 +58,7 @@ export default async function Page(props: PageProps<'/[lang]/[...slug]'>) {
   const isLanding = !!productSlug && slug.length === 1;
   // 站级页面（/policies/*、/contact）不挂侧栏，也不进产品导航
   const standalone = !productSlug;
+  const full = standalone || page.data.full || isLanding;
 
   // 产品切换用 fumadocs 内置的 sidebar tabs：tabMode='auto' 时它渲染成侧栏顶部那个下拉
   // （与 fumadocs.dev 官网同一套实现，见 layouts/docs/slots/sidebar.js），不再自造分段控件。
@@ -78,7 +79,9 @@ export default async function Page(props: PageProps<'/[lang]/[...slug]'>) {
     links: [],
     tabMode: 'auto' as const,
     tabs,
-    ...(standalone ? { sidebar: { enabled: false }, nav: { enabled: false } } : {}),
+    ...(standalone
+      ? { sidebar: { enabled: false }, nav: { enabled: false } }
+      : { containerProps: { className: full ? 'docs-with-nav' : 'docs-with-nav docs-with-toc' } }),
   };
 
   return (
@@ -93,7 +96,7 @@ export default async function Page(props: PageProps<'/[lang]/[...slug]'>) {
             popover: TOCPopover,
           },
         }}
-        full={standalone || page.data.full || isLanding}
+        full={full}
         tableOfContent={standalone || isLanding ? { enabled: false } : undefined}
         tableOfContentPopover={standalone || isLanding ? { enabled: false } : undefined}
         footer={standalone || isLanding ? { enabled: false } : undefined}
