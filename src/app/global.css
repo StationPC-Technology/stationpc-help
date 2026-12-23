@@ -12,9 +12,10 @@ html {
   scrollbar-gutter: stable;
 }
 
-/* 部分内嵌浏览器上报的安全区为 0，给最后一张卡片预留三键导航栏的高度。 */
+/* 在全站滚动区域末尾预留三键导航栏高度，避免遮住首页页脚和文档导航。 */
 @media not all and (min-width: 48rem) {
-  html[data-android12-webview] .product-landing {
+  html[data-android12-webview] > body {
+    padding-bottom: 48px;
     padding-bottom: max(48px, env(safe-area-inset-bottom, 0px));
   }
 }
@@ -26,8 +27,8 @@ html {
       --fd-header-height: 3.5rem;
     }
 
-    /* 旧内核可能不提供 WebView 标识或安全区，仍需让末张卡片滚出导航栏。 */
-    .product-landing {
+    /* 旧内核可能不提供 WebView 标识或安全区。 */
+    body {
       padding-bottom: 48px;
     }
 
