@@ -26,6 +26,11 @@ html {
       --fd-header-height: 3.5rem;
     }
 
+    /* 旧内核可能不提供 WebView 标识或安全区，仍需让末张卡片滚出导航栏。 */
+    .product-landing {
+      padding-bottom: 48px;
+    }
+
     /* 首屏渲染时隐藏桌面侧栏，移动端抽屉由 Fumadocs 单独渲染。 */
     .docs-with-nav [data-sidebar-placeholder],
     .docs-with-nav [data-sidebar-panel] {
