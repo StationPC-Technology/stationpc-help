@@ -12,6 +12,13 @@ html {
   scrollbar-gutter: stable;
 }
 
+/* 部分内嵌浏览器上报的安全区为 0，给最后一张卡片预留三键导航栏的高度。 */
+@media not all and (min-width: 48rem) {
+  html[data-android12-webview] .product-landing {
+    padding-bottom: max(48px, env(safe-area-inset-bottom, 0px));
+  }
+}
+
 /* 旧 WebView 无法通过 :has() 设置布局尺寸，断点和尺寸与 Fumadocs 保持一致。 */
 @supports not selector(:has(*)) {
   @media not all and (min-width: 48rem) {
