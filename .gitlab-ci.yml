@@ -1,26 +1,34 @@
 workflow:
   rules:
-    - if: '$CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+    - if: '$CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_COMMIT_REF_PROTECTED == "true" && $CI_DEBUG_TRACE != "true" && $CI_DEBUG_SERVICES != "true"'
 
-stages:
-  - deploy
+stages: [build, deploy]
+
+default:
+  image: docker:28-cli
+  tags: [stationpc-preview]
+
+variables:
+  COMPOSE_DISABLE_ENV_FILE: "1"
+
+# No environment here. The protected preview-scoped secrets are not available to this job.
+build-preview:
+  stage: build
+  script:
+    - |
+      set +x
+      set -eu
+      unset DEEPSEEK_API_KEY DEEPSEEK_MODEL FEEDBACK_API_URL FEEDBACK_API_TOKEN
+      export PREVIEW_TAG="ci-$CI_PIPELINE_ID"
+      docker compose --progress plain -p stationpc-help-preview -f compose.preview.yaml build
 
 deploy-preview:
   stage: deploy
-  image: docker:28-cli
-  tags:
-    - stationpc-preview
+  needs: [build-preview]
   resource_group: stationpc-help-preview
   interruptible: false
   environment:
     name: preview
     url: 'http://$PREVIEW_IP:3002'
   script:
-    - |
-      set -eu
-      : "${PREVIEW_IP:?Set PREVIEW_IP in GitLab CI/CD variables}"
-
-      docker compose --progress plain -p stationpc-help-preview -f compose.preview.yaml build
-      docker compose -p stationpc-help-preview -f compose.preview.yaml up -d --no-build --pull never --wait --wait-timeout 90
-      docker image prune --force --filter 'label=com.docker.compose.project=stationpc-help-preview'
-      echo "Preview ready: http://$PREVIEW_IP:3002 ($CI_COMMIT_SHA)"
+    - sh scripts/deploy/preview-compose.sh

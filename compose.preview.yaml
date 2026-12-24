@@ -1,6 +1,6 @@
 services:
   docs:
-    image: stationpc-preview:local
+    image: stationpc-preview:${PREVIEW_TAG:-local}
     build:
       context: .
       dockerfile: Dockerfile
@@ -22,8 +22,12 @@ services:
         - node
         - -e
         - >-
-          fetch('http://127.0.0.1:3000/zh/desktop', { redirect: 'manual', signal: AbortSignal.timeout(3000) })
-          .then(response => process.exit(response.status === 200 ? 0 : 1), () => process.exit(1))
+          const check = async (path, method, status) => {
+            const res = await fetch('http://127.0.0.1:3000' + path, { method, redirect: 'manual', signal: AbortSignal.timeout(3000) });
+            return res.status === status;
+          };
+          Promise.all([check('/zh/desktop', 'GET', 200), check('/api/chat', 'HEAD', process.env.DEEPSEEK_API_KEY ? 204 : 503)])
+          .then(results => process.exit(results.every(Boolean) ? 0 : 1), () => process.exit(1))
       interval: 5s
       timeout: 5s
       retries: 12

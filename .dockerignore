@@ -22,8 +22,12 @@ next-env.d.ts
 coverage
 
 # 环境变量与平台痕迹（避免把密钥打进镜像）
-.env
-.env*.local
+.env*
+**/.env*
+**/*.env
+**/*.env.*
+.gitlab-ci.yml
+compose.preview.yaml
 .vercel
 
 # 文档与部署配置（不参与构建）
