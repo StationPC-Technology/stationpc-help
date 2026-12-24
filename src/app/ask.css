@@ -80,7 +80,7 @@ body[data-ask='spacious'] #ask-panel {
   height: 100%;
 }
 
-.ask-icon, .ask-form button {
+.ask-icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -123,37 +123,27 @@ body[data-ask='spacious'] #ask-panel {
 .ask-suggestion:disabled { opacity: 0.55; }
 
 .ask-footer {
-  padding: 0.5rem 1rem max(1rem, env(safe-area-inset-bottom));
+  padding: 0 0.75rem max(0.75rem, env(safe-area-inset-bottom));
 }
 
 html[data-android12-webview] .ask-footer { padding-bottom: max(48px, env(safe-area-inset-bottom)); }
 
 .ask-form {
-  display: flex;
-  gap: 0.5rem;
-  align-items: flex-end;
-  padding: 0.5rem;
-  border: 1px solid var(--color-fd-border);
-  border-radius: 0.9rem;
-  box-shadow: 0 2px 8px rgb(0 0 0 / 5%);
+  @apply flex items-end gap-1 rounded-lg border bg-fd-popover p-1.5 text-fd-popover-foreground shadow-lg shadow-black/5;
+  @apply transition-[border-color,box-shadow] duration-200 motion-reduce:transition-none;
+  @apply focus-within:border-fd-ring/40 focus-within:ring-4 focus-within:ring-fd-primary/5;
 }
 
-.ask-form:focus-within { border-color: #3988ec; }
 .ask-form textarea {
-  field-sizing: content;
-  flex: 1;
-  resize: none;
-  min-width: 0;
-  min-height: 2rem;
-  max-height: min(8rem, 25vh);
-  padding: 0.25rem;
-  font-size: 1rem;
-  line-height: 1.5rem;
-  outline: none;
+  @apply col-start-1 row-start-1 min-w-0 resize-none bg-transparent px-1.5 py-1 placeholder:text-fd-muted-foreground focus-visible:outline-hidden;
 }
 
-.ask-form button { background: var(--color-fd-primary); color: var(--color-fd-primary-foreground); }
-.ask-form button:disabled { opacity: 0.3; }
+.ask-form button {
+  @apply flex size-7 shrink-0 items-center justify-center rounded-md bg-fd-primary text-fd-primary-foreground;
+  @apply transition-[background-color,color,scale] duration-200 active:scale-90 motion-reduce:transition-none;
+  @apply focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-fd-ring disabled:bg-fd-accent disabled:text-fd-muted-foreground;
+}
+
 .ask-answer { min-width: 0; }
 .ask-answer > * + * { margin-block-start: 0.7rem; }
 .ask-answer :is(h1, h2, h3, h4, h5, h6) { font-weight: 650; font-size: 1rem; }

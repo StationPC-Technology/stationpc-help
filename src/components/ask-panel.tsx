@@ -261,24 +261,27 @@ export default function AskPanel({ host, home, open, close, locale, product, pat
           </p>
         )}
         <form className="ask-form" onSubmit={(e) => { e.preventDefault(); void ask(draft); }}>
-          <textarea ref={input} rows={1} maxLength={600} value={draft} readOnly={!ready}
-            aria-label={t.placeholder} placeholder={t.placeholder} autoComplete="off"
-            onChange={(event) => setDraft(event.target.value)}
-            onKeyDown={(event) => {
-              if (event.nativeEvent.isComposing) event.stopPropagation();
-              if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing && event.keyCode !== 229) {
-                event.preventDefault();
-                void ask(draft);
-              }
-            }}
-          />
+          <div className="grid min-w-0 flex-1 text-sm">
+            <textarea ref={input} rows={1} maxLength={600} value={draft} readOnly={!ready}
+              aria-label={t.placeholder} placeholder={t.placeholder} autoComplete="off"
+              onChange={(event) => setDraft(event.target.value)}
+              onKeyDown={(event) => {
+                if (event.nativeEvent.isComposing) event.stopPropagation();
+                if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing && event.keyCode !== 229) {
+                  event.preventDefault();
+                  void ask(draft);
+                }
+              }}
+            />
+            {/* Mirror wrapped lines so the input grows even without field-sizing. */}
+            <div aria-hidden="true" className="invisible col-start-1 row-start-1 max-h-40 overflow-hidden px-1.5 py-1 whitespace-pre-wrap wrap-anywhere">{draft + '\n'}</div>
+          </div>
           {pending ? (
             <button key="stop" type="button" aria-label={t.stop} title={t.stop} onClick={stop}><Square size={13} fill="currentColor" /></button>
           ) : (
-            <button key="send" type="submit" aria-label={t.send} title={t.send} disabled={!ready || !draft.trim()}><ArrowUp size={18} /></button>
+            <button key="send" type="submit" aria-label={t.send} title={t.send} disabled={!ready || !draft.trim()}><ArrowUp size={16} strokeWidth={2.25} /></button>
           )}
         </form>
-        <p className="mt-2 text-xs text-fd-muted-foreground">{t.notice}</p>
       </div>
     </dialog>
   );
