@@ -1,51 +1,90 @@
 ---
-sourceHash: fa0392a3af7c
-title: Webseiten mit DA400 und Immersive Translate übersetzen
-description: Verbinden Sie Immersive Translate mit der lokalen Modell-API Ihres DA400, um englische Webseiten mit einer Übersetzung in vereinfachtem Chinesisch zu lesen.
+sourceHash: 10b2c24906dd
+title: Webseiten mit dem DA400 und Immersive Translate übersetzen
+description: Lesen Sie ArchWiki mit einer deutschen Übersetzung unter jedem englischen Absatz. Die Übersetzung übernimmt das lokale Modell auf Ihrem DA400.
 ---
 
-Installieren Sie [Immersive Translate](https://immersivetranslate.com/) im Browser Ihres Computers. Die Erweiterung sendet die Absätze der Webseite zur Übersetzung an das lokale Modell auf Ihrem DA400 und zeigt die Übersetzung unter dem Original an. Die Abbildungen zeigen Version 1.36.5 mit der Oberfläche in vereinfachtem Chinesisch.
+import { ImageZoom } from 'fumadocs-ui/components/image-zoom';
 
-## API-Daten auf dem DA400 abrufen
+Der DA400 kann ein großes Sprachmodell direkt auf dem Gerät ausführen. Immersive Translate liest die Absätze im Browser Ihres Computers aus, der DA400 übersetzt sie und die Erweiterung zeigt die Übersetzung unter dem Original an. So können Sie unbekannte Linux-Begriffe direkt vergleichen, ohne Text kopieren zu müssen.
 
-1. Verbinden Sie den Computer und den DA400 mit demselben vertrauenswürdigen LAN. Melden Sie sich als Administrator bei StationOS Pro an. Prüfen Sie unter **Systemeinstellungen → [AI-Modelle](../settings/ai-models) → Modellverwaltung**, ob ein lokales Modell aktiviert ist.
-2. Klicken Sie auf **API-Zugriff** und kopieren Sie die **API-Zugriffsadresse**. Ersetzen Sie im Beispiel `http://<DA400-IP>:9500/v1` den Platzhalter `<DA400-IP>` durch die LAN-IP-Adresse des Geräts. Übernehmen Sie Protokoll und Port aus dem Dialog.
-3. Klicken Sie neben **API Key** auf **Hinzufügen**, speichern Sie den eigens erzeugten Schlüssel und klicken Sie in derselben Zeile auf das Kopiersymbol. HTTP überträgt Schlüssel und Text im Klartext. Geben Sie den Port nicht im Internet frei. Wenn Sie die Erweiterung nicht mehr verwenden, können Sie diesen Schlüssel separat löschen.
+Das B im Modellnamen steht für eine Milliarde Parameter. 7B entspricht also rund sieben Milliarden Parametern. Laut [DA400-Produktspezifikation](https://www.stationpc.com/pages/da400-introduction) unterstützt der DA400 mit RK1828 Modelle bis 8B. In diesem Beispiel verwenden wir `Qwen3.5-4B`. Die verfügbaren Modelle finden Sie in der Modellverwaltung Ihres Geräts.
 
-![API-Adresse, Schaltfläche zum Hinzufügen und Kopiersymbole](/images/de/explore/immersive-translate/api.png)
+## Vorbereitung
 
-## Benutzerdefinierten AI-Übersetzungsdienst hinzufügen
+- Verbinden Sie Computer und DA400 mit demselben vertrauenswürdigen LAN. Halten Sie ein Administratorkonto für StationOS Pro bereit und öffnen Sie zur Kontrolle die Anmeldeseite des DA400 am Computer.
+- Öffnen Sie die [Website von Immersive Translate](https://immersivetranslate.com/) am Computer. Wählen Sie Ihren Browser aus und folgen Sie der Installationsanleitung im Erweiterungsstore. Prüfen Sie, ob rechts auf einer normalen Webseite die rosa Schaltfläche oder im Erweiterungsmenü Immersive Translate erscheint. Diese Anleitung verwendet Version 1.36.5.
 
-Öffnen Sie in Immersive Translate **Einstellungen → Übersetzungsdienste → Benutzerdefinierten Übersetzungsdienst hinzufügen → Benutzerdefinierte AI**. Der DA400 bietet eine OpenAI-kompatible API. Sie benötigen keinen OpenAI-Schlüssel.
+## Modell, Adresse und Schlüssel auf dem DA400 finden
 
-![Benutzerdefinierte AI in der Dienstliste auswählen](/images/de/explore/immersive-translate/add.png)
+Melden Sie sich bei StationOS Pro an. Öffnen Sie die Systemeinstellungen mit einem Doppelklick auf **Einstellungen** auf dem Desktop.
 
-| Feld | Eingabe |
-| --- | --- |
-| Name des Übersetzungsdienstes | Wählen Sie einen eindeutigen Namen, etwa `DA400-Qwen3.5-4B`. |
-| Modell | Aktivieren Sie **Benutzerdefinierten Modellnamen eingeben** und geben Sie die aktive Modell-ID ein, etwa `Qwen3.5-4B`. Bei Bedarf fragen Sie wie unter [Lokale Modell-API](../settings/local-model-api) beschrieben `/v1/models` ab und verwenden die zurückgegebene `id`. |
-| Benutzerdefinierte API-URL | Fügen Sie die kopierte Adresse ein. In dieser Version genügt die URL mit der Endung `/v1`. Falls Ihre Version den vollständigen Endpunkt verlangt, hängen Sie einmal `/chat/completions` an. |
-| API Key | Prüfen Sie, ob die Adresse auf Ihren DA400 verweist. Fügen Sie anschließend den vollständigen Schlüssel ohne das Präfix `Bearer` ein. |
+<ImageZoom src="/images/de/explore/immersive-translate/desktop.png" alt="Einstellungen auf dem StationOS Pro-Desktop" width={1890} height={1148} unoptimized zoomInProps={{ unoptimized: true }} />
 
-Klicken Sie auf **Dienst testen**. Im Beispiel waren die Tests für die normale Übersetzung und den Streaming-Chat erfolgreich. Wählen Sie unter **Übersetzungsdienste → Dienstzuordnung** für **Webseitenübersetzung** den Dienst `DA400-Qwen3.5-4B` aus.
+Klicken Sie links auf **KI-Modelle** und oben auf **Modellverwaltung**. Ist kein Modell verfügbar, klicken Sie neben einem Modell auf **Herunterladen** und danach auf **Aktivieren**. Ein bereits aktives Modell können Sie direkt verwenden. Notieren Sie den vollständigen Namen, etwa `Qwen3.5-4B`. Siehe [KI-Modelle](../settings/ai-models). Im Bild ist `Qwen3.5-4B` bereits aktiv. Klicken Sie nicht auf die Schaltfläche zum Deinstallieren.
 
-![Modell, API-URL und zwei erfolgreiche Tests](/images/de/explore/immersive-translate/config.png)
+<ImageZoom src="/images/de/explore/immersive-translate/models.png" alt="KI-Modelle, Modellverwaltung und API-Zugriff über der Liste" width={1890} height={1148} unoptimized zoomInProps={{ unoptimized: true }} />
 
-## Englische Webseite übersetzen
+Klicken Sie über der Modellliste auf **API-Zugriff**. Über die API fordert die Erweiterung Übersetzungen vom DA400 an. Lassen Sie das Fenster geöffnet, um später zwei Angaben zu kopieren.
 
-1. Wählen Sie unter **Einstellungen → Allgemeine Einstellungen** den Lesemodus **Zweisprachig** und öffnen Sie die englische Seite [About IANA](https://www.iana.org/about).
-2. Wählen Sie in der Erweiterung **Chinesisch (vereinfacht)** als Zielsprache und `DA400-Qwen3.5-4B` als Dienst. Lassen Sie die **AI-Nachbearbeitung** deaktiviert und klicken Sie auf **Übersetzen**.
+1. **Adresse** – Klicken Sie neben der **API-Zugriffsadresse** auf das Kopiersymbol. Für ein Gerät mit der IP-Adresse `192.0.2.10` wäre die Adresse beispielsweise `http://192.0.2.10:9500/v1`. Kopieren Sie die Adresse Ihres eigenen Geräts mit Protokoll, Port und der Endung `/v1`.
+2. **Schlüssel** – Klicken Sie neben **API-Schlüssel** auf **Hinzufügen** und speichern Sie den erzeugten Schlüssel über das Diskettensymbol. Klicken Sie in der neuen Zeile auf das Kopiersymbol, um den vollständigen Schlüssel zu erhalten. Schreiben Sie die Anzeige mit den Sternchen nicht ab.
 
-![Ausgewählte Zielsprache und DA400-Dienst](/images/de/explore/immersive-translate/panel.png)
+<ImageZoom src="/images/de/explore/immersive-translate/api.png" alt="API-Zugriff über der Modellverwaltung mit Kopiersymbolen und Schaltfläche zum Hinzufügen" width={1890} height={1148} unoptimized zoomInProps={{ unoptimized: true }} />
 
-Neben „About IANA“ erscheint „关于 IANA“, unter den englischen Absätzen die chinesische Übersetzung. Mit **Original anzeigen** wechseln Sie zurück zum englischen Text.
+<Callout type="warn">
+  HTTP überträgt Schlüssel und Text im Klartext. Verwenden Sie nur ein vertrauenswürdiges LAN und geben Sie den Port nicht im Internet frei. Wenn Sie die Erweiterung nicht mehr verwenden, können Sie ihren Schlüssel löschen. Der DA400 übersetzt lokal. Webseiten, die Installation der Erweiterung und Modelldownloads können weiterhin eine Internetverbindung erfordern.
+</Callout>
 
-![Englischer und chinesischer Text auf der IANA-Seite](/images/de/explore/immersive-translate/about.png)
+## Den DA400 in Immersive Translate hinzufügen
 
-**Übersetzt der DA400 den Text?** Prüfen Sie den ausgewählten Dienst und seine API-URL. Übersetzen Sie einen längeren, bisher nicht übersetzten Artikel und beobachten Sie die **AI-Beschleunigerkarte** auf dem StationOS Pro-Desktop. Im Beispiel stieg die NPU-Auslastung während der Übersetzung und sank danach wieder. Bei zwischengespeicherten Übersetzungen entfällt unter Umständen eine neue Anfrage.
+Öffnen Sie eine fremdsprachige Webseite. Bewegen Sie den Mauszeiger über die schwebende Schaltfläche rechts und klicken Sie auf das Bedienfeldsymbol darunter. Klicken Sie im Bedienfeld unten links auf das Zahnrad **Einstellung**. Beim ersten Aufruf sehen Sie einen anderen Dienstnamen als in der Abbildung.
+
+<ImageZoom src="/images/de/explore/immersive-translate/panel.png" alt="Bedienfeld auf ArchWiki mit dem Zahnrad unten links" width={1825} height={1035} unoptimized zoomInProps={{ unoptimized: true }} />
+
+Klicken Sie links auf **Übersetzungsdienste** und unter **Übersetzungsdienstliste** auf **Benutzerdefinierten Übersetzungsdienst hinzufügen**.
+
+<ImageZoom src="/images/de/explore/immersive-translate/services.png" alt="Schaltfläche zum Hinzufügen und Auswahl für die Webseitenübersetzung" width={1807} height={1121} unoptimized zoomInProps={{ unoptimized: true }} />
+
+Wählen Sie rechts **Eigene KI**. Der DA400 bietet eine OpenAI-kompatible API. Sie benötigen keinen OpenAI-Schlüssel.
+
+<ImageZoom src="/images/de/explore/immersive-translate/add.png" alt="Eigene KI in der Liste der benutzerdefinierten Dienste" width={1807} height={1121} unoptimized zoomInProps={{ unoptimized: true }} />
+
+1. **Benutzerdefinierter Übersetzungsdienstname**
+
+   Wählen Sie einen eindeutigen Namen, etwa `DA400-Qwen3.5-4B`.
+
+2. **Modellierung**
+
+   Aktivieren Sie **Eingabe eines benutzerdefinierten Modellnamens** und tragen Sie den notierten Namen `Qwen3.5-4B` ein. Für ein anderes Modell verwenden Sie dessen tatsächliche ID. Unter [Lokale Modell-API](../settings/local-model-api) erfahren Sie, wie Sie die von `/v1/models` zurückgegebene `id` prüfen.
+
+3. **Adresse der benutzerdefinierten API-Schnittstelle**
+
+   Kopieren Sie die Adresse aus **API-Zugriff** auf dem DA400. In dieser Version genügt die Endung `/v1`. Verlangt Ihre Version den vollständigen Endpunkt, hängen Sie einmal `/chat/completions` an.
+
+4. **API Key**
+
+   Prüfen Sie, ob die Adresse auf Ihren DA400 verweist. Fügen Sie den Schlüssel ohne das Präfix `Bearer` ein. Geben Sie hier kein Gerätepasswort ein.
+
+Wählen Sie oben **Klicken Sie hier, um den Dienst zu testen**. Im Test erschienen für Standardübersetzung und Streaming-Chat grüne Erfolgsmeldungen.
+
+<ImageZoom src="/images/de/explore/immersive-translate/config.png" alt="Konfigurationsformular mit Testschaltfläche und beiden erfolgreichen Prüfungen" width={1807} height={1121} unoptimized zoomInProps={{ unoptimized: true }} />
+
+Schließen Sie das rechte Bedienfeld. Wählen Sie unter **Übersetzungsdienste → Serviceeinsätze** neben **Webseitenübersetzung** den Dienst `DA400-Qwen3.5-4B` aus. Prüfen Sie, ob der Name im Auswahlfeld stehen bleibt.
+
+## Einen Linux-Artikel im ArchWiki übersetzen
+
+Öffnen Sie [Desktop environment (Desktop-Umgebung)](https://wiki.archlinux.org/title/Desktop_environment) im ArchWiki. Wählen Sie im Bedienfeld **English** als Ausgangssprache, **German** als Zielsprache und `DA400-Qwen3.5-4B` als Dienst. Korrigieren Sie die automatische Erkennung bei Bedarf von Hand. Für die [spanische Ausgabe](https://wiki.archlinux.org/title/Desktop_environment_(Espa%C3%B1ol)) wählen Sie beispielsweise Spanisch.
+
+Lassen Sie **KI-Kontextbewusst** ausgeschaltet und klicken Sie auf **Übersetzen**. Die deutsche Übersetzung erscheint neben der Überschrift und unter dem englischen Absatz über Symbole, Werkzeugleisten und Hintergrundbilder. Mit **Original anzeigen** wechseln Sie zurück zum Englischen.
+
+<ImageZoom src="/images/de/explore/immersive-translate/wiki.png" alt="ArchWiki mit deutschem Text des DA400 unter den englischen Absätzen" width={1825} height={1035} unoptimized zoomInProps={{ unoptimized: true }} />
+
+**Übersetzt der DA400 den Text?** Prüfen Sie den ausgewählten Dienst und seine Adresse. Übersetzen Sie einen längeren Artikel, den Sie noch nicht gelesen haben, und beobachten Sie die **KI-Modulerweiterung** auf dem StationOS Pro-Desktop. Im Test stieg die NPU-Auslastung während der Übersetzung und sank anschließend wieder. Bei zwischengespeicherten Übersetzungen entfällt unter Umständen eine neue Anfrage.
 
 ## Fehlerbehebung
 
-- **Verbindungsfehler oder `404`** – Öffnen Sie am Computer die Anmeldeseite des DA400. Prüfen Sie Protokoll, Port und Pfad. `/v1` darf nur einmal vorkommen. Bei HTTPS muss der Computer dem Zertifikat vertrauen.
-- **`401`** – Kopieren Sie einen gültigen API-Schlüssel des DA400 erneut. Geben Sie hier kein Gerätepasswort ein.
-- **`503` oder Zeitüberschreitung** – Prüfen Sie, ob das Modell aktiviert ist und die ID stimmt. Ist das Modell ausgelastet, versuchen Sie es später erneut oder setzen Sie die **Anzahl gleichzeitiger Anfragen** auf `1`.
+- **Verbindungsfehler oder `404`** – Öffnen Sie die Anmeldeseite des DA400 am Computer. Prüfen Sie Protokoll, Port und Pfad. `/v1` darf nur einmal vorkommen. Bei HTTPS muss der Computer dem Gerätezertifikat vertrauen.
+- **`401`** – Kopieren Sie einen gültigen API-Schlüssel erneut und prüfen Sie ihn auf überflüssige Leerzeichen.
+- **`503` oder Zeitüberschreitung** – Prüfen Sie, ob das Modell aktiviert ist und der Name stimmt. Ist das Modell ausgelastet, versuchen Sie es später erneut oder setzen Sie die **Anzahl gleichzeitiger Anfragen** auf `1`.
+- **Keine zweisprachige Ansicht** – Wählen Sie unterschiedliche Ausgangs- und Zielsprachen und unter **Einstellungen → Grundeinstellungen** den Lesemodus **Zweisprachig**.

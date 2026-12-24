@@ -1,51 +1,90 @@
 ---
-sourceHash: fa0392a3af7c
+sourceHash: 10b2c24906dd
 title: DA400과 Immersive Translate로 외국어 웹페이지 읽기
-description: Immersive Translate를 DA400의 로컬 모델 API에 연결하여 브라우저에서 영어 원문과 중국어 간체 번역을 함께 읽습니다.
+description: DA400의 로컬 모델로 ArchWiki를 번역하고 브라우저에서 문단별로 영어 원문과 한국어 번역을 비교합니다.
 ---
 
-컴퓨터 브라우저에 [Immersive Translate](https://immersivetranslate.com/)를 설치합니다. 확장 프로그램이 웹페이지의 문단을 DA400의 로컬 모델로 보내 번역하고 원문 아래에 번역문을 표시합니다. 이 예시에서는 버전 1.36.5의 중국어 간체 화면을 사용합니다.
+import { ImageZoom } from 'fumadocs-ui/components/image-zoom';
 
-## DA400에서 API 정보 확인하기
+DA400은 장치에서 직접 대규모 언어 모델을 실행해 외국어 웹페이지를 번역할 수 있습니다. 컴퓨터 브라우저에서 Immersive Translate가 문단을 추출하면 DA400이 번역하고 확장 프로그램이 원문 아래에 번역문을 표시합니다. 생소한 Linux 용어를 만났을 때 복사하거나 붙여 넣을 필요 없이 원문을 바로 확인할 수 있습니다.
 
-1. 컴퓨터와 DA400을 신뢰할 수 있는 동일한 LAN에 연결합니다. 관리자 계정으로 StationOS Pro에 로그인하고 **시스템 설정 → [AI 모델](../settings/ai-models) → 모델 관리**에서 로컬 모델이 활성화되어 있는지 확인합니다.
-2. **API 액세스**를 클릭하고 **API 액세스 주소**를 복사합니다. 예시 주소 `http://<DA400-IP>:9500/v1`에서 `<DA400-IP>`를 장치의 LAN IP로 바꿉니다. 프로토콜과 포트는 대화 상자에 표시된 값을 사용합니다.
-3. **API Key** 옆의 **추가**를 클릭하고 생성된 전용 키를 저장한 다음 해당 행의 복사 아이콘을 클릭합니다. HTTP는 키와 원문을 평문으로 전송합니다. 포트를 인터넷에 공개하지 마세요. 확장 프로그램 사용을 중단하면 이 키만 삭제할 수 있습니다.
+모델 이름에서 B는 매개변수 10억 개를 뜻합니다. 예를 들어 7B는 약 70억 개입니다. [DA400 제품 사양](https://www.stationpc.com/pages/da400-introduction)에 따르면 RK1828이 탑재된 DA400은 최대 8B 모델을 지원합니다. 이번 예시에서는 `Qwen3.5-4B`를 사용했습니다. 사용 가능한 모델은 장치의 모델 관리 화면에서 확인합니다.
 
-![API 액세스 창의 주소와 추가 및 복사 버튼](/images/ko/explore/immersive-translate/api.png)
+## 준비 사항
 
-## 사용자 지정 AI 번역 서비스 추가하기
+- 컴퓨터와 DA400을 신뢰할 수 있는 동일한 LAN에 연결합니다. StationOS Pro 관리자 계정을 준비하고 컴퓨터에서 DA400 로그인 페이지가 열리는지 확인합니다.
+- 컴퓨터에서 [Immersive Translate 공식 사이트](https://immersivetranslate.com/)를 열고 사용 중인 브라우저를 선택한 다음 확장 프로그램 스토어의 안내에 따라 설치합니다. 일반 웹페이지 오른쪽에 분홍색 플로팅 버튼이 보이거나 확장 프로그램 메뉴에 Immersive Translate가 표시되면 됩니다. 이 문서에서는 버전 1.36.5를 사용합니다.
 
-Immersive Translate 패널에서 **설정 → 번역 서비스 → 사용자 지정 번역 서비스 추가 → 사용자 지정 AI**를 선택합니다. DA400에서 OpenAI 호환 API를 제공하므로 OpenAI 키는 필요하지 않습니다.
+## DA400에서 모델, 주소 및 키 확인하기
 
-![서비스 추가 창에서 사용자 지정 AI 선택](/images/ko/explore/immersive-translate/add.png)
+StationOS Pro에 로그인하고 바탕 화면의 **시스템 설정**을 두 번 클릭합니다.
 
-| 항목 | 입력 방법 |
-| --- | --- |
-| 사용자 지정 번역 서비스 이름 | `DA400-Qwen3.5-4B`처럼 알아보기 쉬운 이름을 입력합니다. |
-| 모델 | **사용자 지정 모델 이름 입력**을 선택하고 활성 모델 ID를 입력합니다. 예시는 `Qwen3.5-4B`입니다. ID를 모르면 [로컬 모델 API](../settings/local-model-api)를 참조하여 `/v1/models`가 반환하는 `id`를 확인합니다. |
-| 사용자 지정 API 주소 | 복사한 주소를 붙여 넣습니다. 이 버전에서는 `/v1`로 끝나는 주소를 사용합니다. 전체 주소가 필요한 버전에서는 끝에 `/chat/completions`를 한 번만 추가합니다. |
-| API Key | 주소가 사용 중인 DA400을 가리키는지 확인하고 `Bearer` 접두사 없이 전체 키를 붙여 넣습니다. |
+<ImageZoom src="/images/ko/explore/immersive-translate/desktop.png" alt="StationOS Pro 바탕 화면의 시스템 설정 아이콘" width={1890} height={1148} unoptimized zoomInProps={{ unoptimized: true }} />
 
-**서비스 테스트**를 클릭합니다. 이 예시에서는 일반 번역과 스트리밍 채팅이 모두 검증에 성공했습니다. **번역 서비스 → 용도별 서비스 할당**으로 돌아가 **웹페이지 번역**에 `DA400-Qwen3.5-4B`을 선택합니다.
+왼쪽의 **AI 모델**을 클릭한 다음 상단의 **모델 관리**를 선택합니다. 사용 가능한 모델이 없다면 모델 옆의 **다운로드**를 클릭하고 다운로드가 끝나면 **활성화**를 클릭합니다. 이미 활성화된 모델이 있으면 그대로 사용합니다. `Qwen3.5-4B`와 같이 전체 이름을 기록합니다. 자세한 내용은 [AI 모델](../settings/ai-models)을 참조하세요. 그림에서는 `Qwen3.5-4B` 모델이 이미 활성화되어 있으므로 오른쪽의 제거 버튼을 누르지 마세요.
 
-![사용자 지정 모델, API 주소 및 두 가지 검증 성공 메시지](/images/ko/explore/immersive-translate/config.png)
+<ImageZoom src="/images/ko/explore/immersive-translate/models.png" alt="AI 모델 메뉴, 모델 관리 탭 및 목록 위의 API 액세스 버튼" width={1890} height={1148} unoptimized zoomInProps={{ unoptimized: true }} />
 
-## 영어 웹페이지 번역하기
+목록 위의 **API 액세스**를 클릭합니다. API는 확장 프로그램이 DA400에 번역을 요청하는 통로입니다. 나중에 다음 두 항목을 복사할 수 있도록 창을 열어 둡니다.
 
-1. **설정 → 기본 설정**에서 읽기 방식을 **이중 언어 보기**로 설정하고 [IANA 영문 소개 페이지](https://www.iana.org/about)를 엽니다.
-2. 확장 프로그램 패널에서 대상 언어를 **중국어 간체**로, 번역 서비스를 `DA400-Qwen3.5-4B`으로 설정합니다. **AI 정밀 번역**을 끈 상태에서 **번역**을 클릭합니다.
+1. **주소** — **API 액세스 주소** 오른쪽의 복사 아이콘을 클릭합니다. 장치 IP가 `192.0.2.10`이면 예시 주소는 `http://192.0.2.10:9500/v1`입니다. 실제로는 프로토콜, 포트, 마지막 `/v1`을 포함해 자신의 장치에 표시된 주소를 복사합니다.
+2. **키** — **API Key** 오른쪽의 **추가**를 클릭하고 디스켓 아이콘을 클릭하여 생성된 전용 키를 저장합니다. 새 행이 생기면 해당 행의 복사 아이콘을 클릭하여 전체 키를 복사합니다. 별표가 표시된 값을 그대로 입력하지 마세요.
 
-![중국어 간체와 DA400 서비스가 선택된 번역 패널](/images/ko/explore/immersive-translate/panel.png)
+<ImageZoom src="/images/ko/explore/immersive-translate/api.png" alt="모델 관리 화면의 API 액세스 창과 주소 복사, 키 추가 및 복사 버튼" width={1890} height={1148} unoptimized zoomInProps={{ unoptimized: true }} />
 
-‘About IANA’ 옆에 ‘关于 IANA’가 나타나고 영어 문단 아래에 중국어 번역이 표시됩니다. **원문 표시**를 클릭하면 영어 원문으로 돌아갑니다.
+<Callout type="warn">
+  HTTP는 키와 원문을 평문으로 전송합니다. 신뢰할 수 있는 LAN에서만 사용하고 포트를 인터넷에 공개하지 마세요. 확장 프로그램을 더 이상 사용하지 않을 때는 전용 키를 삭제할 수 있습니다. DA400이 로컬에서 번역하지만 사이트 접속, 확장 프로그램 설치, 모델 다운로드에는 인터넷 연결이 필요할 수 있습니다.
+</Callout>
 
-![IANA 소개 페이지의 영어 원문과 중국어 번역](/images/ko/explore/immersive-translate/about.png)
+## Immersive Translate에 DA400 추가하기
 
-**DA400이 번역하는지 어떻게 확인하나요?** 패널의 서비스와 API 주소를 확인하고 이전에 번역하지 않은 긴 글을 번역합니다. StationOS Pro 바탕 화면의 **AI 가속기 카드**를 확인합니다. 이 예시에서는 번역 중 NPU 사용률이 올라갔다가 완료 후 다시 내려갔습니다. 캐시된 번역은 새 요청을 보내지 않을 수 있습니다.
+외국어 페이지를 열고 오른쪽 플로팅 버튼에 마우스를 올린 다음 그 아래의 **제어판** 아이콘을 클릭합니다. 패널 왼쪽 하단의 톱니바퀴 **설정**을 클릭합니다. 처음 사용하면 서비스 이름이 아래와 다르게 표시됩니다.
+
+<ImageZoom src="/images/ko/explore/immersive-translate/panel.png" alt="ArchWiki 오른쪽의 확장 프로그램 패널과 왼쪽 하단의 설정 버튼" width={1825} height={1035} unoptimized zoomInProps={{ unoptimized: true }} />
+
+설정 화면 왼쪽의 **번역 서비스**를 클릭하고 **번역 서비스 목록**에서 **사용자 지정 번역 서비스 추가하기**를 클릭합니다.
+
+<ImageZoom src="/images/ko/explore/immersive-translate/services.png" alt="번역 서비스 추가 버튼과 웹페이지 번역 서비스 선택란" width={1807} height={1121} unoptimized zoomInProps={{ unoptimized: true }} />
+
+오른쪽 목록에서 **사용자 지정 AI**를 선택합니다. DA400이 OpenAI 호환 API를 제공하므로 OpenAI 키가 필요하지 않습니다.
+
+<ImageZoom src="/images/ko/explore/immersive-translate/add.png" alt="번역 서비스 추가 패널의 사용자 지정 AI" width={1807} height={1121} unoptimized zoomInProps={{ unoptimized: true }} />
+
+1. **맞춤형 번역 서비스 이름**
+
+   `DA400-Qwen3.5-4B`처럼 알아보기 쉬운 이름을 지정합니다.
+
+2. **모델**
+
+   **사용자 지정 모델 이름 입력**을 선택하고 기록해 둔 `Qwen3.5-4B`를 입력합니다. 다른 모델을 사용한다면 해당 모델 ID를 입력합니다. [로컬 모델 API](../settings/local-model-api)를 참조하여 `/v1/models`가 반환하는 `id`를 확인할 수 있습니다.
+
+3. **사용자 지정 API 인터페이스 주소**
+
+   DA400의 **API 액세스**에서 주소를 복사합니다. 이 버전은 `/v1`로 끝나는 주소를 사용합니다. 전체 주소를 요구하는 버전에서는 끝에 `/chat/completions`를 한 번만 추가합니다.
+
+4. **API Key**
+
+   주소가 자신의 DA400을 가리키는지 확인하고 전용 키를 붙여 넣습니다. `Bearer` 접두사는 생략합니다. 장치 로그인 암호를 입력하지 마세요.
+
+패널 상단의 **서비스를 테스트하려면 여기를 클릭하세요**를 클릭합니다. 이 예시에서는 일반 번역과 스트리밍 대화 모두 녹색으로 성공이 표시됩니다.
+
+<ImageZoom src="/images/ko/explore/immersive-translate/config.png" alt="사용자 지정 AI 구성 양식과 테스트 버튼 및 두 가지 검증 결과" width={1807} height={1121} unoptimized zoomInProps={{ unoptimized: true }} />
+
+오른쪽 패널을 닫고 **번역 서비스 → 서비스 할당**으로 돌아갑니다. **웹페이지 번역** 오른쪽에서 `DA400-Qwen3.5-4B`을 선택합니다. 선택란에 해당 이름이 표시되면 번역할 준비가 된 것입니다.
+
+## ArchWiki에서 Linux 문서 번역하기
+
+ArchWiki의 [Desktop environment(데스크톱 환경)](https://wiki.archlinux.org/title/Desktop_environment)를 엽니다. 확장 프로그램 패널에서 원문 언어는 **영어**, 대상 언어는 **한국어**, 서비스는 `DA400-Qwen3.5-4B`으로 설정합니다. 언어 자동 감지가 틀리면 원문 언어를 직접 선택합니다. 예를 들어 [스페인어판](https://wiki.archlinux.org/title/Desktop_environment_(Espa%C3%B1ol))에서는 스페인어를 선택합니다.
+
+**AI 컨텍스트 인식**을 끈 상태에서 **번역**을 클릭합니다. 제목 옆과 아이콘, 도구 모음, 배경 화면을 소개하는 영어 문단 아래에 한국어 번역이 표시됩니다. **원문 표시**를 클릭하면 영어로 돌아갑니다.
+
+<ImageZoom src="/images/ko/explore/immersive-translate/wiki.png" alt="DA400이 번역한 ArchWiki 페이지의 영어 원문과 한국어 번역" width={1825} height={1035} unoptimized zoomInProps={{ unoptimized: true }} />
+
+**DA400에서 번역하는지 어떻게 확인하나요?** 패널에서 선택한 서비스와 해당 주소를 확인한 뒤 처음 읽는 긴 글을 번역합니다. StationOS Pro 바탕 화면의 **AI 모듈 확장**을 살펴봅니다. 이번 테스트에서는 번역 중에 NPU 사용률이 올라갔다가 완료 후 내려갔습니다. 캐시된 번역은 새 요청 없이 표시될 수 있습니다.
 
 ## 문제 해결
 
-- **연결 실패 또는 `404`** — 컴퓨터에서 DA400 로그인 페이지를 열고 프로토콜, 포트 및 경로를 확인합니다. `/v1`을 중복 입력하지 마세요. HTTPS 사용 시 컴퓨터가 인증서를 신뢰하는지 확인합니다.
-- **`401`** — 유효한 DA400 API 키를 다시 복사합니다. 장치 로그인 암호를 입력하지 마세요.
-- **`503` 또는 시간 초과** — 모델이 활성화되어 있고 ID가 일치하는지 확인합니다. 모델이 다른 요청을 처리 중이면 나중에 다시 시도하거나 확장 프로그램의 **동시 요청 수**를 `1`로 설정합니다.
+- **연결 실패 또는 `404`** — 컴퓨터에서 DA400 로그인 페이지를 열고 프로토콜, 포트, 경로를 확인합니다. `/v1`은 한 번만 입력합니다. HTTPS를 사용하는 경우 컴퓨터가 장치 인증서를 신뢰해야 합니다.
+- **`401`** — 유효한 API 키를 다시 복사하고 불필요한 공백이 없는지 확인합니다.
+- **`503` 또는 시간 초과** — 모델이 활성화되어 있고 이름이 일치하는지 확인합니다. 사용 중이면 나중에 다시 시도하거나 확장 프로그램의 **동시 요청 수**를 `1`로 설정합니다.
+- **원문과 번역문이 함께 표시되지 않음** — 원문 언어와 대상 언어가 다른지 확인하고 **설정 → 기본 설정**에서 읽기 방식을 **이중 언어 보기**로 설정합니다.

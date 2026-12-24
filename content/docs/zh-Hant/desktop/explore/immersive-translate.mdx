@@ -1,51 +1,90 @@
 ---
-sourceHash: fa0392a3af7c
+sourceHash: 10b2c24906dd
 title: 用 DA400 和沉浸式翻譯閱讀外文網頁
-description: 將沉浸式翻譯連接至 DA400 的本機模型 API，在瀏覽器中對照閱讀英文原文與簡體中文譯文。
+description: 使用 DA400 的本機大型語言模型翻譯 ArchWiki，在瀏覽器中逐段對照英文原文與繁體中文譯文。
 ---
 
-在電腦瀏覽器安裝[沉浸式翻譯](https://immersivetranslate.com/)。擴充功能會將網頁段落傳送至 DA400 的本機模型進行翻譯，再將譯文顯示在原文下方。以下以 1.36.5 版的簡體中文介面為例。
+import { ImageZoom } from 'fumadocs-ui/components/image-zoom';
 
-## 取得 DA400 的 API 資訊
+DA400 可以在裝置上執行大型語言模型，協助你閱讀外文網頁。電腦瀏覽器中的沉浸式翻譯擴充功能會擷取網頁段落，交給 DA400 翻譯，再將譯文顯示在原文下方。遇到不熟悉的 Linux 術語時，直接對照原文即可，無須來回複製貼上。
 
-1. 將電腦和 DA400 連上同一個可信任的區域網路。以管理員身分登入 StationOS Pro，開啟 **系統設定 → [AI 模型](../settings/ai-models) → 模型管理**，確認已啟用本機模型。
-2. 點選 **API 存取**，複製 **API 存取網址**。以 `http://<DA400-IP>:9500/v1` 為例，將 `<DA400-IP>` 換成裝置的區域網路 IP，通訊協定和連接埠以對話框顯示的為準。
-3. 在 **API Key** 旁點選 **新增**，儲存產生的專用金鑰，再點選該列的複製圖示。HTTP 會以明文傳送金鑰和原文，請勿將連接埠轉送到網際網路。停用擴充功能時，可單獨刪除這把金鑰。
+模型名稱中的 B 代表十億個參數，例如 7B 約為 70 億個參數。依據 [DA400 產品規格](https://www.stationpc.com/pages/da400-introduction)，搭載 RK1828 的 DA400 最高支援 8B 模型。本例實際使用 `Qwen3.5-4B`。可用的模型請以裝置的模型管理頁面為準。
 
-![API 存取視窗中的網址、新增及複製按鈕](/images/zh-Hant/explore/immersive-translate/api.png)
+## 事前準備
 
-## 新增自訂 AI 翻譯服務
+- 將電腦和 DA400 連至同一個可信任的區域網路，備妥 StationOS Pro 管理員帳號。請確認電腦可以開啟 DA400 登入頁面。
+- 在電腦瀏覽器開啟[沉浸式翻譯官網](https://immersivetranslate.com/)，選取使用的瀏覽器，依照擴充功能商店的指示安裝。開啟一般網頁，看到右側的粉紅色懸浮球或擴充功能選單中的「沉浸式翻譯」即可。本文以 1.36.5 版為例。
 
-開啟沉浸式翻譯面板，點選 **設定 → 翻譯服務 → 新增自訂翻譯服務 → 自訂 AI**。DA400 提供相容於 OpenAI 的 API，無須申請 OpenAI 金鑰。
+## 在 DA400 上找到模型、網址與金鑰
 
-![在新增自訂翻譯服務視窗選取自訂 AI](/images/zh-Hant/explore/immersive-translate/add.png)
+登入 StationOS Pro，在桌面上按兩下 **系統設定**。
 
-| 設定項目 | 填寫方式 |
-| --- | --- |
-| 自訂翻譯服務名稱 | 輸入容易辨識的名稱，例如 `DA400-Qwen3.5-4B`。 |
-| 模型 | 勾選 **輸入自訂模型名稱**，填入目前啟用的模型 ID，例如 `Qwen3.5-4B`。若不確定，請參閱[本機模型 API](../settings/local-model-api)，查詢 `/v1/models` 傳回的 `id`。 |
-| 自訂 API 網址 | 貼上剛才複製的網址。本例填到 `/v1` 即可。若其他版本要求完整網址，請在結尾加上一次 `/chat/completions`。 |
-| API Key | 確認網址指向自己的 DA400 後，貼上完整金鑰，省略 `Bearer` 前綴。 |
+<ImageZoom src="/images/zh-Hant/explore/immersive-translate/desktop.png" alt="StationOS Pro 桌面上的系統設定圖示" width={1890} height={1148} unoptimized zoomInProps={{ unoptimized: true }} />
 
-點選 **測試服務**。本例中「一般翻譯」與「串流對話」皆驗證成功。返回 **翻譯服務 → 情境服務分配**，將 **網頁翻譯** 設為 `DA400-Qwen3.5-4B`。
+點選左側的 **AI 模型**，再選取上方的 **模型管理**。若還沒有可用模型，點選模型旁的 **下載**，完成後點選 **啟用**。可直接使用已啟用的模型，記下完整名稱，例如 `Qwen3.5-4B`。詳見 [AI 模型](../settings/ai-models)。圖中 `Qwen3.5-4B` 右側已顯示「解除安裝」，不必再點選。
 
-![自訂模型、API 網址及兩項驗證成功的提示](/images/zh-Hant/explore/immersive-translate/config.png)
+<ImageZoom src="/images/zh-Hant/explore/immersive-translate/models.png" alt="系統設定左側的 AI 模型、上方的模型管理與清單上方的 API 訪問" width={1890} height={1148} unoptimized zoomInProps={{ unoptimized: true }} />
 
-## 試譯英文網頁
+點選模型清單上方的 **API 訪問**。API 讓擴充功能可以向 DA400 提出翻譯請求。請先保持視窗開啟，稍後要從這裡複製兩項資訊。
 
-1. 在 **設定 → 基本設定** 將閱讀方式設為 **雙語對照**，開啟 [IANA 的英文介紹頁](https://www.iana.org/about)。
-2. 開啟擴充功能面板，確認目標語言為 **簡體中文**，翻譯服務為 `DA400-Qwen3.5-4B`，保持 **AI 精翻** 關閉，點選 **翻譯**。
+1. **網址**。點選 **API 訪問地址** 右側的複製圖示。假設裝置 IP 是 `192.0.2.10`，範例網址為 `http://192.0.2.10:9500/v1`。實際設定時請複製自己裝置顯示的網址，保留通訊協定、連接埠和結尾的 `/v1`。
+2. **金鑰**。點選 **API Key** 右側的 **新增**，點選磁片圖示儲存產生的專用金鑰。清單中出現新的一列後，點選該列的複製圖示即可取得完整金鑰。請勿照抄含有星號的內容。
 
-![翻譯面板中選取的簡體中文與 DA400 服務](/images/zh-Hant/explore/immersive-translate/panel.png)
+<ImageZoom src="/images/zh-Hant/explore/immersive-translate/api.png" alt="模型管理頁面上的 API 訪問視窗、複製網址、新增與複製金鑰按鈕" width={1890} height={1148} unoptimized zoomInProps={{ unoptimized: true }} />
 
-「About IANA」旁會出現「关于 IANA」，英文段落下方也會顯示中文譯文。點選 **顯示原文** 可切回英文。
+<Callout type="warn">
+  HTTP 會以明文傳送金鑰與原文。僅限在可信任的區域網路內使用，請勿將連接埠開放到網際網路。停用擴充功能時可以刪除專用金鑰。翻譯在 DA400 上進行，但瀏覽網站、安裝擴充功能及下載模型仍可能需要連上網際網路。
+</Callout>
 
-![IANA 介紹頁的英中對照效果](/images/zh-Hant/explore/immersive-translate/about.png)
+## 在沉浸式翻譯中新增 DA400
 
-**如何確認是 DA400 在翻譯？** 核對面板中的服務和 API 網址，再翻譯一篇未曾翻譯過的長文。觀察 StationOS Pro 桌面的 **AI 運算卡**，本例中 NPU 使用率在翻譯期間升高，完成後回落。已有快取的譯文可能不會觸發新請求。
+開啟外文網頁，將滑鼠移到右側的沉浸式翻譯懸浮球，點選下方的 **控制面板** 圖示，再點選面板左下角的齒輪 **設定**。首次使用時，面板中的服務名稱會與下圖不同。
 
-## 疑難排解
+<ImageZoom src="/images/zh-Hant/explore/immersive-translate/panel.png" alt="ArchWiki 網頁右側的擴充功能面板與左下角的設定" width={1825} height={1035} unoptimized zoomInProps={{ unoptimized: true }} />
 
-- **連線失敗或 `404`**：先在電腦上開啟 DA400 登入頁，再核對通訊協定、連接埠和路徑，避免重複填寫 `/v1`。使用 HTTPS 時請確認電腦信任該憑證。
-- **`401`**：重新複製有效的 DA400 API 金鑰。請勿輸入裝置登入密碼。
-- **`503` 或翻譯逾時**：確認模型已啟用且 ID 相符。若模型忙碌中，請稍後再試，或將擴充功能的 **並行請求數** 設為 `1`。
+在設定頁面左側點選 **翻譯服務**。找到 **翻譯服務清單**，點選 **新增自訂翻譯服務**。
+
+<ImageZoom src="/images/zh-Hant/explore/immersive-translate/services.png" alt="翻譯服務設定頁面上的新增按鈕與網頁翻譯服務選單" width={1807} height={1121} unoptimized zoomInProps={{ unoptimized: true }} />
+
+在右側清單中選取 **自訂 AI**。DA400 提供相容於 OpenAI 的 API，無須申請 OpenAI 金鑰。
+
+<ImageZoom src="/images/zh-Hant/explore/immersive-translate/add.png" alt="新增自訂翻譯服務面板中的自訂 AI" width={1807} height={1121} unoptimized zoomInProps={{ unoptimized: true }} />
+
+1. **自訂翻譯服務名稱**
+
+   取一個方便辨識的名稱，例如 `DA400-Qwen3.5-4B`。
+
+2. **模型**
+
+   勾選 **輸入自定義模型**，填入剛才記下的 `Qwen3.5-4B`。若使用其他模型，請填入實際的模型 ID。可參閱[本機模型 API](../settings/local-model-api)，查看 `/v1/models` 傳回的 `id`。
+
+3. **自訂 API 位址**
+
+   從 DA400 的 **API 訪問** 視窗複製網址。本版填到 `/v1` 即可。若其他版本要求完整網址，在結尾加上一次 `/chat/completions`。
+
+4. **API Key**
+
+   確認網址指向自己的 DA400，再貼上專用金鑰。無須加上 `Bearer` 前綴，請勿輸入裝置登入密碼。
+
+點選面板上方的 **點此測試服務**。本例中「一般翻譯」與「串流對話」皆以綠色顯示驗證成功。
+
+<ImageZoom src="/images/zh-Hant/explore/immersive-translate/config.png" alt="自訂 AI 設定表單、測試按鈕與兩項驗證成功的結果" width={1807} height={1121} unoptimized zoomInProps={{ unoptimized: true }} />
+
+關閉右側面板，回到 **翻譯服務 → 場景服務分配**。在 **網頁翻譯** 右側選取 `DA400-Qwen3.5-4B`。確認選單顯示這個名稱即可開始試譯。
+
+## 用 ArchWiki 試譯一篇 Linux 文章
+
+開啟 ArchWiki 的 [Desktop environment（桌面環境）](https://wiki.archlinux.org/title/Desktop_environment)。在擴充功能面板中確認原文為 **英語**、目標語言為 **繁體中文-台灣**，服務為 `DA400-Qwen3.5-4B`。若自動偵測有誤，可手動選取原文語言。例如閱讀[西班牙文版](https://wiki.archlinux.org/title/Desktop_environment_(Espa%C3%B1ol))時，應選取西班牙文。
+
+保持 **啟用 AI 精翻** 關閉，點選 **翻譯**。標題旁與介紹圖示、工具列和桌布的英文段落下方都會出現繁體中文。點選 **顯示原文** 可切回英文。
+
+<ImageZoom src="/images/zh-Hant/explore/immersive-translate/wiki.png" alt="DA400 翻譯後的 ArchWiki 桌面環境頁面，英文段落下方顯示繁體中文" width={1825} height={1035} unoptimized zoomInProps={{ unoptimized: true }} />
+
+**如何確認是 DA400 在翻譯？** 核對面板選取的服務與該服務的網址，再翻譯一篇未曾讀過的長文。觀察 StationOS Pro 桌面的 **AI 算力卡**，本次測試中 NPU 使用率在翻譯期間上升，完成後回落。已有快取的譯文可能不會觸發新請求。
+
+## 常見問題
+
+- **連線失敗或出現 `404`**：先在電腦上開啟 DA400 登入頁面，再核對通訊協定、連接埠與路徑，`/v1` 只需填一次。使用 HTTPS 時，請確認電腦信任裝置憑證。
+- **出現 `401`**：重新複製有效的 API 金鑰，確認沒有多餘的空格。
+- **出現 `503` 或逾時**：確認模型已啟用且名稱相符。若模型忙碌中，請稍後再試，或將擴充功能的 **並行請求數** 設為 `1`。
+- **未顯示雙語對照**：確認原文語言與目標語言不同，再到 **設定 → 基本設定 → 閱讀方式** 選取 **雙語對照**。
