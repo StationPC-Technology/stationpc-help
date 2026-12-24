@@ -1,0 +1,51 @@
+---
+sourceHash: fa0392a3af7c
+title: Traducir páginas web con el DA400 e Immersive Translate
+description: Conecte Immersive Translate a la API del modelo local de su DA400 para leer páginas en inglés junto con su traducción al chino simplificado.
+---
+
+Instale [Immersive Translate](https://immersivetranslate.com/) en el navegador del ordenador. La extensión envía los párrafos al modelo local del DA400 y muestra la traducción debajo del texto original. Las capturas corresponden a la versión 1.36.5 en chino simplificado.
+
+## Obtener los datos de la API del DA400
+
+1. Conecte el ordenador y el DA400 a la misma red local de confianza. Inicie sesión en StationOS Pro como administrador. En **Configuración del sistema → [Modelos de AI](../settings/ai-models) → Gestión de modelos**, compruebe que haya un modelo local habilitado.
+2. Haga clic en **Acceso a la API** y copie la **dirección de acceso a la API**. En el ejemplo `http://<DA400-IP>:9500/v1`, sustituya `<DA400-IP>` por la dirección IP local del dispositivo. Utilice el protocolo y el puerto que aparecen en el cuadro de diálogo.
+3. Haga clic en **Añadir** junto a **API Key**, guarde la clave generada para la extensión y pulse el icono de copia de esa fila. HTTP transmite la clave y el texto sin cifrar. No exponga este puerto a Internet. Cuando deje de usar la extensión, puede eliminar solo esta clave.
+
+![Dirección de la API, botón para añadir e iconos de copia](/images/es/explore/immersive-translate/api.png)
+
+## Añadir un servicio de traducción de AI personalizado
+
+En el panel de Immersive Translate, seleccione **Configuración → Servicios de traducción → Añadir servicio de traducción personalizado → AI personalizada**. El DA400 ofrece una API compatible con OpenAI. No necesita una clave de OpenAI.
+
+![Selección de AI personalizada en la lista de servicios](/images/es/explore/immersive-translate/add.png)
+
+| Campo | Valor |
+| --- | --- |
+| Nombre del servicio personalizado | Elija un nombre fácil de reconocer, como `DA400-Qwen3.5-4B`. |
+| Modelo | Marque **Introducir un nombre de modelo personalizado** e indique el ID del modelo activo, por ejemplo `Qwen3.5-4B`. Si tiene dudas, siga las instrucciones de [API del modelo local](../settings/local-model-api) para consultar `/v1/models` y usar el `id` devuelto. |
+| URL personalizada de la API | Pegue la dirección que copió. En esta versión basta con la URL terminada en `/v1`. Si su versión requiere la dirección completa, añada `/chat/completions` una sola vez al final. |
+| API Key | Compruebe que la dirección apunta a su DA400 y pegue la clave completa sin el prefijo `Bearer`. |
+
+Haga clic en **Probar servicio**. En este ejemplo se verificaron correctamente la traducción normal y el chat en tiempo real. Vuelva a **Servicios de traducción → Asignación de servicios** y seleccione `DA400-Qwen3.5-4B` para **Traducción de páginas web**.
+
+![Modelo personalizado, URL de la API y las dos pruebas superadas](/images/es/explore/immersive-translate/config.png)
+
+## Traducir una página en inglés
+
+1. En **Configuración → Configuración general**, elija el modo de lectura **Bilingüe** y abra la [página de presentación de IANA](https://www.iana.org/about).
+2. En el panel de la extensión, seleccione **Chino simplificado** como idioma de destino y `DA400-Qwen3.5-4B` como servicio. Mantenga desactivada la **mejora con AI** y haga clic en **Traducir**.
+
+![Panel con el chino simplificado y el servicio del DA400 seleccionados](/images/es/explore/immersive-translate/panel.png)
+
+Verá «关于 IANA» junto a «About IANA» y la traducción al chino debajo de los párrafos en inglés. Haga clic en **Mostrar original** para volver al inglés.
+
+![Página de IANA en inglés y chino](/images/es/explore/immersive-translate/about.png)
+
+**¿Cómo puede comprobar que el DA400 realiza la traducción?** Revise el servicio y la URL de la API. Traduzca un artículo largo que no haya traducido antes y observe la **tarjeta aceleradora de AI** en el escritorio de StationOS Pro. En este ejemplo, el uso de la NPU aumentó durante la traducción y bajó al terminar. Las traducciones en caché pueden aparecer sin una nueva solicitud.
+
+## Solución de problemas
+
+- **Error de conexión o `404`** — Abra la página de inicio de sesión del DA400 desde el ordenador. Compruebe el protocolo, el puerto y la ruta. Incluya `/v1` una sola vez. Si utiliza HTTPS, asegúrese de que el ordenador confíe en el certificado.
+- **`401`** — Vuelva a copiar una clave de API válida del DA400. No introduzca la contraseña del dispositivo.
+- **`503` o tiempo de espera agotado** — Compruebe que el modelo esté habilitado y que el ID coincida. Si el modelo está ocupado, inténtelo más tarde o establezca el **número de solicitudes simultáneas** en `1`.

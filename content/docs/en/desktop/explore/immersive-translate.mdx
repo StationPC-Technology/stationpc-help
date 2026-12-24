@@ -1,0 +1,51 @@
+---
+sourceHash: fa0392a3af7c
+title: Translate web pages with DA400 and Immersive Translate
+description: Connect Immersive Translate to the local model API on your DA400 to read English pages with a Simplified Chinese translation.
+---
+
+Install [Immersive Translate](https://immersivetranslate.com/) in your desktop browser. The extension sends paragraphs to the local model on your DA400 and shows the translation below the original. The screenshots show version 1.36.5 in Simplified Chinese.
+
+## Get the API details from your DA400
+
+1. Connect your computer and DA400 to the same trusted LAN. Sign in to StationOS Pro as an administrator. Open **System settings → [AI Models](../settings/ai-models) → Model Management** and check that a local model is enabled.
+2. Click **API Access** and copy the **API Access Address**. In `http://<DA400-IP>:9500/v1`, replace `<DA400-IP>` with the device’s LAN IP. Use the protocol and port shown in the dialog.
+3. Click **Add** next to **API Key**, save the generated key for the extension and click the copy icon on its row. HTTP sends the key and text in plain text. Never forward this port to the internet. Delete this key when you stop using the extension.
+
+![API address, Add button and copy icons](/images/en/explore/immersive-translate/api.png)
+
+## Add a custom AI translation service
+
+In the Immersive Translate panel, select **Settings → Translation Services → Add custom translation service → Custom AI**. DA400 provides an OpenAI-compatible API. You don’t need an OpenAI key.
+
+![Choose Custom AI in the list of services](/images/en/explore/immersive-translate/add.png)
+
+| Field | What to enter |
+| --- | --- |
+| Custom service name | Pick a recognizable name, such as `DA400-Qwen3.5-4B`. |
+| Model | Select **Enter custom model name** and enter the active model ID, such as `Qwen3.5-4B`. To check it, follow [Local Model API](../settings/local-model-api) to query `/v1/models` and use the returned `id`. |
+| Custom API URL | Paste the address you copied. The URL ending in `/v1` works in this version. If another version requires a full endpoint, append `/chat/completions` once. |
+| API Key | Verify that the address points to your DA400, then paste the entire key without the `Bearer` prefix. |
+
+Click **Test service**. Both standard translation and streaming chat passed in this example. Go back to **Translation Services → Service assignment** and select `DA400-Qwen3.5-4B` for **Web translation**.
+
+![Custom model and API URL with both tests passing](/images/en/explore/immersive-translate/config.png)
+
+## Translate an English page
+
+1. Under **Settings → General settings**, choose **Bilingual** as the reading mode. Open [About IANA](https://www.iana.org/about).
+2. Open the extension panel. Set the target language to **Simplified Chinese** and the service to `DA400-Qwen3.5-4B`. Leave **AI refinement** off and click **Translate**.
+
+![Translation panel with Simplified Chinese and the DA400 service selected](/images/en/explore/immersive-translate/panel.png)
+
+You’ll see “关于 IANA” beside “About IANA” and Chinese below the English paragraphs. Click **Show original** to return to English.
+
+![About IANA with English and Chinese text](/images/en/explore/immersive-translate/about.png)
+
+**Is DA400 handling the translation?** Check the selected service and its API URL. Translate a long article you haven’t translated before and watch the **AI accelerator card** on the StationOS Pro desktop. In this example, NPU usage rose during translation and fell afterward. Cached translations may require no new request.
+
+## Troubleshooting
+
+- **Connection failed or `404`** — Open the DA400 sign-in page from your computer. Check the protocol, port and path. Include `/v1` only once. For HTTPS, make sure your computer trusts the certificate.
+- **`401`** — Copy a valid DA400 API key again. Never enter your device password here.
+- **`503` or timeout** — Check that the model is enabled and the ID matches. If the model is busy, try again later or set **Concurrency** to `1`.
