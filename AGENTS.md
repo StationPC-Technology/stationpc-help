@@ -53,6 +53,18 @@ This guide applies to the entire repository. The public help center at `https://
 3. When adding, deleting, renaming, or reordering pages, update the adjacent `meta.json` and affected internal links. Keep directories, filenames, and the order of every `pages` array identical across locales. Translate navigation titles and leave `pages` entries unchanged.
 4. See `docs/fumadocs-components.md` for MDX examples. Check `src/components/mdx.tsx` for the actual global registrations. Import unregistered components after the frontmatter. Register widely shared components globally when appropriate.
 
+### 教程截图与验收
+
+所有教程都应让新手看图就能找到入口、跟着操作并确认结果。
+
+1. **浏览器自动化**。推荐用 Ego Lite 的 `ego-browser` 技能自动化操作、切换语言、截图和预览验收。凡涉及浏览器操作，必须统一使用 Ego Lite，开始前先运行 `ego-browser skill` 并遵循当前版本指南。委派时也要向执行者传达这些要求。
+2. **先展示入口，再展示结果**。在实机上截取完整系统桌面或完整应用视口，保留侧栏、导航路径、相关控件和操作结果。用清晰的红框标出关键点击位置，避开文字。弹窗和插件面板要连同背景一起截取，不可只截局部。
+   - 按「系统设置 → AI 模型 → 模型管理 → API 访问」操作时，先在「模型管理」全景中框出「API 访问」，再截取保留设置页背景的弹窗。
+   - 演示沉浸式翻译时，先在浏览器工具栏框出插件图标，再展示带原网页背景的插件面板，最后展示译文。
+3. **逐组件切换语言**。按 `locales.json` 中的文档语言，分别切换系统、应用和插件的实际界面语言，确认生效后逐语言截图。某个组件不支持目标语言时，该组件优先用英文，其他组件仍用目标语言。禁止全站复用同一张中文图。
+4. **按语言存图和引用**。英文基准图放在 `public/images/common/`，本地化图按相同相对路径放在 `public/images/<lang>/`。按项目 `translate-docs` 技能同步 MDX，图片始终引用页面自身的 `/images/<lang>/...`，缺图时由站点自动回退到英文基准图。
+5. **脱敏与验收**。入库前遮盖密钥、账号、设备地址等敏感信息。逐语言在桌面和窄屏预览中核对图文、链接和图片加载情况，确认默认显示和点击放大后文字与红框都清晰可辨。完成后恢复临时更改的语言、缩放等设置。
+
 ### Translation workflow
 
 Use the `translate-docs` skill whenever the user requests translation or synchronization, or when changes to the Chinese source cause translation or structure errors in `npm run check:content`. Whether invoked explicitly or matched automatically, read `.agents/skills/translate-docs/SKILL.md` before running the workflow. Claude Code accesses the same file through the `.claude/skills/translate-docs` symlink.
