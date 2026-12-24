@@ -1,6 +1,6 @@
 import defaultMdxComponents from 'fumadocs-ui/mdx';
 import { ImageZoom } from 'fumadocs-ui/components/image-zoom';
-import { Tab, Tabs as FumadocsTabs } from 'fumadocs-ui/components/tabs';
+import { Tab as FumadocsTab, Tabs as FumadocsTabs } from 'fumadocs-ui/components/tabs';
 import { Steps, Step } from 'fumadocs-ui/components/steps';
 import type { MDXComponents } from 'mdx/types';
 import type { ComponentProps, ImgHTMLAttributes } from 'react';
@@ -15,6 +15,10 @@ function ZoomedImage(props: ImgHTMLAttributes<HTMLImageElement>) {
     return <img {...props} />;
   }
   return <ImageZoom {...(props as Parameters<typeof ImageZoom>[0])} />;
+}
+
+function Tab(props: ComponentProps<typeof FumadocsTab>) {
+  return <FumadocsTab keepMounted {...props} />;
 }
 
 type TabsProps = ComponentProps<typeof FumadocsTabs> & {

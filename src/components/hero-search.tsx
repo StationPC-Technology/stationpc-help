@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { ChevronDown, CornerDownLeft, Search, X } from 'lucide-react';
-import { useDocsSearch } from 'fumadocs-core/search/client';
+import { useFetchSearch } from 'fumadocs-core/search/client';
 
 interface HeroSearchProps {
   /** 当前语言，搜索接口按它过滤索引 */
@@ -17,9 +17,6 @@ interface HeroSearchProps {
   searchMore: string;
 }
 
-/** 结果里的 `<mark>` 由 fumadocs 混排在正文里，这里按纯文本显示，只去掉标记本身 */
-const plain = (content: string) => content.replace(/<\/?mark>/g, '');
-
 /**
  * 更新日志按日期累积，命中关键词时数量最多，却几乎不是用户此刻要找的东西。
  * 排序时把它们压到操作指南后面，面板里先出现能照着做的页面。
@@ -31,7 +28,7 @@ const isChangelog = (url: string) => url.split('/').includes('changelog');
  *
  * 视觉按首页改版设计稿：白色胶囊 + 右侧蓝色提交按钮，整块固定浅色
  * （首页在暗色主题下也保持浅色外观）。
- * 搜索请求复用 fumadocs 的 `useDocsSearch`（同一套分词与 /api/search），
+ * 搜索请求复用 fumadocs 的 `useFetchSearch`（同一套分词与 /api/search），
  * 键盘沿用对话框的习惯：↑↓ 选、Enter 进入、Esc 收起；提交按钮等同 Enter。
  */
 export function HeroSearch({
@@ -44,7 +41,8 @@ export function HeroSearch({
 }: HeroSearchProps) {
   const router = useRouter();
   // 不带 locale 的话接口会按默认语言（en）查索引，中文关键词会全部落空
-  const { search, setSearch, query } = useDocsSearch({ type: 'fetch', api: '/api/search', locale });
+  const query = useFetchSearch({ api: '/api/search', locale });
+  const { search, onSearchChange: setSearch } = query;
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(0);
   // 输入法组字期间不展示结果、也不响应回车：中文按回车是「选字」，不能当成跳转
@@ -60,17 +58,18 @@ export function HeroSearch({
 
   // 同一个页面会同时命中标题和若干正文片段（带 #锚点），按文档合并，标题优先用整页那条
   const results = useMemo(() => {
-    if (!query.data || query.data === 'empty') return [];
+    if (!query.data) return [];
     const merged = new Map<string, { url: string; title: string; crumbs: string[]; isPage: boolean }>();
-    for (const item of query.data) {
+    for (const item of query.data.items) {
+      if (item.type === 'table') continue;
       const key = item.url.split('#')[0]!;
       // 面包屑首段是站点名「帮助中心」，对判断位置没有帮助，去掉
       const crumbs = (item.breadcrumbs ?? []).slice(1);
       const existing = merged.get(key);
       if (!existing) {
-        merged.set(key, { url: item.url, title: plain(item.content), crumbs, isPage: item.type === 'page' });
+        merged.set(key, { url: item.url, title: item.content, crumbs, isPage: item.type === 'page' });
       } else if (item.type === 'page' && !existing.isPage) {
-        merged.set(key, { url: key, title: plain(item.content), crumbs, isPage: true });
+        merged.set(key, { url: key, title: item.content, crumbs, isPage: true });
       }
     }
     const list = [...merged.values()].sort(

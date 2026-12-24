@@ -1,6 +1,6 @@
 import { getPageImage, getPageMarkdownUrl, source } from '@/lib/source';
-import { DocsLayout } from 'fumadocs-ui/layouts/docs';
-import { TOC, TOCPopover } from 'fumadocs-ui/layouts/docs/page/slots/toc';
+import { StationDocsLayout } from '@/components/spacious-layout';
+import { TOC, TOCDropdown, TOCPopover } from 'fumadocs-ui/layouts/spacious/page/slots/toc';
 import {
   DocsBody,
   DocsDescription,
@@ -8,9 +8,10 @@ import {
   DocsTitle,
   PageLastUpdate,
   ViewOptionsPopover,
-} from 'fumadocs-ui/layouts/docs/page';
+} from 'fumadocs-ui/layouts/spacious/page';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
+import { HardDrive, Server } from 'lucide-react';
 import { getMDXComponents } from '@/components/mdx';
 import { TabAwareTOCProvider } from '@/components/tab-aware-toc';
 import type { Metadata } from 'next';
@@ -20,7 +21,6 @@ import { localeConfigs } from '@/lib/i18n';
 import { baseOptions, homeUrl as getHomeUrl } from '@/lib/layout.shared';
 import { Feedback } from '@/components/feedback-adapter';
 import { MarkdownCopyButton } from '@/components/markdown-copy-button';
-import { AskButton } from '@/components/ask-ai';
 import { ProductLanding } from '@/components/product-nav';
 import { ChangelogTimeline } from '@/components/changelog-timeline';
 import { RoadmapBoard } from '@/components/roadmap-board';
@@ -35,7 +35,7 @@ import { getMarkdownCopyLabels } from '@/lib/markdown-copy';
 import { countProductDocs, getProductScopedTree } from '@/lib/product-tree';
 
 /**
- * 侧栏只展示当前产品的子树；站级页面（/policies、/contact）没有侧栏。
+ * 侧栏只展示当前产品的子树；站级页面（/policies、/contact）使用全站导航。
  */
 function scopedTree(lang: string, slug: string[]) {
   const root = slug[0];
@@ -57,16 +57,13 @@ export default async function Page(props: PageProps<'/[lang]/[...slug]'>) {
   const productSlug = isProductSlug(slug[0]) ? slug[0] : undefined;
   // 产品根路径（/desktop、/portable）渲染代码生成的落地页；其余走 MDX
   const isLanding = !!productSlug && slug.length === 1;
-  // 站级页面（/policies/*、/contact）不挂侧栏，也不进产品导航
   const standalone = !productSlug;
-  const full = standalone || page.data.full || isLanding;
-
-  // 产品切换用 fumadocs 内置的 sidebar tabs：tabMode='auto' 时它渲染成侧栏顶部那个下拉
-  // （与 fumadocs.dev 官网同一套实现，见 layouts/docs/slots/sidebar.js），不再自造分段控件。
+  const hasToc = !isLanding && page.data.toc.length > 0;
   const tabs = standalone
-    ? undefined
+    ? false
     : products.map((product) => ({
         title: labels.line[product.slug],
+        icon: product.slug === 'desktop' ? <Server /> : <HardDrive />,
         // 只保留「产品名 + 篇数」，型号已在首页卡片与落地页出现，这里再列一遍会显得杂乱
         description: `${productName(product)} · ${labels.docsCount(
           countProductDocs(params.lang, product.slug),
@@ -74,19 +71,8 @@ export default async function Page(props: PageProps<'/[lang]/[...slug]'>) {
         url: productUrl(product.slug, params.lang),
       }));
 
-  const layoutOptions = {
-    ...baseOptions(params.lang),
-    // 顶部不再重复产品导航项：切换统一交给侧栏 tabs
-    links: [],
-    tabMode: 'auto' as const,
-    tabs,
-    ...(standalone
-      ? { sidebar: { enabled: false }, nav: { enabled: false } }
-      : { containerProps: { className: full ? 'docs-with-nav' : 'docs-with-nav docs-with-toc' } }),
-  };
-
   return (
-    <DocsLayout tree={scopedTree(params.lang, slug)} {...layoutOptions}>
+    <StationDocsLayout {...baseOptions(params.lang)} tree={scopedTree(params.lang, slug)} tabs={tabs}>
       <DocsPage
         toc={page.data.toc}
         // TOC 跟随当前 Tab：过滤掉未激活 Tab 面板内的标题
@@ -94,12 +80,13 @@ export default async function Page(props: PageProps<'/[lang]/[...slug]'>) {
           toc: {
             provider: TabAwareTOCProvider,
             main: TOC,
+            dropdown: TOCDropdown,
             popover: TOCPopover,
           },
         }}
-        full={full}
-        tableOfContent={standalone || isLanding ? { enabled: false } : undefined}
-        tableOfContentPopover={standalone || isLanding ? { enabled: false } : undefined}
+        full={!hasToc && (standalone || page.data.full || isLanding)}
+        tableOfContent={{ enabled: hasToc, single: true }}
+        tableOfContentPopover={{ enabled: hasToc, trigger: { className: 'station-toc-trigger' } }}
         footer={standalone || isLanding ? { enabled: false } : undefined}
       >
         {standalone && (
@@ -114,11 +101,8 @@ export default async function Page(props: PageProps<'/[lang]/[...slug]'>) {
         <DocsDescription className="mb-0">
           {page.data.description}
         </DocsDescription>
-        {isLanding ? (
-          <div><AskButton /></div>
-        ) : (
+        {!isLanding && (
           <div className="flex flex-wrap gap-2 items-center border-b pb-6">
-            <AskButton />
             <MarkdownCopyButton markdownUrl={markdownUrl} {...copyLabels} />
             <ViewOptionsPopover
               markdownUrl={markdownUrl}
@@ -151,7 +135,7 @@ export default async function Page(props: PageProps<'/[lang]/[...slug]'>) {
           </>
         )}
       </DocsPage>
-    </DocsLayout>
+    </StationDocsLayout>
   );
 }
 

@@ -1,18 +1,6 @@
 import { defaultLanguage, languages } from '@/lib/i18n';
-import { productSlugs } from '@/lib/products';
+import { isProductSlug } from '@/lib/products';
 import { getSearchAPI } from '@/lib/search-api';
-
-type SearchRecord = { url?: string };
-
-/**
- * 单索引 + 按产品域过滤（merge-plan §2.4）：
- * 带 `?scope=desktop|portable` 时只返回该产品线下的结果，
- * 不带 scope 则是全站搜索（首页与"搜索全站"入口用）。
- */
-function inScope(url: string | undefined, scope: string) {
-  if (!url) return false;
-  return url.split('/').includes(scope);
-}
 
 /**
  * 搜索接口按 `?locale=` 取语言，只构建该语言的索引（见 `@/lib/search-api`）。
@@ -30,11 +18,8 @@ export async function GET(request: Request) {
     return Response.json([]);
   }
 
-  const response = await search.GET(request);
-  if (!scope || !productSlugs.includes(scope as never) || !response.ok) return response;
-
-  const records: SearchRecord[] = await response.json();
-  if (!Array.isArray(records)) return response;
-
-  return Response.json(records.filter((record) => inScope(record.url, scope)));
+  const query = url.searchParams.get('query');
+  if (!query) return Response.json([]);
+  const tag = scope && isProductSlug(scope) ? scope : undefined;
+  return Response.json(await search.search(query, { tag }));
 }

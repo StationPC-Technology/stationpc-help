@@ -13,7 +13,9 @@ const AskPanel = dynamic(() => import('./ask-panel'), { ssr: false });
 const AskContext = createContext<{
   locale: string;
   open: boolean;
-  show: (trigger: HTMLButtonElement) => void;
+  show: (trigger?: HTMLButtonElement) => void;
+  close: () => void;
+  setHost: (host: HTMLDivElement | null) => void;
 } | null>(null);
 
 export function AskProvider({ children, locale }: { children: ReactNode; locale: string }) {
@@ -27,10 +29,11 @@ export function AskProvider({ children, locale }: { children: ReactNode; locale:
     : (locale === defaultLanguage ? '' : '/' + locale) + '/' + segments.join('/');
   const trigger = useRef<HTMLButtonElement | null>(null);
   const [state, setState] = useState<'idle' | 'open' | 'closed'>('idle');
+  const [host, setHost] = useState<HTMLDivElement | null>(null);
   const open = state === 'open';
 
-  function show(button: HTMLButtonElement) {
-    trigger.current = button;
+  function show(button?: HTMLButtonElement) {
+    trigger.current = button ?? null;
     setState('open');
     document.querySelector<HTMLTextAreaElement>('#ask-panel textarea')?.focus();
   }
@@ -40,17 +43,21 @@ export function AskProvider({ children, locale }: { children: ReactNode; locale:
     requestAnimationFrame(() => {
       const button = trigger.current?.isConnected
         ? trigger.current
-        : document.querySelector<HTMLButtonElement>('[aria-controls="ask-panel"]');
+        : Array.from(document.querySelectorAll<HTMLButtonElement>(
+            '[aria-controls="ask-panel"], .station-actions > button:first-child',
+          )).find((item) => item.getClientRects().length);
       button?.focus({ preventScroll: true });
     });
   }
 
   return (
-    <AskContext.Provider value={{ locale, open, show }}>
+    <AskContext.Provider value={{ locale, open, show, close, setHost }}>
       {children}
       {state !== 'idle' && (
         <AskPanel
           key={locale + '/' + (product ?? path)}
+          host={host}
+          home={segments.length === 0}
           open={open}
           close={close}
           locale={locale}
@@ -63,21 +70,25 @@ export function AskProvider({ children, locale }: { children: ReactNode; locale:
   );
 }
 
-export function AskButton({ home = false }: { home?: boolean }) {
-  const context = useContext(AskContext)!;
+export function useAsk() {
+  return useContext(AskContext)!;
+}
+
+export function AskButton() {
+  const context = useAsk();
   const label = chatCopy(context.locale).ask;
   return (
     <button
       type="button"
-      className={'ask-button' + (home ? ' ask-home' : '')}
+      className="ask-button"
       aria-controls="ask-panel"
       aria-expanded={context.open}
       aria-label={label}
       onClick={(event) => context.show(event.currentTarget)}
     >
       <Sparkles aria-hidden size={15} />
-      <span className={home && label.length > 9 ? 'ask-long-label' : undefined}>{label}</span>
-      {home && label.length > 9 && <span className="ask-short-label">Ask AI</span>}
+      <span className={label.length > 9 ? 'ask-long-label' : undefined}>{label}</span>
+      {label.length > 9 && <span className="ask-short-label">Ask AI</span>}
     </button>
   );
 }

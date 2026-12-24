@@ -2,7 +2,7 @@
 
 本文面向帮助中心的文档编写人员，介绍本项目中常用的 Fumadocs MDX 组件及其写法。
 
-本文以项目当前使用的 `fumadocs-ui 16.9.3` 为基准。真正发布到帮助中心的内容仍应写在：
+本文的组件示例最初基于 `fumadocs-ui 16.9.3`，当前站点使用 v17 的 Base UI 和 [Spacious 布局](https://www.fumadocs.dev/docs/ui/layouts/spacious)。组件注册以 `src/components/mdx.tsx` 为准。真正发布到帮助中心的内容仍应写在：
 
 ```text
 content/docs/en/    # 英文文档

@@ -43,7 +43,21 @@ function createSearchAPI(locale: string): SearchAPI {
       ? { tokenizer: getCjkTokenizer(locale) }
       : { language: config.search as 'english' };
 
-  return createFromSource(loaderFor(locale), options);
+  return createFromSource(loaderFor(locale), {
+    ...options,
+    // v17 groups several snippets per page. Filter by product before applying
+    // the result limit so matches from the other product cannot crowd them out.
+    buildIndex(page) {
+      return {
+        id: page.locale + ':' + page.url,
+        url: page.url,
+        title: page.data.title,
+        description: page.data.description,
+        structuredData: page.data.structuredData,
+        tag: page.slugs[0],
+      };
+    },
+  });
 }
 
 /** 取该语言的搜索索引；第一次调用会花约 1 秒建索引，之后直接复用。 */

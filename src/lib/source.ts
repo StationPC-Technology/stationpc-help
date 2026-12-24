@@ -1,13 +1,40 @@
-import { docs } from 'collections/server';
 import { loader } from 'fumadocs-core/source';
 import { lucideIconsPlugin } from 'fumadocs-core/source/lucide-icons';
+import { metaSchema, pageSchema } from 'fumadocs-core/source/schema';
+import { defineDocs } from 'fumadocs-mdx/macro';
+import { z } from 'zod';
 import { i18n } from './i18n';
 import { docsContentRoute, docsImageRoute, docsRoute } from './shared';
 
-// See https://fumadocs.dev/docs/headless/source-api for more info
-export const source = loader({
+// Roadmap 卡片页的额外 frontmatter 字段。
+// - version: 下个版本（nextVer.mdx）的版本号与交付窗口说明
+// - quarter: 季度分组键（如 2026-Q4 / 2027-H1），季度页按此归类
+// - visibility: hidden/archived 不对外展示（无需删文件）
+const roadmapPageSchema = pageSchema.extend({
+  version: z.string().optional(),
+  quarter: z.string().optional(),
+  visibility: z.enum(['public', 'hidden', 'archived']).optional(),
+});
+
+// You can customize Zod schemas for frontmatter and `meta.json` here
+// see https://fumadocs.dev/docs/mdx/collections
+const docs = defineDocs({
+  dir: 'content/docs',
+  docs: {
+    schema: roadmapPageSchema,
+    async: false,
+    lastModified: true,
+    postprocess: {
+      includeProcessedMarkdown: true,
+    },
+  },
+  meta: {
+    schema: metaSchema,
+  },
+});
+
+export const source = loader(docs.toFumadocsSource(), {
   baseUrl: docsRoute,
-  source: docs.toFumadocsSource(),
   i18n,
   plugins: [lucideIconsPlugin()],
 });

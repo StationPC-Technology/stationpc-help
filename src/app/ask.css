@@ -4,6 +4,7 @@
   justify-content: center;
   flex: none;
   gap: 0.4rem;
+  margin-inline-end: 1rem;
   min-height: 2rem;
   border-radius: 999px;
   padding: 0.35rem 0.8rem;
@@ -16,17 +17,16 @@
 }
 
 .ask-button:hover { background: #1453ad; }
-.ask-home { margin-inline-end: 1rem; }
 .ask-short-label { display: none; }
 
 @media (max-width: 35rem) {
-  .ask-home { margin-inline-end: 0; padding-inline: 0.55rem; }
+  .ask-button { margin-inline-end: 0; padding-inline: 0.55rem; }
   .ask-long-label { display: none; }
   .ask-short-label { display: inline; }
 }
 
 @media (max-width: 22rem) {
-  .ask-home span { display: none; }
+  .ask-button span { display: none; }
 }
 
 body[data-ask='modal'] { overflow: hidden; }
@@ -72,15 +72,12 @@ body[data-ask='modal'] { overflow: hidden; }
     box-shadow: 0 2px 6px rgb(0 0 0 / 6%);
     z-index: 30;
   }
+}
 
-  /* Keep the article readable by switching the third column to the TOC popover. */
-  body[data-ask='dock'] #nd-docs-layout {
-    --fd-toc-width: 0px;
-  }
-
-  body[data-ask='dock'] .docs-with-toc { --fd-toc-popover-height: 2.5rem; }
-  body[data-ask='dock'] #nd-toc { display: none; }
-  body[data-ask='dock'] [data-toc-popover] { display: block; }
+body[data-ask='spacious'] #ask-panel {
+  position: static;
+  width: 100%;
+  height: 100%;
 }
 
 .ask-icon, .ask-form button {

@@ -9,8 +9,7 @@ WORKDIR /app
 RUN apk add --no-cache git
 
 # 依赖清单 + 全部源码
-# 注意：npm ci 的 postinstall（fumadocs-mdx）需要 source.config.ts / content 生成 .source，
-# 因此必须 COPY . . 之后再安装依赖
+# MDX 16 在构建时通过 Macro API 编译文档集合。
 COPY package.json package-lock.json ./
 COPY . .
 

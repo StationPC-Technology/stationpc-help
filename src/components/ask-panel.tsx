@@ -1,6 +1,7 @@
 'use client';
 
 import { memo, useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import Link from 'next/link';
 import Markdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
@@ -11,6 +12,8 @@ import { getProductLabels } from '@/lib/product-labels';
 import type { Product } from '@/lib/products';
 
 type Props = {
+  host: HTMLDivElement | null;
+  home: boolean;
   locale: string;
   product?: Product['slug'];
   article: boolean;
@@ -44,7 +47,7 @@ const Answer = memo(function Answer({ text }: { text: string }) {
   );
 });
 
-export default function AskPanel({ open, close, locale, product, path, article }: Props) {
+export default function AskPanel({ host, home, open, close, locale, product, path, article }: Props) {
   const t = chatCopy(locale);
   const dialog = useRef<HTMLDialogElement>(null);
   const input = useRef<HTMLTextAreaElement>(null);
@@ -83,9 +86,9 @@ export default function AskPanel({ open, close, locale, product, path, article }
   }, [open, attempt]);
 
   useEffect(() => {
-    const panel = dialog.current!;
-    if (!open) return;
-    const wide = window.matchMedia('(min-width: 74rem)');
+    if (!open || !dialog.current) return;
+    const panel = dialog.current;
+    const wide = window.matchMedia(home ? '(min-width: 74rem)' : '(min-width: 80rem)');
     const viewport = window.visualViewport;
     function resize() {
       if (!wide.matches && viewport) {
@@ -95,7 +98,7 @@ export default function AskPanel({ open, close, locale, product, path, article }
     }
     function dock() {
       panel.close();
-      document.body.dataset.ask = wide.matches ? 'dock' : 'modal';
+      document.body.dataset.ask = wide.matches ? (home ? 'dock' : 'spacious') : 'modal';
       if (wide.matches) panel.show();
       else panel.showModal();
       resize();
@@ -112,13 +115,13 @@ export default function AskPanel({ open, close, locale, product, path, article }
       viewport?.removeEventListener('resize', resize);
       viewport?.removeEventListener('scroll', resize);
     };
-  }, [open]);
+  }, [open, host, home]);
 
   useEffect(() => () => active.current?.abort(), []);
 
   useEffect(() => {
     if (open && follow.current && log.current) log.current.scrollTop = log.current.scrollHeight;
-  }, [turns, open]);
+  }, [turns, open, host]);
 
   function stop() {
     active.current?.abort();
@@ -175,7 +178,7 @@ export default function AskPanel({ open, close, locale, product, path, article }
   }
 
   const ready = availability === 'ready';
-  return (
+  const panel = (
     <dialog
       ref={dialog}
       id="ask-panel"
@@ -279,4 +282,7 @@ export default function AskPanel({ open, close, locale, product, path, article }
       </div>
     </dialog>
   );
+
+  // The provider survives navigation even when the Spacious layout remounts.
+  return home ? panel : host && createPortal(panel, host);
 }

@@ -65,7 +65,7 @@ export async function retrieve(page: Page, question: string, history: string[]) 
   const search = getSearchAPI(locale);
   async function collect(words: string[], weight: number) {
     if (!words.length) return;
-    const results = await search.search(words.join(' '));
+    const results = await search.search(words.join(' '), { tag: product });
     const seen = new Set<Page>();
     for (const hit of results) {
       const candidate = pages.get(hit.url.split('#')[0]!);

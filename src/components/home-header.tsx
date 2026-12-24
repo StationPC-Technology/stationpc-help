@@ -109,7 +109,7 @@ export function HomeHeader({ lang }: { lang: string }) {
         </nav>
 
         <div className="ml-auto flex items-center gap-1">
-          <AskButton home />
+          <AskButton />
           {/* GitHub 入口（桌面设计稿）：距语言切换的地球图标 40px，
               由 mr-8 + 容器 gap-1 + 语言按钮 px-1 组成 */}
           <a
