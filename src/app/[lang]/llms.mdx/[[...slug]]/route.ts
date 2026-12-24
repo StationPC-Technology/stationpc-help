@@ -13,7 +13,9 @@ export async function GET(
 
   return new Response(await getLLMText(page), {
     headers: {
-      'Content-Type': 'text/markdown',
+      // 必须声明 charset：浏览器直接打开该地址时会按响应头解码，
+      // 缺少 charset 会回退到 latin-1，非英文页面全部乱码。
+      'Content-Type': 'text/markdown; charset=utf-8',
     },
   });
 }
