@@ -172,6 +172,26 @@ sudo umount /mnt/stationnas
 
 `nofail` 可避免 NAS 离线时阻塞 Linux 启动；修改 fstab 前建议先备份该文件。
 
+### 在 Windows 上连接 NFS
+
+Windows 默认未启用 NFS 客户端，请先开启系统提供的 NFS 功能：
+
+1. 打开 `控制面板 > 程序 > 启用或关闭 Windows 功能`。
+2. 找到 `NFS 服务`，勾选全部子项，确认保存。
+3. 在 NAS 的 NFS 设置页面复制 NFS 地址。实际路径以页面显示为准。
+4. 把地址转换为 Windows UNC 格式，例如将 `nfs://192.168.1.10/mnt/share/5001/nfs` 改写为 `\\192.168.1.10\mnt\share\5001\nfs`。
+5. 在文件资源管理器中打开 `此电脑`，使用 `添加网络位置`，粘贴 UNC 地址完成连接。
+
+如果系统没有提供 NFS 服务，或内置功能无法满足使用需求，可以安装支持 NFS 的第三方客户端，例如 RaiDrive，并按其说明连接 UNC 地址。
+
+### 解决 Windows NFS 文件名乱码
+
+文件名显示乱码通常由字符编码不匹配导致，可启用 Windows 的 UTF-8 支持提高兼容性：
+
+1. 按 `Win+R` 打开运行窗口，输入 `intl.cpl`。
+2. 打开 `区域 > 管理 > 更改系统区域设置`，勾选 `Beta 版: 使用 Unicode UTF-8 提供全球语言支持`，确认保存。
+3. 重启 Windows 使设置生效。
+
 <Callout title="安全提示" type="warn">
   - NFS 可能不进行账号密码验证，请只在可信局域网内开启，并通过可见目录范围和客户端权限限制访问。
   - SMB1、NTLMv1、明文 FTP/HTTP 均存在安全风险。设备兼容时优先使用 SMB3、HTTPS、FTPS 或 SFTP。

@@ -1,5 +1,5 @@
 ---
-sourceHash: 6d84da2cc5d3
+sourceHash: 0996677ae774
 title: File Sharing Protocol
 description: Configure SMB, WebDAV, FTP, NFS, and Time Machine
 ---
@@ -164,6 +164,26 @@ To mount the share at startup, add the following line to `/etc/fstab`, then run 
 ```
 
 `nofail` prevents an offline NAS from blocking Linux startup. Back up `fstab` before changing it.
+
+### Connect from Windows
+
+Windows does not enable the NFS client by default. Turn on the NFS feature provided by Windows first:
+
+1. Open `Control Panel > Programs > Turn Windows features on or off`.
+2. Locate `Services for NFS`, select all sub-items, and save the change.
+3. Copy the NFS address from the NAS NFS settings page. Always use the path shown by the interface.
+4. Convert the address to Windows UNC format, for example rewrite `nfs://192.168.1.10/mnt/share/5001/nfs` as `\\192.168.1.10\mnt\share\5001\nfs`.
+5. In File Explorer, open `This PC`, use `Add a network location`, paste the UNC address, and complete the connection.
+
+If Windows does not provide the NFS service, or the built-in feature does not meet your needs, install a third-party client that supports NFS, such as RaiDrive, and connect to the UNC address by following its documentation.
+
+### Fix garbled Windows NFS filenames
+
+Garbled filenames are usually caused by mismatched character encodings. Enable UTF-8 support in Windows to improve compatibility:
+
+1. Press `Win+R` to open Run, then enter `intl.cpl`.
+2. Open `Region > Administrative > Change system locale`, select `Beta: Use Unicode UTF-8 for worldwide language support`, and save the change.
+3. Restart Windows for the setting to take effect.
 
 <Callout title="Security" type="warn">
   Use NFS only on trusted networks because it may not require account authentication. Prefer SMB3, HTTPS, FTPS, or SFTP over SMB1, NTLMv1, and cleartext FTP/HTTP.

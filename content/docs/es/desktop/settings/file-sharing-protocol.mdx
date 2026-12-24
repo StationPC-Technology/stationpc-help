@@ -1,5 +1,5 @@
 ---
-sourceHash: 6d84da2cc5d3
+sourceHash: 0996677ae774
 title: Protocolos de compartición de archivos
 description: Configurar los servicios de archivos SMB, WebDAV, FTP, NFS y Time Machine
 ---
@@ -172,6 +172,26 @@ Para montar el recurso compartido automáticamente al arrancar, añada la siguie
 ```
 
 `nofail` evita que un NAS sin conexión bloquee el arranque de Linux. Antes de modificar `fstab`, se recomienda hacer una copia de seguridad.
+
+### Conectarse a NFS desde Windows
+
+Windows no habilita el cliente NFS de forma predeterminada. Active primero la función NFS que proporciona Windows:
+
+1. Abra `Panel de control > Programas > Activar o desactivar las características de Windows`.
+2. Busque `Servicios para NFS`, seleccione todos los subelementos y guarde el cambio.
+3. Copie la dirección NFS en la página de configuración NFS del NAS. Use siempre la ruta que muestre la interfaz.
+4. Convierta la dirección al formato UNC de Windows. Por ejemplo, cambie `nfs://192.168.1.10/mnt/share/5001/nfs` por `\\192.168.1.10\mnt\share\5001\nfs`.
+5. En el Explorador de archivos, abra `Este equipo`, use `Agregar una ubicación de red`, pegue la dirección UNC y complete la conexión.
+
+Si Windows no proporciona el servicio NFS o la función integrada no satisface sus necesidades, instale un cliente de terceros compatible con NFS, como RaiDrive, y conéctese a la dirección UNC según su documentación.
+
+### Corregir nombres de archivo ilegibles en NFS de Windows
+
+Los nombres de archivo ilegibles suelen deberse a una codificación de caracteres incompatible. Active la compatibilidad con UTF-8 en Windows para mejorar la compatibilidad:
+
+1. Pulse `Win+R` para abrir Ejecutar y escriba `intl.cpl`.
+2. Abra `Región > Administrativo > Cambiar la configuración regional del sistema`, seleccione `Beta: Usar Unicode UTF-8 para soporte de idiomas a nivel mundial` y guarde el cambio.
+3. Reinicie Windows para que la configuración surta efecto.
 
 <Callout title="Aviso de seguridad" type="warn">
   - Es posible que NFS no realice la verificación de usuario y contraseña; actívelo solo en redes locales de confianza y limite el acceso mediante el alcance de directorios visibles y los permisos de los clientes.

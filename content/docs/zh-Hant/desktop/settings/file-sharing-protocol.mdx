@@ -1,5 +1,5 @@
 ---
-sourceHash: 6d84da2cc5d3
+sourceHash: 0996677ae774
 title: 檔案共享協定
 description: 設定 SMB、WebDAV、FTP、NFS 與 Time Machine 檔案服務
 ---
@@ -172,6 +172,26 @@ sudo umount /mnt/stationnas
 ```
 
 `nofail` 可避免 NAS 離線時阻礙 Linux 啟動；修改 fstab 前建議先備份該檔案。
+
+### 在 Windows 上連線 NFS
+
+Windows 預設未啟用 NFS 用戶端，請先開啟系統提供的 NFS 功能：
+
+1. 開啟 `控制台 > 程式 > 開啟或關閉 Windows 功能`。
+2. 找到 `NFS 服務`，勾選所有子項目，確認儲存。
+3. 在 NAS 的 NFS 設定頁面複製 NFS 位址。實際路徑以頁面顯示為準。
+4. 將位址轉換為 Windows UNC 格式，例如將 `nfs://192.168.1.10/mnt/share/5001/nfs` 改寫為 `\\192.168.1.10\mnt\share\5001\nfs`。
+5. 在檔案總管中開啟 `本機`，使用 `新增網路位置`，貼上 UNC 位址完成連線。
+
+如果系統沒有提供 NFS 服務，或內建功能無法滿足使用需求，可以安裝支援 NFS 的第三方用戶端，例如 RaiDrive，並按照其說明連線 UNC 位址。
+
+### 解決 Windows NFS 檔案名稱亂碼
+
+檔案名稱顯示亂碼通常由字元編碼不匹配導致，可啟用 Windows 的 UTF-8 支援提高相容性：
+
+1. 按 `Win+R` 開啟執行視窗，輸入 `intl.cpl`。
+2. 開啟 `地區 > 系統管理 > 變更系統地區設定`，勾選 `Beta 版: 使用 Unicode UTF-8 提供全球語言支援`，確認儲存。
+3. 重新啟動 Windows 使設定生效。
 
 <Callout title="安全提示" type="warn">
   - NFS 可能不進行帳號密碼驗證，請只在可信區域網路內開啟，並透過可見目錄範圍和用戶端權限限制存取。

@@ -1,5 +1,5 @@
 ---
-sourceHash: 6d84da2cc5d3
+sourceHash: 0996677ae774
 title: Protocoles de partage de fichiers
 description: Configurer les services de fichiers SMB, WebDAV, FTP, NFS et Time Machine
 ---
@@ -172,6 +172,26 @@ Pour monter le partage automatiquement au démarrage, ajoutez la ligne suivante 
 ```
 
 `nofail` évite qu’un NAS hors ligne bloque le démarrage de Linux. Sauvegardez le fichier `fstab` avant de le modifier.
+
+### Se connecter à NFS depuis Windows
+
+Windows n’active pas le client NFS par défaut. Activez d’abord la fonction NFS fournie par Windows :
+
+1. Ouvrez `Panneau de configuration > Programmes > Activer ou désactiver des fonctionnalités Windows`.
+2. Recherchez `Services pour NFS`, cochez tous les sous-éléments et enregistrez la modification.
+3. Copiez l’adresse NFS sur la page des paramètres NFS du NAS. Utilisez toujours le chemin affiché par l’interface.
+4. Convertissez l’adresse au format UNC de Windows. Par exemple, remplacez `nfs://192.168.1.10/mnt/share/5001/nfs` par `\\192.168.1.10\mnt\share\5001\nfs`.
+5. Dans l’Explorateur de fichiers, ouvrez `Ce PC`, utilisez `Ajouter un emplacement réseau`, collez l’adresse UNC et terminez la connexion.
+
+Si Windows ne fournit pas le service NFS ou si la fonction intégrée ne répond pas à vos besoins, installez un client tiers prenant en charge NFS, par exemple RaiDrive, puis connectez-vous à l’adresse UNC en suivant sa documentation.
+
+### Corriger les noms de fichiers illisibles avec NFS sous Windows
+
+Les noms de fichiers illisibles proviennent généralement d’un encodage de caractères inadapté. Activez la prise en charge UTF-8 dans Windows pour améliorer la compatibilité :
+
+1. Appuyez sur `Win+R`, ouvrez Exécuter, puis saisissez `intl.cpl`.
+2. Ouvrez `Région > Administration > Modifier les paramètres régionaux du système`, cochez `Bêta : Utiliser Unicode UTF-8 pour la prise en charge des langues dans le monde`, puis enregistrez.
+3. Redémarrez Windows pour appliquer le paramètre.
 
 <Callout title="Conseil de sécurité" type="warn">
   - NFS peut ne pas vérifier le compte et le mot de passe ; activez-le uniquement sur un réseau local de confiance et limitez l'accès via la plage de répertoires visibles et les autorisations des clients.

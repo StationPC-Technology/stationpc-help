@@ -1,5 +1,5 @@
 ---
-sourceHash: 6d84da2cc5d3
+sourceHash: 0996677ae774
 title: Dateifreigabeprotokolle
 description: Konfigurieren der Dateidienste SMB, WebDAV, FTP, NFS und Time Machine
 ---
@@ -172,6 +172,26 @@ Um die Freigabe beim Start automatisch einzubinden, fügen Sie die folgende Zeil
 ```
 
 `nofail` verhindert, dass ein offline befindliches NAS den Linux-Start blockiert. Sichern Sie die Datei `fstab`, bevor Sie sie ändern.
+
+### NFS unter Windows verbinden
+
+Windows aktiviert den NFS-Client nicht standardmäßig. Aktivieren Sie zuerst die von Windows bereitgestellte NFS-Funktion:
+
+1. Öffnen Sie `Systemsteuerung > Programme > Windows-Funktionen aktivieren oder deaktivieren`.
+2. Suchen Sie `Dienste für NFS`, aktivieren Sie alle untergeordneten Elemente und speichern Sie die Änderung.
+3. Kopieren Sie die NFS-Adresse auf der NFS-Einstellungsseite des NAS. Verwenden Sie immer den von der Oberfläche angezeigten Pfad.
+4. Konvertieren Sie die Adresse in das Windows-UNC-Format. Schreiben Sie zum Beispiel `nfs://192.168.1.10/mnt/share/5001/nfs` als `\\192.168.1.10\mnt\share\5001\nfs`.
+5. Öffnen Sie im Datei-Explorer `Dieser PC`, verwenden Sie `Netzwerkadresse hinzufügen`, fügen Sie die UNC-Adresse ein und schließen Sie die Verbindung ab.
+
+Wenn Windows den NFS-Dienst nicht bereitstellt oder die integrierte Funktion Ihren Anforderungen nicht genügt, installieren Sie einen Drittanbieter-Client mit NFS-Unterstützung, z. B. RaiDrive, und verbinden Sie sich nach dessen Dokumentation mit der UNC-Adresse.
+
+### Dateinamenkodierung bei Windows NFS korrigieren
+
+Dateinamen werden häufig falsch angezeigt, wenn Zeichenkodierungen nicht übereinstimmen. Aktivieren Sie die UTF-8-Unterstützung in Windows, um die Kompatibilität zu verbessern:
+
+1. Drücken Sie `Win+R`, öffnen Sie „Ausführen“ und geben Sie `intl.cpl` ein.
+2. Öffnen Sie `Region > Verwaltung > Gebietsschema für Systemgebietsschema ändern`, aktivieren Sie `Beta: Unicode UTF-8 als weltweite Sprachunterstützung verwenden` und speichern Sie die Änderung.
+3. Starten Sie Windows neu, damit die Einstellung wirksam wird.
 
 <Callout title="Sicherheitshinweis" type="warn">
   - NFS führt möglicherweise keine Verifizierung von Benutzername und Passwort durch. Aktivieren Sie NFS nur in vertrauenswürdigen lokalen Netzwerken und beschränken Sie den Zugriff über den sichtbaren Verzeichnisbereich und Client-Berechtigungen.
