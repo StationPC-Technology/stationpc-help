@@ -120,7 +120,7 @@ RAM 访问控制 → 角色 → 创建角色 → 信任主体类型选“OIDC �
 - 角色名称：`github-actions-deploy`
 - 最大会话时间：`3600` 秒（与 workflow 的 `role-session-expiration` 一致）
 
-**升级前先保护环境，再切换信任策略。** 在 GitHub 创建 `production` 并仅允许受保护的 `main` 分支部署，禁止同名标签。关联环境后，[GitHub OIDC 的默认主题](https://docs.github.com/en/actions/reference/security/oidc)从分支后缀 `:ref:refs/heads/main` 改为 `:environment:production`。原 RAM 信任策略需要由管理员更新，否则 STS 会拒绝新任务。环境主题本身不含分支，须同时落实第 5 节的环境保护。切换后移除旧分支主题授权，不接受任意环境。
+生产部署沿用 [GitHub OIDC 分支主题](https://docs.github.com/en/actions/reference/security/oidc)。部署作业不绑定 GitHub Environment，现有授权 `:ref:refs/heads/main` 的 RAM 信任策略无需修改。以下示例供首次配置或排查使用。
 
 信任策略：
 
@@ -140,7 +140,7 @@ RAM 访问控制 → 角色 → 创建角色 → 信任主体类型选“OIDC �
         "StringEquals": {
           "oidc:iss": "https://token.actions.githubusercontent.com",
           "oidc:aud": "sts.aliyuncs.com",
-          "oidc:sub": "repo:StationPC-Technology@340541337/stationpc-help@1330885082:environment:production"
+          "oidc:sub": "repo:StationPC-Technology@340541337/stationpc-help@1330885082:ref:refs/heads/main"
         }
       }
     }
@@ -153,7 +153,7 @@ RAM 访问控制 → 角色 → 创建角色 → 信任主体类型选“OIDC �
 - 仓库规范全名是 `StationPC-Technology/stationpc-help`（组织 ID `340541337`；仓库 ID `1330885082`）。
 - 该仓库创建于 2026-08-11，GitHub 使用含 owner ID / repo ID 的 immutable subject，因此 `sub` 必须写成上面的形式。
 - **名称段可变、ID 段不可变**：immutable subject 只是把 owner/repo 的**当前名字**和永久 ID 拼在一起，仓库一改名或转移，`sub` 的名称段就跟着变。2026-12-10 仓库由 `stationospro-docs` 改名为 `stationpc-help`，部署因此失败过一次（workflow 与 RAM 角色其余配置都没动）。
-- 想避免改名再次打断部署，可固定 ID 段、名称段用通配符，环境仍精确匹配：
+- 想避免改名再次打断部署，可固定 ID 段、名称段用通配符，分支仍精确匹配：
 
   ```json
   "Condition": {
@@ -162,13 +162,13 @@ RAM 访问控制 → 角色 → 创建角色 → 信任主体类型选“OIDC �
       "oidc:aud": "sts.aliyuncs.com"
     },
     "StringLike": {
-      "oidc:sub": "repo:*@340541337/*@1330885082:environment:production"
+      "oidc:sub": "repo:*@340541337/*@1330885082:ref:refs/heads/main"
     }
   }
   ```
 
-  这里的 `*` 只覆盖名字，owner ID `340541337`、仓库 ID `1330885082` 和环境 `production` 仍写死；不要放宽成 `repo:*`。
-- 想确认当前实际 `sub`：`GET https://api.github.com/repos/<owner>/<repo>/actions/oidc/customization/sub` 返回的 `sub_claim_prefix`（如 `repo:StationPC-Technology@340541337/stationpc-help@1330885082`）加上 `:environment:production` 就是完整值。如配置了自定义模板，按实际模板匹配，禁止在日志中打印令牌。
+  这里的 `*` 只覆盖名字，owner ID `340541337`、仓库 ID `1330885082` 和分支 `main` 仍写死；不要放宽成 `repo:*`。
+- 想确认当前实际 `sub`：`GET https://api.github.com/repos/<owner>/<repo>/actions/oidc/customization/sub` 返回的 `sub_claim_prefix`（如 `repo:StationPC-Technology@340541337/stationpc-help@1330885082`）加上 `:ref:refs/heads/main` 就是完整值。如配置了自定义模板，按实际模板匹配，禁止在日志中打印令牌。
 - 仓库改名后必须同步更新信任策略，否则 STS 以 `AuthenticationFail.NoPermission`（`ImplicitDeny`）拒绝 AssumeRole。
 
 记录 Role ARN：
@@ -203,16 +203,18 @@ acs:ram::<account-id>:role/github-actions-deploy
 
 把该策略附加到 `github-actions-deploy` 角色。
 
-注意：云助手 API 的资源级授权按阿里云文档使用 `instance/*`。不要写成具体实例 `acs:ecs:*:*:instance/<instance-id>`，实测会在 `DescribeCloudAssistantStatus` 返回 `Forbidden.RAM`。该角色仍受 OIDC 信任策略限制（仅授权 production 环境，另由 GitHub 限制 main 分支），并且所有调用都可在 ActionTrail 中审计；如需进一步收紧，可后续改用资源组或标签条件，而不是收敛到单个实例 ARN。
+注意：云助手 API 的资源级授权按阿里云文档使用 `instance/*`。不要写成具体实例 `acs:ecs:*:*:instance/<instance-id>`，实测会在 `DescribeCloudAssistantStatus` 返回 `Forbidden.RAM`。该角色仍受 OIDC 信任策略限制（仅授权该仓库的 main 分支），并且所有调用都可在 ActionTrail 中审计；如需进一步收紧，可后续改用资源组或标签条件，而不是收敛到单个实例 ARN。
 
 如果附加策略后仍返回 `Forbidden.RAM`，依次检查：策略是否真的授予给了该角色、`ALIYUN_REGION` 是否为实例所在地域、`ECS_INSTANCE_ID` 是否与实例一致。
 
-### 5. 配置 GitHub 环境与 Variables
+### 5. 配置 GitHub 仓库 Secret 和 Variables
 
-1. 仓库管理员在 **Settings → Rules** 保护 `main`，要求评审并限制直接推送。重点审查部署工作流、脚本、Dockerfile 和第三方 Action。工作流仅允许受保护的 main 进入生产，候选镜像模式不会申请生产环境。
-2. 在 **Settings → Environments → production** 的 Deployment branches and tags 中选 Selected branches and tags，仅添加分支 `main`，不授权标签。按仓库计划开启必要审核、禁止自行审批和绕过。只给发布管理员配置环境和运行生产任务的权限。核对第 4.3 节 OIDC 信任策略。
-3. 在该环境的 **Environment secrets** 新建 `DEEPSEEK_API_KEY`，粘贴仅用于生产的单行值。**Environment variables** 可选填 `DEEPSEEK_MODEL`，留空使用 `deepseek-flash`。在批准后，只有部署作业最后一步显式接收问答密钥。构建、候选镜像、质量检查和前端均无需该值。
-4. [环境级 Secret](https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments#environment-secrets)将访问范围限于引用该环境并通过保护规则的作业。仓库级同名 Secret 可被仓库内其他合资格工作流引用，缺少环境级审批隔离，仅适合所有相关工作流均可信且管理员接受更大授权面的仓库。本方案使用环境级，移除仓库和组织层同名回退，尤其不要把密钥写入 Variables 或手动运行参数。
+1. 管理员在 **Settings → Rules** 保护 `main`，要求评审并限制直接推送和绕过。限制仓库写权限、分支创建及 Actions 修改权限，重点审查 `.github/workflows/`、部署脚本、Dockerfile 和第三方 Action。禁止有密钥权限的工作流执行未经审查的 PR 代码，尤其注意 `pull_request_target`。
+2. 进入仓库 **Settings → Secrets and variables → Actions → Secrets → New repository secret**，名称填 `DEEPSEEK_API_KEY`，值填仅用于生产的单行密钥。无需创建 GitHub Environment。不要放入 Variables、手动运行参数或任何构建参数。确保没有对本仓库生效的同名组织 Secret，以免删除仓库 Secret 后继承组织值。
+3. 可选在 **Variables → New repository variable** 设置 `DEEPSEEK_MODEL`，默认 `deepseek-flash`。内网预览另用独立 GitLab 配置。
+4. 本工作流仅在受保护的 `main` 部署作业最后一步显式传入 `secrets.DEEPSEEK_API_KEY`，没有变量回退。构建、候选镜像、质量检查和前端均不接收该值。
+
+**权限边界**：[仓库 Secret](https://docs.github.com/en/actions/reference/security/secrets) 没有环境审批或分支隔离。其他有资格的仓库工作流也能显式引用它，包括在其他分支新增或修改的工作流。只保护 `main` 和限制 RAM 的 OIDC 身份无法阻止这类读取，应仅授予可信人员仓库写权限并持续审查工作流变更。
 
 #### 公共配置与云资源标识
 
@@ -242,7 +244,7 @@ acs:ram::<account-id>:role/github-actions-deploy
 - `scripts/deploy-remote.sh` 在拉镜像前解密，通过管道写入同目录的 600 临时文件，立即要求 Agent 清除密钥对。过期、无效、解密或清理失败均停止，绝不退回明文。未送达的命令依赖 Agent 到期销毁。管理员应检查 Agent 来源并限制实例登录权限和可运行命令的 RAM 身份。掌握宿主机 root、Docker 或 Runner 管理权限的人仍可读取运行时密钥。
 - 生产使用独立的 `/etc/stationnas-docs-ai.env`，文件由 root 持有，权限 600。新值仅在候选容器与实际端口均通过检查后原子替换。基础配置 `/etc/stationnas-docs.env` 不由脚本改写。原先手工放在基础文件中的 AI 值仍可兼容，后加载的独立文件优先，首次迁移成功后用安全编辑器仅移除旧 AI 两行，保留反馈等其他值。
 - **未设密钥**时跳过加密流程并沿用已有服务器配置，模型变量也不会单独覆盖旧配置。首次未配置时问答不可用，文档、反馈和搜索照常工作。若要主动停用，先在服务商撤销旧密钥，删除 GitHub 同名 Secret 和任何回退，确认无部署运行后在主机删除独立文件及基础文件中的旧 AI 两行，再执行一次无密钥部署。不要把密钥写入 CLI 参数、日志、镜像或制品，不要打开调试跟踪。
-- **轮换**时先创建新密钥并更新 production Secret，再从受保护 main 启动一次新的 Deploy，关闭 build_only。健康检查仅用 HEAD 验证注入，不能判断余额和有效性。用公开问题核对流式回答和站内引用后再撤销旧密钥。若认证或余额异常，重新设置仍有效的密钥再发布。服务端兼容 8 至 190 字节的单行密钥，字符限 ASCII 字母、数字及 `._=-`，模型名限 64 个字符，以字母或数字开头，其余允许字母数字及 `._-`。
+- **轮换**时先创建新密钥并更新仓库 Secret，再从受保护 main 启动一次新的 Deploy，关闭 build_only。健康检查仅用 HEAD 验证注入，不能判断余额和有效性。用公开问题核对流式回答和站内引用后再撤销旧密钥。若认证或余额异常，重新设置仍有效的密钥再发布。服务端兼容 8 至 190 字节的单行密钥，字符限 ASCII 字母、数字及 `._=-`，模型名限 64 个字符，以字母或数字开头，其余允许字母数字及 `._-`。
 
 提问时会发送当前问题、最多三个已回答的历史问题、本站公开文档片段和页面标识。请勿提交个人数据或凭据。对话保存在当前浏览器页面内存中，切换产品或语言时清空。来源由站内检索结果生成，重要操作请核对原文。
 
@@ -331,10 +333,11 @@ sudo vi /etc/stationnas-docs.env
 
 ## 触发部署
 
-- **自动**：推送 `main`（含翻译 PR 合并）即自动部署。
-- **手动**：仓库 Actions 页 → **Deploy** → **Run workflow**（请从 `main` 运行；环境保护与工作流均要求受保护的 main）。
+- **自动**：推送到受保护的 `main`（含翻译 PR 合并）即自动部署。
+- **手动**：仓库 Actions 页 → **Deploy** → **Run workflow**，选择受保护的 `main`，关闭 `build_only`。其他分支或标签不会部署，也不会接收问答密钥。
+- **候选镜像**：手动勾选 `build_only` 可在其他分支构建带 candidate 标签的镜像。此模式不发布 latest、不申请 OIDC 凭证、不接收问答密钥。
 
-`production` 作业通过 OIDC 获取短期凭证，依次检查 Agent、按需交换临时公钥并下发加密部署命令。实例用 flock 串行化更新，按摘要拉镜像，先启动不对外发布端口的候选容器，检查中文文档及新密钥注入状态。随后短暂切换 127.0.0.1:3000 的容器并检查文档，成功后提交新配置。失败时保留原文件，使用原容器恢复镜像和完整运行参数。单机换端口期间会有短暂中断，预检失败不会停止旧容器。
+`deploy` 作业通过 OIDC 获取短期凭证，依次检查 Agent、按需交换临时公钥并下发加密部署命令。实例用 flock 串行化更新，按摘要拉镜像，先启动不对外发布端口的候选容器，检查中文文档及新密钥注入状态。随后短暂切换 127.0.0.1:3000 的容器并检查文档，成功后提交新配置。失败时保留原文件，使用原容器恢复镜像和完整运行参数。单机换端口期间会有短暂中断，预检失败不会停止旧容器。
 
 ## 部署后验证
 
@@ -377,7 +380,7 @@ sudo env IMAGE='ghcr.io/stationpc-technology/stationospro-docs@sha256:<旧镜像
 
 ### 部署链路回滚
 
-保留环境保护和加密链路；优先回滚镜像。不要重放已过期的临时密钥，也不要把密钥放进云助手命令。需要人工登录时使用以下方式。
+保留分支保护和加密链路；优先回滚镜像。不要重放已过期的临时密钥，也不要把密钥放进云助手命令。需要人工登录时使用以下方式。
 
 - 优先 ECS 控制台“会话管理”（无需 22）。
 - 其次 ECS 控制台 VNC 远程连接（无需任何入站端口）。
@@ -385,7 +388,7 @@ sudo env IMAGE='ghcr.io/stationpc-technology/stationospro-docs@sha256:<旧镜像
 
 ## 常见问题
 
-- **OIDC AssumeRole 失败**：先核对 `iss`、`aud`、`sub` 三处。`aud` 必须在 action、OIDC 提供商 Client ID、信任策略中一致；`sub` 使用 immutable 格式。检查 production 环境保护及第 4.3 节的环境主题。
+- **OIDC AssumeRole 失败**：先核对 `iss`、`aud`、`sub` 三处。`aud` 必须在 action、OIDC 提供商 Client ID、信任策略中一致；`sub` 使用 immutable 格式。检查 main 分支保护及第 4.3 节的分支主题。
 - **仓库改名/转移后 AssumeRole 报 `AuthenticationFail.NoPermission`（`ImplicitDeny`）**：OIDC `sub` 的名称段随仓库当前名字变化，信任策略里写死的旧名不再匹配；`AccessDeniedDetail` 会显示 `PolicyType: AssumeRolePolicy`、`AuthPrincipalDisplayName: oidc-provider/github-actions`。用 `GET /repos/<owner>/<repo>/actions/oidc/customization/sub` 取当前 `sub_claim_prefix`，按第 4.3 节改成新名字或改用 ID 锚定的 `StringLike` 形式，然后重跑失败的 Deploy job（镜像已构建成功，不必重新构建）。
 - **云助手 Agent 离线**：控制台检查云助手状态；会话管理/VNC 可兜底。Agent 恢复在线后再部署。
 - **命令内容超过 24KB**：`RunCommand` 的 Base64 命令内容上限为 24KB。Runner 会在发送前检查编码后长度，脚本显著变大时需拆分或改用 `InvokeCommand` 引用。

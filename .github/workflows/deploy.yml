@@ -18,7 +18,7 @@ on:
 
 jobs:
   build-and-push:
-    if: ${{ inputs.build_only || github.ref == 'refs/heads/main' }}
+    if: ${{ inputs.build_only || (github.ref == 'refs/heads/main' && github.ref_protected) }}
     name: Build & push Docker image
     runs-on: ubuntu-latest
     permissions:
@@ -27,6 +27,11 @@ jobs:
     outputs:
       image: ghcr.io/stationpc-technology/stationospro-docs@${{ steps.image.outputs.digest }}
     steps:
+      # Actions string comparisons ignore case. Reject e.g. Main before publishing latest.
+      - name: Require the exact production ref
+        if: ${{ !inputs.build_only }}
+        run: test "$GITHUB_REF" = refs/heads/main
+
       - name: Checkout
         uses: actions/checkout@v4
 
@@ -63,8 +68,8 @@ jobs:
 
   deploy:
     name: Deploy via Alibaba Cloud Assistant
-    if: ${{ !inputs.build_only && github.ref == 'refs/heads/main' && github.ref_protected }}
-    environment: production
+    # Keep the branch-based OIDC subject trusted by RAM. Never bind an environment here.
+    if: ${{ github.ref == 'refs/heads/main' && github.ref_protected && (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && !inputs.build_only)) }}
     needs: build-and-push
     runs-on: ubuntu-latest
     timeout-minutes: 45
@@ -114,7 +119,7 @@ jobs:
       - name: Deploy through encrypted Cloud Assistant handoff
         env:
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
-          DEEPSEEK_MODEL: ${{ vars.DEEPSEEK_MODEL }}
+          DEEPSEEK_MODEL: ${{ vars.DEEPSEEK_MODEL || 'deepseek-flash' }}
         run: |
           set +x
           node scripts/deploy/cloud-assistant.mjs

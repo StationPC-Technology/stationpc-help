@@ -125,13 +125,60 @@ esac
   return { put, path, run, send, remote, calls: () => read(path('calls')) };
 }
 
-test('deployment scope, runtime-only injection, and workflow syntax', () => {
-  const github = parse(read('.github/workflows/deploy.yml')).jobs;
-  assert.equal(github.deploy.environment, 'production');
-  assert.match(github.deploy.if, /!inputs.build_only.*refs\/heads\/main.*ref_protected/);
-  assert.ok(!JSON.stringify(github['build-and-push']).includes('DEEPSEEK'));
-  assert.equal(github.deploy.steps.filter((s) => JSON.stringify(s).includes(key)).length, 1);
-  assert.equal(github.deploy.steps.at(-1).env[key], '${{ secrets.DEEPSEEK_API_KEY }}');
+test('only protected main deployments receive the repository secret and branch OIDC', () => {
+  const workflow = parse(read('.github/workflows/deploy.yml'));
+  assert.deepEqual(Object.keys(workflow.on).sort(), ['push', 'workflow_dispatch']);
+  assert.deepEqual(workflow.on.push.branches, ['main']);
+  const input = workflow.on.workflow_dispatch.inputs.build_only;
+  assert.equal(input.type, 'boolean');
+  assert.equal(input.default, false);
+
+  const { deploy, 'build-and-push': build } = workflow.jobs;
+  assert.equal(deploy.environment, undefined);
+  assert.equal(deploy.needs, 'build-and-push');
+  assert.equal(deploy.permissions['id-token'], 'write');
+  assert.equal(build.permissions['id-token'], undefined);
+  const guard = build.steps[0];
+  assert.equal(guard.if, '${{ !inputs.build_only }}');
+  for (const ref of ['refs/heads/main', 'refs/heads/Main', 'refs/tags/main']) {
+    const result = spawnSync('/bin/sh', ['-c', guard.run], { env: { GITHUB_REF: ref } });
+    assert.equal(result.status, ref === 'refs/heads/main' ? 0 : 1);
+  }
+  const handoff = deploy.steps.at(-1);
+  assert.match(handoff.run, /node scripts\/deploy\/cloud-assistant\.mjs/);
+  assert.deepEqual(handoff.env, {
+    DEEPSEEK_API_KEY: '${{ secrets.DEEPSEEK_API_KEY }}',
+    DEEPSEEK_MODEL: "${{ vars.DEEPSEEK_MODEL || 'deepseek-flash' }}",
+  });
+  // No other step, job or workflow-level field may reference either value.
+  delete handoff.env;
+  assert.doesNotMatch(JSON.stringify(workflow), /DEEPSEEK|toJSON\(secrets\)/i);
+
+  // These two guards use only boolean operators and string equality, shared with JS.
+  for (const [event, ref, protectedRef, candidate, builds, deploys] of [
+    ['push', 'heads/main', true, undefined, true, true],
+    ['push', 'heads/main', false, undefined, false, false],
+    ['push', 'heads/topic', true, undefined, false, false],
+    ['workflow_dispatch', 'heads/main', true, false, true, true],
+    ['workflow_dispatch', 'heads/main', true, true, true, false],
+    ['workflow_dispatch', 'heads/main', false, false, false, false],
+    ['workflow_dispatch', 'heads/topic', true, true, true, false],
+    ['workflow_dispatch', 'heads/topic', true, false, false, false],
+    ['workflow_dispatch', 'tags/main', true, false, false, false],
+  ]) {
+    const context = {
+      github: { event_name: event, ref: 'refs/' + ref, ref_protected: protectedRef },
+      inputs: { build_only: candidate },
+    };
+    for (const [job, expected] of [[build, builds], [deploy, deploys]]) {
+      const expression = job.if.slice(3, -2).trim();
+      assert.equal(runInNewContext(expression, context, { timeout: 100 }), expected,
+        JSON.stringify({ job: job.name, ...context }));
+    }
+  }
+});
+
+test('preview scope, runtime-only injection, and shell syntax', () => {
   const gitlab = parse(read('.gitlab-ci.yml'));
   assert.match(gitlab.workflow.rules[0].if, /push.*CI_DEFAULT_BRANCH.*CI_COMMIT_REF_PROTECTED/);
   assert.equal(gitlab['build-preview'].environment, undefined);
