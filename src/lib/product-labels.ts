@@ -9,6 +9,8 @@ import type { Locale } from './i18n';
 interface ProductLabels {
   /** 产品线名称：桌面式 NAS / 便携式 NAS */
   line: Record<'desktop' | 'portable', string>;
+  /** 搜索面包屑需要更短的名称时，按产品覆盖。 */
+  searchLine?: Partial<ProductLabels['line']>;
   /** 「进入文档」 */
   enter: string;
   /** 「还在找 {其他产品线}？」 */
@@ -47,6 +49,7 @@ export const productLabels: Record<Locale, ProductLabels> = {
   },
   zh: {
     line: { desktop: '桌面式 NAS', portable: '便携式 NAS' },
+    searchLine: { desktop: '桌面 NAS' },
     enter: '进入文档',
     lookingFor: (name) => `还在找${name}？`,
     docsCount: (n) => `${n} 篇文档`,

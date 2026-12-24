@@ -1,5 +1,8 @@
 import { createFromSource } from 'fumadocs-core/search/server';
 import { getLocaleConfig } from '@/lib/i18n';
+import { getProductLabels } from '@/lib/product-labels';
+import { getProductFolder } from '@/lib/product-tree';
+import { productSlugs } from '@/lib/products';
 import { getCjkTokenizer } from '@/lib/search-tokenizers';
 import { source } from '@/lib/source';
 
@@ -28,9 +31,23 @@ const searchAPIs =
     : (globalThis.__stationpcSearchAPIs ??= new Map<string, SearchAPI>());
 
 function loaderFor(locale: string): typeof source {
-  // Object.create 保留 pageTree/getPageTree 等原型方法，只覆盖取页面的入口
   const scoped = Object.create(source) as typeof source;
   scoped.getPages = () => source.getPages(locale);
+
+  // Fumadocs 从页面树自动生成面包屑。只在搜索树里按落地页定位并重命名
+  // 产品分组，保留共享导航、页面标题和各层栏目。复用同一棵树以便缓存路径。
+  const tree = source.getPageTree(locale);
+  const labels = getProductLabels(locale);
+  const children = [...tree.children];
+  for (const slug of productSlugs) {
+    const folder = getProductFolder(locale, slug);
+    if (!folder) continue;
+    const index = children.indexOf(folder);
+    if (index !== -1) children[index] = { ...folder, name: labels.searchLine?.[slug] ?? labels.line[slug] };
+  }
+  const searchTree = { ...tree, children };
+  scoped.getPageTree = () => searchTree;
+
   // 有 _i18n 时 fumadocs 会建全部语言的索引；这里显式置空走单语言分支
   Object.defineProperty(scoped, '_i18n', { value: undefined });
   return scoped;
