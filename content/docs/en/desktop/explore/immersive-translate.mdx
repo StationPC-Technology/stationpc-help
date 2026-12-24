@@ -1,0 +1,90 @@
+---
+sourceHash: ea52b6e8ab5d
+title: DA400 × Immersive Translate
+description: Use the local model on your DA400 to read a Spanish ArchWiki page with an English translation below each paragraph.
+---
+
+import { ImageZoom } from 'fumadocs-ui/components/image-zoom';
+
+Your DA400 can run a large language model to translate web pages. Immersive Translate extracts the paragraphs in your computer’s browser, the DA400 translates them, and the extension displays each translation below the original. You can compare unfamiliar Linux terms without copying text between windows.
+
+The B in a model name stands for billion parameters. For example, 7B means about seven billion parameters. The [DA400 specifications](https://www.stationpc.com/pages/da400-introduction) list support for models up to 8B on the DA400 with an RK1828. We used `Qwen3.5-4B` for this guide. Check Model Management to see which models are available on your device.
+
+## Before you start
+
+- Connect the computer and DA400 to the same trusted LAN. Have a StationOS Pro administrator account ready and check that you can open the DA400 sign-in page.
+- Go to [Immersive Translate](https://immersivetranslate.com/) on your computer. Select your browser and follow the instructions in its extension store. Open a regular web page and look for the pink floating button on the right or Immersive Translate in the extensions menu. This guide uses version 1.36.5.
+
+## Find the model, address and key on your DA400
+
+Sign in to StationOS Pro. Click **Settings** once on the desktop to open System settings.
+
+<ImageZoom src="/images/en/explore/immersive-translate/desktop.png" alt="Settings icon on the StationOS Pro desktop" width={1890} height={1148} unoptimized zoomInProps={{ unoptimized: true }} />
+
+Select **AI Models** on the left, then **Model Management** at the top. If you need a model, click **Download** next to it, then **Enable** when the download finishes. You can use an already active model. Note its full name, such as `Qwen3.5-4B`. See [AI Models](../settings/ai-models). In the screenshot, the button next to `Qwen3.5-4B` already says **Uninstall**. Leave it as it is.
+
+<ImageZoom src="/images/en/explore/immersive-translate/models.png" alt="AI Models, Model Management and the API Access button above the model list" width={1890} height={1148} unoptimized zoomInProps={{ unoptimized: true }} />
+
+Click **API Access** above the list. The API lets the extension ask your DA400 to translate text. Keep this window open to copy two items when you set up the extension.
+
+1. **Address** — Click the copy icon next to **API Access Address**. For a device at `192.0.2.10`, the example address is `http://192.0.2.10:9500/v1`. Copy your own device’s address, including the protocol, port and trailing `/v1`.
+2. **Key** — Click **Add** next to **API Key** and click the floppy disk icon to save the key generated for the extension. When a new row appears, click its copy icon to get the full key. The displayed value contains asterisks.
+
+<ImageZoom src="/images/en/explore/immersive-translate/api.png" alt="API Access over Model Management with the address, Add button and copy icons" width={1890} height={1148} unoptimized zoomInProps={{ unoptimized: true }} />
+
+<Callout type="warn">
+  HTTP sends the key and text in plain text. Use only a trusted LAN and keep the port off the public internet. Delete the dedicated key when you stop using the extension. The DA400 translates locally, but visiting sites, installing the extension and downloading models may still require internet access.
+</Callout>
+
+## Add your DA400 to Immersive Translate
+
+Open a foreign-language page. Hover over the floating button on the right and click the **Control Panel** icon below it. Click the **Settings** gear at the bottom left of the panel. The service name will differ on your first visit.
+
+<ImageZoom src="/images/en/explore/immersive-translate/panel.png" alt="Immersive Translate panel on ArchWiki with the Settings gear at the bottom left" width={1825} height={1035} unoptimized zoomInProps={{ unoptimized: true }} />
+
+Select **Translation Services** on the left. Under **Translation Service List**, click **Add Custom Translation Service**.
+
+<ImageZoom src="/images/en/explore/immersive-translate/services.png" alt="The add button and the webpage translation selector on the Translation Services page" width={1807} height={1121} unoptimized zoomInProps={{ unoptimized: true }} />
+
+Choose **Custom AI** from the list on the right. The DA400 provides an OpenAI-compatible API. You don’t need an OpenAI key.
+
+<ImageZoom src="/images/en/explore/immersive-translate/add.png" alt="Custom AI in the Add Custom Translation Service panel" width={1807} height={1121} unoptimized zoomInProps={{ unoptimized: true }} />
+
+1. **Custom Translation Service Name**
+
+   Pick a recognizable name, such as `DA400-Qwen3.5-4B`.
+
+2. **Model**
+
+   Select **Enter the name of the custom model** and enter `Qwen3.5-4B` from the previous step. For a different model, enter its exact ID. See [Local Model API](../settings/local-model-api) to check the `id` returned by `/v1/models`.
+
+3. **Custom API interface address**
+
+   Copy the address from **API Access** on the DA400. The URL ending in `/v1` works in this version. If your version requires the full endpoint, append `/chat/completions` once.
+
+4. **API Key**
+
+   Check that the address points to your DA400, then paste the dedicated key without a `Bearer` prefix. Never enter the device password here.
+
+Click **Verify service** at the top of the panel. In our test, both Standard translation and Streaming chat showed **Successful** in green.
+
+<ImageZoom src="/images/en/explore/immersive-translate/config.png" alt="Custom AI form, Verify service button and both successful tests" width={1807} height={1121} unoptimized zoomInProps={{ unoptimized: true }} />
+
+Close the panel. Under **Translation Services → Service assignments**, select `DA400-Qwen3.5-4B` next to **Webpage translation**. Check that the name stays in the selector.
+
+## Try a Linux article on ArchWiki
+
+Open the [Spanish edition](https://wiki.archlinux.org/title/Desktop_environment_(Espa%C3%B1ol)) of ArchWiki’s [Desktop environment](https://wiki.archlinux.org/title/Desktop_environment) article. In the extension panel, select **Spanish** as the source, **English** as the target and `DA400-Qwen3.5-4B` as the service. If automatic detection shows English for this page, click the source language and choose Spanish manually.
+
+Leave **AI Enhanced Translation** off and click **Translate**. Look for the English definition of a desktop environment below the Spanish paragraph and “Overview” beside “Visión general”. Click **Show original** to return to Spanish.
+
+<ImageZoom src="/images/en/explore/immersive-translate/wiki.png" alt="ArchWiki with English translations below the Spanish text, translated by the DA400" width={1825} height={1035} unoptimized zoomInProps={{ unoptimized: true }} />
+
+**Is the DA400 translating the page?** Check the service in the panel and its address. Translate a long article you haven’t opened before and watch **AI Module Expansion** on the StationOS Pro desktop. In our test, NPU usage rose during translation and fell afterward. Cached translations may appear without a new request.
+
+## Troubleshooting
+
+- **Connection failed or `404`** — Open the DA400 sign-in page from your computer. Check the protocol, port and path. Include `/v1` only once. For HTTPS, your computer must trust the device certificate.
+- **`401`** — Copy a valid API key again and check for extra spaces.
+- **`503` or timeout** — Check that the model is enabled and its name matches. If it’s busy, try again later or set **Concurrency** to `1` in the extension.
+- **No bilingual text** — Check that the source and target languages differ. Under **Settings → General → Reading mode**, select **Bilingual**.

@@ -1,0 +1,90 @@
+---
+sourceHash: ea52b6e8ab5d
+title: DA400 × Immersive Translate
+description: Lea una página de ArchWiki en inglés con la traducción al español debajo de cada párrafo gracias al modelo local del DA400.
+---
+
+import { ImageZoom } from 'fumadocs-ui/components/image-zoom';
+
+El DA400 puede ejecutar un gran modelo de lenguaje para traducir páginas web. La extensión Immersive Translate extrae los párrafos en el navegador del ordenador. El DA400 los traduce y la extensión coloca la traducción debajo del original. Así puede comparar términos de Linux sin copiar y pegar texto entre ventanas.
+
+La B del nombre de un modelo representa mil millones de parámetros. Por ejemplo, 7B equivale a unos siete mil millones. Según las [especificaciones del DA400](https://www.stationpc.com/pages/da400-introduction), el DA400 equipado con RK1828 admite modelos de hasta 8B. Para esta guía usamos `Qwen3.5-4B`. Consulte la lista de modelos disponibles en su dispositivo.
+
+## Antes de empezar
+
+- Conecte el ordenador y el DA400 a la misma red local de confianza. Tenga a mano una cuenta de administrador de StationOS Pro y compruebe que puede abrir la página de inicio de sesión del DA400.
+- En el [sitio oficial de Immersive Translate](https://immersivetranslate.com/), elija su navegador y siga las instrucciones de la tienda de extensiones. Abra una página web normal. Busque el botón flotante rosa a la derecha o Immersive Translate en el menú de extensiones. Esta guía usa la versión 1.36.5.
+
+## Localizar el modelo, la dirección y la clave en el DA400
+
+Inicie sesión en StationOS Pro. En el escritorio, haga un solo clic en **Ajustes** para abrir la configuración del sistema.
+
+<ImageZoom src="/images/es/explore/immersive-translate/desktop.png" alt="Icono Ajustes en el escritorio de StationOS Pro" width={1890} height={1148} unoptimized zoomInProps={{ unoptimized: true }} />
+
+Seleccione **Modelos de IA** a la izquierda y **Gestión de modelos** arriba. Si necesita un modelo, pulse **Descargar** junto a él y, al terminar la descarga, **Habilitar**. También puede usar un modelo ya habilitado. Anote su nombre completo, por ejemplo `Qwen3.5-4B`. Consulte [Modelos de IA](../settings/ai-models). En la imagen, `Qwen3.5-4B` ya está activo. No pulse **Desinstalar**.
+
+<ImageZoom src="/images/es/explore/immersive-translate/models.png" alt="Modelos de IA, Gestión de modelos y botón Acceso a la API encima de la lista" width={1890} height={1148} unoptimized zoomInProps={{ unoptimized: true }} />
+
+Pulse **Acceso a la API** encima de la lista. La API permite que la extensión envíe texto al DA400 para traducirlo. Deje abierta esta ventana para copiar dos datos al configurar la extensión.
+
+1. **Dirección** – Pulse el icono de copia junto a **Dirección de acceso a la API**. Para la IP `192.0.2.10`, un ejemplo sería `http://192.0.2.10:9500/v1`. Copie la dirección de su propio dispositivo con el protocolo, el puerto y el sufijo `/v1`.
+2. **Clave** – Pulse **Agregar** junto a **Clave API** y después pulse el icono de disquete para guardar la clave generada para la extensión. En la nueva fila, pulse el icono de copia para obtener la clave completa. El valor visible contiene asteriscos.
+
+<ImageZoom src="/images/es/explore/immersive-translate/api.png" alt="Ventana Acceso a la API sobre la lista de modelos, con el botón Agregar y los iconos de copia" width={1890} height={1148} unoptimized zoomInProps={{ unoptimized: true }} />
+
+<Callout type="warn">
+  HTTP transmite la clave y el texto sin cifrar. Use una red local de confianza y no exponga el puerto a Internet. Elimine la clave dedicada cuando deje de usar la extensión. El DA400 traduce localmente, pero visitar sitios, instalar la extensión y descargar modelos puede requerir acceso a Internet.
+</Callout>
+
+## Añadir el DA400 a Immersive Translate
+
+Abra una página en otro idioma. Pase el puntero por el botón flotante de la derecha y pulse el icono del **panel de control** situado debajo. En la esquina inferior izquierda del panel, pulse el engranaje de **Configuración**. La primera vez verá otro nombre de servicio.
+
+<ImageZoom src="/images/es/explore/immersive-translate/panel.png" alt="Panel de Immersive Translate en ArchWiki, con el acceso a la configuración abajo a la izquierda" width={1825} height={1035} unoptimized zoomInProps={{ unoptimized: true }} />
+
+Seleccione **Servicios de Traducción** a la izquierda. En **Lista de servicios de traducción**, pulse **Agregar servicio de traducción personalizado**.
+
+<ImageZoom src="/images/es/explore/immersive-translate/services.png" alt="Botón para agregar servicios y selector de traducción de páginas web" width={1807} height={1121} unoptimized zoomInProps={{ unoptimized: true }} />
+
+En la lista de la derecha, seleccione **IA personalizada**. El DA400 ofrece una API compatible con OpenAI. No necesita una clave de OpenAI.
+
+<ImageZoom src="/images/es/explore/immersive-translate/add.png" alt="Opción IA personalizada en el panel para agregar un servicio" width={1807} height={1121} unoptimized zoomInProps={{ unoptimized: true }} />
+
+1. **Servicio de Traducción Personalizada**
+
+   Elija un nombre fácil de reconocer, por ejemplo `DA400-Qwen3.5-4B`.
+
+2. **modelización**
+
+   Marque **Introduzca un nombre de modelo personalizado** y escriba `Qwen3.5-4B`, el nombre que anotó antes. Para otro modelo, use su ID exacto. Consulte [API del modelo local](../settings/local-model-api) para comprobar el campo `id` devuelto por `/v1/models`.
+
+3. **Dirección de interfaz API personalizada**
+
+   Copie la dirección de **Acceso a la API** del DA400. En esta versión basta con que termine en `/v1`. Si su versión exige la ruta completa, añada `/chat/completions` una sola vez.
+
+4. **API Key**
+
+   Compruebe que la dirección corresponda a su DA400 y pegue la clave dedicada sin el prefijo `Bearer`. Nunca introduzca la contraseña del dispositivo.
+
+En la parte superior del panel, pulse **Haga clic aquí para probar el servicio**. En la prueba, tanto «Traducción estándar» como «Chat en streaming» mostraron «Verificar el éxito» en verde.
+
+<ImageZoom src="/images/es/explore/immersive-translate/config.png" alt="Formulario de IA personalizada con el botón de prueba y los dos resultados en verde" width={1807} height={1121} unoptimized zoomInProps={{ unoptimized: true }} />
+
+Cierre el panel. En **Servicios de Traducción → Asignaciones de servicio**, seleccione `DA400-Qwen3.5-4B` junto a **Traducción de páginas web**. Compruebe que el nombre permanezca en el selector.
+
+## Traducir un artículo sobre Linux en ArchWiki
+
+Abra [Desktop environment](https://wiki.archlinux.org/title/Desktop_environment) en ArchWiki. En el panel de la extensión, seleccione **English** como idioma de origen, **Spanish** como destino y `DA400-Qwen3.5-4B` como servicio. Si falla la detección automática, elija el idioma de origen manualmente. Por ejemplo, para la [versión en español](https://wiki.archlinux.org/title/Desktop_environment_(Espa%C3%B1ol)), seleccione español.
+
+Deje desactivada la opción **IA Consciente del Contexto** y pulse **Traducir**. Verá «Entorno de escritorio» junto al título y la traducción debajo del párrafo en inglés sobre iconos, barras de herramientas y fondos de pantalla. Pulse **Mostrar original** para volver al inglés.
+
+<ImageZoom src="/images/es/explore/immersive-translate/wiki.png" alt="Página de ArchWiki traducida por el DA400, con el texto en español debajo de los párrafos en inglés" width={1825} height={1035} unoptimized zoomInProps={{ unoptimized: true }} />
+
+**¿Cómo sabe si traduce el DA400?** Compruebe el servicio elegido en el panel y su dirección. Traduzca un artículo largo que aún no haya leído y observe el módulo de IA en el escritorio de StationOS Pro. En la prueba, el uso de la NPU subió durante la traducción y bajó al terminar. Las traducciones en caché pueden aparecer sin enviar una nueva solicitud.
+
+## Solución de problemas
+
+- **Error de conexión o `404`** – Abra la página de inicio de sesión del DA400 desde el ordenador. Compruebe el protocolo, el puerto y la ruta. Incluya `/v1` una sola vez. Para usar HTTPS, el ordenador debe confiar en el certificado del dispositivo.
+- **`401`** – Vuelva a copiar una clave de API válida y compruebe que no sobren espacios.
+- **`503` o tiempo de espera agotado** – Compruebe que el modelo esté habilitado y que el nombre coincida. Si está ocupado, inténtelo más tarde o reduzca las **solicitudes simultáneas** a `1` en la extensión.
+- **No aparece el texto bilingüe** – Compruebe que los idiomas de origen y destino sean distintos. En **Configuración → Ajustes básicos**, elija el modo de lectura **Bilingüe**.
