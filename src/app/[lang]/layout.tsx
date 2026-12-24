@@ -7,6 +7,8 @@ import type { Metadata } from 'next';
 import { siteUrl } from '@/lib/shared';
 import { Analytics } from '@/components/analytics';
 import { ScopedSearchDialog } from '@/components/search-dialog';
+import { AskProvider } from '@/components/ask-ai';
+import { HomeLineProvider } from '@/components/home-line-context';
 
 export const metadata: Metadata = {
   metadataBase: siteUrl,
@@ -29,7 +31,9 @@ export default async function Layout({ params, children }: LayoutProps<'/[lang]'
           search={{ SearchDialog: ScopedSearchDialog }}
         >
           <Analytics locale={lang} />
-          {children}
+          <HomeLineProvider>
+            <AskProvider locale={lang}>{children}</AskProvider>
+          </HomeLineProvider>
         </RootProvider>
       </body>
     </html>

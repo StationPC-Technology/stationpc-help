@@ -35,6 +35,10 @@
 | `NPM_REGISTRY` | `https://registry.npmmirror.com` | Docker 构建时使用的 npm 源。留空时使用 npm 官方源 |
 | `FEEDBACK_API_URL` | 反馈服务的完整接口 URL | 预览容器提交反馈时使用 |
 | `FEEDBACK_API_TOKEN` | 反馈服务签发的令牌 | 预览容器请求反馈服务时鉴权。将可见性设为 **Masked** |
+| `DEEPSEEK_API_KEY` | 可选，默认留空 | Ask AI 服务端凭据，设为 **Masked** 并限定到 `preview` 环境 |
+| `DEEPSEEK_MODEL` | `deepseek-flash` | 可选，覆盖模型名称 |
+
+Compose 只将问答变量传给运行中的服务。不要在构建参数、前端或作业日志中输出凭据。未配置密钥时，问答面板会提示尚未配置，文档和搜索不受影响。访问预览站的 `HEAD /api/chat` 可检查密钥是否已注入，204 表示已配置，503 表示留空。该请求不会调用模型。启用后只使用公开问题测试，详见[运行时配置与数据范围](DEPLOYMENT.md#6-服务器运行时环境变量)。
 
 在项目的 **Settings → CI/CD → General pipelines** 中确认启用了 **Prevent outdated deployment jobs**，避免较旧的流水线晚到时覆盖已经发布的新版本。
 

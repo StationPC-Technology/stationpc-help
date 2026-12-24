@@ -20,6 +20,7 @@ import { localeConfigs } from '@/lib/i18n';
 import { baseOptions, homeUrl as getHomeUrl } from '@/lib/layout.shared';
 import { Feedback } from '@/components/feedback-adapter';
 import { MarkdownCopyButton } from '@/components/markdown-copy-button';
+import { AskButton } from '@/components/ask-ai';
 import { ProductLanding } from '@/components/product-nav';
 import { ChangelogTimeline } from '@/components/changelog-timeline';
 import { RoadmapBoard } from '@/components/roadmap-board';
@@ -113,8 +114,11 @@ export default async function Page(props: PageProps<'/[lang]/[...slug]'>) {
         <DocsDescription className="mb-0">
           {page.data.description}
         </DocsDescription>
-        {!isLanding && (
-          <div className="flex flex-row gap-2 items-center border-b pb-6">
+        {isLanding ? (
+          <div><AskButton /></div>
+        ) : (
+          <div className="flex flex-wrap gap-2 items-center border-b pb-6">
+            <AskButton />
             <MarkdownCopyButton markdownUrl={markdownUrl} {...copyLabels} />
             <ViewOptionsPopover
               markdownUrl={markdownUrl}

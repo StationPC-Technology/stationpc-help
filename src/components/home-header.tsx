@@ -9,6 +9,7 @@ import { getProductLabels } from '@/lib/product-labels';
 import { productUrl } from '@/lib/products';
 import type { Product } from '@/lib/products';
 import { gitConfig } from '@/lib/shared';
+import { AskButton } from './ask-ai';
 
 /**
  * 语言切换的地球图标（首页改版设计稿切图，16×16 实心大陆风格）。
@@ -108,6 +109,7 @@ export function HomeHeader({ lang }: { lang: string }) {
         </nav>
 
         <div className="ml-auto flex items-center gap-1">
+          <AskButton home />
           {/* GitHub 入口（桌面设计稿）：距语言切换的地球图标 40px，
               由 mr-8 + 容器 gap-1 + 语言按钮 px-1 组成 */}
           <a

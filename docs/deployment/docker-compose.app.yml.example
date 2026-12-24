@@ -12,6 +12,8 @@ services:
     image: ghcr.io/stationpc-technology/stationospro-docs:latest
     container_name: stationnas-docs
     restart: unless-stopped
+    env_file:
+      - /etc/stationnas-docs.env
     ports:
       # 只绑本机回环地址，由宿主机 nginx 反代，不暴露公网
       - "127.0.0.1:3000:3000"

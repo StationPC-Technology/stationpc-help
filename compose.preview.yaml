@@ -9,6 +9,8 @@ services:
         NEXT_PUBLIC_SITE_URL: "http://${PREVIEW_IP:?set PREVIEW_IP}:3002"
         NEXT_PUBLIC_POSTHOG_KEY: ""
     environment:
+      DEEPSEEK_API_KEY: "${DEEPSEEK_API_KEY:-}"
+      DEEPSEEK_MODEL: "${DEEPSEEK_MODEL:-deepseek-flash}"
       FEEDBACK_API_URL: "${FEEDBACK_API_URL:-}"
       FEEDBACK_API_TOKEN: "${FEEDBACK_API_TOKEN:-}"
     ports:

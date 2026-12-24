@@ -1,5 +1,4 @@
 import { HomeHeader } from '@/components/home-header';
-import { HomeLineProvider } from '@/components/home-line-context';
 
 /**
  * 首页布局（首页改版设计稿）：自带顶栏（logo + 产品线导航 + 语言切换），
@@ -10,10 +9,8 @@ export default async function Layout({ params, children }: LayoutProps<'/[lang]'
   const { lang } = await params;
   return (
     <div className="flex flex-1 flex-col bg-white">
-      <HomeLineProvider>
-        <HomeHeader lang={lang} />
-        {children}
-      </HomeLineProvider>
+      <HomeHeader lang={lang} />
+      {children}
     </div>
   );
 }

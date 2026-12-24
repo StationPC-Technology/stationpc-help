@@ -223,6 +223,21 @@ acs:ram::<account-id>:role/github-actions-deploy
 
 ### 6. 服务器运行时环境变量
 
+#### Ask AI（可选）
+
+服务端直接调用 [DeepSeek Chat Completions](https://api-docs.deepseek.com/api/create-chat-completion/)，默认模型为 `deepseek-flash`，关闭思考模式并流式返回。设置 `DEEPSEEK_API_KEY` 后启用，可用 `DEEPSEEK_MODEL` 覆盖模型名。密钥留空时面板提示尚未配置，搜索和文档浏览照常工作。
+
+- 本地开发将这两个变量写入忽略的 `.env.local`，再启动 `npm run dev`。本地生产预览只在启动 Node 服务时注入变量。
+- GitLab 预览使用仅对预览环境开放的受保护、掩码变量。通过 `compose.preview.yaml` 的 `environment` 传给运行中的容器。旧版预览脚本使用 `/opt/stationnas-docs-preview/preview.env`。
+- 生产环境在服务器 `/etc/stationnas-docs.env` 追加可选变量，保留已有反馈配置。使用下文的权限和格式，重建容器使修改生效。无需修改镜像，不要放入 GitHub Secrets、构建参数、`NEXT_PUBLIC_*` 或日志。
+- 用 `curl -I https://help.stationpc.com/api/chat` 检查配置。204 表示存在密钥，503 表示未配置。此检查不调用模型，也不验证额度或凭证有效性。
+
+提问时会发送当前问题、最多三个已回答的历史问题、本站公开文档片段和页面标识。请勿提交个人数据或凭据。对话保存在当前浏览器页面内存中，切换产品或语言时清空。来源由站内检索结果生成，重要操作请核对原文。
+
+反向代理应保留原始 Host（非默认端口需保留端口），覆盖客户端传来的 `X-Real-IP`，允许 `X-Accel-Buffering: no`，读取超时应大于 45 秒。每个进程每分钟最多 60 次请求，同一来源最多 10 次，同时最多 8 个请求。无可信代理的直连预览会共享默认计数，不能依靠客户端提供的 IP 作身份验证。多副本部署需在入口统一限流并设置费用告警。
+
+#### 反馈服务
+
 `FEEDBACK_API_URL`、`FEEDBACK_API_TOKEN` 不再放在 GitHub Secrets，也不放进云助手命令内容。它们在服务器上以 root 600 的 env 文件保存：
 
 ```bash
