@@ -1,10 +1,10 @@
 ---
-sourceHash: 96b6a1854448
+sourceHash: 3e752637ef26
 title: Update und Wiederherstellung
-description: Prüfen von Systemupdates, manuelles Installieren von Firmware, Anzeigen von Protokollen und Ausführen von Zurücksetzungen
+description: Systemupdates prüfen, Firmware installieren, Systemkonfiguration migrieren und wiederherstellen sowie das System zurücksetzen
 ---
 
-Die Seite „Update und Wiederherstellung“ ist in **Systemupdate** und **Wiederherstellung und Zurücksetzen** unterteilt. Die Seite „Systemupdate“ dient der Online-Prüfung, dem Herunterladen und Installieren von Firmware oder der manuellen Installation lokaler Firmware; die Seite „Wiederherstellung und Zurücksetzen“ dient dem Wiederherstellen der Standardeinstellungen des Systems oder dem Zurücksetzen des Netzwerks.
+Die Seite „Update und Wiederherstellung“ ist in **Systemupdate**, **Sicherung und Wiederherstellung** sowie **Wiederherstellung und Zurücksetzen** unterteilt. Die Seite „Systemupdate“ dient der Online-Prüfung, dem Herunterladen und Installieren von Firmware oder der manuellen Installation lokaler Firmware. Die Seite „Sicherung und Wiederherstellung“ dient dem Exportieren und Wiederherstellen der Systemkonfiguration; die Seite „Wiederherstellung und Zurücksetzen“ dient dem Wiederherstellen der Systemstandards oder dem Zurücksetzen des Netzwerks.
 
 ## Systemupdate
 
@@ -42,6 +42,56 @@ Die Seite „Update und Wiederherstellung“ ist in **Systemupdate** und **Wiede
 | Funktion | Beschreibung |
 | --- | --- |
 | View details | Öffnet die Versionshistorie. Angezeigt werden Versionsnummer, Versionstyp, Veröffentlichungsdatum sowie Funktions- und Fehlerbehebungsinhalte. |
+
+## Sicherung und Wiederherstellung
+
+Die Funktion dient der Migration der Systemkonfiguration bei Gerätewechsel oder Systemneuinstallation. **Benutzerdateien auf Laufwerken werden nicht gesichert.** Zum Schutz von Dateidaten verwenden Sie die Backup-Anwendung oder eine separate Sicherungslösung.
+
+Oben auf der Seite öffnet **Zur Hilfe** diesen Leitfaden. Die Seite enthält folgende Funktionen:
+
+| Funktion | Schaltfläche | Beschreibung |
+| --- | --- | --- |
+| Systemkonfiguration sichern | Herunterladen | Exportiert die Systemkonfigurationsdatei des aktuellen Geräts mit einem Klick für Migration oder Wiederherstellung. |
+| Systemkonfiguration wiederherstellen | Hochladen | Lädt eine `.bin`-Konfigurationsdatei hoch und stellt ausgewählte Systemeinstellungen wieder her. |
+
+### Systemkonfiguration sichern
+
+1. Öffnen Sie **Systemeinstellungen → Update und Wiederherstellung → Sicherung und Wiederherstellung**.
+2. Klicken Sie in der Karte **Systemkonfiguration sichern** auf **Herunterladen** und bestätigen Sie Ihre Administratorberechtigung, wenn Sie dazu aufgefordert werden.
+3. Warten Sie, bis das System die Sicherungsdatei erstellt und der Download abgeschlossen ist. Schließen Sie das Dialogfenster während der Sicherung nicht. Zum Abbrechen wählen Sie Abbrechen.
+4. Bewahren Sie die heruntergeladene `.bin`-Datei an einem sicheren Ort auf. Die Sicherungsdatei enthält sensible Benutzer-, Berechtigungs- und Systemkonfigurationsdaten. Geben Sie sie nicht öffentlich weiter und bearbeiten Sie sie nicht manuell.
+
+Der Sicherungsumfang umfasst Benutzer und Benutzergruppen, DDNS-Einstellungen, App-Berechtigungen und -Einstellungen, Systemhardware-Einstellungen, Speichervolumen-Einstellungen, Einstellungen für Dateifreigabeprotokolle, Firewall-Einstellungen, SSH-Einstellungen und Remote-Mount-Einstellungen.
+
+### Systemkonfiguration wiederherstellen
+
+Prüfen Sie vor der Wiederherstellung Folgendes:
+
+- Verwenden Sie eine aus StationOS Pro exportierte `.bin`-Sicherung der Systemkonfiguration; die Datei darf höchstens 256 MB groß sein.
+- Systemversion und Hardwarefähigkeiten des Sicherungsgeräts müssen mit dem aktuellen Gerät kompatibel sein.
+- Wenn Sie Speichervolumen-Einstellungen wiederherstellen möchten, schließen Sie alle zugehörigen Laufwerke an und hängen Sie zuerst alle Speichervolumes aus, sodass sie nicht eingebunden sind.
+- Erstellen Sie eine unabhängige Sicherung wichtiger Dateien und notieren Sie aktuelle Netzwerkeinstellungen, Konten und das Administratorkennwort, damit Sie bei Problemen den Zugriff wiederherstellen können.
+
+Schritte zur Wiederherstellung:
+
+1. Klicken Sie in der Karte **Systemkonfiguration wiederherstellen** auf **Hochladen** und bestätigen Sie Ihre Administratorberechtigung, wenn Sie dazu aufgefordert werden.
+2. Wählen Sie die Sicherungsdatei aus oder ziehen Sie sie in das Fenster und klicken Sie auf Weiter. Das System prüft Dateiformat und Gültigkeit. Dateien, die keine `.bin`-Dateien sind, größer als 256 MB sind oder beschädigt sind, können nicht fortgesetzt werden.
+3. Wählen Sie nach erfolgreicher Prüfung die wiederherzustellenden Konfigurationselemente aus. Vom aktuellen Gerät unterstützte Elemente sind standardmäßig ausgewählt, nicht unterstützte Elemente sind deaktiviert. Wählen Sie mindestens ein Element aus.
+4. Wenn in der Sicherung Benutzer oder Benutzergruppen mit demselben Namen vorhanden sind, wählen Sie die Konfliktbehandlung: **Überspringen** (aktuelle Einstellungen behalten) oder **Überschreiben** (Einstellungen aus der Sicherung verwenden).
+5. Prüfen Sie die Elemente und klicken Sie auf **Wiederherstellung starten**. Das System führt zuerst eine Vorprüfung aus und startet die Wiederherstellung nach erfolgreichem Abschluss.
+6. Die Wiederherstellung dauert etwa 5 Minuten. Schließen Sie das Fenster währenddessen nicht, laden Sie die Seite nicht neu und trennen Sie die Stromversorgung nicht. Auf der Seite werden Gesamtfortschritt und aktuelles Konfigurationselement angezeigt.
+7. Warten Sie nach Abschluss auf einen automatischen Neustart oder klicken Sie auf **Gerät neu starten**. Melden Sie sich nach dem Neustart erneut an und prüfen Sie Einstellungen für Benutzer, Netzwerk, Freigaben, Firewall und Speicherbereiche.
+
+<Callout title="Achtung" type="warn">
+  Die Wiederherstellung überschreibt die ausgewählten Einstellungen und kann das Gerät neu starten. Nicht ausgewählte oder vom aktuellen Gerät nicht unterstützte Elemente werden nicht wiederhergestellt. Bei Kontokonflikten, fehlenden Kontozuordnungen für Remote-Mounts oder inkompatiblen Hardwarefähigkeiten können Elemente übersprungen werden. Auf der Ergebnisseite werden erfolgreiche, übersprungene und fehlgeschlagene Elemente mit Gründen aufgeführt. Prüfen Sie sie vor der weiteren Verwendung.
+</Callout>
+
+### Wiederherstellungsergebnisse und Fehlerbehebung
+
+- **Erfolgreich wiederhergestellt**: Die Seite zeigt die wiederhergestellten Konfigurationselemente an und fordert gemäß Anleitung zum Neustart des Geräts auf.
+- **Teilweise wiederhergestellt**: Einige Elemente wurden erfolgreich wiederhergestellt, übersprungen oder sind fehlgeschlagen; die Ergebnisseite zeigt jeweils den Grund an.
+- **Wiederherstellung fehlgeschlagen**: Fehlgeschlagene Elemente und Gründe werden aufgeführt. Prüfen Sie Sicherungsdatei, Einhängezustand der Speicherbereiche, Hardwarekompatibilität und Netzwerkverbindung und versuchen Sie es erneut.
+- **Längere Zeit kein Fortschritt**: Prüfen Sie zuerst den Gerätestatus und übermitteln Sie die Aufgabe nicht erneut. Warten Sie, bis die Seite erneut verbindet, oder starten Sie das Gerät gemäß Anleitung neu und prüfen Sie das Ergebnis.
 
 ## Wiederherstellung und Zurücksetzen
 

@@ -1,10 +1,10 @@
 ---
-sourceHash: 96b6a1854448
+sourceHash: 3e752637ef26
 title: Actualización y restauración
-description: Buscar actualizaciones del sistema, instalar firmware manualmente, consultar registros y restablecer el sistema
+description: Buscar actualizaciones del sistema, instalar firmware, migrar y restaurar la configuración del sistema y restablecer el sistema
 ---
 
-La página Actualización y restauración se divide en **Actualización del sistema** y **Restauración y restablecimiento**. La página Actualización del sistema se utiliza para detectar y descargar e instalar firmware en línea o instalar firmware local manualmente; la página Restauración y restablecimiento se utiliza para restaurar la configuración predeterminada del sistema o restablecer la red.
+La página Actualización y restauración se divide en **Actualización del sistema**, **Copia de seguridad y restauración** y **Restauración y restablecimiento**. La página Actualización del sistema se utiliza para detectar y descargar e instalar firmware en línea o instalar firmware local manualmente. La página Copia de seguridad y restauración se utiliza para exportar y restaurar la configuración del sistema; la página Restauración y restablecimiento se utiliza para restaurar la configuración predeterminada del sistema o restablecer la red.
 
 ## Actualización del sistema
 
@@ -42,6 +42,56 @@ La página Actualización y restauración se divide en **Actualización del sist
 | Función | Descripción |
 | --- | --- |
 | View details | Abre el registro de cambios de la versión. Permite consultar el número de versión, el tipo de versión, la fecha de publicación y el contenido de las funciones/correcciones de errores. |
+
+## Copia de seguridad y restauración
+
+Esta función migra la configuración del sistema al cambiar de dispositivo o reinstalar el sistema. **No incluye los archivos de usuario almacenados en los discos.** Para proteger los datos de archivos, utilice la aplicación Copia de seguridad o una solución de copia de seguridad independiente.
+
+En la parte superior de la página, **Ir a la ayuda** abre esta guía. La página ofrece las siguientes funciones:
+
+| Función | Botón | Descripción |
+| --- | --- | --- |
+| Copiar la configuración del sistema | Descargar | Exporta en un clic el archivo de configuración del sistema del dispositivo actual para migrarlo o restaurarlo. |
+| Restaurar la configuración del sistema | Cargar | Carga un archivo de configuración `.bin` para restaurar los ajustes del sistema seleccionados. |
+
+### Copiar la configuración del sistema
+
+1. Abra **Configuración del sistema → Actualización y restauración → Copia de seguridad y restauración**.
+2. En la tarjeta **Copiar la configuración del sistema**, haga clic en **Descargar** y verifique su identidad de administrador cuando se le solicite.
+3. Espere a que el sistema genere el archivo de copia de seguridad y finalice la descarga. No cierre el cuadro de diálogo durante la copia; si necesita detenerla, haga clic en Cancelar.
+4. Guarde el archivo `.bin` descargado en un lugar seguro. Contiene datos confidenciales de usuarios, permisos y configuración del sistema. No lo comparta públicamente ni lo modifique manualmente.
+
+La copia de seguridad incluye usuarios y grupos, configuración de DDNS, permisos y configuración de aplicaciones, configuración de hardware del sistema, configuración del volumen de almacenamiento, configuración de protocolos para compartir archivos, configuración del firewall, configuración de SSH y configuración de montajes remotos.
+
+### Restaurar la configuración del sistema
+
+Antes de restaurar, compruebe lo siguiente:
+
+- Utilice un archivo `.bin` de copia de seguridad de la configuración del sistema exportado por StationOS Pro; el archivo no debe superar los 256 MB.
+- La versión del sistema y las capacidades de hardware del dispositivo de copia deben ser compatibles con el dispositivo actual.
+- Para restaurar la configuración del volumen de almacenamiento, conecte todos los discos asociados a los volúmenes y desmonte primero todos los espacios de almacenamiento para mantenerlos sin montar.
+- Haga una copia de seguridad independiente de los archivos importantes y anote la configuración de red, las cuentas y la contraseña de administrador actuales para poder recuperar el acceso si algo falla.
+
+Pasos para restaurar:
+
+1. En la tarjeta **Restaurar la configuración del sistema**, haga clic en **Cargar** y verifique su identidad de administrador cuando se le solicite.
+2. Seleccione o arrastre el archivo de copia de seguridad y haga clic en Siguiente. El sistema valida el formato y la integridad del archivo. Los archivos que no sean `.bin`, los mayores de 256 MB y los archivos dañados no pueden continuar.
+3. Una vez validado el archivo, seleccione los elementos de configuración que desea restaurar. El sistema selecciona de forma predeterminada los elementos compatibles con el dispositivo actual y desactiva los no compatibles. Seleccione al menos un elemento.
+4. Si la copia de seguridad contiene usuarios o grupos con el mismo nombre, seleccione cómo resolver el conflicto: **Omitir** (conservar la configuración actual) o **Sobrescribir** (usar la configuración de la copia de seguridad).
+5. Revise los elementos y haga clic en **Iniciar restauración**. El sistema realiza primero una comprobación previa y comienza la restauración si se supera.
+6. La restauración tarda unos 5 minutos. No cierre la ventana, actualice la página ni corte la alimentación durante el proceso. La página muestra el progreso general y el elemento de configuración actual.
+7. Al finalizar, espere al reinicio automático o haga clic en **Reiniciar el dispositivo**. Vuelva a iniciar sesión y compruebe la configuración de usuarios, red, recursos compartidos, firewall y espacios de almacenamiento.
+
+<Callout title="Advertencia" type="warn">
+  La restauración sobrescribe la configuración seleccionada y puede reiniciar el dispositivo. Los elementos no seleccionados o no compatibles con el dispositivo actual no se restauran. Algunos elementos pueden omitirse si hay conflictos de cuentas, faltan correspondencias de cuentas para montajes remotos o el hardware no es compatible. La página de resultados muestra los elementos correctos, omitidos o fallidos y sus motivos; revíselos antes de utilizar el dispositivo.
+</Callout>
+
+### Resultados de la restauración y solución de problemas
+
+- **Restauración correcta**: la página muestra los elementos restaurados y solicita reiniciar el dispositivo según las indicaciones.
+- **Restauración parcial**: algunos elementos se restauraron correctamente, se omitieron o fallaron; la página de resultados muestra el motivo correspondiente.
+- **Error de restauración**: la página enumera los elementos fallidos y sus motivos. Compruebe el archivo de copia, el estado de montaje de los espacios de almacenamiento, la compatibilidad del hardware y la conexión de red antes de volver a intentarlo.
+- **Sin progreso durante un tiempo prolongado**: compruebe primero el estado del dispositivo y no vuelva a enviar la tarea. Espere a que la página vuelva a conectarse o reinicie el dispositivo según las indicaciones y revise el resultado.
 
 ## Restauración y restablecimiento
 
