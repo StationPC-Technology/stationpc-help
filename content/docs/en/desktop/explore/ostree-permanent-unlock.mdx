@@ -4,22 +4,22 @@ title: OSTree Permanent Unlock
 description: Use ostree-overlay to configure a persistent writable overlay for /usr
 ---
 
-StationOS Pro uses OSTree to manage system updates. The `/usr` directory is normally provided by the current OSTree deployment. `ostree-overlay` configures a shared overlayfs upperdir so changes remain available across OSTree deployment switches.
+StationOS Pro uses OSTree to manage system updates. `/usr` is normally provided by the current OSTree deployment and is not intended for direct long-term writes. `ostree-overlay` configures a shared overlayfs upperdir for `/usr` so that your changes are retained after OSTree deployment switches.
 
-This tutorial applies to systems where `/var` is a separate partition mounted by systemd. The overlay is mounted by a systemd service after `/var` becomes available.
+This tutorial applies to systems where `/var` is a separate partition mounted by systemd. The overlay is not mounted during the initramfs stage; it is mounted by a systemd service once `/var` becomes available.
 
 <Callout title="Operation risk" type="warn">
-  Permanent unlock reduces system protection. Incorrect system changes can cause service failures, update failures, or an unbootable device. Back up important data before continuing.
+  Permanent unlock reduces system protection. Incorrect changes to system files can cause service failures, update failures, or an unbootable device. Back up important data before you start, and make sure you are comfortable with the Linux command line and system maintenance.
 </Callout>
 
 ## Prerequisites
 
-1. Log in through SSH with an account that has administrator privileges.
+1. Log in to the device over SSH and run commands with an account that has administrator privileges.
 2. Confirm that `/var` is mounted correctly.
-3. Ensure enough free space is available for overlay data.
-4. Back up files before changing them.
+3. Confirm that the device has enough free space to store overlay data.
+4. Note down the system files you need to change, and back up the original files before you start.
 
-Use this format:
+Run commands in this format:
 
 ```bash
 sudo ostree-overlay <command>
@@ -36,51 +36,102 @@ sudo ostree-overlay <command>
 
 ## Create and enable the overlay
 
-Run this on first use:
+Run the following on first use:
 
 ```bash
 sudo ostree-overlay create
+```
+
+`create` creates the overlay state directory, enables the service and the marker, starts the service, and remounts `/usr` as writable.
+
+Check the status once it finishes:
+
+```bash
 sudo ostree-overlay status
 ```
 
-Confirm the marker, state directory, mount state, and writable `/usr` status before changing system files.
+Confirm that the enable marker, state directory, mount state, and writable state of `/usr` in the output all match your expectations before you change any system files.
 
 ## Command reference
 
 | Command | Description |
 | --- | --- |
-| `create` | Creates the state directory, enables the service and marker, starts the service, and remounts `/usr` as writable. |
-| `enable` | Re-enables an existing service and marker, starts the service, and remounts `/usr` as writable. |
-| `disable` | Removes the enable marker. A reboot is required only when the current overlay is active. |
-| `destroy` | Removes the overlay state directory. Run only after disabling an inactive overlay. |
-| `rw` | Remounts the active overlay `/usr` as writable. |
-| `ro` | Remounts the active overlay `/usr` as read-only. |
-| `status` | Shows the marker, state directory, mount state, and whether `/usr` is writable. |
+| `create` | Creates the overlay state directory, enables the service and marker, starts the service, and remounts `/usr` as writable. |
+| `enable` | Re-enables the existing service and marker, starts the service, and remounts `/usr` as writable. |
+| `disable` | Removes the enable marker. A reboot is required only when the current overlay is in use. |
+| `destroy` | Removes the overlay state directory. Run it only when the overlay is disabled and not active. |
+| `rw` | Remounts the `/usr` of the active overlay as writable. |
+| `ro` | Remounts the `/usr` of the active overlay as read-only. |
+| `status` | Shows the enable marker, state directory, mount state, and whether `/usr` is writable. |
 
 ## Temporarily lock the system partition
 
+After the overlay is enabled, if you do not need to change `/usr` for a while, you can remount the active overlay as read-only:
+
 ```bash
 sudo ostree-overlay ro
+```
+
+When you need to change `/usr` again, remount it as writable:
+
+```bash
 sudo ostree-overlay rw
 ```
 
-Use `ro` when changes are complete to reduce accidental modifications.
+Once your changes are done, run `ro` again to reduce the risk of accidental modification.
+
+## Boot behavior
+
+When the enable marker exists, `ostree-usr-overlay.service` calls `mount-rw`, so the overlay is mounted as writable by default after the device boots.
+
+If `/usr` is not mounted as expected after a reboot, check the status first:
+
+```bash
+sudo ostree-overlay status
+```
+
+Confirm the service state and that `/var/lib/ostree-usr-overlay` is healthy, then contact software support. Do not recreate or delete the state directory while the state is unclear.
 
 ## Disable and remove
 
+If you only want to stop the overlay from being enabled automatically at boot, run:
+
 ```bash
 sudo ostree-overlay disable
+```
+
+If you are sure you no longer need the overlay, and the current overlay is disabled and not active, run:
+
+```bash
 sudo ostree-overlay destroy
 ```
 
-Run `destroy` only when the overlay is disabled and inactive. It removes the state directory and its contents.
+`destroy` deletes the overlay state directory and everything in it. Before running it, make sure you no longer need the system changes you made.
 
 ## Conflict handling
 
-Before mounting, `ostree-overlay` removes `.wh.*` whiteout files and upper contents that conflict with the current `/usr`. Matching directories are retained while their contents are checked. Opaque-directory xattrs are not checked or removed.
+Before mounting the overlay, `ostree-overlay` cleans up `.wh.*` whiteout files in the upper directory and removes upper content that conflicts with the current `/usr`.
 
-The commands `create`, `enable`, `disable`, `mount-rw`, `mount-ro`, `rw`, `ro`, `status`, and `destroy` can be run repeatedly. The tool refuses to take over an external overlay that is not managed by its state directory.
+If a conflicting entry is a matching directory, the script keeps that directory and continues checking deeper, so newly added content inside that directory may still remain. The script does not check or clear the xattr of opaque directories.
+
+## Repeatable execution
+
+The following commands can be run repeatedly. Even if the system is already in the target state, they have no additional effect:
+
+```text
+create
+enable
+disable
+mount-rw
+mount-ro
+rw
+ro
+status
+destroy
+```
+
+For safety, if the current `/usr` uses an external overlay that is not managed by the state directory above, `ostree-overlay` refuses to take it over.
 
 <Callout title="Troubleshooting" type="error">
-  If boot, services, updates, or persisted changes fail, stop making changes, keep the `status` output and recent commands, and contact software support.
+  If the device fails to boot, a service misbehaves, an update fails, or your changes unexpectedly disappear, stop making further changes, keep the `status` output and your most recent commands, and contact software support.
 </Callout>

@@ -4,20 +4,22 @@ title: Déverrouillage permanent OSTree
 description: Configurer un overlay persistant inscriptible pour /usr avec ostree-overlay
 ---
 
-StationOS Pro utilise OSTree pour gérer les mises à jour système. `/usr` est normalement fourni par le déploiement OSTree actuel. `ostree-overlay` configure un upperdir overlayfs partagé afin de conserver les modifications lors d’un changement de déploiement.
+StationOS Pro utilise OSTree pour gérer les mises à jour système. `/usr` est normalement fourni par le déploiement OSTree actuel et n’est pas conçu pour être écrit directement sur le long terme. `ostree-overlay` configure un upperdir overlayfs partagé pour `/usr` afin que les modifications restent disponibles après un changement de déploiement OSTree.
 
-Ce guide concerne les systèmes où `/var` est une partition séparée montée par systemd. L’overlay est monté par un service systemd après la disponibilité de `/var`.
+Ce tutoriel concerne les systèmes où `/var` est une partition séparée montée par systemd. L’overlay n’est pas monté pendant la phase initramfs ; il est monté par un service systemd une fois `/var` disponible.
 
 <Callout title="Risques" type="warn">
-  Le déverrouillage permanent réduit la protection du système. Sauvegardez les données importantes avant de continuer.
+  Le déverrouillage permanent réduit la protection du système. Des modifications incorrectes de fichiers système peuvent provoquer des défaillances de services, des échecs de mise à jour ou un appareil incapable de démarrer. Sauvegardez les données importantes avant de commencer et assurez-vous d’être à l’aise avec la ligne de commande Linux et la maintenance système.
 </Callout>
 
 ## Prérequis
 
-1. Connectez-vous en SSH avec un compte administrateur.
+1. Connectez-vous à l’appareil en SSH et exécutez les commandes avec un compte disposant des droits d’administrateur.
 2. Vérifiez que `/var` est correctement monté.
-3. Assurez-vous de disposer de suffisamment d’espace pour l’overlay.
-4. Sauvegardez les fichiers avant toute modification.
+3. Vérifiez que l’appareil dispose de suffisamment d’espace libre pour stocker les données de l’overlay.
+4. Notez les fichiers système à modifier et sauvegardez les fichiers d’origine avant toute opération.
+
+Exécutez les commandes au format suivant :
 
 ```bash
 sudo ostree-overlay <command>
@@ -34,51 +36,102 @@ sudo ostree-overlay <command>
 
 ## Créer et activer l’overlay
 
-Lors de la première utilisation :
+Lors de la première utilisation, exécutez :
 
 ```bash
 sudo ostree-overlay create
+```
+
+`create` crée le répertoire d’état de l’overlay, active le service et le marqueur, démarre le service et remonte `/usr` en écriture.
+
+Vérifiez l’état une fois l’opération terminée :
+
+```bash
 sudo ostree-overlay status
 ```
 
-Vérifiez le marqueur, le répertoire d’état, le montage et l’état inscriptible de `/usr` avant de modifier les fichiers système.
+Assurez-vous que le marqueur d’activation, le répertoire d’état, l’état du montage et l’état inscriptible de `/usr` correspondent à vos attentes avant de modifier des fichiers système.
 
 ## Commandes
 
 | Commande | Description |
 | --- | --- |
-| `create` | Crée le répertoire d’état, active le service et le marqueur, puis monte `/usr` en écriture. |
-| `enable` | Réactive un service et un marqueur existants. |
-| `disable` | Supprime le marqueur d’activation. |
-| `destroy` | Supprime le répertoire d’état d’un overlay désactivé et inactif. |
+| `create` | Crée le répertoire d’état de l’overlay, active le service et le marqueur, démarre le service et remonte `/usr` en écriture. |
+| `enable` | Réactive le service et le marqueur existants, démarre le service et remonte `/usr` en écriture. |
+| `disable` | Supprime le marqueur d’activation. Un redémarrage n’est nécessaire que si l’overlay est actuellement utilisé. |
+| `destroy` | Supprime le répertoire d’état de l’overlay. À exécuter uniquement si l’overlay est désactivé et inactif. |
 | `rw` | Remonte `/usr` de l’overlay actif en écriture. |
 | `ro` | Remonte `/usr` de l’overlay actif en lecture seule. |
 | `status` | Affiche le marqueur, le répertoire d’état, le montage et l’état inscriptible de `/usr`. |
 
-## Verrouiller temporairement
+## Verrouiller temporairement la partition système
+
+Une fois l’overlay activé, si vous n’avez pas besoin de modifier `/usr` pendant un moment, vous pouvez remonter l’overlay actif en lecture seule :
 
 ```bash
 sudo ostree-overlay ro
+```
+
+Lorsque vous devez modifier `/usr` à nouveau, remontez-le en écriture :
+
+```bash
 sudo ostree-overlay rw
 ```
 
-Après les modifications, exécutez `ro` pour réduire les modifications accidentelles.
+Une fois les modifications terminées, exécutez de nouveau `ro` pour réduire le risque de modification accidentelle.
+
+## Comportement au démarrage
+
+Lorsque le marqueur d’activation existe, `ostree-usr-overlay.service` appelle `mount-rw` : après le démarrage de l’appareil, l’overlay est monté en écriture par défaut.
+
+Si `/usr` n’est pas monté comme prévu après un redémarrage, vérifiez d’abord l’état :
+
+```bash
+sudo ostree-overlay status
+```
+
+Confirmez l’état du service et le bon fonctionnement de `/var/lib/ostree-usr-overlay`, puis contactez le support logiciel. Ne recréez pas et ne supprimez pas le répertoire d’état tant que la situation n’est pas claire.
 
 ## Désactiver et supprimer
 
+Si vous souhaitez seulement désactiver l’activation automatique au démarrage, exécutez :
+
 ```bash
 sudo ostree-overlay disable
+```
+
+Si vous êtes certain de ne plus avoir besoin de l’overlay et qu’il est actuellement désactivé et inactif, exécutez :
+
+```bash
 sudo ostree-overlay destroy
 ```
 
-Exécutez `destroy` uniquement lorsque l’overlay est désactivé et inactif.
+`destroy` supprime le répertoire d’état de l’overlay et son contenu. Avant de l’exécuter, assurez-vous de ne plus avoir besoin des modifications système apportées.
 
-## Conflits et répétition
+## Gestion des conflits
 
-Avant le montage, `ostree-overlay` traite les fichiers `.wh.*` et les contenus Upper en conflit avec `/usr`. Les répertoires correspondants sont conservés. Les xattrs des répertoires opaques ne sont pas vérifiés ni supprimés.
+Avant de monter l’overlay, `ostree-overlay` nettoie les fichiers whiteout `.wh.*` du répertoire Upper et supprime les contenus Upper en conflit avec le `/usr` actuel.
 
-`create`, `enable`, `disable`, `mount-rw`, `mount-ro`, `rw`, `ro`, `status` et `destroy` peuvent être exécutés plusieurs fois. Un overlay externe non géré par le répertoire d’état n’est pas repris.
+Si le conflit concerne un répertoire correspondant, le script conserve ce répertoire et continue de vérifier plus profondément ; les contenus ajoutés dans ce répertoire peuvent donc être conservés. Le script ne vérifie ni ne supprime les attributs xattr des opaque directories.
+
+## Exécution répétée
+
+Les commandes suivantes peuvent être exécutées à plusieurs reprises sans risque. Même si le système est déjà dans l’état cible, elles n’ont aucun effet supplémentaire :
+
+```text
+create
+enable
+disable
+mount-rw
+mount-ro
+rw
+ro
+status
+destroy
+```
+
+Par mesure de sécurité, si le `/usr` actuel utilise déjà un overlay externe qui n’est pas géré par le répertoire d’état ci-dessus, `ostree-overlay` refuse de le prendre en charge.
 
 <Callout title="Dépannage" type="error">
-  En cas de problème de démarrage, de service, de mise à jour ou de conservation des modifications, arrêtez les opérations, conservez la sortie de `status` et les dernières commandes, puis contactez le support logiciel.
+  En cas d’échec de démarrage, de dysfonctionnement de service, d’échec de mise à jour ou de disparition inattendue des modifications, arrêtez toute modification, conservez la sortie de `status` et les dernières commandes exécutées, puis contactez le support logiciel.
 </Callout>

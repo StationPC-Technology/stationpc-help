@@ -4,20 +4,22 @@ title: Desbloqueo permanente de OSTree
 description: Configura un overlay persistente con escritura para /usr mediante ostree-overlay
 ---
 
-StationOS Pro usa OSTree para administrar las actualizaciones del sistema. `/usr` normalmente procede del despliegue OSTree actual. `ostree-overlay` configura un upperdir overlayfs compartido para conservar los cambios al cambiar de despliegue.
+StationOS Pro usa OSTree para administrar las actualizaciones del sistema. `/usr` normalmente proviene del despliegue OSTree actual y no está pensado para escribirse directamente a largo plazo. `ostree-overlay` configura un upperdir overlayfs compartido para `/usr`, de modo que los cambios se conservan al cambiar de despliegue OSTree.
 
-Este tutorial se aplica a sistemas donde `/var` es una partición independiente montada por systemd. El overlay se monta mediante un servicio systemd cuando `/var` está disponible.
+Este tutorial se aplica a sistemas en los que `/var` es una partición independiente montada por systemd. El overlay no se monta durante la fase de initramfs, sino que lo monta un servicio de systemd cuando `/var` está disponible.
 
 <Callout title="Riesgo" type="warn">
-  El desbloqueo permanente reduce la protección del sistema. Haz una copia de seguridad de los datos importantes antes de continuar.
+  El desbloqueo permanente reduce la protección del sistema. Si modifica archivos del sistema de forma incorrecta, puede provocar fallos en los servicios, errores de actualización o que el dispositivo no arranque. Haga una copia de seguridad de los datos importantes antes de empezar y asegúrese de que está familiarizado con la línea de comandos de Linux y el mantenimiento del sistema.
 </Callout>
 
 ## Requisitos previos
 
-1. Inicia sesión por SSH con una cuenta administradora.
-2. Confirma que `/var` está montado correctamente.
-3. Asegúrate de tener espacio libre suficiente para el overlay.
-4. Haz una copia de seguridad de los archivos antes de modificarlos.
+1. Inicie sesión en el dispositivo por SSH y ejecute los comandos con una cuenta con privilegios de administrador.
+2. Confirme que `/var` está montado correctamente.
+3. Confirme que el dispositivo tiene espacio libre suficiente para guardar los datos del overlay.
+4. Anote los archivos del sistema que necesita modificar y haga una copia de seguridad de los archivos originales antes de empezar.
+
+Ejecute los comandos con el siguiente formato:
 
 ```bash
 sudo ostree-overlay <command>
@@ -34,51 +36,102 @@ sudo ostree-overlay <command>
 
 ## Crear y activar el overlay
 
-En el primer uso, ejecuta:
+La primera vez que lo utilice, ejecute:
 
 ```bash
 sudo ostree-overlay create
+```
+
+`create` crea el directorio de estado del overlay, activa el servicio y la marca, inicia el servicio y vuelve a montar `/usr` con escritura.
+
+Cuando termine, consulte el estado:
+
+```bash
 sudo ostree-overlay status
 ```
 
-Comprueba la marca, el directorio de estado, el montaje y el estado de escritura de `/usr` antes de modificar archivos del sistema.
+Compruebe que la marca de activación, el directorio de estado, el montaje y el estado de escritura de `/usr` en la salida coinciden con lo esperado antes de modificar archivos del sistema.
 
-## Comandos
+## Referencia de comandos
 
 | Comando | Descripción |
 | --- | --- |
-| `create` | Crea el directorio de estado, activa el servicio y la marca, y monta `/usr` con escritura. |
-| `enable` | Vuelve a activar un servicio y una marca existentes. |
-| `disable` | Elimina la marca de activación. |
-| `destroy` | Elimina el directorio de estado de un overlay desactivado e inactivo. |
-| `rw` | Vuelve a montar `/usr` del overlay activo con escritura. |
-| `ro` | Vuelve a montar `/usr` del overlay activo como solo lectura. |
-| `status` | Muestra la marca, el directorio de estado, el montaje y si `/usr` permite escritura. |
+| `create` | Crea el directorio de estado del overlay, activa el servicio y la marca, inicia el servicio y vuelve a montar `/usr` con escritura. |
+| `enable` | Vuelve a activar el servicio y la marca existentes, inicia el servicio y vuelve a montar `/usr` con escritura. |
+| `disable` | Elimina la marca de activación. Solo es necesario reiniciar cuando el overlay está en uso. |
+| `destroy` | Elimina el directorio de estado del overlay. Ejecútelo solo cuando el overlay esté desactivado y no esté activo. |
+| `rw` | Vuelve a montar el `/usr` del overlay activo con escritura. |
+| `ro` | Vuelve a montar el `/usr` del overlay activo como solo lectura. |
+| `status` | Muestra la marca de activación, el directorio de estado, el montaje y si `/usr` permite escritura. |
 
-## Bloquear temporalmente
+## Bloquear temporalmente la partición del sistema
+
+Después de activar el overlay, si no necesita modificar `/usr` durante un tiempo, puede volver a montar el overlay activo como solo lectura:
 
 ```bash
 sudo ostree-overlay ro
+```
+
+Cuando necesite modificar `/usr` de nuevo, vuelva a montarlo con escritura:
+
+```bash
 sudo ostree-overlay rw
 ```
 
-Después de terminar las modificaciones, ejecuta `ro` para reducir cambios accidentales.
+Cuando termine las modificaciones, se recomienda ejecutar `ro` de nuevo para reducir el riesgo de cambios accidentales.
+
+## Comportamiento en el arranque
+
+Cuando existe la marca de activación, `ostree-usr-overlay.service` llama a `mount-rw`, por lo que el overlay se monta con escritura de forma predeterminada después de que el dispositivo arranque.
+
+Si `/usr` no se monta como se espera después de reiniciar el dispositivo, consulte primero el estado:
+
+```bash
+sudo ostree-overlay status
+```
+
+Confirme el estado del servicio y que `/var/lib/ostree-usr-overlay` esté correcto, y después contacte con el soporte de software. No vuelva a crear ni a eliminar el directorio de estado mientras el estado no esté claro.
 
 ## Desactivar y eliminar
 
+Si solo desea detener la activación automática en el arranque, ejecute:
+
 ```bash
 sudo ostree-overlay disable
+```
+
+Si confirma que ya no necesita el overlay y que está desactivado y no está activo, ejecute:
+
+```bash
 sudo ostree-overlay destroy
 ```
 
-Ejecuta `destroy` solo cuando el overlay esté desactivado e inactivo.
+`destroy` elimina el directorio de estado del overlay y su contenido. Antes de ejecutarlo, confirme que ya no necesita conservar los cambios del sistema.
 
-## Conflictos y repetición
+## Gestión de conflictos
 
-Antes del montaje, `ostree-overlay` procesa los archivos `.wh.*` y el contenido Upper que entra en conflicto con `/usr`. Los directorios coincidentes se conservan. No se comprueban ni eliminan los xattr de directorios opacos.
+Antes de montar el overlay, `ostree-overlay` limpia los archivos whiteout `.wh.*` del directorio Upper y elimina el contenido Upper que entra en conflicto con el `/usr` actual.
 
-`create`, `enable`, `disable`, `mount-rw`, `mount-ro`, `rw`, `ro`, `status` y `destroy` se pueden ejecutar varias veces. La herramienta no adopta un overlay externo que no gestione el directorio de estado.
+Si el conflicto es un directorio coincidente, el script conserva ese directorio y sigue comprobando hacia dentro, por lo que el contenido nuevo añadido en ese directorio puede seguir conservándose. El script no comprueba ni elimina el atributo xattr de los opaque directories.
+
+## Ejecución repetible
+
+Los siguientes comandos se pueden ejecutar varias veces sin riesgo. Aunque el sistema ya esté en el estado objetivo, no tienen ningún efecto adicional:
+
+```text
+create
+enable
+disable
+mount-rw
+mount-ro
+rw
+ro
+status
+destroy
+```
+
+Por seguridad, si el `/usr` actual usa un overlay externo que no gestiona el directorio de estado anterior, `ostree-overlay` se niega a hacerse cargo de él.
 
 <Callout title="Solución de problemas" type="error">
-  Si falla el arranque, un servicio, una actualización o la persistencia de los cambios, detén la operación, conserva la salida de `status` y los últimos comandos, y contacta con el soporte de software.
+  Si el dispositivo no arranca, algún servicio falla, una actualización falla o los cambios desaparecen de forma inesperada, deje de hacer modificaciones, conserve la salida de `status` y los últimos comandos ejecutados, y contacte con el soporte de software.
 </Callout>
