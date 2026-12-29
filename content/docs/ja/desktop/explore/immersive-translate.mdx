@@ -1,0 +1,89 @@
+---
+sourceHash: 2758e832c833
+title: DA400 × Immersive Translate
+---
+
+import { ImageZoom } from 'fumadocs-ui/components/image-zoom';
+
+DA400 では大規模言語モデルを本体で実行できます。パソコンのブラウザーで Immersive Translate が段落を読み取り、DA400 が翻訳し、拡張機能が原文の下に訳文を表示します。見慣れない Linux 用語も、コピーせずに原文と見比べられます。
+
+モデル名の B は 10 億単位のパラメーター数を表します。例えば 7B は約 70 億です。[DA400 の製品仕様](https://www.stationpc.com/pages/da400-introduction)によると、RK1828 搭載の DA400 は最大 8B に対応しています。今回使用したのは `Qwen3.5-4B` です。利用できるモデルは本体のモデル管理画面で確認してください。
+
+## 準備
+
+- パソコンと DA400 を同じ信頼できる LAN に接続します。StationOS Pro の管理者アカウントを用意し、パソコンで DA400 のログインページが開くことを確認します。
+- パソコンで [Immersive Translate 公式サイト](https://immersivetranslate.com/)を開き、ブラウザーを選んで拡張機能ストアの案内に従ってインストールします。通常のウェブページの右端にピンクのボタンが表示されるか、拡張機能メニューに Immersive Translate があれば準備完了です。ここではバージョン 1.36.5 を使用します。
+
+## DA400 でモデル、アドレス、キーを確認する
+
+StationOS Pro にログインし、デスクトップの **システム設定** を1回クリックします。
+
+<ImageZoom src="/images/ja/explore/immersive-translate/desktop.png" alt="StationOS Pro デスクトップ上のシステム設定" width={1890} height={1148} unoptimized zoomInProps={{ unoptimized: true }} />
+
+左側の **AIモデル**、上部の **モデル管理** の順に選びます。モデルがなければ、モデル名の横の **ダウンロード** をクリックし、完了後に **有効にする** をクリックします。有効なモデルがあればそのまま使えます。`Qwen3.5-4B` など、名前を正確に控えます。詳しくは [AI モデル](../settings/ai-models)をご覧ください。画面例では `Qwen3.5-4B` は有効です。右側のアンインストールボタンは押さないでください。
+
+<ImageZoom src="/images/ja/explore/immersive-translate/models.png" alt="AIモデル、モデル管理、一覧上部の API アクセス" width={1890} height={1148} unoptimized zoomInProps={{ unoptimized: true }} />
+
+一覧上部の **API アクセス** をクリックします。API は拡張機能が DA400 に翻訳を依頼するための窓口です。後で次の 2 項目をコピーできるように、この画面は開いたままにします。
+
+1. **アドレス**。「API アクセスアドレス」の右のコピーアイコンをクリックします。IP アドレスが `192.0.2.10` なら、例は `http://192.0.2.10:9500/v1` です。実際にはご自身の機器に表示されたアドレスを、プロトコル、ポート、末尾の `/v1` を含めてコピーします。
+2. **キー**。「API キー」の右の **追加** をクリックし、フロッピーディスクのアイコンで生成された専用キーを保存します。新しい行のコピーアイコンでキー全体を取得します。アスタリスクを含む表示は書き写さないでください。
+
+<ImageZoom src="/images/ja/explore/immersive-translate/api.png" alt="モデル管理の API アクセス画面にある追加ボタンとアドレスおよびキーのコピーアイコン" width={1890} height={1148} unoptimized zoomInProps={{ unoptimized: true }} />
+
+<Callout type="warn">
+  HTTP はキーと原文を平文で送信します。信頼できる LAN でのみ使用し、ポートをインターネットに公開しないでください。拡張機能を使わなくなったら専用キーを削除できます。翻訳は DA400 で行いますが、サイトの閲覧、拡張機能のインストール、モデルのダウンロードにはインターネット接続が必要な場合があります。
+</Callout>
+
+## Immersive Translate に DA400 を追加する
+
+外国語のページを開き、右端のフローティングボールにポインターを合わせ、その下の **コントロールパネル** アイコンをクリックします。パネル左下の歯車 **設定** をクリックします。初回は図と異なるサービス名が表示されます。
+
+<ImageZoom src="/images/ja/explore/immersive-translate/panel.png" alt="ArchWiki の右側に開いたパネルと左下の設定ボタン" width={1825} height={1035} unoptimized zoomInProps={{ unoptimized: true }} />
+
+設定画面左側の **翻訳サービス** を選び、**翻訳サービス一覧** の **カスタム翻訳サービスを追加** をクリックします。
+
+<ImageZoom src="/images/ja/explore/immersive-translate/services.png" alt="翻訳サービスの追加ボタンとウェブページ翻訳用の選択欄" width={1807} height={1121} unoptimized zoomInProps={{ unoptimized: true }} />
+
+右側の一覧で **カスタムAI** を選択します。DA400 は OpenAI 互換 API を提供するため、OpenAI のキーは不要です。
+
+<ImageZoom src="/images/ja/explore/immersive-translate/add.png" alt="カスタム翻訳サービスの追加画面で選ぶカスタムAI" width={1807} height={1121} unoptimized zoomInProps={{ unoptimized: true }} />
+
+1. **カスタム翻訳サービス名**
+
+   `DA400-Qwen3.5-4B` など、識別しやすい名前を付けます。
+
+2. **モデル**
+
+   **カスタムモデル名を入力** にチェックを入れ、先ほど控えた `Qwen3.5-4B` を入力します。別のモデルを使う場合は実際のモデル ID を入力します。[ローカルモデル API](../settings/local-model-api) の手順で `/v1/models` が返す `id` を確認できます。
+
+3. **カスタムAPIインターフェースのアドレス**
+
+   DA400 の **API アクセス** からコピーします。このバージョンでは `/v1` までで十分です。完全なアドレスが必要な場合は末尾に `/chat/completions` を 1 回だけ追加します。
+
+4. **API Key**
+
+   アドレスがご自身の DA400 を指していることを確認し、専用キーを貼り付けます。`Bearer` は不要です。機器のログインパスワードは入力しないでください。
+
+パネル上部の **サービスのテストはこちら** をクリックします。今回のテストでは「通常の翻訳」と「ストリーミングチャット」に緑色で「検証成功」と表示されました。
+
+<ImageZoom src="/images/ja/explore/immersive-translate/config.png" alt="カスタム AI の入力欄、テストボタン、2 件の検証結果" width={1807} height={1121} unoptimized zoomInProps={{ unoptimized: true }} />
+
+パネルを閉じ、**翻訳サービス → サービスの割り当て** に戻ります。**Webページ翻訳** の右側で `DA400-Qwen3.5-4B` を選び、選択欄にその名前が表示されることを確認します。
+
+## ArchWiki の Linux 記事を翻訳する
+
+ArchWiki の [Desktop environment（デスクトップ環境）](https://wiki.archlinux.org/title/Desktop_environment) を開きます。パネルで原文を **英語**、翻訳先を **日本語**、サービスを `DA400-Qwen3.5-4B` にします。自動判定が誤っている場合は手動で修正します。例えば[スペイン語版](https://wiki.archlinux.org/title/Desktop_environment_(Espa%C3%B1ol))ではスペイン語を選びます。
+
+**AI 高精度翻訳を有効化** をオフにしたまま **翻訳** をクリックします。見出しの横や、アイコン、ツールバー、壁紙を紹介する英文の下に日本語訳が表示されます。**原文を表示** をクリックすると英語に戻ります。
+
+<ImageZoom src="/images/ja/explore/immersive-translate/wiki.png" alt="DA400 で翻訳した ArchWiki の英語の原文と日本語訳" width={1825} height={1035} unoptimized zoomInProps={{ unoptimized: true }} />
+
+**DA400 で翻訳しているか確認するには？** パネルのサービスとそのアドレスを確認し、まだ翻訳したことのない長い記事を翻訳します。StationOS Pro デスクトップの **AI モジュール拡張** を見ると、今回のテストでは翻訳中に NPU 使用率が上がり、完了後に下がりました。キャッシュに訳文がある場合、新しいリクエストが発生しないことがあります。
+
+## よくある質問
+
+- **接続失敗または `404`**：パソコンで DA400 のログインページを開き、プロトコル、ポート、パスを確認します。`/v1` は 1 回だけ指定します。HTTPS では、パソコンが機器の証明書を信頼している必要があります。
+- **`401`**：有効な API キーを再度コピーし、余分な空白がないか確認します。
+- **`503` またはタイムアウト**：モデルが有効で、名前が一致しているか確認します。処理中なら後で再試行するか、拡張機能の **同時リクエスト数** を `1` にします。
+- **対訳が表示されない場合**：原文と訳文の言語が異なるか確認し、**設定 → 基本設定** の閲覧モードで **二言語表示** を選択します。

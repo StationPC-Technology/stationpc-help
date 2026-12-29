@@ -1,0 +1,88 @@
+---
+title: DA400 × 沉浸式翻译
+---
+
+import { ImageZoom } from 'fumadocs-ui/components/image-zoom';
+
+DA400 可以在设备上运行大语言模型，帮你读懂外文网页。电脑上的沉浸式翻译插件负责提取网页段落，DA400 负责翻译，插件再把译文排在原文下方。读到不熟悉的 Linux 术语时，你可以直接对照原文，不用来回复制粘贴。
+
+模型名称中的 B 表示十亿个参数，例如 7B 约为 70 亿个参数。按 [DA400 产品规格](https://www.stationpc.com/pages/da400-introduction)，配备 RK1828 的 DA400 最高支持 8B 模型。本例实际使用的是 `Qwen3.5-4B`。可选模型以设备的模型管理页面为准。
+
+## 准备工作
+
+- 将电脑和 DA400 连接到同一个可信的局域网，准备好 StationOS Pro 管理员账号。电脑应能打开 DA400 登录页。
+- 在电脑浏览器打开[沉浸式翻译官网](https://immersivetranslate.com/)，选择自己的浏览器，按扩展商店提示安装。打开一个普通网页，看到右侧的粉色悬浮球或扩展菜单里的「沉浸式翻译」即可。本文以 1.36.5 版为例。
+
+## 在 DA400 上找到模型、地址和密钥
+
+登录 StationOS Pro，单击桌面的 **系统设置**。
+
+<ImageZoom src="/images/zh/explore/immersive-translate/desktop.png" alt="StationOS Pro 桌面上的系统设置图标" width={1890} height={1148} unoptimized zoomInProps={{ unoptimized: true }} />
+
+在左侧点击 **AI模型**，再选顶部的 **模型管理**。如果还没有可用模型，点击模型旁的 **下载**，完成后点击 **启用**。已启用模型可直接使用，记下它的完整名称，如 `Qwen3.5-4B`。详见 [AI 模型](../settings/ai-models)。图中 `Qwen3.5-4B` 右侧已显示「卸载」，不用再点它。
+
+<ImageZoom src="/images/zh/explore/immersive-translate/models.png" alt="系统设置左侧的 AI 模型、顶部的模型管理和列表上方的 API 访问" width={1890} height={1148} unoptimized zoomInProps={{ unoptimized: true }} />
+
+点击模型列表上方的 **API 访问**。API 是插件向 DA400 提交翻译请求的通道。先保持这个窗口打开，稍后要从这里复制两项内容。
+
+1. **地址**。点击 **API 访问地址** 右侧的复制图标。假设设备 IP 是 `192.0.2.10`，示例地址为 `http://192.0.2.10:9500/v1`。实际填写时请复制自己设备显示的地址，保留协议、端口和末尾的 `/v1`。
+2. **密钥**。点击 **API Key** 右侧的 **添加**，点击软盘图标保存生成的专用密钥。列表中出现新的一行后，点击该行的复制图标获取完整密钥。不要照抄带星号的内容。
+
+<ImageZoom src="/images/zh/explore/immersive-translate/api.png" alt="模型管理页上的 API 访问窗口及地址复制、添加密钥和密钥复制按钮" width={1890} height={1148} unoptimized zoomInProps={{ unoptimized: true }} />
+
+<Callout type="warn">
+  HTTP 会明文传输密钥和原文。只在可信局域网内使用，不要把端口开放到公网。停用插件时可删除它的专用密钥。翻译在 DA400 上完成，但访问网站、安装插件和下载模型仍可能需要联网。
+</Callout>
+
+## 在沉浸式翻译中添加 DA400
+
+打开任意外文网页，将鼠标移到右侧的沉浸式翻译悬浮球，点击下方的 **控制面板** 图标。在面板左下角点击齿轮 **设置**。首次使用时，面板中的服务名称会与下图不同。
+
+<ImageZoom src="/images/zh/explore/immersive-translate/panel.png" alt="ArchWiki 网页右侧的插件面板，左下角为设置入口" width={1825} height={1035} unoptimized zoomInProps={{ unoptimized: true }} />
+
+在设置页左侧点击 **翻译服务**。找到 **翻译服务列表**，点击 **添加自定义翻译服务**。
+
+<ImageZoom src="/images/zh/explore/immersive-translate/services.png" alt="翻译服务设置页上的添加按钮和网页翻译服务选择框" width={1807} height={1121} unoptimized zoomInProps={{ unoptimized: true }} />
+
+在右侧列表中选择 **自定义AI**。DA400 提供兼容 OpenAI 的接口，不需要申请 OpenAI 密钥。
+
+<ImageZoom src="/images/zh/explore/immersive-translate/add.png" alt="添加自定义翻译服务面板中的自定义 AI" width={1807} height={1121} unoptimized zoomInProps={{ unoptimized: true }} />
+
+1. **自定义翻译服务名称**
+
+   自己取一个方便识别的名称，例如 `DA400-Qwen3.5-4B`。
+
+2. **模型**
+
+   勾选 **输入自定义模型名称**，填写刚记下的 `Qwen3.5-4B`。若使用其他模型，请填实际模型 ID。可按[本地模型 API](../settings/local-model-api) 的说明查看 `/v1/models` 返回的 `id`。
+
+3. **自定义 API 接口地址**
+
+   从 DA400 的 **API 访问** 窗口复制地址。本版填到 `/v1` 即可。若其他版本要求完整接口地址，在末尾追加一次 `/chat/completions`。
+
+4. **API Key**
+
+   核对地址指向自己的 DA400，再粘贴专用密钥。无需加 `Bearer` 前缀，切勿填写设备登录密码。
+
+点击面板顶部的 **点此测试服务**。本例中「普通翻译」和「流式对话」均显示绿色的「验证成功」。
+
+<ImageZoom src="/images/zh/explore/immersive-translate/config.png" alt="自定义 AI 配置表单、测试按钮和两项验证成功的结果" width={1807} height={1121} unoptimized zoomInProps={{ unoptimized: true }} />
+
+关闭右侧面板，回到 **翻译服务 → 场景服务分配**。在 **网页翻译** 右侧选择 `DA400-Qwen3.5-4B`。看到这个名称留在选择框中，就可以试译了。
+
+## 用 ArchWiki 试译一篇 Linux 文章
+
+打开 ArchWiki 的 [Desktop environment（桌面环境）](https://wiki.archlinux.org/title/Desktop_environment)。在插件面板中确认原文为 **英语**，目标语言为 **简体中文**，服务为 `DA400-Qwen3.5-4B`。若自动检测有误，可手动选择原文语言。例如阅读[西班牙语版](https://wiki.archlinux.org/title/Desktop_environment_(Espa%C3%B1ol))时，应选择西班牙语。
+
+保持 **AI 精翻** 关闭，点击 **翻译**。本例中标题旁出现了「桌面环境」，介绍图标、工具栏和壁纸的英文段落下方也出现了中文。点击 **显示原文** 可切回英文。
+
+<ImageZoom src="/images/zh/explore/immersive-translate/wiki.png" alt="DA400 翻译后的 ArchWiki 桌面环境页面，英文段落下方显示简体中文" width={1825} height={1035} unoptimized zoomInProps={{ unoptimized: true }} />
+
+**怎么确认是 DA400 在翻译？** 先核对面板选中的服务和服务里的地址，再翻译一篇没读过的长文。观察 StationOS Pro 桌面的 **AI 算力卡**，本次实测中 NPU 使用率在翻译期间升高，完成后回落。已有缓存时可能不会发起新请求。
+
+## 常见问题
+
+- **连不上或返回 `404`**：先用电脑打开 DA400 登录页。核对地址中的协议、端口和路径，只保留一个 `/v1`。使用 HTTPS 时需让电脑信任设备证书。
+- **返回 `401`**：重新复制有效的 API Key，确认没有多余空格。
+- **返回 `503` 或超时**：检查模型是否已启用、名称是否一致。模型忙时稍后再试，或将插件的 **并发数** 设为 `1`。
+- **没有对照译文**：检查原文语言和目标语言是否相同，在 **设置 → 基本设置 → 阅读方式** 选择 **双语对照**。
