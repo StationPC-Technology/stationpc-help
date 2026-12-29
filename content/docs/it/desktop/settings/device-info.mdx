@@ -1,0 +1,87 @@
+---
+sourceHash: 5d64db44ca37
+title: Informazioni sul dispositivo
+description: Consulta e modifica le informazioni di base del dispositivo e verifica i dati dell’hardware e della rete
+---
+
+Nella pagina Device Info puoi identificare il dispositivo e verificarne lo stato di funzionamento. Puoi consultare la versione del sistema, le specifiche hardware, il numero di serie e gli indirizzi di ogni porta di rete. Puoi anche modificare il nome del dispositivo o copiare lo Station ID e l’indirizzo IP.
+
+## Informazioni di base sul dispositivo
+
+| Campo o azione | Descrizione |
+| --- | --- |
+| Device Name | Mostra il nome attuale del dispositivo. Per modificarlo, fai clic sull’icona di modifica a destra del nome. Usa da 1 a 15 caratteri scegliendo tra lettere dell’alfabeto inglese, cifre e trattini (`-`). Il trattino (`-`) non può essere il primo o l’ultimo carattere. |
+| Station ID | Identifica il dispositivo per l’accesso remoto. Viene generato quando attivi il servizio di accesso remoto. Fai clic sul pulsante di copia per copiarlo o sull’ID per avviare la procedura di modifica. |
+| System Version | Indica la versione attuale di StationOS Pro, ad esempio `v1.1.0.17`. Se il sistema rileva una nuova versione, può comparire un avviso. |
+| System Run Time | Indica da quanto tempo il dispositivo è in funzione senza interruzioni dall’ultimo avvio. |
+| Last Startup Time | Riporta la data e l’ora dell’ultimo avvio secondo l’orologio di sistema. |
+
+![Informazioni sul dispositivo](/images/it/settings-img/device-info.png)
+
+## Informazioni sull’hardware
+
+La sezione Hardware Information è suddivisa in tre parti.
+
+| Sezione | Dati | A cosa servono |
+| --- | --- | --- |
+| CPU | Modello, frequenza di clock, numero di core e di thread della CPU | Per valutare le prestazioni del processore e la capacità di eseguire attività in parallelo. |
+| Memory | Capacità della memoria | Per valutare la memoria disponibile per applicazioni, container, indicizzazione e attività di AI. |
+| AI Module Expansion | Modello e potenza di calcolo del modulo AI, ad esempio RK1828 e 20 TOPS INT8 | Per verificare se il dispositivo dispone di hardware per l’accelerazione AI e valutarne la potenza di calcolo. |
+
+## Dettagli del dispositivo
+
+| Campo | Descrizione |
+| --- | --- |
+| Device Model | Indica il modello del dispositivo, ad esempio DA400. |
+| Serial Number | È uno degli identificativi univoci del dispositivo. Fai clic sul pulsante di copia per copiarlo rapidamente. È spesso richiesto per la registrazione, la garanzia e l’assistenza tecnica. |
+
+## Informazioni di rete
+
+La sezione Network Information mostra i dati di ogni porta di rete, ad esempio «Wired connection 1» e «Wired connection 2». Seleziona una porta per visualizzare i seguenti dati.
+
+| Campo | Descrizione |
+| --- | --- |
+| Network Name | Nome dell’interfaccia riconosciuto dal sistema, ad esempio `enP2p33s0`. |
+| Network Settings Info | Modalità duplex e MTU, ad esempio Full-duplex e MTU1500. |
+| IPv4 Address | Indirizzo IPv4 attuale. Fai clic sul pulsante di copia per copiarlo. |
+| IPv4 Connection Status | Indica se la connessione IPv4 è attiva. |
+| IPv6 Address | Indirizzo IPv6 attuale. Se manca, compare `-`. |
+| IPv6 Connection Status | Indica se la connessione IPv6 è attiva. |
+
+<Callout title="Suggerimento" type="info">
+  Se l’IP indicato in Device Info è diverso dall’indirizzo che usi per accedere al dispositivo, è possibile che più porte di rete siano connesse contemporaneamente. Usa l’indirizzo della sottorete a cui è connesso il client oppure controlla il gateway e il DNS di ogni interfaccia in Network Settings.
+</Callout>
+
+## Quali dati controllare
+
+| Situazione | Dati da controllare |
+| --- | --- |
+| Non riesci ad accedere al dispositivo dal browser | Indirizzi IPv4 e IPv6, stato della connessione e nome della porta in Network Information. |
+| Non riesci ad aggiungere il dispositivo da un client remoto | Station ID, versione del sistema e stato dell’interruttore in Remote Access. |
+| Vuoi sapere se puoi eseguire attività di AI o usare container | Numero di core e thread della CPU, capacità della memoria e potenza di calcolo del modulo AI. |
+| Devi contattare l’assistenza tecnica o richiedere un intervento in garanzia | Modello del dispositivo, numero di serie, versione del sistema e tempo di attività. |
+| Vuoi capire perché il dispositivo si riavvia ripetutamente | Data e ora dell’ultimo avvio e tempo di attività. Consulta anche i log di sistema in Log Center. |
+| Vuoi verificare le connessioni di più porte di rete | Indirizzi, modalità duplex, MTU e stato della connessione nella scheda di ciascuna porta. |
+
+## Come interpretare gli stati
+
+| Stato o sintomo | Significato | Cosa fare |
+| --- | --- | --- |
+| IPv4 funziona ma per IPv6 compare `-` | La connessione attuale non ha ottenuto un indirizzo IPv6. L’accesso tramite IPv4 può comunque funzionare. | Controlla le impostazioni SLAAC/DHCPv6 del router solo se ti serve IPv6. |
+| Una porta di rete risulta disconnessa | Il cavo è scollegato, la porta dello switch è difettosa o la negoziazione del collegamento non è riuscita. | Prova un altro cavo o un’altra porta, poi verifica lo stato dell’interfaccia in Network Settings. |
+| Il tempo di attività è molto breve | Il dispositivo è stato appena acceso o si è riavviato in modo imprevisto. | In Log Center, filtra le voci per utente selezionando System e controlla gli eventi di spegnimento, riavvio e aggiornamento. |
+| Compare un avviso di nuova versione | Il server degli aggiornamenti segnala un nuovo firmware. | Leggi le note di rilascio in Update & Restore ed esegui un backup prima di aggiornare. |
+
+## Domande frequenti
+
+### Se cambio il nome del dispositivo, cambia anche l’accesso ai file?
+
+Il nome serve principalmente a identificare il dispositivo e viene usato in alcune notifiche. In genere, modificarlo non cambia i percorsi di archiviazione né gli account. Se il client accede ai servizi tramite il nome host, riconnettilo usando il nuovo nome. Se accede tramite IP, di solito non cambia nulla.
+
+### Perché più porte di rete hanno un indirizzo IP?
+
+Un dispositivo con più porte di rete può mantenere attivi più collegamenti contemporaneamente. I dati di ciascuna porta sono mostrati separatamente. Usa sul client l’indirizzo che appartiene alla sua stessa sottorete. Se vuoi combinare la larghezza di banda di più collegamenti o garantire la ridondanza, valuta le opzioni di bridge di rete o aggregazione dei collegamenti in Network Settings.
+
+### Posso usare lo Station ID come account?
+
+No. Lo Station ID identifica il dispositivo per l’accesso remoto. Per accedere da remoto devi comunque inserire il nome utente e la password di un account locale del dispositivo. L’indirizzo email associato serve a collegare l’account di accesso remoto e a verificare la tua identità.

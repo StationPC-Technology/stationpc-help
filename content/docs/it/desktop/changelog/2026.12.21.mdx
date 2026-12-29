@@ -1,0 +1,137 @@
+---
+sourceHash: 890be08fc2d7
+title: 'Note sull’aggiornamento del sistema del 2026.12.21'
+---
+
+## Prima di aggiornare
+
+### Prodotti interessati
+
+Questo aggiornamento è destinato ai prodotti con StationOS Pro. Prima di aggiornare, verifica l’architettura del processore in base al modello del dispositivo.
+
+- Serie DA – serie DA400
+
+### Avvertenze per l’aggiornamento
+
+1. Per utilizzare le funzioni descritte, aggiorna il firmware di sistema, la suite di applicazioni o il client alla versione indicata o a una versione successiva.
+2. Alcune nuove funzioni delle suite di applicazioni richiedono una versione specifica del firmware di sistema. Se la versione installata è precedente alla versione minima compatibile, potresti non ricevere le notifiche di aggiornamento delle app o non riuscire a utilizzare correttamente queste funzioni.
+
+## Firmware di sistema e applicazioni di StationOS Pro
+### Informazioni sulla versione
+
+Versione del firmware di sistema – v1.5.1.17
+
+Questo aggiornamento introduce il backup e il ripristino della configurazione di sistema, nuove funzioni per Docker, la formattazione dei dischi interni, gli spazi di archiviazione migrabili e la riattivazione tramite LAN. Migliora i trasferimenti di file, la ricerca globale e la riproduzione multimediale, oltre alle impostazioni, agli aggiornamenti e ai download del client per PC. Per un funzionamento corretto, aggiorna il firmware, la suite di applicazioni e i relativi client all’ultima versione.
+
+### Sistema e aggiornamenti
+
+- La base di conoscenza del Centro assistenza si aggiorna online, sincronizza automaticamente la documentazione ufficiale a intervalli regolari e la mostra nella lingua dell’interfaccia.
+- Migliorate le traduzioni dei messaggi di avanzamento dell’aggiornamento del firmware e del ripristino delle impostazioni di fabbrica. La notifica di aggiornamento compare più tardi.
+- All’avvio dei servizi, il sistema verifica che siano pronti per rendere più affidabile l’avvio del firmware.
+- Eliminate le immagini residue delle finestre dopo la riduzione a icona di più app e corretti gli spostamenti delle finestre delle app dopo il ridimensionamento della finestra principale.
+- L’attività di configurazione di un nuovo dispositivo ora risulta completata anche quando l’accesso remoto è già attivo.
+
+### Rete e accesso remoto
+
+- Se la connessione non riesce durante l’accesso, una finestra mostra suggerimenti e un’opzione per riattivare il dispositivo tramite LAN con un solo clic.
+- Aggiunte le istruzioni per connettersi da Linux tramite NFS.
+- Migliorate la chiusura delle connessioni SMB non più valide e la gestione dell’attesa durante il ricaricamento per singolo utente per rendere le condivisioni più stabili.
+- Corretti gli errori di riconnessione delle sessioni SMB obsolete e di attivazione delle condivisioni.
+
+### Archiviazione e dischi
+
+- Puoi formattare i dischi interni. Durante la formattazione il sistema rimuove automaticamente gli array orfani.
+- Il sistema rileva gli spazi di archiviazione migrabili, mostra un avviso e propone una procedura di montaggio. Queste informazioni e opzioni sono visibili solo agli amministratori.
+- Prima di sostituire un disco, il sistema verifica se il disco di destinazione è ancora in uso in un vecchio array e lo libera. Rimosso il blocco che impediva di aggiungere dischi durante la riparazione di un array RAID10.
+- Corretti i problemi di avvio in modalità degradata dopo il riavvio di un array RAID1 e di subentro dei dischi di riserva a caldo. I dischi di riserva in attesa non risultano più membri attivi.
+- Quando elimini uno spazio di archiviazione con un disco assente, il sistema rimuove anche i punti di montaggio residui.
+
+### File e trasferimenti
+
+- Sul PC, Transfer Center include una scheda per i download e un motore di download locale. Puoi pianificare in blocco i download delle cartelle e accedere a tutti i download da un unico punto.
+- L’avanzamento delle eliminazioni viene calcolato in base al numero effettivo di byte e può essere seguito per ogni file.
+- Il selettore di file supporta le cartelle montate in remoto anche per la ricerca dei duplicati, la configurazione delle app, l’archiviazione dei log e la modifica dell’avatar.
+- Classificazione più precisa degli errori di rsync e nuovi messaggi in più lingue.
+- Risolti i problemi di scrittura su disco e di esecuzione simultanea delle attività in presenza di limiti di spazio per i caricamenti del team.
+- Lo stato dell’attività non blocca più indebitamente la ripresa dei download e i nuovi tentativi. I file scaricati non vengono più inclusi per errore tra quelli visualizzati di recente.
+
+### Contenuti multimediali e riproduzione
+
+- Il lettore salva la posizione di riproduzione dei video e permette di riprendere la visione dal punto in cui l’avevi interrotta.
+- Migliorati l’avvio e la fluidità della riproduzione nel lettore integrato in Files.
+- Dopo il trascinamento della barra di avanzamento, il lettore non mostra più codici anomali al posto della posizione corrente.
+
+### App Center e Docker
+
+- Le immagini Docker supportano aggiornamenti automatici con controlli programmati, ricreazione dei container dopo l’aggiornamento secondo i criteri impostati, aggiornamenti asincroni in blocco e notifiche dei risultati.
+- I log del terminale dei container supportano dati strutturati, esportazione in CSV, cronologia unificata, flussi in tempo reale ed eventi dei container.
+- Puoi elencare, caricare e scaricare i file dei container e consultare la cronologia dell’uso delle risorse per ciascun container.
+- La panoramica di Docker mostra le classifiche TOP5 dei container e dei progetti Compose. Le preferenze di visualizzazione delle statistiche e dei log vengono salvate per ciascun utente.
+- La finestra di avanzamento dell’installazione delle app mostra la durata stimata. L’interfaccia delle categorie di app filtra i risultati per piattaforma.
+- Durante la configurazione delle app puoi selezionare cartelle anche su punti di montaggio che contengono caratteri speciali.
+- Quando elimini un progetto Compose, il pulsante di conferma resta disattivato e mostra un indicatore di caricamento fino alla risposta dell’interfaccia.
+
+### Sicurezza e privacy
+
+- Le operazioni sensibili, tra cui il ripristino della cassaforte dei file e l’eliminazione in blocco, ora prevedono la verifica dell’identità dell’utente corrente e l’autenticazione a due fattori.
+
+### AI e base di conoscenza
+
+- Migliorati il recupero online dei contenuti del Centro assistenza e la sostituzione atomica della base di conoscenza. L’elenco e il conteggio dei documenti sono filtrati in base alla lingua dell’interfaccia.
+- Il riconoscimento intelligente dei file su unità montate in remoto ed esterne non restituisce più risultati completamente vuoti.
+- Dopo la modifica del nome di un file, la miniatura nell’indice di ricerca si aggiorna correttamente.
+- Allineata la soglia minima di riconoscimento delle immagini nella ricerca globale alla calibrazione usata in Photos.
+
+## Client
+### Client per iOS e Android
+
+Versione dell’app – v1.5.0
+
+- Puoi accedere ai dati offline. Gli elenchi e le cartelle offline si caricano più rapidamente e puoi trascinare e ingrandire le immagini nell’anteprima.
+- Aggiunti gli avvisi e la procedura di montaggio per gli spazi di archiviazione migrabili. Nella gestione dei dischi puoi formattare i dischi interni.
+- Uniformato lo stile delle pagine dei risultati di ricerca in Photos e resa più fluida la transizione durante il caricamento dell’avatar nella pagina iniziale.
+- Migliorata la disposizione della barra di avanzamento in fondo al lettore. Puoi di nuovo toccare un punto della barra per passare alla posizione corrispondente.
+- L’avviso di aggiornamento di Theater non ricompare più dopo l’installazione dell’aggiornamento.
+- Su Android, il download può di nuovo sovrascrivere un file con lo stesso nome.
+- Su iOS la riproduzione non si interrompe più automaticamente all’avvio della modalità Picture in Picture.
+- Eliminati lo sfarfallio e i blocchi della barra di avanzamento dei download.
+
+## Applicazioni
+### Photos
+
+Versione dell’app – v1.9.9
+
+- Puoi riprodurre le foto come presentazione.
+- Il passaggio tra le immagini è più fluido. Puoi cambiare pagina facendo clic sullo spazio vuoto e la rotazione ha effetto immediato.
+- Puoi trascinare il visualizzatore e massimizzare la finestra con un doppio clic. La barra superiore lascia spazio ai pulsanti della finestra.
+- Aggiunte altre operazioni, tra cui rotazione e gestione dei tag. Puoi aggiungere più elementi selezionati a un album.
+- Puoi spostare o copiare gli elementi in altre cartelle già importate.
+- Il testo e i pulsanti della finestra introduttiva non si sovrappongono più.
+- Puoi cercare nella raccolta usando i nomi dei tipi di contenuto multimediale in più lingue.
+- Gli avatar restano visibili quando un montaggio remoto è offline e la pagina non cambia più inaspettatamente dopo una ridenominazione.
+- Puoi annullare le attività di recupero. Risolto il blocco dell’indicatore di avanzamento delle attività.
+- La posizione di backup predefinita non viene più cancellata per errore e le copertine vengono visualizzate correttamente durante il caricamento dei file.
+- Gli archivi compressi conservano tutti i file con lo stesso nome. Eliminati gli avvisi ripetuti di stato offline.
+- Le attività di scansione dei montaggi remoti ora usano il nome del montaggio.
+
+### Theater
+
+Versione dell’app – v1.7.3
+
+- Nella pagina dei dettagli puoi scegliere a quali file applicare le azioni «Add to Series», «Unmatch» e «Remove from Library».
+- Ogni riga dei risultati proposti per «Add to Series» mostra il numero della stagione e il conteggio dei file.
+- Se lo stesso film è presente in più librerie, le versioni compaiono insieme e puoi avviare la riproduzione da qualsiasi libreria. La posizione di ripresa, i preferiti e lo stato di visione restano sincronizzati.
+- Uniformato lo stile degli elenchi di file nelle finestre di associazione manuale e nelle altre finestre analoghe.
+- Nelle impostazioni, le origini dati sono ora accessibili da una scheda. «Cloud Proxy» è stato rinominato «Official Services».
+- I percorsi montati in remoto riportano il nome del montaggio.
+- Risolto il problema che impediva di salvare l’associazione manuale quando la stessa serie era presente in più librerie.
+
+### Downloader
+
+Versione dell’app – v1.3.2
+
+- Puoi concedere l’autorizzazione alla CLI.
+- Aggiunto l’aggiornamento automatico dell’app.
+- Migliorato l’ordinamento delle tabelle.
+- Corretta la visualizzazione dei nomi di file abbreviati.
+- Ridotto il consumo eccessivo di memoria del processo qbittorrent-nox durante i periodi di inattività.

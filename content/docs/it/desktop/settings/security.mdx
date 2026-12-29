@@ -1,0 +1,227 @@
+---
+sourceHash: 974e10b23311
+title: Sicurezza
+description: Configura le porte di accesso, la verifica in due passaggi, la protezione IP, il firewall, i certificati e l’analisi del dispositivo
+---
+
+La pagina Security comprende sei schede, **Port Settings**, **Account Security**, **Protection**, **Firewall**, **Certificate** e **Device Analytics**. Usale per limitare i punti di accesso al sistema, controllare l’origine delle connessioni, cifrare le trasmissioni e consultare le opzioni relative alla privacy.
+
+## Impostazioni delle porte
+
+![Finestra di configurazione delle porte HTTP e HTTPS](/images/it/settings-img/security-port-settings.png)
+
+### Informazioni attuali
+
+La pagina mostra le porte attualmente in uso per accedere all’interfaccia web di amministrazione.
+
+| Campo | Valore predefinito | Descrizione |
+| --- | --- | --- |
+| HTTP Port | 9500 | Consente di accedere all’interfaccia di amministrazione tramite HTTP. |
+| HTTPS Port | 9501 | Consente di accedere all’interfaccia di amministrazione tramite HTTPS. |
+
+### Finestra di configurazione delle porte
+
+| Opzione | Descrizione |
+| --- | --- |
+| HTTP Port | Campo obbligatorio. Inserisci un numero da 1 a 65535 diverso da quello della porta HTTPS. |
+| HTTPS Port | Campo obbligatorio. Inserisci un numero da 1 a 65535. Se imponi HTTPS o attivi il reindirizzamento delle porte predefinite, il valore non può essere 0. |
+| Force HTTPS Connection | Reindirizza le connessioni HTTP a HTTPS. |
+| Redirect 80 and 443 Ports | Reindirizza la porta 80 alla porta HTTP e la 443 alla porta HTTPS. Se attivi questa opzione, puoi accedere al dispositivo senza specificare il numero di porta. |
+
+<Callout title="Attenzione" type="warn">
+  Se attivi il reindirizzamento delle porte predefinite, non puoi usare 80 o 443 come porta HTTP o HTTPS. Dopo la modifica, riapri l’interfaccia di amministrazione con la nuova porta e verifica di aver aggiornato anche le regole del firewall o di inoltro del router.
+</Callout>
+
+## Sicurezza degli account
+
+Nella scheda Account Security puoi impostare i criteri di verifica in due passaggi per l’intero sistema.
+
+![Impostazioni di sicurezza degli account](/images/it/settings-img/security-account-security.png)
+
+| Opzione | Descrizione |
+| --- | --- |
+| Require Two-Step Verification | Se attivi questa opzione, gli utenti soggetti al criterio devono completare il secondo passaggio di verifica con un codice monouso (OTP) quando accedono. |
+| All users | Applica il criterio a tutti gli utenti. |
+| Admins only | Rende obbligatoria la verifica in due passaggi solo per gli account amministratore. |
+| Specified users | Rende obbligatoria la verifica in due passaggi solo per gli utenti o i gruppi selezionati. |
+| Modifica degli utenti specificati | Usa il selettore di utenti e gruppi per aggiungere o rimuovere i destinatari del criterio. |
+
+<Callout title="Prerequisiti" type="info">
+  La verifica in due passaggi richiede il servizio di notifica via email. Prima di attivarla, configura l’indirizzo email del mittente in Settings → Notification Settings. Se disattivi il servizio email, il sistema potrebbe non riuscire a inviare i codici di verifica.
+</Callout>
+
+## Protezione
+
+Nella scheda Protection puoi bloccare automaticamente gli indirizzi IP da cui provengono tentativi di accesso sospetti e gestire gli elenchi degli indirizzi consentiti e bloccati.
+
+![Protezione dagli accessi sospetti ed elenchi degli indirizzi IP](/images/it/settings-img/security-protection.png)
+
+### Bloccare gli IP sospetti
+
+| Opzione | Descrizione |
+| --- | --- |
+| Block Suspicious IPs | Attiva questa opzione per bloccare i tentativi di accesso da IP sospetti in base alle regole configurate. |
+| Edit Rules | Imposta la soglia per il blocco automatico, l’intervallo in cui contare i tentativi e il tempo di attesa prima dello sblocco. |
+
+### Regole di blocco automatico
+
+| Campo | Valore predefinito | Valori ammessi | Descrizione |
+| --- | --- | --- | --- |
+| Login attempts | 10 tentativi | Da 1 a 100 | Numero di tentativi di accesso non riusciti che fa scattare il blocco. |
+| Within | 5 minuti | Da 1 a 10080 minuti | Intervallo in cui vengono conteggiati i tentativi non riusciti. |
+| Automatic unblock | 1 ora | 30 minuti, 1 ora, 1 giorno, 7 giorni, 30 giorni o blocco permanente | Tempo dopo il quale il sistema sblocca l’indirizzo IP. |
+
+### Indirizzi consentiti e bloccati
+
+| Elenco | Priorità ed effetto |
+| --- | --- |
+| Allowlist | Gli indirizzi IP e i blocchi CIDR in questo elenco possono sempre connettersi e accedere. Sono esenti dalle regole di blocco e hanno la precedenza sulla Blocklist. |
+| Blocklist | Il sistema limita sempre le connessioni e gli accessi dagli indirizzi IP e dai blocchi CIDR in questo elenco. |
+
+Le tabelle mostrano l’IP del client, l’ultimo accesso, la scadenza (per la Blocklist), l’indicazione di blocco permanente e le note. Sono disponibili le seguenti operazioni.
+
+| Operazione | Descrizione |
+| --- | --- |
+| Add | Inserisci uno o più indirizzi IP o blocchi CIDR, separandoli con virgole o andando a capo. Nella Blocklist puoi anche scegliere quando sbloccarli. |
+| Remark | Inserisci una nota di massimo 180 caratteri per indicare l’origine o lo scopo della voce. |
+| Delete | Seleziona una o più voci ed eliminale per rimuovere le restrizioni corrispondenti. |
+
+## Firewall
+
+La scheda Firewall consente di controllare il traffico di rete tramite regole in entrata e in uscita.
+
+![Firewall e regole in entrata e in uscita](/images/it/settings-img/security-firewall.png)
+
+### Impostazioni di base
+
+| Opzione | Descrizione |
+| --- | --- |
+| Firewall | Attiva il firewall per controllare il traffico in base alle regole in entrata e in uscita. |
+| Advanced Settings | Configura la modalità di funzionamento e l’autorizzazione predefinita del traffico LAN. |
+
+### Impostazioni avanzate
+
+| Opzione | Descrizione |
+| --- | --- |
+| Work mode | Auto dà la precedenza alla modalità nativa di XDP. Generic usa lo stack di rete tradizionale del kernel. Se riscontri problemi di compatibilità, cambia modalità. |
+| LAN | Se consenti l’accesso per impostazione predefinita, il firewall lascia passare il traffico della LAN e riduce il rischio di bloccare per errore l’interfaccia di amministrazione. |
+
+### Regole in entrata e in uscita
+
+| Campo | Descrizione |
+| --- | --- |
+| Network | Scegli tutte le interfacce o un’interfaccia di rete specifica. |
+| Port | Inserisci una porta, più porte separate da virgole o un intervallo, ad esempio `80`, `443` o `1-65535`. |
+| Protocol | Scegli tutti i protocolli oppure TCP, UDP o ICMP. |
+| Source IP / Destination IP | Specifica un IP o un blocco CIDR. Usa l’IP di origine per il traffico in entrata e quello di destinazione per il traffico in uscita. |
+| Permission | Consenti o nega l’accesso. |
+| Status | Indica se la regola è attiva o disattivata. |
+| Remark | Descrivi lo scopo della regola. |
+| Ordine | Trascina le regole per riordinarle. Quelle più in alto hanno priorità maggiore. |
+| When no rules match | Scegli se consentire o negare l’accesso per impostazione predefinita quando nessuna regola corrisponde. |
+
+<Callout title="Rischio di perdere l’accesso" type="error">
+  Regole del firewall errate possono rendere irraggiungibili l’interfaccia di amministrazione, l’accesso remoto o i servizi delle applicazioni. Mantieni aperta la sessione di amministrazione attuale e consenti innanzitutto il traffico sulle porte di amministrazione e SSH e quello della LAN.
+</Callout>
+
+## Certificati
+
+Nella scheda Certificate puoi gestire i certificati usati dal sistema per HTTPS, FTPS, WebDAV e l’accesso remoto.
+
+![Elenco dei certificati e dettagli del certificato di sistema](/images/it/settings-img/security-certificate.png)
+
+### Elenco dei certificati
+
+| Campo | Descrizione |
+| --- | --- |
+| Nome del certificato | Nome che consente di riconoscere il certificato. |
+| Tipo di certificato | Certificato autofirmato del sistema, certificato Let's Encrypt o certificato importato. |
+| Issuer | Autorità che ha emesso il certificato. |
+| Alternative Domains | Altri nomi di dominio coperti dal certificato. Se non ce ne sono, appare `-`. |
+| Validity Period | Data di scadenza. |
+| Auto Renew | Il sistema può rinnovare automaticamente i certificati di sistema e quelli di Let's Encrypt prima della scadenza. |
+| Stato | Valido, in scadenza o scaduto. |
+| Azioni | Puoi visualizzare o modificare i dettagli, aggiornare, scaricare o eliminare il certificato. L’eliminazione è irreversibile. |
+
+### Aggiungere un certificato
+
+| Metodo | Descrizione |
+| --- | --- |
+| Import certificate | Carica dal computer o seleziona sul NAS il file del certificato, il file della chiave privata e, se necessario, il certificato intermedio. Scegli questa opzione se hai già un certificato emesso da un’autorità di certificazione (CA). |
+| Get certificate | Ottieni un certificato gratuito da Let's Encrypt con rinnovo automatico. Inserisci un indirizzo email e seleziona un dominio DDNS oppure un dominio personalizzato con il relativo provider. |
+
+### Prima di richiedere un certificato Let's Encrypt
+
+- Per i certificati gratuiti sono previsti limiti alla frequenza e al numero delle richieste.
+- Per la convalida HTTP, inoltra la porta 80 al NAS. Per la convalida DNS è necessario il supporto del provider.
+- Il dominio deve puntare all’indirizzo IP pubblico attuale.
+- Una volta ottenuto il certificato, il sistema lo rinnova automaticamente prima della scadenza.
+
+### Configurazione dei servizi
+
+Usa **Service Config** per selezionare i certificati da assegnare a FTPS, WebDAV e all’accesso remoto. Dopo la conferma, i servizi interessati usano i certificati selezionati per stabilire connessioni cifrate.
+
+## Analisi del dispositivo
+
+La scheda Device Analytics contiene due opzioni relative alla privacy.
+
+![Opzioni di analisi del dispositivo e servizio webfind](/images/it/settings-img/security-device-analytics.png)
+
+| Opzione | Descrizione |
+| --- | --- |
+| Join the Device Analytics Improvement Program | Il sistema raccoglie alcuni dati anonimi sull’utilizzo per analizzare l’uso del prodotto, aumentarne la stabilità e migliorarne le funzioni. Puoi abbandonare il programma in qualsiasi momento. |
+| Enable webfind service | Attiva questa opzione per rilevare i dispositivi Station OS nella LAN. Per fornire il servizio, il sistema raccoglie gli indirizzi IP e le informazioni sulle porte. |
+
+Entrambe le descrizioni rimandano all’informativa sulla privacy. Se preferisci non partecipare alla raccolta dei dati o non rendere il dispositivo rilevabile nella LAN, disattiva l’opzione corrispondente.
+
+<Callout title="Misure di sicurezza consigliate" type="info">
+  Attiva HTTPS e rendilo obbligatorio. Abilita la verifica in due passaggi, la protezione dagli IP sospetti e il firewall. Apri solo le porte necessarie e configura il rinnovo automatico dei certificati. Per l’accesso da reti esterne, preferisci Station ID o una VPN.
+</Callout>
+
+## Come configurare le porte
+
+| Scenario | Consiglio |
+| --- | --- |
+| LAN domestica | Puoi mantenere HTTP e HTTPS. Mantieni la sessione aperta solo sui dispositivi fidati. |
+| Rete pubblica o condivisa | Attiva HTTPS e Force HTTPS Connection per evitare di inviare le password in chiaro. |
+| Vuoi solo omettere il numero di porta | Attiva il reindirizzamento delle porte 80 e 443 e aggiorna anche le regole del router e del firewall. |
+| Modifica delle porte predefinite | Scegli una porta libera tra 1024 e 65535 ed evita conflitti con SMB, FTP e SSH. |
+| Accesso remoto | Preferisci Station ID o una VPN ed evita di esporre direttamente le porte di amministrazione. |
+
+## Confronto dei criteri di verifica in due passaggi
+
+| Ambito | Vantaggio | Quando usarlo |
+| --- | --- | --- |
+| All users | Offre il livello di protezione di base più alto. | Su dispositivi che contengono file sensibili o sono usati da più persone. |
+| Admins only | Concilia sicurezza e praticità per gli utenti comuni. | Sui dispositivi di casa o quando gli account ordinari hanno privilegi limitati. |
+| Specified users | Consente di proteggere in modo mirato gli account più a rischio. | Per proteggere solo account specifici, ad esempio quelli per backup, contabilità o manutenzione. |
+
+Dopo l’attivazione del criterio, gli utenti interessati devono configurare la verifica tramite app di autenticazione o email in Personal Settings. Prima di attivare il criterio, l’amministratore deve verificare che il servizio email funzioni.
+
+## Consigli per la protezione IP
+
+- **Allowlist**. Inserisci gli indirizzi fissi della rete aziendale, gli IP di uscita della rete domestica e della VPN e gli indirizzi degli host bastione.
+- **Blocklist**. Inserisci le origini dei tentativi di accesso ripetuti, i segmenti di rete compromessi e gli indirizzi da cui provengono scansioni accertate.
+- **Soglia**. Per i dispositivi di casa puoi impostare una soglia più rigorosa. Evita soglie troppo basse se più persone usano il dispositivo o se il traffico passa attraverso un proxy condiviso.
+- **Tempo di sblocco**. Per i dispositivi critici puoi impostare un tempo più lungo. Per le reti temporanee, scegli un tempo breve per facilitare il ripristino dell’accesso.
+- **VPN**. Le variazioni dell’IP di uscita influiscono sui risultati del rilevamento. Se necessario, usa un IP di uscita fisso o un indirizzo personalizzato per il rilevamento.
+
+## Come definire le regole del firewall
+
+1. Consenti prima il traffico sulle porte di amministrazione e SSH e quello del segmento di rete della LAN.
+2. Individua i servizi che devono accettare connessioni in entrata, ad esempio HTTPS, WebDAV e FTPS, e le relative porte.
+3. Crea regole limitate allo stretto necessario in base all’IP di origine, al protocollo e alla porta.
+4. Usa regole di blocco per bloccare le origini che sai di non dover autorizzare.
+5. Trascina le regole per modificarne la priorità. Il sistema valuta per prime quelle più in alto.
+6. Imposta il criterio predefinito. Se hai poca esperienza con i firewall, inizialmente consenti l’accesso e applica restrizioni più severe dopo aver verificato le regole.
+7. Mantieni aperta una sessione di amministrazione finché non hai verificato che le nuove regole funzionino correttamente.
+
+## Risoluzione dei problemi relativi ai certificati
+
+| Problema | Verifiche |
+| --- | --- |
+| Il browser segnala che il dominio non corrisponde al certificato | Verifica che il dominio visitato sia tra i nomi alternativi del certificato. |
+| Richiesta a Let's Encrypt non riuscita | Controlla la risoluzione del dominio, l’inoltro della porta 80, le autorizzazioni API e i limiti di frequenza delle richieste. |
+| Accesso tramite HTTPS non disponibile | Controlla la porta HTTPS e il firewall e verifica di aver selezionato un certificato nella configurazione del servizio. |
+| Rinnovo automatico non avvenuto | Controlla l’ora di sistema, la risoluzione DNS e la raggiungibilità delle porte 80 e 443. |
+| Dopo l’importazione il client non considera attendibile il certificato | Verifica se manca un certificato intermedio o se il certificato è autofirmato. |

@@ -1,0 +1,137 @@
+---
+sourceHash: d09f21bfb245
+title: Sblocco permanente di OSTree
+description: Configura con ostree-overlay un overlay persistente e scrivibile per la directory di sistema /usr
+---
+
+StationOS Pro usa OSTree per gestire gli aggiornamenti del sistema. Di norma, la directory `/usr` fa parte della versione del sistema attualmente distribuita tramite OSTree e nella configurazione predefinita non è adatta a modifiche dirette e permanenti. Per `/usr`, `ostree-overlay` configura una directory upperdir condivisa di overlayfs, così da conservare i dati scritti anche quando si passa da una distribuzione OSTree a un’altra.
+
+Questa guida si applica ai sistemi in cui `/var` è una partizione separata montata da systemd. Il montaggio dell’overlay avviene tramite un servizio systemd dopo che `/var` è diventata disponibile, al termine della fase initramfs.
+
+<Callout title="Rischi dell’operazione" type="warn">
+  Lo sblocco permanente riduce la protezione del sistema. Le modifiche ai file di sistema possono compromettere il funzionamento dei servizi, causare errori di aggiornamento o impedire l’avvio del dispositivo. Prima di procedere, esegui un backup dei dati importanti e assicurati di avere familiarità con la riga di comando di Linux e la manutenzione del sistema.
+</Callout>
+
+## Prerequisiti
+
+1. Accedi al dispositivo tramite SSH ed esegui i comandi con un account con privilegi di amministratore.
+2. Verifica che `/var` sia montata correttamente.
+3. Assicurati che sul dispositivo ci sia spazio sufficiente per salvare i contenuti dell’overlay.
+4. Prendi nota dei file di sistema da modificare ed esegui un backup degli originali prima di procedere.
+
+Usa il seguente formato per i comandi.
+
+```bash
+sudo ostree-overlay <command>
+```
+
+## Percorsi principali
+
+| Elemento | Percorso |
+| --- | --- |
+| File di attivazione | `/var/lib/.ostree-usr-overlay.enabled` |
+| Directory di stato | `/var/lib/ostree-usr-overlay` |
+| Directory upper | `/var/lib/ostree-usr-overlay/upper` |
+| Directory work | `/var/lib/ostree-usr-overlay/work` |
+
+## Creazione e attivazione dell’overlay
+
+Al primo utilizzo, esegui questo comando.
+
+```bash
+sudo ostree-overlay create
+```
+
+Il comando `create` crea la directory di stato dell’overlay, abilita il servizio, crea il file di attivazione, avvia il servizio e rimonta `/usr` in modalità scrivibile.
+
+Al termine, verifica lo stato con questo comando.
+
+```bash
+sudo ostree-overlay status
+```
+
+Prima di modificare i file di sistema, verifica nell’output che il file di attivazione, la directory di stato, lo stato del montaggio e la possibilità di scrivere in `/usr` corrispondano alle attese.
+
+## Gestione dell’overlay
+
+| Comando | Descrizione |
+| --- | --- |
+| `create` | Crea la directory di stato dell’overlay, abilita il servizio, crea il file di attivazione, avvia il servizio e rimonta `/usr` in modalità scrivibile. |
+| `enable` | Riabilita il servizio esistente, ripristina il file di attivazione, avvia il servizio e rimonta `/usr` in modalità scrivibile. |
+| `disable` | Rimuove il file di attivazione. Il riavvio è necessario solo se l’overlay è in uso. |
+| `destroy` | Elimina la directory di stato dell’overlay. Esegui il comando solo se l’overlay è disabilitato e inattivo. |
+| `rw` | Rimonta l’overlay attivo di `/usr` in modalità scrivibile. |
+| `ro` | Rimonta l’overlay attivo di `/usr` in sola lettura. |
+| `status` | Mostra il file di attivazione, la directory di stato e lo stato del montaggio e indica se è possibile scrivere in `/usr`. |
+
+## Blocco temporaneo della partizione di sistema
+
+Dopo aver abilitato l’overlay, se per il momento non devi modificare `/usr`, puoi rimontare l’overlay attivo in sola lettura.
+
+```bash
+sudo ostree-overlay ro
+```
+
+Quando devi modificare di nuovo `/usr`, rimonta l’overlay in modalità scrivibile.
+
+```bash
+sudo ostree-overlay rw
+```
+
+Al termine delle modifiche, ti consigliamo di eseguire di nuovo `ro` per ridurre il rischio di modifiche accidentali.
+
+## Comportamento all’avvio
+
+Se il file di attivazione è presente, `ostree-usr-overlay.service` richiama `mount-rw`. All’avvio del dispositivo, l’overlay viene quindi montato per impostazione predefinita in modalità scrivibile.
+
+Se dopo il riavvio del dispositivo `/usr` non risulta montata come previsto, controlla innanzitutto lo stato.
+
+```bash
+sudo ostree-overlay status
+```
+
+Prima di contattare l’assistenza tecnica software, verifica lo stato del servizio e controlla che `/var/lib/ostree-usr-overlay` sia in ordine. Se lo stato non è chiaro, evita di creare o eliminare ripetutamente la directory di stato.
+
+## Disattivazione e rimozione
+
+Per disabilitare solo l’attivazione automatica all’avvio, esegui questo comando.
+
+```bash
+sudo ostree-overlay disable
+```
+
+Esegui il comando seguente solo dopo aver verificato che l’overlay non ti serva più e che sia disabilitato e inattivo.
+
+```bash
+sudo ostree-overlay destroy
+```
+
+Il comando `destroy` elimina la directory di stato dell’overlay e tutto il suo contenuto. Prima di eseguirlo, assicurati di non dover conservare le modifiche apportate al sistema.
+
+## Gestione dei conflitti
+
+Prima di montare l’overlay, `ostree-overlay` rimuove dalla directory upper i file whiteout `.wh.*` e i contenuti in conflitto con la versione corrente di `/usr`.
+
+Se l’elemento in conflitto è una directory presente in entrambi i percorsi, lo script la conserva e continua a controllarne il contenuto in modo ricorsivo. Gli elementi aggiunti al suo interno possono quindi essere mantenuti. Lo script non verifica né rimuove gli attributi estesi (xattr) delle directory opache.
+
+## Comandi che puoi ripetere
+
+Puoi eseguire più volte i comandi seguenti in sicurezza. Se il sistema si trova già nello stato desiderato, ripeterli non ha ulteriori effetti.
+
+```text
+create
+enable
+disable
+mount-rw
+mount-ro
+rw
+ro
+status
+destroy
+```
+
+Per motivi di sicurezza, se `/usr` usa un overlay esterno che non è gestito tramite la directory di stato indicata sopra, `ostree-overlay` si rifiuta di assumerne la gestione.
+
+<Callout title="Risoluzione dei problemi" type="error">
+  Se il dispositivo non si avvia, i servizi funzionano in modo anomalo, un aggiornamento fallisce o le modifiche scompaiono inaspettatamente, interrompi le modifiche. Conserva l’output di `status` e gli ultimi comandi eseguiti e contatta l’assistenza tecnica software.
+</Callout>

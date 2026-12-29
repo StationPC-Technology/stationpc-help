@@ -58,7 +58,7 @@ function createSearchAPI(locale: string): SearchAPI {
   const options =
     config.search === 'cjk'
       ? { tokenizer: getCjkTokenizer(locale) }
-      : { language: config.search as 'english' };
+      : { language: config.search };
 
   return createFromSource(loaderFor(locale), {
     ...options,

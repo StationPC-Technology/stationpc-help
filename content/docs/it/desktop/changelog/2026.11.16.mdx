@@ -1,0 +1,104 @@
+---
+sourceHash: 27ebeaeed7d2
+title: 'Note sull’aggiornamento del sistema del 2026.11.16'
+---
+
+## Prima di aggiornare
+
+### Prodotti interessati
+
+Questo aggiornamento è destinato ai prodotti con StationOS Pro. Prima di aggiornare, verifica l’architettura del processore in base al modello del dispositivo.
+
+- Serie DA – serie DA400
+
+### Avvertenze per l’aggiornamento
+
+1. Per utilizzare le funzioni descritte, aggiorna il firmware di sistema, la suite di applicazioni o il client alla versione indicata o a una versione successiva.
+2. Alcune nuove funzioni delle suite di applicazioni richiedono una versione specifica del firmware di sistema. Se la versione installata è precedente alla versione minima compatibile, potresti non ricevere le notifiche di aggiornamento delle app o non riuscire a utilizzare correttamente queste funzioni.
+
+## Firmware di sistema e applicazioni di StationOS Pro
+### Informazioni sulla versione
+
+Versione del firmware di sistema – v1.3.0.10
+
+Questo aggiornamento migliora soprattutto la stabilità dei montaggi remoti, della gestione dello spazio di archiviazione, dei trasferimenti di file, di Docker e di App Center. Migliora anche l’uso dell’UPS, degli aggiornamenti di sistema e dell’AI. Per un funzionamento corretto, aggiorna il firmware, la suite di applicazioni e i relativi client all’ultima versione.
+
+### Sistema e aggiornamenti
+
+- Migliorati l’aggiornamento dello stato dell’UPS nel client e le notifiche sulle variazioni della carica. Le notifiche sono riservate agli amministratori, sono disponibili in più lingue e aprono la pagina corrispondente con un clic.
+- Migliorati i controlli sul livello di carica insufficiente dell’UPS e sullo stato all’avvio, oltre alla protezione durante la ridistribuzione del servizio per ridurre gli spegnimenti involontari e le interruzioni del monitoraggio.
+- Le modalità della ventola ora sono «Automatic» e «Full Speed». La modalità «Silent» è stata rimossa.
+- L’attività di configurazione di un nuovo dispositivo risulta completata solo al termine della creazione effettiva delle risorse, evitando indicazioni errate nella procedura guidata.
+- Gli aggiornamenti programmati del DDNS non si interrompono più dopo una variazione improvvisa dell’ora di sistema.
+- Corretti i problemi che impedivano di ripetere il caricamento manuale del firmware a causa di sessioni rimaste aperte, facevano retrocedere l’indicatore di avanzamento OTA o impedivano di riprovare dopo un errore.
+
+### Rete e accesso remoto
+
+- Migliorata la gestione dello stato dei montaggi remoti in tutte le fasi. Il sistema verifica la disponibilità e la risposta della risorsa remota prima del montaggio, attende la fine dello smontaggio e cancella dalla cache gli elenchi obsoleti se il caricamento fallisce.
+- I montaggi remoti SMB riutilizzano la configurazione corrente di rclone per rendere più stabili i montaggi ripetuti.
+- Migliorata la mappatura tra la radice globale delle condivisioni NFS e l’archiviazione esterna. Dopo il riavvio, il sistema ripristina automaticamente gli alias delle condivisioni e conserva i nomi visualizzati delle unità esterne.
+- Migliorato il passaggio tra rete locale e remota quando accedi con Station ID. Il desktop si riconnette automaticamente dopo lo spegnimento e il riavvio.
+
+### Archiviazione e dischi
+
+- Prima di creare uno spazio di archiviazione, il sistema rimuove dai dischi che ne faranno parte le partizioni e le firme residue per ridurre gli errori causati da dati precedenti.
+- Il montaggio usa un blocco esclusivo per ciascun volume e gestisce le richieste ripetute sui volumi già montati senza segnalare falsi errori. Lo smontaggio scrive su disco solo i dati interessati.
+- Le schede delle modalità RAID indicano le possibilità di espansione dei dischi. La disposizione degli elementi e la selezione predefinita nella finestra di verifica dei dischi sono più chiare.
+- Migliorata la visualizzazione dei testi lunghi, dello stato di salute e dei numeri di serie nei dettagli dei dischi per evitare testi troncati o spazi vuoti.
+- Corretti tre problemi che facevano apparire liberi i dischi NVMe in array attivi, causavano errori di verifica dopo la corretta rimozione della cache SSD e nascondevano gli stati intermedi durante la creazione della cache SSD.
+- I dischi di un pool di archiviazione non vengono più segnalati erroneamente come unità con file system sconosciuto. I guasti dei dischi ora sono distinti dalle anomalie generiche.
+
+### File e trasferimenti
+
+- I dettagli dei file mostrano risoluzione, data e ora di acquisizione e durata, a seconda che si tratti di foto o video. Puoi anche aggiungere un’immagine ai preferiti dall’anteprima.
+- Migliorati il controllo dei nomi vuoti o contenenti spazi alla creazione delle cartelle, l’ordinamento e i filtri delle condivisioni tramite link esterni e la finestra di selezione degli utenti.
+- L’ordine delle attività sui file è più coerente con gli aggiornamenti in tempo reale. Le attività in pausa non risultano più fallite e quelle in attesa hanno priorità alla ripresa del trasferimento.
+- Migliorati il calcolo delle autorizzazioni combinate delle cartelle del team e la restituzione delle autorizzazioni effettive. L’ordinamento segue l’ora di modifica sul disco e la ricerca include tutte le cartelle del team a cui hai accesso.
+- La ricerca dei duplicati ignora i file illeggibili per evitare che un singolo problema di autorizzazioni interrompa l’intera scansione.
+- Corretti lo spostamento al posto della copia quando trascini tenendo premuto Ctrl, la falsa conferma di copia del codice QR con gli appunti vuoti e l’impossibilità di espandere le cartelle durante la ricerca.
+- Corretti l’avviso di copia parziale quando annullavi la copia di un singolo file, l’impossibilità di aprire le cartelle dopo l’annullamento di un caricamento e i conteggi errati nelle attività con più file.
+
+### Contenuti multimediali e riproduzione
+
+- Il lettore precarica i sottotitoli incorporati all’avvio della riproduzione. Al primo cambio dei sottotitoli non occorre più eseguire il demultiplexing dell’intero disco.
+- Le miniature delle immagini RAW ora usano l’anteprima incorporata dalla fotocamera e ne rispettano lo stile cromatico.
+- Migliorata l’elaborazione delle immagini per una visualizzazione più uniforme e stabile tramite HDMI.
+
+### App Center e Docker
+
+- Il desktop del PC include un collegamento a File Sync. Se l’app manca, puoi confermare l’installazione e seguire le istruzioni. Se è già installata, puoi avviarla direttamente.
+- In Files e nelle finestre dei log e del terminale di Docker puoi aprire fino a 5 istanze nella stessa finestra.
+- Nell’App Store puoi filtrare le app per categoria già all’avvio a freddo. La corrispondenza esatta evita di includere altre categorie con nomi parzialmente coincidenti.
+- I dettagli delle app mostrano sviluppatore, editore, contratto di licenza e link al codice sorgente e alla guida. Corretta la mancata sincronizzazione di icone e copertine.
+- Le notifiche, i log e l’indicatore di avanzamento mostrano la causa degli errori di installazione delle app, ad esempio un conflitto di porte.
+- Il pacchetto può definire un’opzione di attivazione e un percorso di montaggio predefinito per le cartelle accessibili all’app. Le autorizzazioni dei percorsi gestiti sono più chiare.
+- Quando crei un container Docker puoi cercare immagini per parola chiave. La modifica del percorso del progetto conserva la configurazione e i controlli periodici rispettano la posizione di archiviazione selezionata.
+- Docker integra automaticamente i pool di indirizzi predefiniti per evitare errori nella creazione di reti dopo l’installazione di numerose app.
+- La mappatura dei volumi Docker ora impedisce di montare nei container percorsi di sistema come la directory radice. Le pagine di creazione e conferma verificano entrambe i percorsi.
+
+### AI e base di conoscenza
+
+- Il menu di selezione raggruppa i modelli locali per famiglia e permette di passare da un modello scaricato all’altro. Un avviso indica quando manca un modello configurato.
+- Durante la migrazione dello spazio di archiviazione dei modelli locali, lo stato della migrazione è visibile in tutte le schermate interessate per evitare operazioni involontarie.
+- La base di conoscenza ripristina automaticamente le dipendenze e i vettori mancanti. Lo stato del database vettoriale non impedisce più di eliminare la base di conoscenza.
+- Risolto il problema che generava risposte sempre in cinese in caso di perdita dei vettori della base di conoscenza.
+- Puoi di nuovo ridimensionare la finestra di Station AI trascinandone i bordi.
+
+## Client
+### Client per iOS e Android
+
+Versione dell’app – v1.3.0
+
+- Le librerie di Theater supportano la sincronizzazione differenziale e si aggiornano automaticamente quando cambiano i contenuti. Puoi controllare lo stato della scansione e interromperla.
+- Nelle impostazioni AI puoi attivare o disattivare il riconoscimento video e selezionarne il livello. Se i risultati della ricerca hanno una bassa affidabilità, un messaggio suggerisce di cambiare il prompt.
+- I dettagli delle app includono link allo sviluppatore, all’editore e alle informazioni sulla conformità. Puoi espandere descrizione, registro delle modifiche e novità quando superano le tre righe.
+- Il widget di Theater nella pagina iniziale mostra una serie di schede per riprendere la visione, con stagione ed episodio. Migliorate la gestione delle versioni dei film e le operazioni degli amministratori.
+- Gli album dei bambini, gli album condivisi e la condivisione tramite link esterni funzionano come nella versione web. Puoi spostare gli album nel cestino o eliminarli definitivamente.
+- Migliorati i colori, il raggruppamento dei punti e le prestazioni durante lo spostamento e lo zoom della mappa di Photos. Il cursore delle date e le date degli album seguono la lingua del sistema.
+- Migliorata la gestione delle riconnessioni e delle interruzioni durante il backup delle foto. Il backup non risulta più in pausa durante la connessione e i tentativi automatici dopo un’interruzione sono più affidabili.
+- Migliorati i filtri e l’ordinamento delle condivisioni tramite link esterni. Le informazioni sull’eliminazione dei file, i dettagli multimediali e lo stato dei trasferimenti sono più chiari.
+- Su iOS, quando scarichi immagini o video puoi salvarli in una cartella del telefono o nella libreria fotografica.
+- Se i servizi di Photos o Theater non sono installati o attivi, un avviso lo segnala. L’accesso riprende automaticamente all’attivazione del servizio.
+- Le impostazioni di rete supportano l’aggregazione dei collegamenti e aggiornano periodicamente lo stato del Wi-Fi. Le modalità di spegnimento dell’UPS sono allineate a quelle del PC. Se la verifica in due passaggi è attiva, puoi disattivarla tramite l’apposita opzione.
+- Le chiamate alle interfacce vengono ripetute automaticamente in caso di errore e registrate in log consultabili tramite ricerca. Migliorati i tempi limite di connessione e i messaggi di errore.
+- Completate le traduzioni mancanti e migliorati i testi delle date in sei lingue. Corretti un arresto anomalo all’avvio su iOS 27 e la visualizzazione delle icone adattive su Android.

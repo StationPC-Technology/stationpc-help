@@ -22,13 +22,20 @@ function startOfflineServer() {
     const { documents, history, question } = JSON.parse(body.messages[1].content);
     assert.ok(documents.length > 0 && documents.length <= 4);
     const first = documents[0];
-    const scope = first.url.split('/').slice(0, first.url.startsWith('/zh/') ? 3 : 2).join('/') + '/';
+    const scope = first.url.match(/^\/(?:[^/]+\/)?(?:desktop|portable)\//)?.[0];
+    assert.ok(scope);
     for (const doc of documents) {
       assert.ok(doc.url.startsWith(scope));
       assert.ok(doc.text.length <= 4500);
     }
     if (question === 'fail') return new Response('do not expose provider details', { status: 500 });
     let content = 'Test only [1]';
+    if (question === 'Come faccio il backup dei file?') {
+      assert.match(body.messages[0].content, /in Italiano\./);
+      assert.equal(scope, '/it/desktop/');
+      assert.ok(documents.some((doc) => doc.url === '/it/desktop/app-guide/backup'));
+      content = 'Consulta la guida [1]';
+    }
     if (question === 'unknown') content = 'NO_EVIDENCE';
     if (question === 'unverified') content = 'Test only [999]';
     if (question === 'follow up') {
@@ -45,7 +52,7 @@ function startOfflineServer() {
   require('./.next/standalone/server.js');
 }
 
-test('standalone chat scopes real documents and never returns arbitrary links or provider errors', async (t) => {
+async function chatFixture(t) {
   assert.ok(existsSync('.next/standalone/server.js'), 'Run npm run build first');
   const listener = createServer().listen(0, 'localhost');
   await once(listener, 'listening');
@@ -75,6 +82,18 @@ test('standalone chat scopes real documents and never returns arbitrary links or
     return (await response.text()).trim().split('\n').map((line) => JSON.parse(line));
   };
 
+  return { events, post };
+}
+
+test('Italian Ask AI retrieves Italian guides, requests Italian answers and cites local pages', async (t) => {
+  const { events } = await chatFixture(t);
+  const italian = await events({ locale: 'it', path: '/it/desktop', question: 'Come faccio il backup dei file?' });
+  assert.deepEqual(italian[0], { type: 'text', text: 'Consulta la guida [1]' });
+  assert.match(italian.at(-1).sources[0].url, /^\/it\/desktop\//);
+});
+
+test('standalone chat scopes real documents and never returns arbitrary links or provider errors', async (t) => {
+  const { events, post } = await chatFixture(t);
   const question = '如何备份文件？';
   assert.equal((await post({ question }, 'https://invalid.example')).status, 403);
   assert.equal((await post({ question, path: '/portable' })).status, 400);

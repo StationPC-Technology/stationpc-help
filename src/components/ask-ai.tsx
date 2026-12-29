@@ -88,7 +88,7 @@ export function AskButton() {
     >
       <Sparkles aria-hidden size={15} />
       <span className={label.length > 9 ? 'ask-long-label' : undefined}>{label}</span>
-      {label.length > 9 && <span className="ask-short-label">Ask AI</span>}
+      {label.length > 9 && <span className="ask-short-label">{context.locale === 'it' ? 'Chiedi' : 'Ask AI'}</span>}
     </button>
   );
 }

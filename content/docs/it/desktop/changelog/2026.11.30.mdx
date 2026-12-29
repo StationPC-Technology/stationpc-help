@@ -1,0 +1,138 @@
+---
+sourceHash: d8e6ddb8045c
+title: 'Note sull’aggiornamento del sistema del 2026.11.30'
+---
+
+## Prima di aggiornare
+
+### Prodotti interessati
+
+Questo aggiornamento è destinato ai prodotti con StationOS Pro. Prima di aggiornare, verifica l’architettura del processore in base al modello del dispositivo.
+
+- Serie DA – serie DA400
+
+### Avvertenze per l’aggiornamento
+
+1. Per utilizzare le funzioni descritte, aggiorna il firmware di sistema, la suite di applicazioni o il client alla versione indicata o a una versione successiva.
+2. Alcune nuove funzioni delle suite di applicazioni richiedono una versione specifica del firmware di sistema. Se la versione installata è precedente alla versione minima compatibile, potresti non ricevere le notifiche di aggiornamento delle app o non riuscire a utilizzare correttamente queste funzioni.
+
+## Firmware di sistema e applicazioni di StationOS Pro
+### Informazioni sulla versione
+
+Versione del firmware di sistema – v1.4.1.5
+
+Questo aggiornamento introduce il test della velocità di rete del dispositivo, gli aggiornamenti automatici delle app, l’integrazione di strumenti AI esterni tramite MCP, l’accesso dalla TV tramite codice QR e la trasmissione via HDMI. Migliora la stabilità dei montaggi remoti, dei trasferimenti di file e di Docker, oltre alla gestione dei dispositivi connessi, alle notifiche di Security Center e all’uso dell’AI. Per un funzionamento corretto, aggiorna il firmware, la suite di applicazioni e i relativi client all’ultima versione.
+
+### Sistema e aggiornamenti
+
+- Dal web e dal client per PC puoi misurare la velocità di upload e download della connessione di rete del dispositivo. Il quadrante adatta automaticamente la scala e mostra l’ora dell’ultimo test.
+- Gli amministratori possono visualizzare tutti i dispositivi connessi e terminare le sessioni per utente, dispositivo o indirizzo IP.
+- Il client desktop per PC ricorda le ultime dimensioni e la posizione della finestra.
+- Sul PC puoi cancellare il contenuto di tutti i campi di accesso e registrazione quando sono attivi. La verifica in due passaggi e il recupero della password sono stati adattati all’interfaccia del PC. Per recuperare la password puoi inserire l’indirizzo IP del dispositivo.
+- Una nuova guida grafica illustra le operazioni sul piccolo schermo durante l’inizializzazione. Migliorata anche la gestione del pulsante di alimentazione in questa fase.
+- Gli aggiornamenti automatici vengono distribuiti nel tempo in modo casuale. Le istruzioni per l’installazione automatica precisano la fascia oraria degli aggiornamenti e la procedura per l’aggiornamento manuale.
+- L’attività di configurazione del nuovo dispositivo ora risulta completata quando attivi l’accesso remoto durante l’inizializzazione.
+- Dopo una disconnessione forzata, il client per PC torna alla pagina iniziale al successivo accesso riuscito. Corretto anche il mancato aggiornamento al riavvio del client per macOS.
+- Corretti i problemi di visualizzazione della ricerca globale in modalità scura.
+
+### Rete e accesso remoto
+
+- Per accedere dalla TV, scansiona il codice QR con l’app sul telefono e conferma. La sessione resta attiva per 30 giorni e puoi revocarla dalla gestione centralizzata dei dispositivi connessi.
+- I montaggi remoti sono più stabili. Se il controllo del backend SMB supera il tempo limite, il sistema riprova automaticamente. I controlli a riposo evitano falsi avvisi di disconnessione e le condivisioni attive ricaricano la configurazione senza interruzioni. Dopo il riavvio, i montaggi vengono ripristinati in parallelo per ridurre l’attesa. Il ripristino del backend prevede un solo nuovo tentativo e verifica il backend del montaggio precedente.
+- Corretti gli errori di connessione e di lettura e scrittura delle cartelle sui montaggi remoti FTP e SMB.
+- Quando cambia la porta di accesso del dispositivo, i client ricevono una notifica che invita a effettuare di nuovo l’accesso.
+- Risolti il blocco dell’accesso causato dall’SDK nativo del tunnel del client per PC e gli errori di accesso dovuti alla mancata applicazione delle intestazioni CORS delle richieste con HTTPS obbligatorio.
+- Il tempo limite della verifica per l’accesso tramite LAN da PC è salito a 5 secondi. Le schede dei dispositivi trovati nella LAN non mostrano più la porta interna.
+
+### Archiviazione e dischi
+
+- Gli avvisi sulle anomalie dei dischi indicano la posizione di archiviazione interessata. L’espulsione sicura non genera più notifiche ripetute.
+- La notifica di collegamento di un disco esterno scompare automaticamente dopo 30 secondi per liberare spazio sul desktop.
+- I nuovi utenti non ereditano più le quote di archiviazione residue di utenti eliminati con lo stesso UID.
+
+### File e trasferimenti
+
+- Migliorati i tentativi di download e la gestione degli errori durante lo streaming ZIP per rendere più affidabile il download di file di grandi dimensioni e archivi compressi.
+- La verifica dei nomi dei file rifiuta i nomi riservati di Windows, i caratteri non validi e i caratteri di controllo bidirezionale per impedire il mascheramento delle estensioni.
+- Gli spazi nei percorsi vengono conservati correttamente durante la creazione delle cartelle.
+- Le impostazioni personalizzate delle cartelle visibili tramite SMB vengono mantenute dopo le modifiche.
+- Quando carichi un file con un nome già presente, l’opzione predefinita ora è «Upload and Overwrite».
+- Rimosse le etichette di esempio usate durante lo sviluppo dalle caselle di selezione nell’elenco dei file.
+
+### Contenuti multimediali e riproduzione
+
+- La riproduzione video ora offre un manifesto VOD completo, l’avvio automatico della transcodifica, la modalità Picture in Picture e il passaggio della riproduzione a un dispositivo di trasmissione. L’interfaccia di trasmissione HDMI include una nuova guida grafica, sincronizza lo stato della connessione in tempo reale e si aggiorna automaticamente dopo un collegamento o scollegamento a caldo.
+- Theater dispone di un nuovo sistema di collegamento e avvio del lettore autonomo, con monitoraggio delle sessioni di riproduzione e rilevamento più preciso delle funzioni del lettore.
+- Risolto il problema che impediva la visualizzazione dei sottotitoli incorporati nei file MKV e del relativo menu durante la riproduzione sul web.
+
+### App Center e Docker
+
+- Puoi attivare o disattivare gli aggiornamenti automatici delle app, impostare una fascia oraria per i controlli ed escludere singole app nelle rispettive configurazioni. Il sistema salta le app in uso. Corretti diversi problemi di aggiornamento automatico, compreso quello che impediva di aggiornare nuovamente le app dopo il ripristino di una versione precedente.
+- In App Center puoi filtrare l’elenco per piattaforma di visualizzazione. Aggiunte le icone delle categorie AI, Lifestyle e Games.
+- Migliorati le descrizioni e i nomi visualizzati delle app integrate nelle varie lingue.
+- Se la posizione di archiviazione fissa presenta anomalie, all’apertura di App Center compare un avviso che consente di intervenire subito sulla configurazione.
+- Il collegamento sul desktop ora viene creato subito dopo l’installazione dell’app.
+- Se sono in esecuzione dei container, prima di arrestare il servizio Docker viene chiesta conferma per evitare interruzioni involontarie delle app attive.
+- Gli indicatori degli aggiornamenti disponibili per le app installate non cambiano più quando passi da una categoria all’altra.
+
+### Sicurezza e privacy
+
+- Quando un indirizzo IP entra nell’elenco di blocco, il sistema termina anche le sessioni attive da quell’indirizzo. Dopo l’attivazione della verifica in due passaggi, il nuovo criterio si applica anche agli account già connessi.
+- Le notifiche di disconnessione forzata vengono filtrate per dispositivo per evitare di disconnettere altri dispositivi con lo stesso account.
+
+### AI e base di conoscenza
+
+- Puoi collegare strumenti AI esterni tramite MCP e autorizzare strumenti AI e CLI tramite OAuth, regolando le autorizzazioni per modulo e singola funzione. Le operazioni rischiose richiedono una seconda conferma e vengono registrate in Log Center per le verifiche.
+- La traduzione dei documenti con AI suddivide il testo in blocchi in base alla finestra di contesto del modello, riducendo sensibilmente l’attesa per i documenti lunghi.
+- Le istruzioni esplicite di traduzione hanno ora la precedenza sulle regole relative alla lingua di risposta, così la traduzione rispetta la lingua di destinazione richiesta.
+- Corretta la gestione dei cambi di soggetto nelle conversazioni con più scambi. Le domande di cultura generale in inglese non vengono più indirizzate per errore alla funzione di consultazione dei dati dei dischi.
+
+## Client
+### Client per iOS e Android
+
+Versione dell’app – v1.4.0
+
+- In App Center puoi aggiornare automaticamente le app, scegliere la fascia oraria dei controlli e disattivare l’aggiornamento per singole app nelle rispettive configurazioni.
+- Quando selezioni una cartella per l’importazione in Photos puoi accedere a «Favorites».
+- La pagina iniziale dell’iPad ha una disposizione a due colonne migliorata e supporta widget configurabili, tra cui quello per il backup delle foto.
+- Se condividi un album con tutti, compaiono un’etichetta che indica con chi è condiviso e l’avatar del proprietario. I dettagli degli album condivisi da altri mostrano il proprietario, gli avatar dei membri e un’indicazione della condivisione pubblica o con utenti specifici. Il proprietario compare anche nell’elenco dei membri nelle impostazioni di condivisione.
+- Negli album dei bambini, l’etichetta dell’età nasconde anni, mesi o giorni se il valore è 0 e mostra anche i giorni dopo il primo compleanno. Il testo per il giorno della nascita è allineato alla versione web.
+- Se esistono già link esterni di condivisione per un album, la finestra di creazione propone di consultarli o di creare un nuovo link.
+- La pagina di aggiornamento del sistema ora visualizza il registro delle modifiche in Markdown e le dimensioni del pacchetto di installazione in unità di facile lettura.
+- Il test della velocità di rete continua quando passi in background, torni alla pagina o trascini verso il basso la barra di navigazione.
+- La ricerca delle foto duplicate mostra l’avanzamento in tempo reale.
+- Uniformati diversi elementi della pagina iniziale, di Photos e della barra inferiore secondo il progetto grafico.
+- Se perdi l’accesso a una cartella perché sei stato rimosso dal team, un avviso segnala che le autorizzazioni non sono più valide e puoi rimuovere la cartella.
+- Nell’elenco alla radice dei montaggi remoti non compare più un trattino quando manca la data.
+- Ripristinata la visualizzazione degli errori nella ricerca e nella sezione dei luoghi di Photos.
+- Eliminato lo sfarfallio della copertina all’avvio dei video in Photos.
+
+## Applicazioni
+### Photos
+
+Versione dell’app – v1.9.3
+
+- Migliorata la ricerca per luogo e periodo in cinese e inglese.
+- Migliorati il ritaglio delle immagini di copertina e la visualizzazione dei profili delle persone.
+- Aggiornata la grafica durante il riconoscimento intelligente e la ricerca di immagini duplicate e simili.
+- Puoi aggiornare una o più miniature.
+- Aggiunta la ricerca di contenuti correlati.
+- Aggiornate la visualizzazione della condivisione degli album personalizzati e le interfacce della raccolta e delle categorie.
+
+### Theater
+
+Versione dell’app – v1.6.11
+
+- Nella finestra integrata del client desktop puoi trascinare la barra superiore per spostare la finestra. L’interfaccia lascia automaticamente spazio ai pulsanti della finestra.
+- Il lettore memorizza i sottotitoli scelti per ogni serie TV e li mantiene quando passi a un altro episodio della stessa serie.
+- Le schede multimediali e la pagina iniziale mostrano etichette per le stagioni, ad esempio «Season 2» e «Specials», rendendo più concisi i titoli delle serie.
+- Lo stato della scansione della libreria indica la fase in corso tra scansione dei file, riconoscimento dei file con indicatore di avanzamento e organizzazione della libreria.
+- I dettagli della scansione mostrano chiaramente quanti file sono in attesa di riconoscimento, riconosciuti, saltati, non riconosciuti o filtrati. Durante la scansione vengono nascosti i conteggi ancora privi di significato.
+- Il conteggio «Filtered» comprende solo i file troppo piccoli e i video brevi. Se il numero di riconoscimenti falliti è 0, la voce corrispondente resta nascosta.
+- Migliorata la visualizzazione dei testi relativi alla scansione in tutte le lingue supportate.
+- La riproduzione salta alla posizione scelta solo quando rilasci il cursore. Il fumetto con il tempo si adatta all’orientamento verticale o orizzontale e gli scorrimenti orizzontali non interrompono più il trascinamento per errore.
+- Quando il trascinamento riavvia la transcodifica alla stessa qualità, il lettore non segnala più per errore un cambio di qualità.
+- La regolazione della posizione dei sottotitoli ora è non lineare, con movimenti precisi alle estremità e più rapidi al centro.
+- Il caricamento delle durate nella playlist non modifica più la posizione di scorrimento. Se è disponibile un solo episodio, il selettore degli episodi resta nascosto.
+- Il buffering è sempre indicato da un’animazione circolare. Su iOS il volume usa l’HUD di sistema.
+- Riorganizzata la pagina di selezione del dispositivo di trasmissione e aggiunta l’opzione per l’uscita HDMI via cavo.

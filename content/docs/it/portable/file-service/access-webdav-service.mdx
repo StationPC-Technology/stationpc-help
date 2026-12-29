@@ -1,0 +1,125 @@
+---
+sourceHash: f26a1971f1f2
+title: "Come accedo ai file di PocketCloud tramite WebDAV?"
+---
+
+WebDAV (Web-based Distributed Authoring and Versioning) è un’estensione del protocollo HTTP che consente di condividere file e collaborare in rete.
+Con un browser web o un’applicazione client puoi accedere ai file di un server remoto, modificarli e gestirli.
+
+**Funzioni principali**
+1. Caricamento e download di file. Puoi caricare file locali sul server o scaricare file dal server sul tuo dispositivo.
+2. Gestione dei file. Puoi creare, eliminare, rinominare o spostare file e cartelle sul server remoto.
+3. Sincronizzazione dei file. Puoi sincronizzare i file locali e remoti per mantenere allineati i dati.
+4. Condivisione e collaborazione. Puoi condividere i file del server con altri utenti per lavorare in gruppo.
+
+## Attiva WebDAV
+Per impostazione predefinita, WebDAV è disattivato. Per attivarlo manualmente, segui questi passaggi.
+1. Nell’app, apri la pagina **File Services**.<br />
+2. Tocca **Webdav Service**.<br />
+3. Attiva l’**interruttore** per abilitare il **servizio WebDAV**.<br />
+<img src="/images/it/portable/file-service/access-webdav-service/5-1.png" width="240" height="500" />
+<img src="/images/it/portable/file-service/access-webdav-service/5-2.png" width="240" height="500" />
+<img src="/images/it/portable/file-service/access-webdav-service/5-3.png" width="240" height="500" />
+
+## Accesso dal browser
+
+1. Apri il browser e digita nella barra degli indirizzi l’URL seguente usando l’indirizzo IP del NAS.  
+   ```http://NAS设备IP:5005```
+   <br />
+   <img src="/images/it/portable/file-service/access-webdav-service/1-1.png" width="100%" height="100%" />
+
+2. Inserisci nome utente e password per accedere alla cartella condivisa tramite WebDAV.  
+   <img src="/images/it/portable/file-service/access-webdav-service/1-2.png" width="100%" height="100%" />
+
+---
+
+## Accesso da Windows
+
+> **Nota** Su Windows ti consigliamo di usare **[RaiDrive](https://www.raidrive.com)** per accedere al servizio WebDAV.
+
+1. Premi **Win + E** per aprire **Esplora file**.  
+2. Nella barra laterale sinistra, fai clic con il pulsante destro del mouse su **Rete** e seleziona **Connetti unità di rete**.  
+   <img src="/images/it/portable/file-service/access-nfs-service/5-1.png" width="100%" height="100%" />
+
+3. Nella finestra che si apre, inserisci il seguente indirizzo WebDAV usando l’indirizzo IP del NAS.  
+   ```http://NAS设备IP:5005```
+   Poi fai clic su **Fine**.  
+   <img src="/images/it/portable/file-service/access-webdav-service/1-4.png" width="100%" height="100%" />
+
+4. Quando ti viene richiesto, inserisci nome utente e password.  
+   <img src="/images/it/portable/file-service/access-nfs-service/5-3.png" width="100%" height="100%" />
+
+5. Ora puoi accedere ai file del NAS da **Questo PC** come se fossero su un disco locale.  
+   <img src="/images/it/portable/file-service/access-webdav-service/1-6.png" width="100%" height="100%" />
+
+---
+
+## Accesso da macOS
+
+1. Fai clic con il pulsante destro del mouse sull’icona del **Finder**, quindi scegli **Vai → Connessione al server…** dalla barra dei menu.  
+   <img src="/images/it/portable/file-service/access-ftp-service/4-0.png" width="100%" height="100%" />
+
+2. Nel campo dell’indirizzo del server, inserisci l’URL seguente usando l’indirizzo IP del NAS.  
+   ```http://NAS设备IP:5005```
+   Poi fai clic su **Connetti**.  
+   <img src="/images/it/portable/file-service/access-webdav-service/3-2.png" width="100%" height="100%" />
+
+3. Inserisci nome utente e password e fai clic su **Connetti**.  
+   <img src="/images/it/portable/file-service/access-webdav-service/3-3.png" width="100%" height="100%" />
+
+4. Ora puoi usare il Finder per sfogliare e gestire i file del NAS come se fossero in una cartella locale.  
+   <img src="/images/it/portable/file-service/access-webdav-service/3-4.png" width="100%" height="100%" />
+
+---
+
+## Accesso da Linux
+
+Usa **davfs** per montare la condivisione WebDAV. Installa davfs2, crea il punto di montaggio e monta la condivisione indicando l’indirizzo IP del NAS. Al termine puoi gestire i file del NAS in /mnt/webdav_share.
+
+```bash
+# 安装 davfs2
+sudo apt-get install davfs2
+
+# 创建挂载点
+# 示例：将 /mnt/webdav_share 作为挂载目录
+sudo mkdir /mnt/webdav_share
+
+# 挂载 WebDAV 服务
+sudo mount.davfs http://NAS设备IP:5005 /mnt/webdav_share
+
+# 挂载成功后，你可以在 /mnt/webdav_share 目录中访问和管理 NAS 上的文件
+```
+
+---
+
+## Accesso da altri client
+- Dati di connessione
+    - IP del NAS
+    - La porta predefinita per HTTP è 5005. HTTPS non è attualmente supportato.
+    - Nome utente per accedere al NAS
+    - Password per accedere al NAS
+- Percorsi di montaggio
+    - SSD principale. Usa `/登录用户名` con il nome utente di accesso.
+      - Esempio 1. Per montare tutte le cartelle dell’utente test, usa `/test`.
+      - Esempio 2. Per montare solo la cartella Pictures dell’utente test, usa `/test/Pictures`.
+      - Puoi configurare più utenti, ciascuno con il proprio percorso di montaggio.
+    - Archiviazione esterna. Usa `/外接存储名称` con il nome dell’unità esterna.
+      - Esempio 1. Per montare tutte le cartelle della scheda SD esterna denominata SD 60GB BA26, usa `/SD_60GB_BA26`.
+      - Esempio 2. Per montare solo la cartella Pictures della scheda SD esterna denominata SD 60GB BA26, usa `/SD_60GB_BA26/Pictures`.
+    - ⚠️ Nota
+      - Alcuni client non accettano la sola cartella radice `/`. Specifica il percorso di montaggio appropriato tra quelli indicati sopra.
+      - Se aggiorni il firmware da una versione &lt;= 3.1.0.16 all’ultima versione, i percorsi di montaggio cambiano. Segui le istruzioni di montaggio della nuova versione.
+
+## Altre domande
+
+* D. Cosa posso fare se Esplora file di Windows non riesce a montare una condivisione WebDAV tramite HTTP?
+* R. Consulta [Impossibile montare una condivisione WebDAV in Windows](/portable/file-service/windows-webdav-http-mount).
+
+* D. Windows supporta WebDAV su HTTPS?
+* R. Esplora file di Windows non supporta WebDAV su HTTPS. Puoi usare **[RaiDrive](https://www.raidrive.com)** per montare una condivisione WebDAV tramite HTTPS.
+
+* D. Quale porta usa il servizio WebDAV su HTTPS?
+* R. La porta predefinita di WebDAV su HTTPS è la 5006. Puoi accedere al servizio all’indirizzo `https://NAS_IP_Address:5006`.
+
+* D. Perché non riesco ad aprire file di grandi dimensioni tramite WebDAV in Windows?
+* R. Consulta [Errore di Windows durante l’accesso a file di oltre 50MB tramite WebDAV](/portable/file-service/windows-webdav-filelimit).

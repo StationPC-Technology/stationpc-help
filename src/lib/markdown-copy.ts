@@ -12,6 +12,7 @@ const failedLabels: Record<Locale, string> = {
   de: 'Kopieren fehlgeschlagen',
   fr: 'Échec de la copie',
   es: 'Error al copiar',
+  it: 'Copia non riuscita',
 };
 
 export function getMarkdownCopyLabels(locale: string) {

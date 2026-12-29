@@ -1,0 +1,123 @@
+---
+sourceHash: 49cfb8c25e24
+title: Dischi
+description: Consulta le informazioni sui dischi, verificane lo stato di salute ed esegui le operazioni di manutenzione
+---
+
+La pagina Disk mostra i dischi interni ed esterni rilevati dal dispositivo. Qui puoi controllare la capacità, l’interfaccia, la temperatura e le ore di accensione di ogni disco. Apri i dettagli sullo stato di salute per eseguire un test S.M.A.R.T oppure, per i dischi inutilizzati, esegui operazioni di manutenzione come la formattazione o l’espulsione sicura.
+
+## Elenco dei dischi
+
+In alto nella pagina trovi tre schede per filtrare l’elenco.
+
+| Scheda | Descrizione |
+| --- | --- |
+| All | Mostra tutti i dischi, suddivisi in due gruppi per i dischi interni ed esterni. |
+| Internal | Mostra solo i dischi installati all’interno del dispositivo. |
+| External | Mostra solo i dispositivi di archiviazione esterna, ad esempio quelli USB. |
+
+![Elenco dei dischi](/images/it/settings-img/disk.png)
+
+## Informazioni nella scheda del disco
+
+La scheda di ogni disco riporta i seguenti dati.
+
+| Campo | Descrizione |
+| --- | --- |
+| Nome del disco | Nome identificativo assegnato dal sistema, ad esempio DiskA o Disknvme0n1. |
+| Utilizzo o spazio di archiviazione di appartenenza | Indica se il disco è inutilizzato o non montato, oppure a quale volume di archiviazione o pool di cache appartiene. |
+| Total Capacity | Capacità totale utilizzabile del disco. |
+| Disk Type | Tipo di disco, ad esempio HDD o SSD. |
+| Health Status | Stato di salute del disco, ad esempio Normal, Abnormal, Warning o Unknown. |
+| Model | Modello del disco indicato dal produttore. |
+| Interface | Tipo di interfaccia, ad esempio SATA, NVMe o USB. |
+| Serial Number | Numero di serie univoco del disco. Fai clic sull’icona di copia per copiarlo. |
+| Supplier | Marca o produttore del disco. |
+| Temperature | Temperatura attuale del disco. Temperature troppo elevate per periodi prolungati aumentano il rischio di guasti. |
+| Power-On Time | Tempo di accensione totale del disco, utile per stimare da quanto tempo è in uso. |
+| Partizioni | Per i dischi esterni o solo parzialmente occupati possono comparire informazioni sulle partizioni. |
+
+## Operazioni sui dischi
+
+Fai clic sul pulsante con i tre puntini a destra nella scheda del disco. Le operazioni disponibili dipendono dall’uso attuale del disco.
+
+| Operazione | A cosa si applica | Descrizione |
+| --- | --- | --- |
+| Format | Dischi inutilizzati, dischi esterni o partizioni inutilizzate | Cancella i dati e ricrea il file system. Puoi formattare l’intero disco o una partizione specifica. |
+| Safe eject | Dischi esterni | Arresta i servizi interessati prima di rimuovere il disco in sicurezza, riducendo il rischio di danneggiare i dati. |
+| Health Details | Dischi che supportano i controlli dello stato di salute | Apre la pagina dei test S.M.A.R.T e degli attributi relativi allo stato di salute. |
+| Stop disk | Dischi interni che fanno parte di uno spazio di archiviazione e supportano la disattivazione | Rimuove il disco dallo spazio di archiviazione associato. Procedi con cautela perché la disattivazione può ridurre la ridondanza dei dati. |
+| Indicatore Read-only | Dischi in sola lettura | Quando il disco è in sola lettura, le operazioni di scrittura come la formattazione sono disabilitate. |
+
+### Impostazioni di formattazione
+
+| Opzione | Valori disponibili | Descrizione |
+| --- | --- | --- |
+| Destinazione della formattazione | Intero disco / Partizione | Scegli se cancellare l’intero disco o solo una partizione. |
+| File system dopo la formattazione | exFAT / EXT4 | exFAT è indicato per l’uso sia con Windows sia con macOS. EXT4 è un file system diffuso su Linux, adatto ai dischi che rimangono collegati al NAS a lungo. |
+
+<Callout title="Operazione rischiosa" type="error">
+  La formattazione elimina tutti i dati sul disco o sulla partizione selezionata e non può essere interrotta una volta avviata. Durante la formattazione non interrompere l’alimentazione, non riavviare il dispositivo e non scollegare né collegare il disco.
+</Callout>
+
+## Dettagli sullo stato di salute del disco
+
+Fai clic su **Health Details** per controllare lo stato di salute del disco ed eseguire i test.
+
+![Dettagli sullo stato di salute del disco](/images/it/settings-img/disk-health.png)
+
+### Tipi di test
+
+| Tipo di test | Durata stimata | Descrizione |
+| --- | --- | --- |
+| Quick detection | Circa 2 minuti | Esegue una diagnosi di base per rilevare anomalie meccaniche ed elettriche. È indicato per i controlli di routine. |
+| Full detection | Circa 2 ore e 30 minuti | Scansiona l’intero disco e fornisce risultati più precisi, ma richiede più tempo. Durante entrambi i test puoi continuare a usare il disco normalmente. |
+
+### Stato e risultati dei test
+
+- **Start Detection** avvia il test.
+- Durante il **test in corso** puoi controllare l’avanzamento e interrompere il test se necessario.
+- **Test Results** mostra l’esito del test attuale.
+- La **tabella degli attributi S.M.A.R.T** riporta per ogni attributo l’ID, il nome, lo stato, il valore attuale, il valore peggiore, la soglia di riferimento e i dati grezzi. Il produttore del disco definisce le soglie. Un valore anomalo non indica necessariamente un guasto immediato, ma va tenuto sotto controllo.
+
+<Callout title="Consigli per la manutenzione" type="warn">
+  Se lo stato di salute è anomalo, la temperatura rimane elevata o più attributi S.M.A.R.T si avvicinano alle soglie critiche, esegui subito un backup dei dati importanti sul disco e sul volume di archiviazione associato. Sostituisci il disco il prima possibile.
+</Callout>
+
+## Come interpretare gli indicatori di salute e utilizzo
+
+| Indicatore | Significato | Cosa fare |
+| --- | --- | --- |
+| Normal | Il controllo dello stato di salute non ha rilevato anomalie. | Continua a eseguire test e backup regolari. |
+| Warning | Uno o più attributi hanno valori sospetti o la temperatura è elevata. | Esegui subito un backup dei dati e continua a monitorare il disco. |
+| Abnormal/Serious | Il test ha rilevato anomalie. | Interrompi le scritture non indispensabili e sostituisci il disco il prima possibile. |
+| Unknown | Non sono disponibili dati validi sullo stato di salute oppure il disco o l’adattatore non supporta tutte le funzioni S.M.A.R.T. | Prova un altro tipo di collegamento o consulta i dettagli del disco. |
+| Storage volume N | Il disco appartiene al volume di archiviazione indicato. | Prima di procedere, verifica lo stato e il livello di ridondanza del volume. |
+| Cache pool | Il disco è usato per la cache SSD. | Elimina la cache in Storage prima di rimuovere il disco. |
+| Unused | Il disco non fa parte di alcuna configurazione di archiviazione. | Puoi usarlo per creare un volume, una cache o un’altra configurazione. |
+| Not mounted | Il disco esterno non è montato. | Verifica il file system, la connessione e lo stato di salute del disco. |
+| Read-only | La scrittura sul disco o sul file system è bloccata per proteggere i dati. | Esegui prima un backup dei dati ed evita di forzare la formattazione. |
+| Formatting | La formattazione del disco è in corso. | Attendi che termini senza interrompere l’alimentazione né scollegare il disco. |
+
+## Quando e come formattare
+
+| Obiettivo o situazione | Consiglio |
+| --- | --- |
+| Leggere e scrivere direttamente sul disco sia da Windows sia da macOS | Scegli exFAT. |
+| Usare il disco a lungo solo con il NAS, privilegiando la stabilità | Scegli EXT4. |
+| Il disco ha già presentato anomalie | Verifica lo stato di salute ed esegui un backup dei dati prima di decidere se formattare il disco. |
+| Cancellare solo una partizione | Seleziona la formattazione della partizione per evitare di cancellare per errore l’intero disco. |
+| Il disco contiene dati di sistema o dati di un volume di cui fa parte | Non formattarlo. Verifica prima a quale volume appartiene e come viene usato. |
+
+## Attributi S.M.A.R.T da monitorare
+
+- **Reallocated Sectors Count** indica il numero di settori riallocati. Un aumento continuo segnala instabilità del supporto.
+- **Current Pending Sector** indica il numero di settori in attesa di rimappatura. Un aumento può segnalare la presenza di settori danneggiati.
+- **Offline Uncorrectable** segnala errori non correggibili. Esegui un backup dei dati il prima possibile.
+- **Temperature** indica la temperatura del disco. Temperature elevate per lunghi periodi ne accelerano l’usura.
+- **Power-On Time** indica il tempo di accensione. Valutalo insieme agli anni di utilizzo per verificare la copertura della garanzia e pianificare la sostituzione.
+- **Raw Data** mostra i dati grezzi. I produttori usano codifiche diverse, quindi il semplice confronto dei valori numerici non è sufficiente.
+
+<Callout title="Consigli sui test" type="info">
+  Usa il test rapido per i controlli di routine. Esegui il test completo quando sostituisci un disco, se un volume è degradato, se il disco si disconnette spesso o se si verificano errori di I/O. Puoi continuare a usare il disco normalmente durante il test, ma un carico elevato può alterare i risultati.
+</Callout>

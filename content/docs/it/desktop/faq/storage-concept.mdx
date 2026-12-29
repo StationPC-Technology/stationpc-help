@@ -1,0 +1,74 @@
+---
+sourceHash: 658478e87fda
+title: Come si collegano i dischi e lo spazio di archiviazione?
+description: Scopri come interagiscono dischi, modalità di archiviazione (RAID) e spazio di archiviazione per pianificare al meglio l’uso della capacità del dispositivo.
+---
+
+In StationOS Pro, i **dischi** e lo **spazio di archiviazione** sono i due elementi fondamentali per l’archiviazione dei dati. I dischi sono i supporti fisici su cui vengono registrati i dati, mentre lo spazio di archiviazione è l’area logica in cui salvi e gestisci i file. Capire come interagiscono ti aiuta a pianificare l’uso della capacità disponibile, proteggere i dati e sfruttare al meglio le prestazioni del dispositivo.
+
+## I dischi come supporti fisici dei dati
+
+I dischi sono i dispositivi fisici su cui vengono memorizzati i dati. I dispositivi StationPC supportano sia i dischi meccanici (HDD) sia le unità a stato solido (SSD).
+
+- **HDD (dischi meccanici)**. Offrono una capacità elevata e un costo ridotto per unità di capacità. Sono adatti alla conservazione a lungo termine di grandi quantità di foto, film, file scaricati e altri dati.
+- **SSD (unità a stato solido)**. Grazie all’elevata velocità di lettura e scrittura, sono adatti ai container Docker, alle macchine virtuali e ad altri usi che richiedono prestazioni elevate. Possono anche fungere da cache per accelerare l’accesso agli spazi di archiviazione su HDD.
+
+Per scegliere il modello e la capacità dei dischi, consulta l’[elenco di compatibilità dei dischi](../compatible/support-hdd).
+
+## Lo spazio di archiviazione come area logica per i dati
+
+Lo spazio di archiviazione è l’area logica in cui salvi e gestisci i dati. Puoi immaginarlo come un «disco virtuale» indipendente. Il sistema usa la tecnologia RAID per organizzare uno o più dischi in uno spazio di archiviazione. Nell’interfaccia basta una sola operazione per **creare direttamente lo spazio di archiviazione**, senza dover prima creare un pool di archiviazione separato.
+
+Per creare uno spazio di archiviazione, segui la procedura guidata.
+
+1. **Seleziona i dischi** da includere nello spazio tra quelli interni o quelli dell’archiviazione esterna.
+2. **Scegli la modalità di archiviazione**. La modalità RAID determina come viene utilizzata la capacità e il livello di protezione dei dati.
+3. **Scegli il file system** tra Btrfs ed EXT4.
+4. **Imposta le autorizzazioni**. Seleziona gli utenti che possono usare lo spazio di archiviazione. Puoi anche limitare la capacità disponibile per gli utenti standard.
+5. **Conferma e crea lo spazio**. Controlla il riepilogo, leggi l’avviso sulla formattazione e conferma per avviare la creazione.
+
+Al termine, la scheda dello spazio di archiviazione mostra lo stato di salute, la modalità di archiviazione, la capacità utilizzata, il file system, i dischi che compongono lo spazio e i dischi di riserva a caldo. Puoi così controllare lo stato dell’archiviazione in qualsiasi momento.
+
+## Come bilanciare capacità e sicurezza con la modalità di archiviazione
+
+La modalità di archiviazione (RAID) stabilisce come lavorano insieme i dischi. Ogni modalità offre un equilibrio diverso tra capacità utilizzabile e sicurezza dei dati.
+
+- **Basic**. Ogni disco funziona in modo indipendente. Puoi sfruttare tutta la capacità, ma i dati non sono protetti dai guasti.
+- **JBOD** (indicato come Linear nell’interfaccia). Somma in sequenza la capacità di più dischi in un unico spazio. È facile da espandere, ma non offre ridondanza.
+- **RAID 0**. Distribuisce i dati in blocchi su più dischi, velocizzando lettura e scrittura. Il guasto di un solo disco comporta la perdita di tutti i dati.
+- **RAID 1**. Mantiene copie identiche dei dati sui dischi del gruppo, consentendo di tollerare il guasto di alcuni dischi senza perdere dati.
+- **RAID 5 / RAID 6**. Usano la parità per garantire la tolleranza ai guasti e bilanciare capacità utilizzabile e sicurezza. Sono adatti ai dispositivi con numerosi vani per i dischi.
+- **RAID 10**. Combina il mirroring con lo striping, distribuendo i dati in blocchi tra gruppi di dischi in mirroring. Offre prestazioni e protezione elevate, con una capacità utilizzabile pari a circa metà del totale.
+
+Per confrontare le modalità e conoscere il numero di dischi richiesto e il metodo di calcolo della capacità per ciascuna, consulta le [impostazioni dello spazio di archiviazione](../settings/storage).
+
+Puoi anche assegnare un **disco di riserva a caldo** a uno spazio di archiviazione RAID. Se un disco del gruppo si guasta, il disco di riserva lo sostituisce automaticamente nella ricostruzione, riducendo il tempo in cui il gruppo opera in modalità degradata.
+
+## In sintesi, come si collegano i dischi e lo spazio di archiviazione?
+
+**I dischi forniscono la capacità fisica, la modalità di archiviazione stabilisce come organizzarli e lo spazio di archiviazione è l’area che puoi effettivamente usare.**
+
+- **Dischi → Spazio di archiviazione**. La modalità scelta stabilisce come combinare i dischi selezionati in un unico spazio, determinando la capacità effettivamente disponibile e la tolleranza ai guasti.
+- **Spazio di archiviazione → Dati degli utenti**. Crea cartelle condivise nello spazio di archiviazione, carica i file e imposta le autorizzazioni di accesso. Potrai accedere ai dati da vari dispositivi tramite l’app [Files](../app-guide/files) o protocolli come SMB e WebDAV.
+
+## Perché manca il «pool di archiviazione» presente in altri sistemi NAS?
+
+Molti sistemi NAS usano una struttura a tre livelli, «dischi → pool di archiviazione → spazio di archiviazione». Prima si raggruppano i dischi in un pool, poi si suddivide il pool in più spazi di archiviazione.
+
+StationOS Pro riunisce queste operazioni in un unico passaggio. Quando crei uno spazio di archiviazione, scegli i dischi e la modalità di archiviazione. Il sistema crea automaticamente il pool sottostante. Ecco i vantaggi e i limiti di questa scelta.
+
+- **Vantaggi**. La procedura è più semplice e intuitiva. Puoi configurare correttamente l’archiviazione anche senza conoscere il concetto di «pool di archiviazione».
+- **Limiti**. A ogni gruppo di dischi può corrispondere un solo spazio di archiviazione. Non puoi suddividere lo stesso gruppo in più spazi. Se ti servono più spazi indipendenti, creali usando dischi diversi per ciascuno.
+
+## Consigli per pianificare l’archiviazione
+
+| Esigenza | Consiglio |
+| --- | --- |
+| Dati importanti come foto e documenti | Scegli RAID 1 o una modalità ridondante superiore ed esegui backup regolari |
+| Prestazioni elevate per Docker, macchine virtuali e altri usi | Crea uno spazio di archiviazione su SSD oppure attiva la cache SSD |
+| Grandi volumi di dati come film e file scaricati | Usa HDD ad alta capacità con JBOD o RAID 5 |
+| Collaborazione tra più utenti | Crea spazi di archiviazione separati o usa le autorizzazioni delle cartelle per isolare i dati dei singoli utenti |
+
+<Callout title="Suggerimento" type="idea">
+Il RAID offre tolleranza ai guasti dei dischi, ma non sostituisce il backup. Per i dati importanti, segui la regola di backup «3-2-1». Conserva almeno 3 copie dei dati su 2 tipi di supporto, di cui 1 copia in un’altra sede.
+</Callout>

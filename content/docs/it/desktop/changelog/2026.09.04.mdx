@@ -1,0 +1,84 @@
+---
+sourceHash: 23d6ab00f44d
+title: '2026.09.04 – Note sull’aggiornamento del sistema'
+---
+
+## Prima dell’aggiornamento
+Prodotti compatibili.
+Questo aggiornamento è destinato ai prodotti con StationOS Pro. Prima di eseguirlo, verifica l’architettura del processore in base al modello del prodotto.
+
+● Famiglia DA, serie DA400
+
+Indicazioni per l’aggiornamento
+1. Per usare le funzioni descritte in questa pagina, aggiorna il firmware di sistema, la suite di applicazioni o il client alla versione indicata o a una successiva.
+2. Alcune nuove funzioni delle suite di applicazioni richiedono una versione specifica del firmware di sistema. Se il firmware è precedente alla versione minima compatibile, potresti non ricevere le notifiche di aggiornamento delle app o non riuscire a usare correttamente le relative funzioni.
+
+## Firmware di sistema di StationOS Pro
+### Informazioni sulla versione
+Versione del firmware di sistema v0.33.0.8
+
+Questo aggiornamento modifica alcune interfacce. Per garantire il corretto funzionamento, aggiorna il firmware, il client e le app interessate all’ultima versione disponibile.
+
+### Sistema
+- Aggiunti il monitoraggio della scheda di accelerazione IA e i relativi widget per il desktop.
+- Migliorati il controllo della temperatura della scheda di accelerazione IA, la stabilizzazione della velocità della ventola e la raccolta dinamica dei dati di monitoraggio.
+- Affinati i criteri di misurazione dell’utilizzo della CPU per processo per ottenere statistiche più accurate.
+- All’avvio il sistema conserva lo stato di attivazione di SSH. Migliorata la visualizzazione del suffisso del modello del dispositivo.
+- Risolti i problemi occasionali di spegnimento e la mancata visualizzazione del banner di aggiornamento del sistema dopo l’aggiornamento della pagina.
+- Nascoste le opzioni di aggiornamento Beta e aggiunto un collegamento alla documentazione con i dettagli dell’aggiornamento.
+
+### Archiviazione
+- Ora è possibile eseguire il montaggio durante la sincronizzazione RAID, migliorando la disponibilità dello spazio di archiviazione.
+- Aggiunte notifiche degli eventi per le singole fasi di creazione dello spazio di archiviazione e una finestra di avanzamento.
+- Resi indipendenti lo stato del pool di archiviazione e quello dello spazio di archiviazione e migliorata la procedura di creazione.
+- Aggiunta una categoria di errore per i file system sconosciuti e migliorati i messaggi di errore durante il montaggio dei dispositivi di archiviazione esterna.
+- Il sistema ora segnala il motivo del mancato montaggio dei dispositivi di archiviazione esterna per distinguere più precisamente i diversi errori.
+- Risolti i problemi di identificazione errata degli array degradati e le anomalie dello stato di montaggio dei dispositivi di archiviazione esterna.
+
+### File
+- Aggiunti controlli preliminari per il caricamento delle cartelle e migliorata la procedura di caricamento.
+- Migliorati il caricamento di grandi quantità di file, la sincronizzazione dei dati di avanzamento e la pianificazione delle attività.
+- Risolti i problemi relativi all’ordinamento per nome, alla ricerca dei duplicati e all’icona di accesso ai dati EXIF nell’anteprima.
+- Migliorata la paginazione dell’elenco dei file sui dispositivi di archiviazione esterna. Migliorati anche il caricamento delle miniature e la visualizzazione delle miniature delle immagini caricate.
+- Uniformate le intestazioni delle tabelle e le barre di stato in Files per rendere più coerente l’interazione con gli elenchi.
+
+### Backup
+- Migliorata la gestione delle miniature durante il backup delle foto.
+- Ora è possibile avviare il backup con un solo tocco dopo aver collegato un disco esterno a dispositivo acceso.
+- Resi più rigorosi i criteri di attivazione del pulsante per il backup con un solo tocco per ridurre gli avvii accidentali.
+- Risolto un problema che impediva di riprovare ad avviare il backup con un solo tocco dopo l’inserimento di un disco.
+
+### App Store / Docker
+- Ora puoi configurare il percorso di montaggio sull’host per i volumi di dati. Sono disponibili più opzioni per i percorsi accessibili alle app.
+- Risolta la mancata sincronizzazione dello stato delle app sul desktop dopo il riavvio.
+- Migliorata la visualizzazione dei log nel terminale durante la distribuzione con Compose e dei log in tempo reale.
+- Corretti il layout della casella di ricerca di Docker, le sovrapposizioni causate da nomi di rete troppo lunghi e i problemi di visualizzazione dell’avanzamento della migrazione dei dati.
+- Aggiunti indicatori circolari di avanzamento e badge per mostrare lo stato di installazione e download delle app.
+
+### AI / Station AI
+- Migliorati il caricamento dei modelli locali, la visualizzazione dell’avanzamento dei download, il caricamento su richiesta e lo scaricamento dalla memoria in caso di inattività.
+- Modificati l’instradamento interno delle richieste AI e il modello vettoriale per ridurre l’uso della memoria e aumentare la precisione dei risultati.
+- Corretti gli errori di instradamento delle domande sulla rete, l’omissione di parametri numerici, i problemi nei riassunti e le segnalazioni errate sulla disponibilità dei servizi.
+- Migliorati gli esempi positivi multilingue, le dichiarazioni delle competenze e le misure di sicurezza.
+
+### Notifiche e dispositivi
+- Le notifiche delle periferiche ora trasmettono senza modifiche il tipo di operazione e il tipo di evento di collegamento o scollegamento.
+- Ridotte le voci superflue nei log di sistema escludendo alcuni messaggi di debug.
+- Corretti i messaggi di errore di rete in Monitor dopo lo spegnimento e i problemi relativi ai log di debug durante la creazione dello spazio di archiviazione.
+
+## Client
+### Client per iOS e Android
+Versione dell’app v0.33.0
+
+- Aggiunto il monitoraggio della scheda di accelerazione IA. Nella pagina iniziale trovi un widget dedicato e nella sezione di monitoraggio delle risorse puoi vedere modello, utilizzo, memoria, temperatura e stato operativo.
+- Puoi mostrare o nascondere il widget della scheda di accelerazione IA indipendentemente dagli altri. Migliorati l’aggiornamento dei dati in tempo reale e gli avvisi di anomalie.
+- Migliorata la visualizzazione della memoria, dei dischi e dello stato di salute del dispositivo nel monitoraggio delle risorse, con spiegazioni più chiare delle cause delle anomalie.
+- Migliorata la visualizzazione degli stati della cache SSD, inclusi danni e degrado, con dettagli sui guasti e istruzioni per la riparazione.
+- Migliorati il rilevamento degli spazi di archiviazione e la visualizzazione della capacità dei dispositivi di archiviazione esterna per ridurre gli errori di valutazione dovuti a ritardi nell’aggiornamento dei dati.
+- Migliorata la visualizzazione delle attività di backup con un solo tocco, dei dispositivi di origine, delle partizioni, dello stato del backup e del numero di file. Chiarito l’ordine di priorità tra i backup da scheda SD e da USB.
+- Dopo la riattivazione dello schermo, l’avanzamento, la velocità e l’elenco dei backup delle foto si aggiornano in modo più affidabile, rendendo più facile seguire il backup.
+- Migliorata la visualizzazione dell’avanzamento della scansione per la sincronizzazione delle foto e dell’indicizzazione delle foto simili, riducendo i controlli ripetuti e le imprecisioni nelle statistiche.
+- Le miniature dei file ora si aggiornano in tempo reale. Migliorato lo zoom delle immagini dopo il caricamento dell’originale.
+- Il collegamento al dispositivo è più stabile grazie a miglioramenti nelle connessioni HTTPS, nei reindirizzamenti, nella ripresa delle connessioni nei passaggi tra primo piano e background e nella riconnessione WebSocket.
+- Migliorati gli indicatori di avanzamento degli aggiornamenti OTA e del ripristino del sistema, la finestra di aggiornamento dell’app e il punto rosso di notifica degli aggiornamenti. Ridotti gli avvisi ripetuti e migliorata la visualizzazione in più lingue.
+- Migliorati gli avvisi sullo spazio di archiviazione dell’assistente AI, la configurazione guidata dei nuovi dispositivi, l’autenticazione a due fattori, la modifica dell’avatar e la visualizzazione delle schermate nello store delle app.

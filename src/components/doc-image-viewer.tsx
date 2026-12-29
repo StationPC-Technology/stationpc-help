@@ -13,6 +13,7 @@ const labels: Record<LocaleConfig['id'], string[]> = {
   de: ['Bild anzeigen', 'Verkleinern', 'Vergrößern', 'Schließen'],
   fr: ['Afficher l’image', 'Zoom arrière', 'Zoom avant', 'Fermer'],
   es: ['Ver imagen', 'Alejar', 'Acercar', 'Cerrar'],
+  it: ['Visualizza immagine', 'Riduci', 'Ingrandisci', 'Chiudi'],
 };
 
 // 旧正文中也有 alt 为空的操作图。装饰图可显式标记 data-no-zoom。
@@ -28,7 +29,7 @@ function canZoom(img: HTMLImageElement) {
     return false;
   // 教程截图的描述可能提到“图标”，仅匹配独立的替代文本。
   const name = [(img.dataset.originalSrc || img.src).split('/').pop(), img.className].join(' ');
-  if (/^(icon|logo|图标|圖示|装饰)$/i.test(img.alt.trim())) return false;
+  if (/^(icon|icona|logo|图标|圖示|装饰)$/i.test(img.alt.trim())) return false;
   if (/(^|[\W_])(icons?|logo|decorative|avatar|emoji)([\W_]|$)/i.test(name)) return false;
   return (
     ['width', 'height'].every((key) => {

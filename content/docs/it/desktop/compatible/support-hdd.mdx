@@ -1,0 +1,35 @@
+---
+sourceHash: f9fbad6fcef1
+title: Elenco di compatibilità degli HDD da 3.5 pollici
+---
+
+## Note sulla compatibilità hardware
+Il laboratorio StationPC ha verificato tutti i modelli elencati nella tabella. Puoi usarli con tranquillità. I prodotti della serie DA400 sono compatibili con la maggior parte delle unità in commercio, quindi anche un modello assente dall’elenco potrebbe essere compatibile. Continueremo a testare altre unità e ad aggiornare l’elenco man mano che verificheremo nuovi modelli.
+1. **Vani e interfacce**. Il DA400 dispone di 4 vani SATA per HDD da 3.5 pollici e SSD SATA da 2.5 pollici. Al momento le unità SAS non sono supportate.
+2. **Capacità per unità**. La capacità minima supportata è di circa 100GB (unità con capacità nominale di almeno 120GB) e la massima è di 32TB.
+3. **Evita gli HDD SMR**. Le prestazioni in scrittura dei dischi SMR sono incostanti. Il loro uso è particolarmente sconsigliato per RAID 1 / RAID 5. Per sapere se un disco utilizza la tecnologia SMR, chiedi al rivenditore o cerca online il modello esatto.
+4. **Consigli per il RAID**. Per creare un array RAID 5, scegli dischi di classe enterprise o per NAS. Con altri tipi di dischi i rischi per i dati sono maggiori.
+5. **Dischi personalizzati**. Sconsigliamo i dischi personalizzati per alcuni marchi perché il sistema potrebbe non riconoscerli o potrebbero verificarsi anomalie impreviste.
+6. **Dischi consigliati**. Scegli dischi per NAS di marchi affermati, ad esempio Seagate IronWolf o Western Digital Red Plus / Pro.
+
+<Callout title="Suggerimento" type="idea">
+Le unità da 3.5 e da 2.5 pollici richiedono viti di fissaggio diverse. Per le istruzioni, consulta la [Guida all’installazione del DA400](../quick-start/da400-install).
+</Callout>
+
+## Elenco di compatibilità
+
+| Marca           | Modello                           | Formato     | Protocollo | Capacità |
+| --------------- | --------------------------------- | ----------- | ---------- | -------- |
+| Seagate         | ST32000VE000 (SkyHawk AI)         | 3.5 pollici | SATA       | 32TB     |
+| Seagate         | ST2000LM015 (BarraCuda)           | 2.5 pollici | SATA       | 2TB      |
+| Seagate         | ST1000DM003                       | 3.5 pollici | SATA       | 1TB      |
+| Seagate         | ST1000VX005 (SkyHawk)             | 3.5 pollici | SATA       | 1TB      |
+| Western Digital | HUS726T4TALA6L4 (Ultrastar HC310) | 3.5 pollici | SATA       | 4TB      |
+| Western Digital | WD40EZAX                          | 3.5 pollici | SATA       | 4TB      |
+| Western Digital | WD20EFPX-68C4TN0 (Red Plus)       | 3.5 pollici | SATA       | 2TB      |
+| Western Digital | WD2003FYYS                        | 3.5 pollici | SATA       | 2TB      |
+| Western Digital | WD10EZEX (Blue)                   | 3.5 pollici | SATA       | 1TB      |
+| Western Digital | WD5000AAKX (Blue)                 | 3.5 pollici | SATA       | 500GB    |
+| Western Digital | WD5000AAKS (Blue)                 | 3.5 pollici | SATA       | 500GB    |
+| Western Digital | WD1600AAJS (Blue)                 | 3.5 pollici | SATA       | 160GB    |
+| Toshiba         | HDWG480 (N300)                    | 3.5 pollici | SATA       | 8TB      |

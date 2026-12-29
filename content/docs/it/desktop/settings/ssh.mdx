@@ -1,0 +1,69 @@
+---
+sourceHash: 4a1839fcea18
+title: SSH
+description: Gestisci la porta e la durata del servizio SSH, gli algoritmi di cifratura e SFTP
+---
+
+Nella pagina SSH puoi attivare o disattivare l’accesso remoto alla riga di comando. Gli amministratori possono usare SSH per eseguire comandi di diagnostica e individuare problemi di sistema. Se attivi SFTP, puoi anche trasferire file tramite il canale SSH.
+
+![Impostazioni del servizio SSH](/images/it/settings-img/ssh.png)
+
+## Impostazioni di base
+
+| Opzione | Descrizione |
+| --- | --- |
+| Enable | Attiva il servizio SSH. Se lo disattivi, non puoi connetterti al dispositivo tramite SSH o SFTP. |
+| Port | Porta di ascolto di SSH. Il valore predefinito è 22. Puoi scegliere un’altra porta libera per ridurre l’esposizione alle scansioni. |
+| Duration | Il servizio può restare attivo per 10 minuti, 30 minuti, 1 ora, 3 ore, 6 ore o a tempo indeterminato (Permanent). Per interventi temporanei scegli una durata breve. Alla scadenza il servizio si disattiva automaticamente. |
+| Advanced Settings | Configura il livello di cifratura, le restrizioni di accesso e SFTP. |
+| Apply | Salva le modifiche alla porta, alla durata e alle impostazioni avanzate. |
+
+## Impostazioni avanzate
+
+| Opzione | Descrizione |
+| --- | --- |
+| Encryption Algorithm | Puoi scegliere un livello di cifratura alto (High), medio (Medium) o basso (Low). Mantieni High e riduci il livello solo se un client meno recente non riesce a negoziare la connessione. |
+| Restrizioni di accesso | Se attivi **Local Network Only**, SSH accetta solo connessioni dalla LAN e blocca gli accessi SSH remoti da Internet. |
+| SFTP | Attiva questa opzione per trasferire file con un client SFTP usando il tuo account SSH. Se la disattivi, resta disponibile solo l’accesso SSH alla riga di comando. |
+
+## Esempio di connessione
+
+1. Apri il terminale o un client SSH sul computer.
+2. Digita `ssh 用户名@设备IP -p 端口` sostituendo, nell’ordine, il nome utente, l’indirizzo IP del dispositivo e la porta.
+3. Accedi con la password dell’account locale del dispositivo.
+4. Se usi SFTP, seleziona SFTP come protocollo nel client e inserisci l’indirizzo IP del dispositivo e la porta SSH attuale.
+
+<Callout title="Consigli per la sicurezza" type="warn">
+  - Evita di lasciare SSH esposto a Internet a lungo. Se devi eseguire la manutenzione da remoto, imposta una durata breve e attiva Local Network Only oppure accedi tramite VPN.
+  - Evita le porte predefinite come la 22 e le password deboli. Non condividere la password di amministratore con persone di cui non ti fidi.
+  - I comandi SSH possono modificare direttamente lo stato del sistema. Eseguire comandi di provenienza sconosciuta può causare malfunzionamenti dei servizi o perdite di dati.
+</Callout>
+
+## Configurazioni consigliate
+
+| Scenario | Configurazione consigliata |
+| --- | --- |
+| Assistenza tecnica temporanea | Imposta 10 o 30 minuti e limita l’accesso alla LAN. |
+| Manutenzione ordinaria nella rete interna | Seleziona Permanent e Local Network Only e mantieni il livello di cifratura alto. |
+| Diagnostica da remoto | Accedi alla rete interna tramite VPN o Station ID, poi attiva SSH per un breve periodo. |
+| Trasferimento di file | Attiva SFTP e usa un account con accesso controllato e una cartella ben definita. |
+| Un client meno recente non si connette | Verifica prima le credenziali e la porta. Riduci temporaneamente il livello di cifratura solo dopo aver accertato che il client non supporta i nuovi algoritmi. |
+
+## Procedura
+
+1. Verifica che la manutenzione richieda davvero la riga di comando. Se possibile, usa l’interfaccia web di amministrazione.
+2. Imposta una porta diversa da quella predefinita e una durata breve.
+3. Apri Advanced Settings e mantieni il livello di cifratura su High.
+4. Attiva Local Network Only e, se necessario, SFTP.
+5. Fai clic su Apply e prova a connetterti dal client.
+6. Al termine della manutenzione, disattiva SSH.
+
+## Risoluzione dei problemi
+
+| Problema | Verifiche |
+| --- | --- |
+| Connection refused | Verifica che SSH sia attivo, che la porta sia corretta e che il servizio sia in ascolto. |
+| Timeout | Controlla il firewall, le impostazioni di routing, la restrizione Local Network Only e la raggiungibilità dell’indirizzo IP. |
+| Auth failed | Controlla il nome utente e la password. Verifica che l’account sia attivo e disponga delle autorizzazioni necessarie. |
+| Negoziazione dell’algoritmo non riuscita | Il client potrebbe essere troppo vecchio o l’algoritmo di cifratura incompatibile. |
+| La connessione SFTP funziona ma non puoi scrivere file | Controlla le autorizzazioni della cartella e verifica se il volume è in sola lettura o se hai esaurito la quota utente. |

@@ -12,7 +12,7 @@ const legacy = readJson(resolve(root, 'reports/help-legacy-routes.json'));
 const locales = readJson(resolve(root, 'locales.json'));
 const redirectStatuses = new Set([301, 302, 303, 307, 308]);
 const markdownHeaders = { accept: 'text/markdown' };
-const searchTerms = { en: 'backup', zh: '备份', 'zh-Hant': '備份', ja: 'バックアップ', ko: '백업', de: 'Backup', fr: 'sauvegarde', es: 'copia' };
+const searchTerms = { en: 'backup', zh: '备份', 'zh-Hant': '備份', ja: 'バックアップ', ko: '백업', de: 'Backup', fr: 'sauvegarde', es: 'copia', it: 'archiviazione' };
 const queries = '?from=qr&from=manual&ref=%E6%B5%8B%E8%AF%95%2F%2B';
 const agents = { 'http:': new http.Agent({ keepAlive: true }), 'https:': new https.Agent({ keepAlive: true }) };
 
@@ -166,6 +166,7 @@ function appChecks(manifest) {
   add('/llms.txt', 'text');
   add('/llms-full.txt', 'text');
   for (const locale of locales.languages) {
+    assert(searchTerms[locale], `缺少 ${locale} 搜索测试词`);
     add(`/api/search?locale=${locale}&query=${encodeURIComponent(searchTerms[locale])}`, 'search');
   }
   return [...new Map(checks.map((check) => [id(check), check])).values()];

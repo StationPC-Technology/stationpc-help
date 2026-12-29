@@ -23,7 +23,7 @@ export function ChangelogTimeline({ locale }: { locale: string }) {
   if (pages.length === 0) {
     return (
       <div className="changelog-timeline-empty">
-        No changelog yet.
+        {locale === 'it' ? 'Nessuna modifica registrata.' : 'No changelog yet.'}
       </div>
     );
   }

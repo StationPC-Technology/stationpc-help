@@ -3,7 +3,7 @@ import { lucideIconsPlugin } from 'fumadocs-core/source/lucide-icons';
 import { metaSchema, pageSchema } from 'fumadocs-core/source/schema';
 import { defineDocs } from 'fumadocs-mdx/macro';
 import { z } from 'zod';
-import { i18n } from './i18n';
+import { defaultLanguage, i18n, sourceLanguage } from './i18n';
 import { docsContentRoute, docsImageRoute, docsRoute } from './shared';
 
 // Roadmap 卡片页的额外 frontmatter 字段。
@@ -37,14 +37,32 @@ export const source = loader(docs.toFumadocsSource(), {
   baseUrl: docsRoute,
   i18n,
   plugins: [lucideIconsPlugin()],
+  pageTree: {
+    // Shared meta.json entries can contain an explicit source-language link.
+    // Resolve these aliases from the translated page without changing pages order.
+    transformers: [{
+      file(node, filePath) {
+        const prefix = `/${sourceLanguage}/`;
+        if (filePath || this.locale === sourceLanguage || !node.url.startsWith(prefix)) return node;
+        const target = this.storage.read(node.url.slice(prefix.length) + '.mdx');
+        if (target?.format !== 'page') return node;
+        return {
+          ...node,
+          name: target.data.title ?? node.name,
+          url: this.options.url(target.slugs, this.locale),
+        };
+      },
+    }],
+  },
 });
 
 export function getPageImage(page: (typeof source)['$inferPage']) {
   const segments = [...page.slugs, 'image.png'];
+  const prefix = page.locale && page.locale !== defaultLanguage ? `/${page.locale}` : '';
 
   return {
     segments,
-    url: `${docsImageRoute}/${segments.join('/')}`,
+    url: `${prefix}${docsImageRoute}/${segments.join('/')}`,
   };
 }
 

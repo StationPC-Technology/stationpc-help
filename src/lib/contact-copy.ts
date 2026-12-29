@@ -287,6 +287,39 @@ const COPY: Record<string, ContactStrings> = {
       },
     ],
   },
+  it: {
+    intro:
+      'Se hai bisogno di assistenza, vuoi saperne di più su una funzione o hai un suggerimento, contattaci tramite uno dei canali qui sotto. Ti risponderemo il prima possibile.',
+    platform: 'Canali ufficiali',
+    items: [
+      { label: 'Sito web', pre: 'Visita il', linkText: 'sito di StationPC', href: OFFICIAL, post: ' per le ultime novità sui prodotti.' },
+      { label: 'Assistenza via email', pre: 'Scrivi a support@stationpc.com. Ti risponderemo entro 2 giorni lavorativi.', post: '' },
+      {
+        label: 'Community',
+        pre: 'Visita la',
+        linkText: 'community di StationPC',
+        href: COMMUNITY,
+        post: ' per consultare le note di rilascio, i piani di sviluppo e le domande frequenti o per scambiare consigli con altri utenti.',
+      },
+    ],
+    feedback: 'Discussioni tecniche e suggerimenti',
+    feedbackItems: [
+      {
+        label: 'Discord',
+        pre: 'Unisciti al nostro',
+        linkText: 'server Discord',
+        href: DISCORD,
+        post: ' per parlare in tempo reale con i tecnici e gli altri utenti, condividere esperienze e inviare segnalazioni.',
+      },
+      {
+        label: 'Programma beta',
+        pre: 'Entra nel',
+        linkText: 'gruppo di beta test',
+        href: '/it/portable/guides/beta-version-update',
+        post: ' per provare le nuove funzioni in anteprima.',
+      },
+    ],
+  },
 };
 
 export function getContactStrings(locale: string): ContactStrings {

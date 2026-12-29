@@ -1,0 +1,41 @@
+---
+sourceHash: bb6a5a5451e4
+title: Perché ci sono due linee di prodotti e due sistemi?
+description: I NAS desktop (StationOS Pro) e i NAS portatili (StationOS) appartengono a due linee indipendenti con hardware, sistemi di base, client e versioni diversi. Ciascuna ha quindi un proprio sistema e una documentazione dedicata.
+---
+
+StationPC offre attualmente due linee di NAS, **NAS desktop** e **NAS portatile**. Sono progettate per esigenze diverse, ciascuna con un proprio hardware, un sistema di base e client dedicati. Si tratta di due famiglie indipendenti di prodotti e sistemi, anziché di una versione «standard» e una «portatile» dello stesso dispositivo. Per questo anche il Centro assistenza dedica una sezione della documentazione a ciascuna linea.
+
+## Quali sono le due linee di prodotti?
+
+| | NAS desktop | NAS portatile |
+| --- | --- | --- |
+| Modelli | DA400, DA400 Air | PA100, PA100 Pro |
+| Sistema | StationOS Pro | StationOS |
+| Sistema di base | Debian | OpenWrt |
+| Caratteristiche hardware | Installazione fissa, più vani per dischi, alimentazione prevalentemente da rete elettrica e connessione di rete per lo più cablata | Batteria integrata, facile da trasportare, supporto per connessioni wireless e in modalità AP |
+| Usi tipici | Archiviazione a lungo termine a casa o in studio, array RAID, Station AI | Trasferte, viaggi e lavoro in mobilità |
+| Client | StationNAS (Windows / macOS), StationHub (iOS / Android) | PocketNAS (Windows / macOS / Linux / iOS / Android) |
+
+## Perché non si può usare un unico sistema?
+
+1. **I vincoli hardware sono diversi.** I NAS desktop devono gestire più dischi, configurazioni RAID e velocità di lettura e scrittura elevate per periodi prolungati. I NAS portatili devono rispettare i limiti imposti dalla batteria, dalla dissipazione del calore e dalle dimensioni. È quindi difficile adottare gli stessi driver e le stesse strategie di gestione dell’alimentazione, dei dischi e del raffreddamento.
+2. **I sistemi di base sono diversi.** StationOS Pro si basa su Debian e StationOS su OpenWrt. I pacchetti software, la gestione dei servizi, le procedure di aggiornamento e gli strumenti di sviluppo di base sono diversi. Non puoi installare l’immagine di sistema di una linea sui dispositivi dell’altra.
+3. **Le funzioni e i client sono diversi.** I NAS desktop offrono funzioni come Station AI e RAID. I NAS portatili sono progettati per l’uso a batteria, la modalità AP, il backup da SD / USB e l’uso di PocketNAS. Entrambe le linee supportano Docker e la condivisione file, ma i percorsi nei menu, le interfacce e i limiti variano.
+4. **Le versioni seguono cicli indipendenti.** I due sistemi ricevono aggiornamenti separati, ciascuno con un proprio registro delle modifiche e una propria numerazione delle versioni. Non puoi installare i pacchetti di aggiornamento dei NAS portatili sui NAS desktop e viceversa.
+
+## Cosa cambia per me?
+
+- **Verifica prima il modello.** Controlla l’etichetta del dispositivo o la cronologia degli acquisti. DA400 e DA400 Air sono NAS desktop, mentre PA100 e PA100 Pro sono NAS portatili.
+- **Consulta la documentazione della tua linea.** I menu, le schermate e i limiti variano tra le due linee. Apri la sezione «NAS desktop» o «NAS portatile» in base al tuo modello ed evita di seguire le istruzioni dell’altra linea.
+- **Usa i client e i pacchetti di aggiornamento corretti.** Per i NAS desktop usa StationNAS o StationHub, per quelli portatili usa PocketNAS. Anche i pacchetti di aggiornamento sono specifici per ciascuna linea.
+- **Per le funzioni con lo stesso nome, controlla prima la linea di prodotti.** Funzioni come il backup e l’accesso remoto possono trovarsi in punti diversi dei menu e richiedere procedure diverse.
+
+## Perché anche il Centro assistenza ha due sezioni di documentazione?
+
+I due sistemi hanno menu, schermate, limiti e frequenze di aggiornamento diversi. Riunire i contenuti porterebbe a due risposte per la stessa domanda e la ricerca potrebbe indirizzarti alle istruzioni dell’altra linea. Per questo il sito offre due sezioni distinte. Le note legali, la pagina Contattaci e la ricerca in tutto il sito sono comuni a entrambe le linee. Le istruzioni operative si trovano nelle rispettive sezioni dedicate ai NAS desktop e ai NAS portatili.
+
+Se hai ancora dubbi sulla linea a cui appartiene il dispositivo, controlla il modello sull’etichetta oppure [contattaci](../contact).
+
+- [Vai alla documentazione dei NAS desktop](../desktop)
+- [Vai alla documentazione dei NAS portatili](../portable)

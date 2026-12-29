@@ -1,0 +1,66 @@
+---
+sourceHash: ef8624d73ac4
+title: "Attivare l’autenticazione a due fattori (2FA) per l’account"
+---
+
+L’autenticazione a due fattori (2FA) rende più sicuro l’accesso all’account. Per verificare la tua identità in due passaggi, oltre alla password devi inserire un codice monouso (OTP).
+
+> **Da sapere**
+> * Usa un’app di autenticazione che supporti il protocollo TOTP, come [Microsoft Authenticator](https://www.microsoft.com/security/mobile-authenticator-app).
+> * Configura in anticipo un indirizzo email di sicurezza per ricevere i codici di emergenza in caso di smarrimento del telefono.
+
+## Operazioni preliminari
+1. Controlla l’ora di sistema.  
+Verifica l’ora di sistema e correggila se necessario. Se l’ora del telefono e quella del sistema non coincidono, la verifica dei codici monouso basati sul tempo non riesce. Per mantenere l’ora di sistema sempre corretta, attiva la sincronizzazione automatica.
+
+<img src="/images/it/portable/setting/setup-2fa/1-1-1.png" width="30%" />
+
+2. Attiva il servizio di notifica via email.  
+[Attiva il servizio di notifica via email](/portable/setting/setup-smtp) per autorizzare il sistema a inviare messaggi all’indirizzo email di sicurezza configurato dall’utente, inclusi quelli per la reimpostazione della password e quelli con i codici di emergenza per la 2FA.
+
+3. Rendi obbligatoria l’autenticazione a due fattori.  
+Puoi rendere obbligatoria la 2FA per tutti gli utenti o solo per alcuni. Individua gli utenti i cui account richiedono una maggiore protezione e rendi obbligatoria la 2FA per questi utenti.
+<img src="/images/it/portable/setting/setup-2fa/1-3-1.png" width="30%" />
+<img src="/images/it/portable/setting/setup-2fa/1-3-2.png" width="30%" />
+<img src="/images/it/portable/setting/setup-2fa/1-3-3.png" width="30%" />
+
+## Configurazione dell’account utente
+Apri la pagina **Edit profile** per configurare l’indirizzo email di sicurezza e attivare l’autenticazione a due fattori.
+
+### Configura l’indirizzo email di sicurezza
+Per prima cosa, imposta un indirizzo email di sicurezza in Security Email. In questo modo potrai accedere all’account anche se perdi il telefono o la chiave segreta.
+
+<img src="/images/it/portable/setting/setup-2fa/2-1-1.png" width="30%" />
+<img src="/images/it/portable/setting/setup-2fa/2-1-2.png" width="30%" />
+
+### Attiva l’autenticazione a due fattori
+1. Attiva Two-Factor Authentication e inserisci il nome utente con cui accedi.
+2. Copia la chiave segreta. Apri un’app di autenticazione che supporti il protocollo TOTP, come Microsoft Authenticator, e segui le istruzioni per associare la chiave all’account.
+3. Per completare la configurazione, inserisci nel campo di verifica il codice temporaneo visualizzato nell’app di autenticazione.
+
+<img src="/images/it/portable/setting/setup-2fa/2-2-1.png" width="30%" />
+<img src="/images/it/portable/setting/setup-2fa/2-2-2.png" width="30%" />
+<img src="/images/it/portable/setting/setup-2fa/2-2-3.png" width="30%" />
+
+## Come accedere
+
+Dopo aver attivato l’autenticazione a due fattori, segui questi due passaggi per accedere.
+
+1. Inserisci il nome utente e la password.
+2. Inserisci il codice di verifica temporaneo visualizzato nell’app di autenticazione per accedere.
+> **Da sapere**
+> * Nella schermata di inserimento del codice puoi selezionare **Trust this device**. Per gli accessi successivi da questo dispositivo non dovrai più inserire il codice.
+> * Se non riesci a ottenere il codice temporaneo, tocca **Can’t get code** nella schermata di verifica. Il sistema invierà un codice di emergenza monouso al tuo indirizzo email di sicurezza. Inseriscilo per completare l’accesso.
+
+<img src="/images/it/portable/setting/setup-2fa/2-3-1.png" width="30%" />
+
+## Come configurare l’app di autenticazione
+
+Puoi usare qualsiasi app di autenticazione che supporti il protocollo TOTP (password monouso basata sul tempo). Inserisci manualmente il nome utente e la chiave segreta oppure scansiona il codice QR visualizzato nel client web o per PC.
+
+### Microsoft Authenticator
+
+<img src="/images/it/portable/setting/setup-2fa/3-1-1.png" width="20%" />
+<img src="/images/it/portable/setting/setup-2fa/3-1-2.png" width="20%" />
+<img src="/images/it/portable/setting/setup-2fa/3-1-3.png" width="20%" />
+<img src="/images/it/portable/setting/setup-2fa/3-1-4.png" width="20%" />

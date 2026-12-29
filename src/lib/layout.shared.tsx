@@ -9,6 +9,7 @@ import { ko } from '@fumadocs/language/ko';
 import { de } from '@fumadocs/language/de';
 import { fr } from '@fumadocs/language/fr';
 import { es } from '@fumadocs/language/es';
+import { it } from '@fumadocs/language/it';
 import { chatCopy } from './ask/copy';
 import { uiStrings } from './ui-translations';
 import { getProductLabels } from './product-labels';
@@ -26,6 +27,7 @@ export const translations = i18n
   .preset('de', de())
   .preset('fr', fr())
   .preset('es', es())
+  .preset('it', it())
   .add(
     Object.fromEntries(
       localeConfigs.map((locale) => [

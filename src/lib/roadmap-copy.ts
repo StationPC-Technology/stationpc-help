@@ -49,6 +49,10 @@ export const roadmapLabels: Record<string, RoadmapLabels> = {
     nextRelease: 'Próxima versión', eta: 'Previsto', itemUnit: 'actualizaciones', planning: 'En planificación', planned: 'Programado',
     developing: 'En desarrollo', release: 'Publicado', empty: 'Sin elementos', viewDetail: 'Ver detalles', collapse: 'Contraer', close: 'Cerrar',
   },
+  it: {
+    nextRelease: 'Prossima versione', eta: 'Uscita prevista', itemUnit: 'novità', planning: 'In valutazione', planned: 'In programma',
+    developing: 'In sviluppo', release: 'Pubblicato', empty: 'Nessuna voce', viewDetail: 'Vedi dettagli', collapse: 'Comprimi', close: 'Chiudi',
+  },
 };
 
 export function getRoadmapLabels(locale: string): RoadmapLabels {

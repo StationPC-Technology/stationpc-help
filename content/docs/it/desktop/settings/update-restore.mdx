@@ -1,0 +1,172 @@
+---
+sourceHash: 3e752637ef26
+title: Aggiornamento e ripristino
+description: Cerca aggiornamenti del sistema, installa il firmware, trasferisci e ripristina la configurazione del sistema e reimposta il dispositivo
+---
+
+La pagina Update & Restore comprende le schede **System update**, **Backup & Restore** e **Restore & Reset**. Nella prima puoi cercare aggiornamenti online, scaricare e installare il firmware oppure installarlo manualmente da un file locale. Nella seconda puoi esportare e ripristinare la configurazione del sistema. Nella terza puoi ripristinare le impostazioni predefinite del sistema o reimpostare la rete.
+
+## Aggiornamento del sistema
+
+![Aggiornamento del sistema](/images/it/settings-img/update.png)
+
+### Informazioni sulla versione attuale
+
+| Campo | Descrizione |
+| --- | --- |
+| Current version | Numero della versione attuale del sistema, ad esempio `v1.1.0.17`. |
+| Check for updates | Interroga manualmente il server degli aggiornamenti per cercare nuove versioni. Il risultato indica se hai già la versione più recente. |
+| Ultimo controllo | Alcune versioni mostrano la data e l’ora dell’ultima ricerca di aggiornamenti. |
+
+### Aggiornamenti automatici
+
+| Opzione | Descrizione |
+| --- | --- |
+| Automatic updates | Se attivi questa opzione, il sistema può scaricare e installare automaticamente gli aggiornamenti e riavviarsi se necessario. Se la disattivi, continuerai a ricevere notifiche sulle nuove versioni, ma per aggiornare il sistema dovrai fare clic su «Restart & Upgrade». |
+
+<Callout title="Precauzioni per l’aggiornamento" type="warn">
+  L’aggiornamento influisce sui servizi di sistema e su quelli di tutte le applicazioni. Prima di procedere, arresta i backup, le sincronizzazioni, i download, l’indicizzazione e le operazioni di scrittura dei container. Assicurati che la batteria sia sufficientemente carica o che l’alimentazione sia stabile. Durante l’aggiornamento non interrompere l’alimentazione, non ricaricare la pagina e non forzare lo spegnimento.
+</Callout>
+
+### Installazione manuale
+
+| Opzione | Descrizione |
+| --- | --- |
+| Click to select | Seleziona il file del firmware già scaricato in locale. Le istruzioni nell’interfaccia richiedono un pacchetto firmware con una versione successiva a quella installata. |
+| Formato del file | Segui le istruzioni del sistema per caricare il firmware in un formato supportato. Al termine del caricamento, il sistema calcola la somma di controllo e verifica la versione. |
+| Verifica della versione | Se la versione del pacchetto è precedente o uguale a quella installata, il sistema blocca l’installazione o avvisa che non è possibile procedere. |
+| Procedura di installazione | Carica il firmware → attendi la verifica → conferma l’aggiornamento quando richiesto → attendi l’installazione e il riavvio del sistema. |
+
+### Registro delle modifiche
+
+| Funzione | Descrizione |
+| --- | --- |
+| View details | Apre il registro delle modifiche. Puoi consultare il numero e il tipo di versione, la data e l’ora di rilascio, le novità e le correzioni dei bug. |
+
+## Backup e ripristino
+
+Usa Backup & Restore per trasferire la configurazione del sistema, ad esempio quando sostituisci il dispositivo o reinstalli il sistema. Questa funzione **non esegue il backup dei file degli utenti sui dischi**. Per proteggerli, usa l’app Backup o una soluzione di backup indipendente.
+
+Fai clic su **Go to Help** nella parte superiore della pagina per aprire questa guida. La scheda Backup & Restore offre le seguenti funzioni.
+
+| Funzione | Pulsante | Descrizione |
+| --- | --- | --- |
+| Back Up System Configuration | Download | Esporta con un clic il file di configurazione del sistema del dispositivo in uso per trasferirlo o ripristinarlo. |
+| Restore System Configuration | Upload | Carica un file di configurazione `.bin` per ripristinare le impostazioni di sistema selezionate. |
+
+### Eseguire il backup della configurazione del sistema
+
+1. Vai a «Settings → Update & Restore → Backup & Restore».
+2. Nel riquadro **Back Up System Configuration**, fai clic su **Download** e segui le istruzioni per verificare la tua identità di amministratore.
+3. Attendi che il sistema generi il file di backup e completi il download. Non chiudere la finestra di dialogo durante il backup. Per interromperlo, fai clic su Cancel.
+4. Al termine del download, salva il file di backup `.bin` in un luogo sicuro. Il file contiene informazioni sensibili sugli utenti, sulle autorizzazioni e sulla configurazione del sistema. Non condividerlo pubblicamente né modificarlo manualmente.
+
+Il backup include utenti e gruppi, impostazioni DDNS, autorizzazioni e impostazioni delle applicazioni, impostazioni hardware del sistema e impostazioni relative a spazio di archiviazione, protocolli di condivisione file, firewall, SSH e montaggi remoti.
+
+### Ripristinare la configurazione del sistema
+
+Prima del ripristino, verifica i seguenti requisiti.
+
+- Usa un file di backup della configurazione del sistema in formato `.bin` esportato da StationOS Pro, di dimensioni non superiori a 256 MB.
+- Verifica che le versioni del sistema e le funzionalità hardware del dispositivo di origine e di quello attuale siano compatibili.
+- Per ripristinare le impostazioni dello spazio di archiviazione, collega tutti i dischi corrispondenti, smonta tutti gli spazi di archiviazione e lasciali smontati.
+- Esegui un backup indipendente dei file importanti e annota le impostazioni di rete attuali, gli account e la password di amministratore per poter ripristinare l’accesso in caso di problemi.
+
+Procedi con il ripristino.
+
+1. Nel riquadro **Restore System Configuration**, fai clic su **Upload** e segui le istruzioni per verificare la tua identità di amministratore.
+2. Fai clic per selezionare il file di backup o trascinalo nella finestra, quindi fai clic su Next. Il sistema verifica il formato e la validità del file. Non puoi proseguire se il file è in un formato diverso da `.bin`, supera i 256 MB o è danneggiato.
+3. Dopo la verifica, seleziona gli elementi da ripristinare. Per impostazione predefinita, il sistema seleziona gli elementi supportati dal dispositivo in uso e disattiva quelli non supportati. Seleziona almeno un elemento.
+4. Se nel backup sono presenti utenti o gruppi con nomi già in uso, scegli come gestire i conflitti. Seleziona **Skip** per mantenere la configurazione attuale o **Overwrite** per usare quella del backup.
+5. Controlla gli elementi da ripristinare e fai clic su **Start Restore**. Il sistema esegue un controllo preliminare e avvia il ripristino se l’esito è positivo.
+6. Il ripristino richiede circa 5 minuti. Non chiudere la finestra, non ricaricare la pagina e non interrompere l’alimentazione. La pagina mostra l’avanzamento complessivo e l’elemento in elaborazione.
+7. Al termine, segui le istruzioni e attendi il riavvio automatico del dispositivo oppure fai clic su **Reboot Device**. Dopo il riavvio, accedi di nuovo e verifica le impostazioni relative a utenti, rete, condivisioni, firewall e spazio di archiviazione.
+
+<Callout title="Attenzione" type="warn">
+  Il ripristino sovrascrive le impostazioni selezionate e può comportare il riavvio del dispositivo. Le impostazioni non selezionate o non supportate dal dispositivo in uso non vengono ripristinate. In caso di conflitti tra account, associazioni mancanti con gli account per i montaggi remoti o incompatibilità hardware, il sistema potrebbe ignorare gli elementi interessati. La pagina dei risultati elenca gli elementi ripristinati, quelli ignorati e quelli per cui il ripristino non è riuscito, con le relative motivazioni. Controlla ogni voce prima di usare il dispositivo.
+</Callout>
+
+### Esito del ripristino e gestione dei problemi
+
+- **Ripristino riuscito**. La pagina mostra gli elementi ripristinati. Segui le istruzioni per riavviare il dispositivo.
+- **Ripristino parziale**. Solo alcuni elementi sono stati ripristinati. La pagina dei risultati spiega perché altri elementi sono stati ignorati o non è stato possibile ripristinarli.
+- **Ripristino non riuscito**. La pagina elenca gli elementi per cui il ripristino è fallito e le relative cause. Controlla il file di backup, lo stato di montaggio degli spazi di archiviazione, la compatibilità hardware e la connessione di rete, quindi riprova.
+- **Nessun avanzamento per un periodo prolungato**. Controlla prima lo stato del dispositivo senza inviare di nuovo la richiesta. Attendi che la pagina si riconnetta o riavvia il dispositivo seguendo le istruzioni, quindi verifica il risultato.
+
+## Ripristino e reimpostazione
+
+![Opzioni di ripristino e reimpostazione](/images/it/settings-img/restore.png)
+
+### Ripristino delle impostazioni di fabbrica
+
+| Voce | Descrizione |
+| --- | --- |
+| Effetti | Factory Reset ripristina i valori di fabbrica delle impostazioni di sistema e conserva i dati sui dischi. |
+| Verifica | È necessario verificare l’identità dell’amministratore. |
+| Riavvio | Il dispositivo si riavvia automaticamente. Non interrompere l’alimentazione durante il ripristino. |
+| Rete e IP | Se dopo il ripristino non riesci ad accedere con l’indirizzo IP precedente, controlla il nuovo IP sullo schermo del dispositivo ed esegui di nuovo la registrazione. |
+| Scollegamento dell’account | Per scollegare l’account, segui le istruzioni e accedi al centro account di StationCloud. |
+
+### Reimpostare la rete
+
+| Voce | Descrizione |
+| --- | --- |
+| Effetti | Reset Network ripristina i valori iniziali di tutte le impostazioni delle connessioni di rete e del firewall. |
+| Requisito | Assicurati che sia disponibile almeno una connessione di rete cablata. |
+| Effetti sulla connessione | La connessione in uso potrebbe interrompersi durante o dopo la reimpostazione. Potrebbe essere necessario ottenere di nuovo un indirizzo IP. |
+| Verifica | È necessario verificare l’identità dell’amministratore. |
+
+<Callout title="Operazione a rischio" type="error">
+  Sia il ripristino delle impostazioni di fabbrica sia la reimpostazione della rete interrompono i servizi di sistema e richiedono un riavvio. Prima di procedere, annota i parametri di rete, esegui un backup della configurazione e assicurati di poter accedere in locale per ristabilire la connessione.
+</Callout>
+
+## Aggiornare il sistema online
+
+1. Fai clic su **Check for updates**.
+2. Se è disponibile una nuova versione, controlla il numero di versione, le dimensioni del pacchetto e le note di rilascio.
+3. Leggi l’avviso di aggiornamento e assicurati di aver arrestato le attività di scrittura ad alto rischio.
+4. Fai clic sul pulsante per aggiornare subito o per proseguire con l’aggiornamento.
+5. Il sistema verifica i requisiti per l’aggiornamento. Se alcune attività lo bloccano, risolvi prima il problema.
+6. Attendi il download, l’installazione e il riavvio automatico.
+7. Al termine dell’aggiornamento, accedi di nuovo e controlla la versione e lo stato dello spazio di archiviazione, delle applicazioni e della rete.
+
+## Requisiti per l’aggiornamento e attività che possono bloccarlo
+
+Prima dell’aggiornamento, il sistema può controllare le attività in corso. Alcune bloccano direttamente l’aggiornamento. Per altre è consigliabile interrompere l’esecuzione prima di procedere.
+
+- Backup, sincronizzazioni e download.
+- Operazioni di scrittura dei container o servizi di database.
+- Indicizzazione dei file o attività dei modelli AI.
+- Sincronizzazione, riparazione o formattazione dei volumi.
+- Altri servizi che possono scrivere continuamente sui dischi.
+
+Riprendi l’aggiornamento solo dopo aver risolto i problemi che lo bloccano per ridurre il rischio di perdita dei dati in caso di interruzione.
+
+## Aggiornamenti alle versioni beta
+
+Se nella pagina compare **Beta Updates**, puoi attivare l’opzione per partecipare ai test delle versioni beta e provare in anteprima funzioni ancora in fase di sviluppo. Le versioni di prova possono presentare problemi di stabilità e compatibilità o funzioni incomplete.
+
+- Evita di attivare l’opzione sui dispositivi che contengono dati importanti.
+- Evita di attivarla negli ambienti di produzione o sui dispositivi non presidiati.
+- Esegui un backup completo prima dell’aggiornamento.
+- In caso di problemi, invia una segnalazione tramite Log Center e i canali di feedback.
+
+## Regole per l’installazione manuale
+
+- Puoi selezionare solo pacchetti firmware in formato `.zip`.
+- La versione del pacchetto deve essere successiva a quella installata. Il sistema rifiuta le versioni precedenti o uguali.
+- Puoi sospendere, riprendere o annullare il caricamento.
+- Al termine del caricamento, il sistema calcola la somma di controllo e analizza le informazioni sul firmware.
+- Dopo la conferma, il sistema verifica i requisiti e chiede di confermare l’aggiornamento.
+- Durante l’aggiornamento non chiudere il browser, non ricaricare la pagina del sistema e non interrompere l’alimentazione.
+
+## Confronto tra ripristino e reimpostazione
+
+| Voce | Ripristino delle impostazioni di fabbrica | Reimpostazione della rete |
+| --- | --- | --- |
+| Impostazioni di sistema | Tornano ai valori predefiniti | Tornano ai valori predefiniti le impostazioni di rete e del firewall |
+| Dati sui dischi | Conservati | Conservati |
+| Verifica dell’identità dell’amministratore | Necessaria | Necessaria |
+| Rete | L’indirizzo IP può cambiare | Possono cambiare l’indirizzo IP o la connessione |
+| Configurazione delle applicazioni | Torna ai valori predefiniti o deve essere impostata di nuovo | In genere cambiano solo le impostazioni relative alla rete |
+| Quando usarla | Per cancellare la configurazione prima di cedere o reinizializzare il dispositivo | Quando la configurazione di rete è errata e non riesci a ripristinarla |

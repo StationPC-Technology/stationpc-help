@@ -1,0 +1,117 @@
+---
+sourceHash: dd13e64175a0
+title: Files
+description: Guida alla gestione dei file con Files
+---
+
+Files è l’app principale di StationOS Pro per gestire tutti i file del dispositivo. Dal browser puoi caricare e scaricare file, organizzare le cartelle, condividere file e gestire le autorizzazioni, recuperare elementi dal cestino ed eliminare i duplicati. Puoi anche configurare servizi come SMB, WebDAV, FTP e NFS per accedere direttamente ai file del NAS dal computer o dallo smartphone.
+
+## L’interfaccia
+
+In Files le funzioni sono raggruppate nelle seguenti schede.
+
+| Scheda | Descrizione |
+| --- | --- |
+| My Files | Spazio personale per i file dell’utente corrente |
+| Team Files | Spazio condiviso in cui più utenti possono collaborare |
+| External Storage | Gestione dei file su chiavette USB, dischi portatili e altri dispositivi esterni |
+| Remote Mount | Montaggio di cartelle condivise su NAS o server remoti |
+| App Files | Accesso ai file di dati generati dalle app |
+| My Favorites | Accesso rapido ai file e alle cartelle preferiti |
+| External Share Links | Gestione dei link di condivisione esterna che hai creato |
+| Recycle Bin | Ripristino o eliminazione definitiva dei file rimossi |
+| Duplicate Files | Ricerca ed eliminazione dei file duplicati per liberare spazio di archiviazione |
+| Admin Perspective | Vista riservata agli amministratori per consultare tutti i file suddivisi per utente |
+
+Puoi visualizzare i file in un elenco o in una griglia. L’elenco mostra nome, dimensioni, tipo, data e ora di modifica, posizione di archiviazione, data e ora di creazione e proprietario. Fai clic sull’intestazione di una colonna per ordinare i file.
+
+![Elenco dei file personali in My Files](/images/it/app-guide/files-img/my-files.png)
+
+## Operazioni di base sui file
+
+La barra degli strumenti offre i seguenti comandi di uso frequente.
+
+- **Upload** permette di caricare file o intere cartelle.
+- **New Folder** crea una cartella.
+- **Sort** ordina gli elementi per nome, dimensioni, data o altri criteri.
+- **Selettore della vista** permette di passare dall’elenco alla griglia e viceversa.
+
+### Creazione di una cartella
+
+1. Apri la cartella di destinazione e fai clic su **New Folder** nella barra degli strumenti.
+2. Inserisci il nome della cartella (massimo 180 caratteri).
+3. Seleziona la posizione di archiviazione della cartella, ad esempio Storage Space 1.
+4. Fai clic su **Confirm** per creare la cartella.
+
+![Creazione di una cartella](/images/it/app-guide/files-img/new-folder.png)
+
+### Menu contestuale
+
+Fai clic con il pulsante destro del mouse su un file o una cartella per accedere ai seguenti comandi.
+
+| Voce di menu | Descrizione |
+| --- | --- |
+| Open in New Window | Apre la cartella in una nuova finestra |
+| Download | Scarica l’elemento sul computer |
+| Copy To/Move To | Copia o sposta l’elemento in un’altra cartella |
+| Cut / Copy | Taglia o copia l’elemento |
+| Delete | Sposta l’elemento nel cestino |
+| Rename | Rinomina l’elemento |
+| Favorite | Aggiunge l’elemento ai preferiti |
+| Share External Link | Crea un link di condivisione esterna |
+| Details | Mostra i dettagli del file |
+
+![Menu contestuale di una cartella](/images/it/app-guide/files-img/context-menu.png)
+
+## Condivisione tramite link esterno
+
+Usa un link esterno per condividere file o cartelle con persone che non hanno un account sul NAS.
+
+1. Fai clic con il pulsante destro del mouse sul file o sulla cartella e seleziona **Share External Link**.
+2. Configura le opzioni di condivisione.
+   - In **Share Name**, inserisci il nome da visualizzare per il link.
+   - In **Expiration Time**, scegli se mantenere il link sempre valido o impostare una scadenza personalizzata.
+   - Con **Allow Download**, scegli se consentire ai visitatori di scaricare i file.
+   - Con **Password Protection**, imposta una password per accedere al link.
+   - Con **Access Count Limit**, limita il numero massimo di accessi al link.
+3. Fai clic su **Create Link** per generare il link di condivisione.
+
+Nella scheda «External Share Links» puoi gestire tutte le condivisioni create, visualizzare i link, modificare le regole o interrompere la condivisione.
+
+![Opzioni di condivisione tramite link](/images/it/app-guide/files-img/share-link.png)
+
+<Callout title="Consiglio di sicurezza" type="warn">
+  Quando condividi file sensibili, attiva la protezione con password e imposta una scadenza. Per evitare la divulgazione dei dati, disattiva i link appena smetti di usarli.
+</Callout>
+
+## Impostazioni dei servizi file
+
+Fai clic su **Settings** in Files per configurare i servizi file. La finestra delle impostazioni comprende le seguenti schede.
+
+- **File Sharing Protocol** permette di configurare separatamente i servizi SMB, WebDAV, FTP e NFS.
+- **File Rules** permette di definire le regole per i nomi dei file e altri criteri.
+- **Remote Mount** permette di configurare i parametri di montaggio remoto.
+- **External Share** permette di configurare le regole generali di condivisione tramite link esterni.
+
+Ad esempio, nella pagina delle impostazioni SMB trovi le seguenti sezioni.
+
+- **Visible Folder Scope** permette di impostare separatamente la visibilità di My Files, Team Files e App Files per chi accede tramite il protocollo.
+- **Connection Method** fornisce istruzioni illustrate e indirizzi per connettersi al NAS da Windows e macOS.
+- **Other connection info** mostra gli indirizzi IP del dispositivo e la porta predefinita (445 per SMB). Puoi copiarli con un clic.
+
+![Impostazioni dei servizi file per SMB](/images/it/app-guide/files-img/settings.png)
+
+### Accesso ai file del NAS dal computer
+
+- **macOS**. Apri Finder → Vai → Connessione al server e inserisci `smb://设备IP` sostituendo il testo dopo le barre con l’indirizzo IP del NAS. Accedi con il nome utente e la password dell’account locale del NAS.
+- **Windows**. Premi `Win + R` e inserisci `\\设备IP` sostituendo il testo dopo le barre inverse con l’indirizzo IP del NAS. Accedi con il nome utente e la password dell’account locale del NAS.
+
+## Cestino
+
+I file eliminati finiscono nel cestino per evitare la perdita di dati in caso di eliminazione accidentale.
+
+- **Restore** ripristina i file nella posizione originale.
+- **Permanently Delete** elimina definitivamente i file selezionati, senza possibilità di recuperarli.
+- **Empty the Recycle Bin** elimina tutti i file dal cestino con un solo clic.
+
+Il cestino separa i file personali eliminati da My Files da quelli del team eliminati da Team Files. Gli amministratori possono visualizzare i cestini di tutti gli utenti.

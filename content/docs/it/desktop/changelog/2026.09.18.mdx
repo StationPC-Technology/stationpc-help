@@ -1,0 +1,79 @@
+---
+sourceHash: 8659edf7d599
+title: '2026.09.18 – Note sull’aggiornamento del sistema'
+---
+
+## Prima dell’aggiornamento
+Prodotti compatibili.
+Questo aggiornamento è destinato ai prodotti con StationOS Pro. Prima di eseguirlo, verifica l’architettura del processore in base al modello del prodotto.
+
+● Famiglia DA, serie DA400
+
+Indicazioni per l’aggiornamento
+1. Per usare le funzioni descritte in questa pagina, aggiorna il firmware di sistema, la suite di applicazioni o il client alla versione indicata o a una successiva.
+2. Alcune nuove funzioni delle suite di applicazioni richiedono una versione specifica del firmware di sistema. Se il firmware è precedente alla versione minima compatibile, potresti non ricevere le notifiche di aggiornamento delle app o non riuscire a usare correttamente le relative funzioni.
+
+## Firmware di sistema di StationOS Pro
+### Informazioni sulla versione
+Versione del firmware di sistema v1.0.0.18
+
+Questo aggiornamento modifica alcune interfacce. Per garantire il corretto funzionamento, aggiorna il firmware, il client e le app interessate all’ultima versione disponibile.
+
+### Sistema e account
+
+- Aggiunta un’impostazione per il programma di miglioramento dell’esperienza d’uso del dispositivo. Puoi scegliere se partecipare durante la registrazione.
+- Rese più sicure le connessioni in fase di accesso e uniformate le regole per gli avvisi acustici.
+- Resi più concisi i log di sistema e più completa la pulizia dei dati durante il ripristino delle impostazioni di fabbrica.
+- Corretti il nome errato del dispositivo al primo avvio, gli errori di sincronizzazione dell’ora, l’errore che anticipava di un giorno lo spegnimento programmato per la domenica, la scomparsa degli avvisi di aggiornamento e la mancata chiusura delle finestre di conferma.
+
+### AI e ricerca
+
+- Lo stato dei modelli AI ora si aggiorna in tempo reale. Puoi regolare la precisione del riconoscimento facciale e il riconoscimento dei luoghi è più accurato.
+- Resi più stabili l’installazione, il caricamento e la rimozione delle funzioni AI. Il sistema ora ignora automaticamente le immagini non supportate.
+- Risolti i problemi occasionali di accesso dell’AI alle informazioni di rete, le false segnalazioni di mancato caricamento dei modelli, l’indisponibilità delle funzioni di riconoscimento facciale dopo il ripristino delle impostazioni di fabbrica e i blocchi o i risultati anomali della ricerca.
+
+### Archiviazione e dischi
+
+- I dati sulla temperatura dei dischi, sullo stato di salute e sullo spazio residuo ora sono più coerenti e si aggiornano più tempestivamente.
+- L’aggiornamento dei dati dopo il collegamento o la formattazione di un disco esterno è più rapido.
+- Risolti i problemi di ripristino degli array degradati, i malfunzionamenti dopo la sostituzione di un disco, le imprecisioni nello stato dei dischi e le anomalie delle quote dello spazio di archiviazione.
+
+### Gestione file
+
+- Ora puoi visualizzare le miniature delle immagini sui dischi esterni.
+- La ricerca dei file duplicati è più veloce e consuma meno risorse. La copia e lo spostamento dei file possono proseguire in background. I messaggi di errore di caricamento sono più chiari.
+- Corretti gli errori di selezione durante la ricerca dei duplicati, la mancata sincronizzazione dei preferiti, le anomalie nelle anteprime di immagini e documenti Word ed Excel e la comparsa di informazioni tecniche negli errori di caricamento.
+
+### App Center
+
+- Ora puoi scegliere dove installare e scaricare le app. La visualizzazione dell’avanzamento dell’installazione è più uniforme.
+- Rese più chiare le finestre di installazione e configurazione delle app e la visualizzazione dello stato di esecuzione.
+- Risolti i conflitti durante la ridistribuzione delle app, la persistenza dello stato di distribuzione in corso, i log di distribuzione vuoti e le segnalazioni di errore per le app arrestate correttamente.
+
+### Rete e accesso remoto
+
+- Ora è più facile individuare la causa dei problemi di montaggio remoto.
+- Resi più chiari i messaggi di errore delle connessioni remote e più stabile l’accesso alla rete.
+- Risolti i problemi relativi ai montaggi remoti residui, all’instabilità dei montaggi remoti FTP, all’impossibilità di aprire cartelle remote e agli errori di visualizzazione nella pagina di rete.
+
+### Backup e ripristino
+
+- Migliorata la stabilità del backup delle foto.
+- Corrette le autorizzazioni errate del backup con un solo tocco per le cartelle del team, la mancata sincronizzazione delle cartelle condivise per i nuovi account e la perdita di dati di alcune funzioni dopo il ripristino delle impostazioni di fabbrica.
+
+## Client
+### Client per iOS e Android
+Versione dell’app v1.0.0
+
+- Migliorata la procedura di creazione dello spazio di archiviazione. Ora mostra animazioni e indicatori di avanzamento per le tre fasi di inizializzazione, creazione e formattazione e segnala chiaramente se l’operazione è riuscita o meno.
+- Rinnovata la visualizzazione dei dettagli e dei dati EXIF di foto, immagini animate, Live Photo e video. Aggiunti il luogo, la data e l’ora di scatto e le informazioni sui video.
+- Migliorati il pannello dei dettagli del visualizzatore multimediale, i gesti, i controlli di riproduzione video e le operazioni sui contenuti della galleria.
+- Le anteprime delle foto preferite nella pagina iniziale sono più nitide e mostrano il luogo e la data di scatto. Migliorato anche l’aggiornamento della raccolta di foto dopo le modifiche al backup.
+- Resi più affidabili l’ordinamento dell’elenco dei backup delle foto, l’indicatore di avanzamento del caricamento, il caricamento in gruppi e gli stati di completamento, errore e annullamento.
+- Migliorata la visualizzazione dello stato dei dischi di sola lettura e dei dischi esterni. Sulle unità di sola lettura sono limitati il caricamento, l’eliminazione, lo spostamento e la modifica dei nomi. Puoi ancora copiare i file in cartelle scrivibili.
+- Migliorata la selezione dello spazio di destinazione per la copia, lo spostamento e il caricamento dei file. Puoi scegliere tra My Files, Team Files, External Storage e My Favorites.
+- Migliorati i riquadri informativi dei grafici a linee nel monitoraggio delle risorse. Ora mostrano l’ora di campionamento, i dettagli sull’utilizzo della CPU e limiti più chiari.
+- Per gli indirizzi IP o DDNS senza porta specificata, il client ora può tentare automaticamente la connessione HTTP. Rafforzati i meccanismi di autenticazione delle connessioni in tempo reale e di ripiego in caso di errore.
+- Aggiunto il ripristino della rete, protetto da una verifica di sicurezza. Migliorate le impostazioni di aggiornamento del sistema, riattivazione tramite rete e accensione automatica al ritorno dell’alimentazione.
+- Migliorati il prefisso dell’oggetto, la configurazione delle notifiche via email, le email di prova e la visualizzazione della scheda di accelerazione IA e del monitoraggio delle risorse.
+- Migliorati il montaggio remoto, il riconoscimento dei tipi di file, le indicazioni sullo stato delle pagine e le procedure di creazione con il tema chiaro e quello scuro.

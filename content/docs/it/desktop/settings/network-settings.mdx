@@ -1,0 +1,168 @@
+---
+sourceHash: d2f700ab0065
+title: Impostazioni di rete
+description: Configura gateway, DNS, schede di rete, bridge e aggregazione dei collegamenti e misura la velocità della rete
+---
+
+La pagina Network Settings comprende tre schede. In **General** puoi configurare il gateway e il DNS per tutto il sistema e le opzioni avanzate di risoluzione dei nomi. In **Network Connections** puoi impostare i parametri IP di ogni scheda di rete, i bridge e l’aggregazione dei collegamenti. In **Network Speed Test** puoi verificare la qualità della connessione tra il client e il NAS.
+
+## Impostazioni generali
+
+![Impostazioni generali della rete](/images/it/settings-img/network-general.png)
+
+### Gateway predefinito
+
+| Campo | Descrizione |
+| --- | --- |
+| Default Gateway | Gateway IPv4 predefinito attuale, ad esempio `172.16.0.1`. Il dispositivo lo usa in via prioritaria per accedere ad altri segmenti di rete o a Internet. |
+| IPv6 Default Gateway | Gateway IPv6 predefinito attuale. Se non è configurato o non è disponibile, appare `-`. |
+
+### Server DNS
+
+| Opzione | Descrizione |
+| --- | --- |
+| Manually configure DNS server | Se lasci la casella deselezionata, il sistema ottiene automaticamente i server DNS, ad esempio tramite DHCP. Selezionala per inserirli manualmente. |
+| Primary DNS Server | Obbligatorio. Server principale per la risoluzione dei nomi di dominio, ad esempio `202.96.134.133`. |
+| Secondary DNS Server | Facoltativo. Server da usare quando quello principale non è disponibile, ad esempio `223.5.5.5`. |
+
+### Impostazioni avanzate
+
+| Opzione | Descrizione |
+| --- | --- |
+| Enable multi-gateway | Consente al sistema di usare più gateway. È utile se il dispositivo è connesso a più segmenti di rete o dispone di più collegamenti verso l’esterno. |
+| Prefer IPv4 for DNS resolution | Dà la precedenza a IPv4 quando un dominio ha record sia IPv4 sia IPv6. Può evitare rallentamenti quando alcune reti IPv6 sono irraggiungibili. |
+| Enable IP conflict detection | Rileva i conflitti di indirizzi nella LAN e aiuta a individuare gli IP statici già usati da altri dispositivi. |
+| Apply | Salva le modifiche alla pagina corrente. Il pulsante resta disattivato finché non apporti modifiche. |
+
+<Callout title="Attenzione" type="warn">
+  Se accedi al dispositivo in rete dal browser, la modifica del gateway, del DNS o dell’IP della scheda di rete può interrompere la connessione. Verifica che i nuovi parametri consentano il corretto instradamento del traffico e preparati a riconnetterti tramite il nuovo IP o la console.
+</Callout>
+
+## Connessioni di rete
+
+![Connessioni di rete e dettagli delle interfacce](/images/it/settings-img/network-connections.png)
+
+### Elenco delle schede di rete
+
+Per ogni scheda di rete viene mostrato un riquadro con le seguenti informazioni.
+
+| Campo | Descrizione |
+| --- | --- |
+| Nome dell’interfaccia | Ad esempio Port 1 (`enP2p33s0`) o Port 2 (`enP4p65s0`). |
+| Velocità | Velocità negoziata al momento, ad esempio 1Gbps. |
+| Modalità duplex | Full Duplex o Half Duplex. |
+| MTU | Unità massima di trasmissione attuale, ad esempio MTU1500. |
+| Stato della connessione | Connessa, disconnessa, non disponibile ecc. |
+| MAC Address | Indirizzo hardware della scheda di rete. |
+| IPv4 Address / Subnet Mask / Gateway Address | Parametri della connessione IPv4. Usa l’icona accanto all’indirizzo per copiarlo. |
+| DNS | Elenco dei server DNS IPv4. |
+| IPv6 Address / IPv6 Gateway / IPv6 DNS | Parametri della connessione IPv6. Se non sono configurati, appare `-`. |
+| Tipo di rete | Ethernet, bridge, aggregazione dei collegamenti ecc. |
+
+### Modificare una scheda di rete
+
+Fai clic sul pulsante di modifica nel riquadro della scheda per cambiare le seguenti impostazioni.
+
+| Impostazione | Modalità | Campi e requisiti |
+| --- | --- | --- |
+| IPv4 | Auto | Il sistema ottiene automaticamente indirizzo, maschera, gateway e DNS tramite DHCP. I campi di immissione manuale sono disattivati. |
+| IPv4 | Manual | Inserisci un indirizzo IPv4 valido e una maschera di sottorete con bit contigui. Il gateway e i server DNS primario e secondario sono facoltativi. |
+| MTU | Auto | Usa la MTU predefinita del sistema. |
+| MTU | Manual | Inserisci un valore da 1280 a 9000. Prima di modificarlo, assicurati che lo switch e i collegamenti supportino frame delle dimensioni corrispondenti. |
+
+### Creare un bridge
+
+Con **Create Bridge** puoi riunire due o più schede di rete fisiche in un’unica rete bridge.
+
+1. Fai clic su **Create Bridge**.
+2. Seleziona almeno due schede di rete fisiche disponibili.
+3. Conferma per creare l’interfaccia bridge.
+4. Una volta creato il bridge, puoi modificarne i parametri IP come per una normale interfaccia.
+
+<Callout title="Suggerimento" type="info">
+  Un bridge consente a macchine virtuali, container o reti isolate di accedere direttamente alla LAN fisica. La creazione del bridge può cambiare il modo in cui si connettono le schede di rete. Evita di selezionare per errore la scheda che stai usando per amministrare il dispositivo.
+</Callout>
+
+### Aggregare i collegamenti
+
+Con **Create Link Aggregation** puoi combinare più schede di rete in un’unica interfaccia logica per sommare la larghezza di banda o avere un collegamento di riserva. Il sistema richiede schede con le stesse specifiche.
+
+| Configurazione dello switch | Modalità | Caratteristiche e requisiti |
+| --- | --- | --- |
+| Non necessaria | Adaptive Load Balancing – bond6 | Consigliata. Il sistema distribuisce automaticamente il traffico fra più porte di rete. Lo switch non deve necessariamente supportare l’aggregazione. |
+| Non necessaria | Active/Backup – bond1 | La porta di riserva resta inattiva e subentra automaticamente se la porta principale si guasta. Offre un’elevata affidabilità senza sommare la larghezza di banda. |
+| Necessaria | Round Robin – bond0 | Distribuisce il traffico a rotazione. Le due porte trasmettono contemporaneamente e possono aumentare sensibilmente la velocità. Lo switch deve supportare l’aggregazione statica ed essere configurato correttamente. |
+| Necessaria | Balance XOR – bond2 | Seleziona il collegamento in base a un hash. Lo switch deve supportare l’aggregazione statica. Se usi più switch, riuniscili in uno stack e configurali correttamente. |
+| Necessaria | Dynamic Link Aggregation – bond4 | Aggregazione dinamica IEEE 802.3ad. Lo switch deve supportare LACP ed essere configurato per usarlo. Se usi più switch, riuniscili in uno stack. |
+
+### Disattivare la modalità di rete
+
+Per disattivare la modalità di rete di un bridge o di un’interfaccia aggregata, apri il menu delle altre azioni. Il sistema ti avvisa che l’operazione avrà effetto sull’interfaccia logica corrispondente. Conferma per ripristinare le singole schede di rete.
+
+<Callout title="Consiglio per la configurazione" type="warn">
+  La modalità di aggregazione deve corrispondere alla configurazione dello switch. Se scegli una modalità che richiede il supporto dello switch senza configurarlo, la connessione di rete potrebbe interrompersi o l’interfaccia aggregata potrebbe disconnettersi ripetutamente.
+</Callout>
+
+## Test di velocità della rete
+
+![Risultati del test di velocità della rete](/images/it/settings-img/network-speed-test.png)
+
+Il test misura la qualità della trasmissione tra il NAS e il client sulla connessione in uso. Il risultato indica le prestazioni del collegamento tra il client e il NAS e può differire dalla velocità della connessione Internet a banda larga.
+
+| Funzione o campo | Descrizione |
+| --- | --- |
+| Start test | Avvia il test dal client in uso. Durante il test il pulsante e il selettore dell’unità di misura sono temporaneamente disattivati. |
+| Speed unit | Scegli `Mbps` o `MB/s`. Il grafico e i risultati mostrano le velocità nell’unità selezionata. |
+| Last tested | Indica quando si è concluso l’ultimo test riuscito. |
+| Upload | Velocità di trasferimento dal client al NAS. |
+| Download | Velocità di trasferimento dal NAS al client. |
+| Latency | Tempo di risposta tra il client e il NAS. |
+| Jitter | Variazione della latenza tra misurazioni successive. |
+| Packet loss | Percentuale di pacchetti persi durante il test. |
+| Connection type | Tipo di connessione usata per il test, ad esempio LAN. |
+
+<Callout title="Consigli per il test" type="info">
+  Durante il test sospendi i backup, i download, la transcodifica video e le altre attività che generano molto traffico. Se possibile, usa il client e il percorso di rete abituali. I collegamenti cablati, la qualità del segnale Wi-Fi, le VPN e gli switch intermedi influiscono sui risultati. Per risultati più affidabili, ripeti il test più volte e confronta le medie.
+</Callout>
+
+## Prima di modificare la rete
+
+1. Annota l’indirizzo IP, la maschera, il gateway, il DNS, la MTU e il nome dell’interfaccia in uso.
+2. Assicurati di poter ripristinare la connessione tramite LAN, console o una seconda porta di rete.
+3. Controlla la VLAN dello switch, la velocità delle porte, l’aggregazione e i criteri del firewall.
+4. Verifica che nessun altro dispositivo usi il nuovo IP statico.
+5. Se usi l’aggregazione dei collegamenti, configura prima lo switch e verifica la modalità.
+6. Modifica un solo parametro di rete alla volta e verifica la connessione dopo ogni modifica.
+
+## Interpretare lo stato dell’interfaccia
+
+| Stato o campo | Significato |
+| --- | --- |
+| Connected | Il collegamento è attivo e l’interfaccia può ottenere un indirizzo. |
+| Disconnected | Il cavo è scollegato o il collegamento non è attivo. |
+| 1Gbps / 2.5Gbps / 10Gbps | Velocità negoziata, limitata dai dispositivi alle due estremità e dal cablaggio. |
+| Full Duplex | Trasmissione e ricezione simultanee. La modalità half duplex è meno efficiente. |
+| MTU1500 | MTU standard di Ethernet. Per usare una MTU jumbo, l’intero percorso deve supportarla. |
+| `-` | Il sistema non ha ottenuto il valore o lo stack di protocolli non è configurato. |
+| Bridge | Bridge composto da più interfacce fisiche. |
+| Bond | Interfaccia logica che aggrega i collegamenti di più schede di rete. |
+
+## Scegliere tra bridge e aggregazione dei collegamenti
+
+| Esigenza | Scelta |
+| --- | --- |
+| Collegare macchine virtuali o container direttamente alla LAN fisica | Bridge. |
+| Sommare la larghezza di banda di due schede senza configurare lo switch | bond6. |
+| Dare priorità al passaggio automatico dalla porta principale a quella di riserva in caso di guasto | bond1. |
+| Aumentare la capacità di trasmissione simultanea con uno switch già configurato per l’aggregazione statica | bond0 o bond2. |
+| Usare l’aggregazione dinamica standard con uno switch che supporta LACP | bond4. |
+| Modificare solo l’IP o il DNS del NAS | Modifica l’interfaccia normale senza creare un bridge o un’aggregazione. |
+
+## Come ripristinare la connessione
+
+- Accedi tramite l’IP di un’altra porta di rete che non hai modificato.
+- Collega il computer alla stessa VLAN o allo stesso segmento di rete e ripeti la ricerca dei dispositivi.
+- Cerca il nuovo indirizzo nell’elenco dei lease DHCP del router.
+- Se il problema riguarda solo il DNS, accedi temporaneamente tramite l’indirizzo IP.
+- Se l’interfaccia aggregata è irraggiungibile, scollega le porte che ne fanno parte e ripristina la configurazione usando una sola porta.
+- In caso di gravi errori di configurazione, valuta se ripristinare le impostazioni di rete in Update & Restore.

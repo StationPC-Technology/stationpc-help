@@ -1,0 +1,13 @@
+{
+  "title": "Guide alle applicazioni",
+  "pages": [
+    "overview",
+    "app-center",
+    "files",
+    "backup",
+    "docker",
+    "log-center",
+    "monitor",
+    "station-ai"
+  ]
+}

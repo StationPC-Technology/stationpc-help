@@ -1,0 +1,121 @@
+---
+sourceHash: c71c5005c7cf
+title: Gestione degli utenti
+description: Gestisci gli account utente, i ruoli, i gruppi di utenti e le quote di archiviazione
+---
+
+La pagina Users comprende le schede **Users** e **User Groups**. Qui gli amministratori possono creare account locali, gestirne lo stato, assegnare ruoli, scegliere gli spazi di archiviazione accessibili e organizzare più utenti in gruppi.
+
+## Scheda Users
+
+### Struttura della pagina
+
+- **Elenco degli utenti a sinistra**. Mostra tutti gli utenti con avatar, nome utente, ruolo e stato. Puoi cercare per nome utente.
+- **Dettagli dell’utente a destra**. Mostra le informazioni di base dell’utente selezionato, gli spazi di archiviazione accessibili e i gruppi di appartenenza.
+- **Aggiunta di un utente**. Fai clic sul pulsante + sopra l’elenco a sinistra per creare un account locale.
+
+![Gestione degli utenti](/images/it/settings-img/users.png)
+
+### Ruoli e stati degli utenti
+
+| Opzione | Valore | Autorizzazioni ed effetti |
+| --- | --- | --- |
+| Role | Admin | Può accedere a Settings e gestire la configurazione del sistema, gli utenti, lo spazio di archiviazione, la sicurezza e le applicazioni. |
+| Role | Standard User | Può usare i file e le funzioni delle applicazioni per cui dispone delle autorizzazioni, ma non può gestire le impostazioni di sistema. |
+| Status | Enabled | L’utente può accedere normalmente. |
+| Status | Disabled | L’utente non può accedere al dispositivo. La disattivazione non comporta la cancellazione immediata dei dati associati a condivisioni, attività o autorizzazioni sui file esistenti. |
+
+### Creare o modificare un utente
+
+Quando crei o modifichi un utente, puoi trovare i seguenti campi e comandi.
+
+| Campo o funzione | Descrizione |
+| --- | --- |
+| Username | Rispetta i limiti di lunghezza indicati e usa lettere dell’alfabeto inglese, cifre e `-`. Il carattere `-` non può trovarsi all’inizio o alla fine del nome. Alcuni nomi sono riservati e non sono consentiti. |
+| Avatar | Carica o sostituisci l’avatar dell’utente. L’immagine deve rispettare i requisiti di formato e dimensioni. |
+| Password/New password | Usa da 6 a 30 caratteri tra lettere, cifre e `@#*-_`. La password deve contenere sia lettere sia cifre. |
+| Confirm password | Inserisci di nuovo la password. Le due password devono coincidere. |
+| Edit | Modifica i dati di base come avatar, nome utente, ruolo e stato. |
+| Change password | Imposta una nuova password per l’utente. Dopo la modifica, l’utente dovrà usare la nuova password per accedere. |
+| Set as administrator | Assegna il ruolo di amministratore a un utente standard. Il sistema chiede conferma prima di procedere. |
+| Disable/Enable | Blocca temporaneamente o riattiva l’accesso dell’utente senza eliminarne l’account. |
+| Delete user | Elimina l’account e i dati nella cartella personale dell’utente. Il sistema avvisa che l’operazione è irreversibile. Prima di procedere, verifica che nessuna attività o condivisione dipenda dall’utente. |
+
+### Spazio di archiviazione accessibile
+
+Nei dettagli dell’utente, vai a **Accessible Storage** e fai clic su **Edit** per configurare i volumi e la capacità a disposizione dell’utente.
+
+| Campo | Descrizione |
+| --- | --- |
+| Spazio di archiviazione | Mostra il nome del volume, la capacità utilizzata, la capacità totale e quella massima disponibile per l’utente. |
+| Max Available | Seleziona `Unlimited` oppure specifica una quota. La quota non può superare la capacità disponibile del volume. |
+| Save | Il salvataggio aggiorna subito i limiti di scrittura dell’utente. La quota limita solo la quantità di dati che l’utente può scrivere e non indica lo spazio già occupato. |
+
+<Callout title="Attenzione" type="warn">
+  L’eliminazione di un utente cancella anche i dati nella sua cartella personale. L’operazione è irreversibile. Prima di procedere, trasferisci i file del gruppo di lavoro, esegui un backup dei dati personali e assicurati che i backup, i link di condivisione, le attività di sincronizzazione e le autorizzazioni delle applicazioni non dipendano più dall’account.
+</Callout>
+
+## Scheda User Groups
+
+### Struttura della pagina
+
+- **Elenco dei gruppi a sinistra**. Mostra tutti i gruppi con il numero di membri e consente di effettuare ricerche. Esistono restrizioni all’eliminazione dei gruppi predefiniti come Admin e Standard User.
+- **Dettagli del gruppo a destra**. Mostra il nome del gruppo, le note, l’elenco dei membri e i rispettivi ruoli.
+- **Add user group**. Crea un gruppo personalizzato.
+- **Add members**. Seleziona uno o più utenti esistenti da aggiungere al gruppo.
+- **Edit**. Modifica il nome del gruppo, le note o i membri.
+- **Delete**. Elimina un gruppo personalizzato. In genere gli account dei membri vengono conservati, ma l’eliminazione del gruppo incide sull’accesso alle risorse autorizzate tramite il gruppo.
+
+### Campi più comuni
+
+| Campo | Descrizione |
+| --- | --- |
+| Nome del gruppo | Identifica il gruppo. Scegli un nome in base al reparto, al ruolo in famiglia o al progetto. |
+| Note | Campo facoltativo in cui indicare lo scopo del gruppo o l’ambito delle autorizzazioni. |
+| Membri | Elenco degli utenti del gruppo con funzione di ricerca. |
+| Ruolo del membro | Mostra il ruolo del membro nel sistema, ad esempio Admin. |
+
+<Callout title="Suggerimento" type="info">
+  Se più utenti hanno bisogno delle stesse autorizzazioni per file o applicazioni, assegnale al gruppo. In seguito ti basterà aggiornare i membri del gruppo senza dover modificare ogni singolo account.
+</Callout>
+
+## Procedura completa per aggiungere un utente
+
+| Passaggio | Operazione | Aspetti da verificare |
+| --- | --- | --- |
+| 1 | Fai clic su **+** | Si apre la procedura guidata per aggiungere un utente. |
+| 2 | Inserisci i dati di base | Verifica il formato del nome utente, la presenza di lettere e cifre nella password e la corrispondenza delle due password. |
+| 3 | Imposta l’avatar | Seleziona solo un file immagine di dimensioni non superiori a 2 MB. |
+| 4 | Seleziona il tipo di utente o il ruolo | Per l’uso quotidiano, scegli il ruolo di utente standard. Evita di concedere a tutti i privilegi di amministratore. |
+| 5 | Configura lo spazio di archiviazione accessibile | Specifica su quali volumi l’utente può scrivere e decidi se limitare la capacità. |
+| 6 | Assegna i gruppi di appartenenza | Aggiungi l’utente ai gruppi organizzati per reparto, ruolo in famiglia o progetto. |
+| 7 | Conferma e crea l’account | Controlla la quota, il ruolo e l’avviso sull’eliminazione dei dati personali. |
+
+## Effetti sulle autorizzazioni e sui dati
+
+| Operazione | Effetto immediato | Effetto sui dati | Possibilità di ripristino |
+| --- | --- | --- | --- |
+| Modifica della password | L’account viene disconnesso su tutti i dispositivi. | Nessun dato viene eliminato. | Puoi modificare di nuovo la password. |
+| Disattivazione dell’utente | L’utente non può accedere né continuare a usare le sessioni esistenti. | I dati dell’utente vengono conservati. | Puoi riattivare l’utente. |
+| Assegnazione del ruolo di amministratore | L’utente può accedere a Settings e gestire il sistema. | Nessun dato viene eliminato, ma le autorizzazioni aumentano notevolmente. | Puoi revocare il ruolo di amministratore. |
+| Rimozione da un gruppo | Cambiano le autorizzazioni per le condivisioni o le applicazioni concesse dal gruppo. | La cartella personale viene conservata. | Puoi aggiungere di nuovo l’utente al gruppo. |
+| Eliminazione dell’utente | Non è più possibile accedere con l’account. | Tutti i dati nella cartella personale vengono eliminati. | L’operazione è irreversibile. |
+| Eliminazione del gruppo | Il gruppo viene sciolto. | In genere gli account dei membri vengono conservati, ma le autorizzazioni del gruppo decadono. | Devi ricreare il gruppo e riassegnare le autorizzazioni. |
+
+## Consigli sulle quote di archiviazione
+
+- **Dispositivi per la famiglia**. Imposta una quota per ogni membro per evitare che foto e video personali occupino tutto il volume condiviso.
+- **Dispositivi per gruppi di lavoro**. Definisci criteri comuni per reparto o progetto e adatta le quote individuali in caso di esigenze particolari.
+- **Account per i backup**. Prevedi un margine di spazio in base alle dimensioni dei dati di origine e controlla regolarmente la capacità utilizzata.
+- **Account dedicati alle applicazioni**. Limita la capacità per evitare che i registri o la cache delle applicazioni crescano senza limiti.
+
+La quota limita solo la quantità di dati che l’utente può scrivere sul volume in questione. I file esistenti, i file del gruppo di lavoro e i dati di sistema possono essere conteggiati separatamente. La capacità utilizzata mostrata nella pagina si basa sulle statistiche effettive di archiviazione.
+
+## Risoluzione dei problemi
+
+| Problema | Controlli da effettuare |
+| --- | --- |
+| L’utente non riesce ad accedere | Verifica se l’account è disattivato, se la password è cambiata o se le regole di protezione in Security hanno bloccato l’indirizzo IP. |
+| L’utente non vede una directory condivisa | Controlla lo spazio di archiviazione accessibile, i gruppi di appartenenza e le directory visibili tramite il protocollo di condivisione file. |
+| Durante la scrittura compare un avviso di spazio insufficiente | Controlla la quota dell’utente, la capacità residua del volume e se il disco è in sola lettura o in stato degradato. |
+| Le autorizzazioni non riflettono le modifiche al gruppo | La cache o la sessione del client potrebbe non essere aggiornata. Accedi di nuovo o riconnettiti al servizio file. |

@@ -1,7 +1,7 @@
 import type { Locale } from './i18n';
 
 /**
- * 站首页（/）的界面文案（8 语言）。
+ * 站首页（/）的界面文案。
  *
  * 与 `product-labels.ts` 的分工：那里放「跨页面骨架」的短词（产品线名、进入文档、篇数），
  * 这里只放首页专有的句子与分区标题。页面正文仍然只在 content/docs/<lang>/**，
@@ -143,6 +143,20 @@ const homeStrings: Record<Locale, HomeStrings> = {
     readMore: 'Leer la guía completa',
     learnMore: 'Más información',
     emailLabel: 'Correo',
+  },
+  it: {
+    metaTitleSuffix: 'Guide, configurazione e assistenza tecnica',
+    heroTitle: 'Centro assistenza',
+    searchPlaceholder: 'Cerca nelle guide',
+    searchButton: 'Cerca',
+    hotSearch: 'Ricerche frequenti',
+    noResults: 'Nessun documento trovato',
+    clear: 'Cancella',
+    searchMore: 'Mostra tutti i risultati',
+    faq: 'Domande frequenti',
+    readMore: 'Leggi la guida completa',
+    learnMore: 'Scopri di più',
+    emailLabel: 'Email',
   },
 };
 

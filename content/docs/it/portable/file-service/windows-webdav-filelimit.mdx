@@ -1,0 +1,20 @@
+---
+sourceHash: 23ce1d419b35
+title: "Errore 0x800700DF in Windows con file di oltre 50MB tramite WebDAV"
+---
+
+Se provi ad aprire o copiare un file di oltre 50MB tramite WebDAV in Windows, compare l’errore ```0x800700DF```. Il client WebDAV di Windows impone infatti un limite predefinito di 50MB per file. Per aumentare il limite, modifica il Registro di sistema come segue.
+
+1. Premi Win + R per aprire la finestra Esegui, digita ```regedit``` e premi Invio.
+
+2. Nell’Editor del Registro di sistema, vai a ```HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\WebClient\Parameters```.
+
+<img src="/images/it/portable/file-service/windows-webdav-filelimit/1-1.png" width="100%" />
+
+3. Nel riquadro di destra, cerca la voce ```FileSizeLimitInBytes```. Se manca, fai clic con il pulsante destro del mouse in un’area vuota e scegli “Nuovo” > “Valore DWORD (32 bit)”.
+
+4. Nel campo “Dati valore” digita ```ffffffff``` oppure seleziona “Decimale” e inserisci 4294967295 (il valore massimo, pari a circa 4GB). Fai clic su “OK” per salvare le modifiche.
+
+5. Riavvia il computer per applicare le modifiche.
+
+6. Dopo il riavvio, prova di nuovo a copiare o modificare un file di grandi dimensioni per verificare che la modifica abbia avuto effetto.

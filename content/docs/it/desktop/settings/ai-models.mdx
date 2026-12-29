@@ -1,0 +1,160 @@
+---
+sourceHash: 5e7f44621384
+title: Modelli AI
+description: Gestisci le funzioni AI di base, i modelli linguistici di grandi dimensioni in locale e l’archiviazione dei dati degli indici
+---
+
+La pagina AI Models comprende tre schede, **Basic Capabilities**, **Model Management** e **Storage Location**. Qui puoi gestire le funzioni di riconoscimento locale usate dalla ricerca globale e da Station AI, i file dei modelli linguistici di grandi dimensioni e le posizioni in cui salvare i modelli e i dati degli indici.
+
+## Funzioni di base
+
+Nella scheda Basic Capabilities puoi gestire i moduli AI necessari per la ricerca globale e il riconoscimento dei contenuti.
+
+![Funzioni AI di base](/images/it/settings-img/ai-models.png)
+
+### Moduli disponibili
+
+| Modulo | Funzione | Effetti della disattivazione |
+| --- | --- | --- |
+| Face Recognition | Riconosce le persone e le raggruppa per consentire la ricerca per volto e la creazione di album intelligenti. | La ricerca per volto, il raggruppamento per persona e le funzioni correlate non sono disponibili. |
+| Text Recognition | Riconosce il testo nelle immagini e permette di trovare immagini tramite parole chiave. | Il riconoscimento ottico dei caratteri (OCR) e la ricerca del testo nelle immagini sono limitati. |
+| File Recognition | Indicizza nomi e percorsi dei file, contenuto e significato dei documenti per migliorare la ricerca globale. | La ricerca nel contenuto dei documenti e la ricerca semantica sono limitate. |
+| Visual Content Recognition | Riconosce scene e oggetti nelle immagini e nei video per trovare contenuti corrispondenti alla ricerca. | La ricerca tramite immagine e la ricerca per scena o oggetto sono limitate. |
+
+### Stato e dati di indicizzazione
+
+I moduli come Text Recognition, File Recognition e Visual Content Recognition mostrano le seguenti informazioni.
+
+| Campo | Descrizione |
+| --- | --- |
+| Recognized files | Numero di file indicizzati. |
+| Index failed | Numero di file che non è stato possibile indicizzare. Le cause possono includere file danneggiati, formati non supportati, problemi di autorizzazione o indisponibilità temporanea dello spazio di archiviazione. |
+| Last indexed time | Data e ora dell’ultima indicizzazione completata. |
+| Stato della funzione | La funzione può essere operativa, disattivata, in fase di installazione, aggiornamento, ricostruzione o migrazione, in errore o sospesa per spazio insufficiente. |
+| Manutenzione | Per ogni funzione puoi eseguire l’installazione, l’aggiornamento, l’attivazione, la disattivazione o la riparazione oppure ricostruire l’indice. |
+
+<Callout title="Suggerimento" type="info">
+  Alla prima attivazione di una funzione, il sistema deve creare l’indice. Il tempo necessario dipende dal numero di file, dal tipo di documenti e dalle prestazioni dell’unità di archiviazione. Durante l’indicizzazione puoi continuare a usare il dispositivo, ma i risultati della ricerca potrebbero essere incompleti.
+</Callout>
+
+## Gestione dei modelli
+
+Nella scheda Model Management puoi scaricare, attivare, aggiornare e disinstallare i modelli di grandi dimensioni in locale e gestire l’accesso all’API compatibile con OpenAI.
+
+![Gestione dei modelli AI](/images/it/settings-img/ai-model-management.png)
+
+### Schede dei modelli
+
+Per ogni modello trovi i dati e i comandi seguenti.
+
+| Campo | Descrizione |
+| --- | --- |
+| Nome del modello | Ad esempio Qwen3.5-0.8B, Qwen3-8B o Gemma4-E4B. |
+| Tipo | Indica le funzionalità del modello, ad esempio Text Generation o Any-to-Any. |
+| Dimensioni | Spazio che i file del modello dovrebbero occupare. |
+| Stato | Indica ad esempio se il modello è da scaricare, in fase di download, già scaricato o in uso. |
+| Enable / Stop | Determina se il modello compare nell’elenco dei modelli disponibili. |
+| Uninstall / Delete | Elimina i file locali del modello. Se necessario, puoi scaricarli di nuovo. |
+| Configure model | Permette di visualizzare o modificare la configurazione del modello. |
+
+### Accesso all’API
+
+Fai clic su **API Access** per gestire l’accesso all’interfaccia compatibile con OpenAI.
+
+| Funzione | Descrizione |
+| --- | --- |
+| Indirizzo API | Mostra l’indirizzo per accedere al modello o al servizio locale. |
+| API Key | Permette di creare, visualizzare, aggiornare o eliminare le chiavi di accesso. |
+| Istruzioni per le chiamate | Puoi usare l’interfaccia con applicazioni di terze parti o script di sviluppo compatibili con l’API di OpenAI. |
+
+Per istruzioni ed esempi su come richiamare un modello locale da un client di terze parti o da uno script, consulta [API dei modelli locali](./local-model-api). Per accedere al NAS tramite StationOS CLI o un client AI, consulta [Autorizzazione all’accesso per i client AI](./ai-access).
+
+<Callout title="Attenzione" type="warn">
+  Se elimini un modello locale, tutti i suoi file locali vengono cancellati definitivamente. Se il modello è in uso, il sistema potrebbe passare a un altro modello disponibile o a un’API compatibile con OpenAI.
+</Callout>
+
+## Posizione di archiviazione
+
+Nella scheda Storage Location puoi scegliere dove salvare i modelli locali e i dati degli indici e attivare la protezione in caso di spazio insufficiente.
+
+![Archiviazione dei modelli AI e degli indici](/images/it/settings-img/ai-model-storage.png)
+
+### Archiviazione dei modelli locali
+
+| Campo o azione | Descrizione |
+| --- | --- |
+| Volume di archiviazione attuale | In Local Model Storage trovi il nome del volume, il tipo di RAID e la capacità disponibile. |
+| Change Storage | Trasferisce i file dei modelli locali di grandi dimensioni su un altro volume di archiviazione. Durante la migrazione i modelli locali sono temporaneamente indisponibili. |
+| Stato | Indica ad esempio se il volume funziona normalmente, ha poco spazio libero, è in sola lettura, è indisponibile o è in fase di migrazione. |
+
+### Archiviazione dei dati degli indici
+
+| Campo | Descrizione |
+| --- | --- |
+| Stato | In Index Data Storage trovi lo stato di salute complessivo del pool degli indici. |
+| File index | Spazio occupato dagli indici di base, ad esempio dei nomi e dei percorsi dei file. |
+| Text content | Spazio occupato dai dati OCR e dai dati testuali e vettoriali dei documenti. |
+| Image content | Spazio occupato dai dati vettoriali che rappresentano il contenuto visivo delle immagini. |
+| Available space | Spazio libero nella posizione di archiviazione degli indici. |
+| Low-space threshold | Soglia di spazio libero che attiva la protezione. Nell’esempio, le attività vengono sospese quando lo spazio libero scende sotto i 10 GB. |
+| Change Storage | Trasferisce i dati degli indici in un’altra posizione di archiviazione. |
+
+### Protezione in caso di spazio insufficiente
+
+Se attivi Low-Space Protection, quando lo spazio disponibile scende sotto la soglia impostata, il sistema sospende automaticamente il download dei modelli e la ricostruzione degli indici. In questo modo evita i malfunzionamenti dei servizi dovuti all’esaurimento dello spazio. Quando lo spazio torna sufficiente, puoi riprendere le attività manualmente.
+
+<Callout title="Consiglio" type="info">
+  Con l’aumentare del numero di file cresce anche lo spazio occupato dai modelli di grandi dimensioni e dai dati degli indici. Salva i modelli e gli indici su un volume SSD in buone condizioni e con spazio sufficiente e lascia attiva la protezione in caso di spazio insufficiente.
+</Callout>
+
+## Stati delle funzioni e interventi consigliati
+
+| Stato | Significato | Cosa fare |
+| --- | --- | --- |
+| Normal | La funzione è disponibile. | Mantieni aggiornati i modelli e ricostruisci periodicamente l’indice. |
+| Disabled | L’amministratore o l’utente ha disattivato la funzione. | Riattivala quando ti serve. |
+| Installing/updating | Il sistema sta scaricando o aggiornando le dipendenze e i modelli. | Mantieni disponibili la connessione di rete e lo spazio di archiviazione. |
+| Rebuilding | Il sistema sta ricostruendo i dati dell’indice. | Attendi il completamento ed evita di spostare molti file. |
+| Migrating | Il sistema sta trasferendo i modelli o gli indici su un nuovo volume. | I modelli locali potrebbero essere temporaneamente indisponibili. |
+| Paused low space | Lo spazio libero è sceso sotto la soglia. | Libera spazio o trasferisci i dati su un volume più capiente. |
+| Read-only | La posizione di archiviazione è in sola lettura. | Controlla lo stato del volume e cambia la posizione di archiviazione. |
+| Error/failed | Si è verificato un problema con le dipendenze, l’archiviazione o il servizio. | Consulta Log Center e prova a eseguire una riparazione o a ricostruire l’indice. |
+
+## Consigli per la manutenzione degli indici
+
+| Operazione | Quando eseguirla |
+| --- | --- |
+| Install/update all | Alla prima attivazione delle funzioni o quando è disponibile una nuova versione. |
+| Repair | Quando lo stato dell’indice è anomalo o non riesci a trovare alcuni file. |
+| Rebuild | Quando i risultati sono incompleti dopo lo spostamento di molti file o la migrazione dei dati dell’indice. |
+| Disable | Quando non ti serve la ricerca per volto, tramite OCR, per significato dei documenti o per contenuto visivo. |
+| Migrate storage | Quando lo spazio sul volume attuale non è sufficiente o passi a un SSD più veloce. |
+
+<Callout title="Quali file vengono indicizzati" type="info">
+  Il sistema indicizza solo i file che può leggere e a cui è autorizzato ad accedere. I file cifrati, in formati non ancora supportati o danneggiati e le cartelle per cui mancano le autorizzazioni necessarie possono rientrare nel conteggio delle indicizzazioni non riuscite.
+</Callout>
+
+## Scelta e manutenzione dei modelli
+
+| Voce | Consiglio |
+| --- | --- |
+| Modelli con pochi parametri | Occupano meno spazio e rispondono più velocemente. Sono adatti a domande semplici e a dispositivi con risorse limitate. |
+| Modelli con molti parametri | Offrono migliori capacità di comprensione e generazione, ma richiedono più memoria e spazio di archiviazione e possono rispondere più lentamente. |
+| Modelli Any-to-Any | Sono adatti quando servono più tipi di input e output. In genere i file da scaricare sono più grandi. |
+| Modelli locali | I dati rimangono sul dispositivo, un vantaggio quando la riservatezza è importante. Le prestazioni dipendono dalla potenza di calcolo dell’hardware. |
+| API compatibile con OpenAI | Permette di collegare servizi esterni. Configura Base URL, nome del modello e API Key. |
+| Eliminazione di un modello | Libera spazio. Puoi scaricare di nuovo il modello, ma il download richiede tempo e consuma traffico dati. |
+
+## Precauzioni per l’uso di API Access
+
+- Conserva solo le credenziali API necessarie. Non inserire le chiavi API nei repository di codice e non condividerle pubblicamente.
+- Rendi l’indirizzo dell’API accessibile solo dalle reti interne attendibili o dai client autorizzati tramite un proxy inverso o un firewall.
+- Se una chiave viene divulgata, eliminala o aggiornala subito.
+- Anche le chiamate esterne risentono del carico del dispositivo, dello stato del modello e dello spazio di archiviazione disponibile.
+
+## Precauzioni per la migrazione dei dati
+
+1. Prima della migrazione, verifica che la capacità del volume di destinazione superi le dimensioni complessive dei modelli e dei dati degli indici. Lascia spazio per la crescita futura.
+2. Durante la migrazione non modificare la configurazione dei modelli e non riavviare il dispositivo.
+3. La chat potrebbe essere temporaneamente indisponibile fino al termine della migrazione dei modelli locali.
+4. Dopo la migrazione degli indici, esegui una ricerca di prova e, se necessario, ricostruisci gli indici.

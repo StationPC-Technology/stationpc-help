@@ -1,0 +1,125 @@
+---
+sourceHash: 579809dd3397
+title: 'Note sull’aggiornamento del sistema del 2026.11.03'
+---
+
+## Prima di aggiornare
+
+### Prodotti interessati
+
+Questo aggiornamento è destinato ai prodotti con StationOS Pro. Prima di aggiornare, verifica l’architettura del processore in base al modello del dispositivo.
+
+- Serie DA – serie DA400
+
+### Avvertenze per l’aggiornamento
+
+1. Per utilizzare le funzioni descritte, aggiorna il firmware di sistema, la suite di applicazioni o il client alla versione indicata o a una versione successiva.
+2. Alcune nuove funzioni delle suite di applicazioni richiedono una versione specifica del firmware di sistema. Se la versione installata è precedente alla versione minima compatibile, potresti non ricevere le notifiche di aggiornamento delle app o non riuscire a utilizzare correttamente queste funzioni.
+
+## Firmware di sistema e applicazioni di StationOS Pro
+### Informazioni sulla versione
+
+Versione del firmware di sistema – v1.2.0.17
+
+Questo aggiornamento modifica le interfacce di rete, archiviazione, condivisione file, riproduzione multimediale e ricerca AI. Per un funzionamento corretto, aggiorna il firmware, la suite di applicazioni e i relativi client all’ultima versione.
+
+### Sistema e hardware
+
+- Aggiunto il supporto per gli UPS USB, con rilevamento del dispositivo, monitoraggio dello stato, interruttore di attivazione, criteri di spegnimento e interruzione dell’alimentazione e notifiche dei cambiamenti di stato.
+- Il nuovo widget UPS sul desktop mostra lo stato della connessione e dell’alimentazione dell’UPS.
+- Puoi spegnere lo schermo con un tocco o programmare lo spegnimento. Migliorata la riattivazione dello schermo con una breve pressione del pulsante.
+- Migliorati il rilevamento della pressione prolungata del pulsante di ripristino, l’avviso di ripristino completato e il segnale acustico di fine backup per ridurre gli avvisi ripetuti.
+- Nelle impostazioni di sistema, la pagina dell’hardware e dell’alimentazione si apre più rapidamente grazie al caricamento su richiesta.
+- Gli SSD SATA non vengono più scambiati per dischi meccanici, un errore che faceva girare le ventole troppo velocemente.
+
+### Rete e accesso remoto
+
+- Puoi configurare l’aggregazione di più porte di rete (Bonding) nelle impostazioni delle connessioni di rete.
+- Aggiunto il supporto per le interfacce delle schede di rete wireless e per la relativa configurazione. Migliorato l’aggiornamento dello stato della connessione.
+- Migliorata la visualizzazione delle informazioni di rete dopo la creazione di un bridge e corretta la visualizzazione del suo nome.
+- Il controllo della disponibilità dello Station ID ora preserva il contenuto del campo per evitare cancellazioni involontarie.
+- Migliorati l’accesso ai montaggi remoti e i messaggi di errore. L’opzione Google Drive è temporaneamente nascosta.
+
+### Archiviazione e dischi
+
+- Puoi scegliere di montare il file system esistente di un disco interno come archiviazione esterna.
+- Aggiunte indicazioni e istruzioni per i dischi inseriti direttamente nei vani. Migliorato il raggruppamento delle unità di archiviazione esterna.
+- Per le unità esterne con file system crittografato o non riconosciuto, il sistema mostra un messaggio di errore e offre l’opzione di formattazione.
+- Il sistema monitora gli errori del file system degli spazi di archiviazione e segnala eventuali danni.
+- Resa più coerente la visualizzazione dei nomi dei volumi e dello stato di montaggio nella gestione dei dischi.
+- Corretta la spaziatura dei percorsi lunghi vicino al bordo della finestra di errore della migrazione dello spazio di archiviazione di Docker.
+
+### File e protocolli di condivisione
+
+- La directory radice delle condivisioni NFS ora usa bindfs per rendere più stabile l’intero ciclo di montaggio delle condivisioni.
+- Puoi includere l’archiviazione esterna e le cartelle montate in remoto tra le risorse visibili tramite i protocolli di condivisione file.
+- Le spiegazioni sulla visibilità delle risorse NFS ora precisano quando si applica la modalità di sola lettura.
+- Corretti i percorsi obsoleti, i conteggi e la visualizzazione dello stato di accesso negato a tutte le risorse nella finestra delle impostazioni di visibilità.
+- L’interfaccia di aggiornamento incrementale dei file di grandi dimensioni confronta e applica le modifiche a livello di blocco, riducendo il volume dei dati da sincronizzare.
+- La sincronizzazione dei file integrata è stata trasferita al servizio indipendente station_sync per semplificarne la manutenzione.
+- Migliorati la visualizzazione del percorso nel selettore di file, i filtri di ricerca, i messaggi di errore alla creazione delle cartelle e l’aggiornamento delle directory.
+- Corretti lo stile della finestra delle autorizzazioni dei membri del team e la visualizzazione dei nomi dei file selezionati nelle attività di trasferimento e delle icone delle cartelle.
+
+### Contenuti multimediali e riproduzione
+
+- Aggiunti il tone mapping durante la transcodifica di sorgenti HDR e Dolby Vision e il ripristino delle copertine P5.
+- Il profilo di remux per lo streaming diretto ora usa una finestra scorrevole che segue la posizione di riproduzione. Si riducono le analisi ripetute all’avvio e si individuano più rapidamente i fotogrammi chiave.
+- Migliorato il meccanismo di ripiego per i video H.263 per evitare blocchi durante l’estrazione dei fotogrammi con decodifica hardware o la transcodifica.
+- La riproduzione HDMI usa per impostazione predefinita il backend FFMedia e consente di cambiare traccia e regolare la velocità.
+- Migliorati la continuità della riproduzione e il ripristino dello stato della traccia corrente dopo il riavvio del servizio HDMI.
+- Puoi riprodurre direttamente i file MOV originali con tracce audio PCM.
+- Lo sfondo del lettore ora è sempre nero puro per evitare lampi di colore al cambio di scena.
+
+### AI e ricerca
+
+- La ricerca globale e la ricerca intelligente di Photos ora consentono di filtrare i risultati per periodo usando il linguaggio naturale.
+- Migliorata l’interpretazione delle espressioni temporali in più lingue, tra cui «questa settimana», «il mese scorso» e «il precedente».
+- Aggiornato il modello CLIP e regolate le soglie di ricerca per migliorare la precisione della ricerca intelligente con AI.
+- Photos può indicizzare i video e cercare contenuti nei singoli fotogrammi.
+- Migliorate le attività di indicizzazione dei video in Photos, la gestione dei lotti e le strategie di ripristino e di ripetizione dei tentativi.
+- Le attività OCR e CLIP non vengono più segnalate erroneamente come fallite quando le miniature non sono ancora pronte.
+- Puoi selezionare e copiare i nomi dei modelli locali.
+- Migliorati i testi multilingue della base di conoscenza. Corretto il passaggio involontario all’inglese dovuto a traduzioni mancanti in alcune lingue.
+- StationPC Bot ora trasmette in modo più affidabile i dati per le richieste sullo stato di salute e richiama gli strumenti con maggiore stabilità.
+
+### App Center e Docker
+
+- Il calcolo dello spazio occupato da Docker ora usa una cache, limiti di tempo e scansioni a bassa priorità per ridurre l’impatto delle interrogazioni frequenti sull’I/O dei dischi dati.
+- La panoramica di Docker non mostra più `0.00B` se il calcolo dello spazio occupato fallisce o supera il tempo limite.
+- Corretta una condizione di gara tra l’avvio del sistema e l’assemblaggio delle unità di archiviazione che attivava per errore la protezione per volumi mancanti e arrestava Docker.
+- Migliorate la visualizzazione della velocità di rete e l’interpretazione delle unità di misura nel monitoraggio dei container Docker. I grafici ora rispecchiano i valori reali.
+- Riorganizzate le sezioni della pagina di conferma di Docker per ridurre le informazioni ridondanti in modalità privilegiata.
+- Modificato il tempo limite per gli script di installazione per ridurre le interruzioni durante l’installazione delle app di grandi dimensioni.
+- Migliorate le descrizioni dei punti di montaggio e la modifica dei percorsi delle cartelle accessibili nelle impostazioni di installazione delle app.
+- La verifica dell’MD5 del pacchetto e della versione installata dell’app ora si basa sulla versione del pacchetto effettivamente scaricato.
+- Corretti i problemi di visualizzazione causati da URL non validi delle schermate nei dettagli delle app.
+
+### Sicurezza e privacy
+
+- SSH ora è disattivato per impostazione predefinita per limitare l’esposizione del dispositivo.
+- Migliorate le regole di oscuramento dei dati sensibili nei log del PC. I nomi utente non compaiono più in chiaro nei log di accesso.
+- La firma OSS per l’invio dei log è stata aggiornata alla versione V4 per rendere più sicuri i caricamenti.
+- Migliorati i controlli di sicurezza delle notifiche sullo stato dell’UPS.
+- Migliorata la sincronizzazione dello stato delle porte di sistema e ridotti i messaggi di errore ripetuti del firewall.
+
+## Client
+### Client per iOS e Android
+
+Versione dell’app – v1.2.0
+
+- In Photos puoi aprire la mappa dei luoghi, vedere le foto sulla mappa e consultare i dettagli di un luogo. Puoi visualizzare le foto associate a un singolo punto o a un gruppo di punti.
+- Migliorate le prestazioni della mappa di Photos, la stabilità del proxy per i riquadri della mappa, la visualizzazione dell’elenco dei luoghi vuoto e la disposizione delle schede.
+- Una nuova scheda nella pagina iniziale mostra lo stato del backup delle foto del telefono su Android / iOS, l’ora dell’ultimo backup e un’animazione durante il backup.
+- Migliorati il passaggio tra primo piano e background durante il backup delle foto, i nuovi tentativi dopo un errore, il recupero degli elenchi per lotto e il calcolo dell’avanzamento. Ridotte le false segnalazioni di errore e le interruzioni dell’avanzamento.
+- Puoi regolare il ritardo dei sottotitoli tenendo premuto il comando per apportare piccole modifiche ogni secondo. Migliorati la ripetizione della riproduzione, la schermata sovrapposta alla fine della riproduzione continua e il posizionamento dei sottotitoli.
+- Migliorati i controlli del volume e della luminosità, i suggerimenti sulla qualità video, lo stile dei sottotitoli e il tema scuro del lettore.
+- Il visualizzatore multimediale entra automaticamente in modalità immersiva in orizzontale. Puoi attivarla o disattivarla con un tocco anche quando i gesti sono bloccati.
+- In Theater puoi svuotare e ricostruire la libreria multimediale e interrompere la scansione. Migliorata la pagina di riconoscimento e associazione.
+- Nelle impostazioni di accesso ai file puoi selezionare l’archiviazione esterna e i montaggi remoti. Uniformato lo stile della finestra di selezione delle cartelle visibili.
+- Migliorata la visualizzazione delle autorizzazioni delle app per le cartelle. I percorsi gestiti sono protetti dall’eliminazione e le relative autorizzazioni sono bloccate.
+- Risolto il problema degli URL non validi che impedivano di caricare le schermate nelle pagine dei dettagli dell’App Store.
+- In caso di errore, l’elenco dei file tenta automaticamente di ricaricarsi per evitare lunghi periodi di inaccessibilità.
+- Nelle impostazioni hardware del sistema puoi spegnere lo schermo con un tocco.
+- Migliorate la seconda conferma prima dell’aggiornamento del firmware e la grafica della finestra di avviso.
+- Migliorati l’aspetto della pagina di accesso e l’interazione con il modulo. Il pulsante di accesso resta disattivato finché non accetti il contratto con l’utente e l’informativa sulla privacy.
+- La pagina di benvenuto prima dell’accesso mostra una sequenza di anteprime delle funzioni. Migliorata l’animazione delle onde sonore durante la connessione.

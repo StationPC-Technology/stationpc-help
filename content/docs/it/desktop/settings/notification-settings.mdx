@@ -1,0 +1,134 @@
+---
+sourceHash: 856244cccf60
+title: Impostazioni delle notifiche
+description: Configura le notifiche via email, il prefisso dell’oggetto delle email e la lingua delle notifiche
+---
+
+La pagina Notification Settings comprende le schede **Email** e **Notification Language**. Il servizio di notifica via email invia messaggi relativi alla sicurezza dell’account, come i codici di emergenza per la verifica in due passaggi e le email per reimpostare la password. La lingua delle notifiche determina la lingua delle email, degli SMS e delle altre notifiche.
+
+## Email
+
+![Impostazioni delle notifiche via email](/images/it/settings-img/notifications.png)
+
+### Servizio di notifica via email
+
+| Funzione o campo | Descrizione |
+| --- | --- |
+| Email Notification Service | Attiva il servizio per consentire al sistema di inviare email di sicurezza tramite il servizio SMTP specificato. |
+| Sender Email | Mostra l’indirizzo email del mittente oppure la dicitura Not configured se non hai ancora impostato un indirizzo. |
+| Edit | Apre la finestra delle impostazioni email per configurare il provider, l’indirizzo del mittente e le credenziali. |
+| Email Subject Prefix | Imposta un prefisso per l’oggetto delle email di sistema per riconoscere facilmente il dispositivo che le invia. |
+| Send Test Email | Invia un’email di prova all’indirizzo indicato per verificare la configurazione SMTP. |
+
+<Callout title="La verifica in due passaggi richiede le notifiche via email" type="warn">
+  Se il sistema impone la verifica in due passaggi, disattivare il servizio email può impedire l’invio dei codici di accesso. La pagina ti invita a disattivare prima la verifica in due passaggi in Account Security.
+</Callout>
+
+### Impostazioni email
+
+#### Provider preconfigurati
+
+Se scegli Gmail, QQ Mail, 126 Mail o 163 Mail, configura i seguenti campi.
+
+| Campo | Obbligatorio | Descrizione |
+| --- | --- | --- |
+| Email Provider | Sì | Scegli uno dei provider preconfigurati nel sistema. |
+| Sender Email | Sì | Indirizzo da cui inviare le email di sistema. |
+| Authorization Code | Sì | Codice di autorizzazione SMTP generato dal provider di posta. Di solito è diverso dalla password di accesso alla casella di posta. |
+
+I provider preconfigurati usano in genere la porta 465 con SSL. La pagina ti ricorda di verificare che le regole in uscita del firewall non blocchino la porta utilizzata.
+
+#### Configurazione personalizzata
+
+Se scegli la configurazione personalizzata, compila i seguenti campi.
+
+| Campo | Obbligatorio | Descrizione |
+| --- | --- | --- |
+| SMTP server | Sì | Indirizzo SMTP del provider di posta, ad esempio `smtp.example.com`. |
+| Port | Sì | Inserisci la porta indicata dal servizio SMTP. Le porte predefinite più comuni sono 25 senza cifratura, 465 per SSL e 587 per TLS. |
+| Security type | Sì | Scegli tra None, SSL e TLS. È consigliabile usare SSL o TLS. |
+| Username | Sì | Nome utente per l’autenticazione SMTP, in genere quello dell’account di posta. |
+| Password | Sì | Password SMTP o codice di autorizzazione. |
+| Sender name | No | Nome del mittente visualizzato nelle email. |
+| Sender Email | Sì | Indirizzo email effettivamente usato per inviare i messaggi. |
+
+### Come ottenere un codice di autorizzazione per la posta
+
+Il codice di autorizzazione SMTP è una password che il provider di posta genera per i client email di terze parti. Può chiamarsi **password per le app**, **App Password** o **password specifica per l’app**. Di solito è diverso dalla password di accesso alla casella di posta. Copialo appena lo generi e inseriscilo nel campo Authorization Code o Password del sistema.
+
+Prima di generare il codice, accedi alla webmail del provider e completa la verifica di sicurezza dell’account. Assicurati di aver attivato la verifica in due passaggi o l’ulteriore verifica richiesta dal provider.
+
+| Servizio di posta | Come ottenere il codice di autorizzazione o la password per l’app | Configurazione SMTP |
+| --- | --- | --- |
+| Gmail | Apri le impostazioni di sicurezza del tuo Account Google, attiva la verifica in due passaggi e apri «Password per le app». Inserisci un nome che indichi l’uso previsto e genera la password. Per gli account aziendali o di organizzazioni, l’amministratore deve consentire le password per le app. | Seleziona il profilo Gmail. |
+| QQ Mail | Accedi alla webmail, vai su Settings → Account e attiva il servizio POP3/IMAP/SMTP. Segui le istruzioni per completare la verifica di sicurezza e genera il codice di autorizzazione. | Seleziona il profilo QQ Mail. |
+| Outlook.com, Hotmail, Live | Apri le impostazioni di sicurezza del tuo account Microsoft, seleziona «Opzioni di sicurezza avanzate» e crea una nuova password in «Password per le app». | Usa la configurazione personalizzata con `smtp-mail.office.com`, porta `587` e sicurezza `TLS`. |
+| Account Microsoft 365 aziendale o dell’istituto di istruzione | Chiedi all’amministratore di verificare che la casella consenta l’invio tramite SMTP. Genera una password per l’app secondo i criteri di autenticazione a più fattori dell’organizzazione. Alcune organizzazioni disattivano le password per le app o SMTP. | Usa la configurazione personalizzata con `smtp.office365.com`, porta `587` e sicurezza `TLS`. |
+| 163 Mail | Accedi alla webmail, vai su Settings → POP3/SMTP/IMAP, attiva SMTP e genera una password di autorizzazione per il client. | Seleziona il profilo 163 Mail. |
+| Yahoo Mail | Apri Account Security nel tuo account Yahoo, scegli di generare una password per l’app e annotala. | Usa la configurazione personalizzata con `smtp.mail.yahoo.com` e porta `465/SSL` o `587/TLS`. |
+| iCloud Mail | Apri «Accesso e sicurezza» nel tuo Apple Account, seleziona «Password specifiche per le app» e genera una password. Devi prima attivare l’autenticazione a due fattori. | Usa la configurazione personalizzata con `smtp.mail.me.com`, porta `587` e sicurezza `TLS`. |
+| AOL Mail | Apri Security nel tuo account AOL e scegli di generare una password per l’app. | Usa la configurazione personalizzata con `smtp.aol.com` e porta `465/SSL` o `587/TLS`. |
+| Zoho Mail | Apri le impostazioni di sicurezza del tuo account Zoho, seleziona App Passwords e genera una password. | Usa la configurazione personalizzata con `smtp.zoho.com` e porta `465/SSL` o `587/TLS`. Se usi un dominio personalizzato o un account regionale, usa l’indirizzo fornito da Zoho. |
+| 126 Mail | Accedi alla webmail, vai su Settings → POP3/SMTP/IMAP, attiva SMTP e genera una password di autorizzazione per il client. | Seleziona il profilo 126 Mail. |
+
+<Callout title="I criteri dei provider possono cambiare" type="info">
+  I nomi delle voci di menu, i tipi di account e i criteri amministrativi dei provider possono cambiare. Se non riesci a generare una password per l’app o l’invio dell’email di prova continua a fallire, usa una casella per cui il provider consente esplicitamente l’invio tramite SMTP oppure chiedi all’amministratore della posta di verificare i criteri per i messaggi in uscita.
+</Callout>
+
+### Prefisso dell’oggetto delle email
+
+| Opzione | Descrizione |
+| --- | --- |
+| Use Device Name | Usa automaticamente il nome del dispositivo come prefisso dell’oggetto. |
+| Custom | Inserisci manualmente il prefisso. Se scegli questa opzione, il prefisso è obbligatorio. |
+
+Se ricevi le notifiche di più dispositivi nella stessa casella di posta, il prefisso ti aiuta a riconoscere subito il dispositivo di origine.
+
+### Inviare un’email di prova
+
+1. Verifica che il servizio email sia configurato e attivo.
+2. Fai clic su **Send Test Email**.
+3. Inserisci l’indirizzo email del destinatario.
+4. Fai clic su **Send**.
+5. Cerca l’email di prova nella posta in arrivo. Se non la ricevi, controlla il codice di autorizzazione, la porta SMTP, il tipo di sicurezza e le regole in uscita del firewall.
+
+## Lingua delle notifiche
+
+![Selezione della lingua delle notifiche](/images/it/settings-img/notification-language.png)
+
+| Opzione | Descrizione |
+| --- | --- |
+| Notification Language | Imposta la lingua delle email, degli SMS e delle altre notifiche. |
+| Lingue disponibili | Cinese semplificato, cinese tradizionale, inglese, giapponese, coreano, tedesco, francese e spagnolo. |
+| Apply | Salva la modifica della lingua. |
+
+<Callout title="Suggerimento" type="info">
+  La lingua delle notifiche riguarda solo i contenuti inviati dal sistema. La lingua del desktop web rimane invariata. Puoi modificarla in Personal Settings.
+</Callout>
+
+## Risoluzione dei problemi di configurazione della posta
+
+| Problema | Verifiche |
+| --- | --- |
+| Codice di autorizzazione errato | Verifica che SMTP sia attivo presso il provider e assicurati di aver copiato tutto il codice senza usare per errore la password di accesso. |
+| Timeout della connessione SMTP | Controlla l’indirizzo SMTP, la porta, il tipo di sicurezza e le regole in uscita del firewall. |
+| Hai selezionato TLS per una porta SSL | Consulta la documentazione del provider. Le combinazioni più comuni sono 465/SSL e 587/TLS. |
+| Le email finiscono nello spam | Controlla il nome del mittente, SPF/DKIM/DMARC e il DNS del dominio personalizzato. |
+| Ricevi l’email di prova ma non il codice di verifica | Controlla la cartella spam del destinatario, la lingua delle notifiche, i criteri di sicurezza dell’account e gli eventuali ritardi di consegna. |
+| Non riesci a disattivare il servizio email | Il sistema ha rilevato che la verifica in due passaggi richiede il servizio email. Disattiva prima il relativo criterio. |
+
+## Verifiche per la configurazione SMTP personalizzata
+
+1. Verifica che l’indirizzo del server SMTP sia quello consigliato dal provider.
+2. Controlla che la porta corrisponda al tipo di sicurezza.
+3. Usa come nome utente l’indirizzo email completo o l’account richiesto dal provider.
+4. Assicurati che il campo della password o del codice di autorizzazione non contenga solo spazi o ritorni a capo.
+5. Verifica che l’indirizzo del mittente corrisponda all’account SMTP o che il provider autorizzi esplicitamente l’uso di alias.
+6. Controlla che il firewall non blocchi la porta in uscita utilizzata.
+7. Invia un’email di prova e controlla la cartella spam.
+
+## Lingua e notifiche da più dispositivi
+
+- La lingua delle notifiche si applica al contenuto delle email e degli SMS inviati dal sistema.
+- Se cambi lingua, le email già inviate rimangono nella lingua originale.
+- Se più dispositivi usano lo stesso indirizzo di invio, imposta prefissi diversi per l’oggetto, ad esempio il nome, la posizione o la funzione di ciascun dispositivo.

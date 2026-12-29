@@ -1,0 +1,159 @@
+---
+sourceHash: 8a1a38acee45
+title: "Sincronizzazione dei file con il PC"
+---
+
+Con PocketCloud puoi sincronizzare i file su più computer. Quando aggiungi, modifichi o elimini un file, la modifica si propaga automaticamente in tempo reale e tutti i dispositivi mantengono la stessa versione dei file.
+
+> Nota
+> * Per applicare le regole di sincronizzazione, **lascia in esecuzione il client PocketCloud per PC**. Se chiudi il client, la sincronizzazione si interrompe.
+> * La sincronizzazione è disponibile solo tra dispositivi sulla stessa rete. La sincronizzazione da remoto non è supportata.
+---
+
+## Installazione e accesso
+
+- Installa il **client PocketCloud** sul computer.
+- Accedi dal client al dispositivo **PocketCloud** tramite il suo indirizzo IP.
+- Fai clic su Apps nel menu a sinistra e seleziona **File Sync**.
+- Fai clic su **+** e scegli i percorsi e le regole di sincronizzazione per creare l’attività.
+
+---
+
+## Configurazione dei percorsi di sincronizzazione
+
+Nella schermata Task path, configura le seguenti opzioni.
+
+<img src="/images/it/portable/backup/syncthing/1.png" />
+
+### Percorsi
+
+- **Computer Path** indica la cartella locale da sincronizzare. Selezionala sul computer.
+- **NAS Path** indica dove salvare i file sincronizzati. Seleziona la cartella di destinazione sul NAS.
+
+### Direzione della sincronizzazione (scegli un’opzione)
+
+- **Two-way Sync** sincronizza i file in entrambe le direzioni (computer ↔ NAS) per mantenerli identici.
+- **Sync from NAS to Computer** scarica i file solo dal NAS al computer.
+- **Sync from Computer to NAS** carica i file solo dal computer al NAS.
+
+### Esempio di sincronizzazione bidirezionale
+
+Per sincronizzare i dati locali con il NAS e ritrovarli aggiornati su entrambi i dispositivi al prossimo utilizzo, configura l’attività come segue.
+
+- In Computer Path seleziona la cartella **B**.
+- In **NAS Path** seleziona la cartella condivisa **A**.
+- In Sync Direction seleziona **Two-way Sync**.
+
+I file sul computer e sul NAS rimarranno sincronizzati.
+
+### Sincronizzazione degli stessi dati su più computer
+
+Per sincronizzare gli stessi dati anche su un altro computer, segui questi passaggi.
+
+- Installa il client PocketCloud sull’altro computer ed effettua l’accesso.
+- Crea un’attività di sincronizzazione con le seguenti impostazioni.
+  - In Computer Path seleziona la cartella desiderata su questo computer.
+  - In **NAS Path** seleziona di nuovo la cartella condivisa **A**.
+
+I dati rimarranno sincronizzati su entrambi i computer e sul NAS.
+
+---
+
+## Configurazione delle regole di sincronizzazione
+
+Dopo aver configurato i percorsi, fai clic su **Next** per passare a **Sync Rules**.
+
+<img src="/images/it/portable/backup/syncthing/2.png" />
+
+- **Real-time Sync** avvia automaticamente la sincronizzazione appena rileva modifiche ai file.
+- **Manual Sync** avvia la sincronizzazione solo quando fai clic su **Sync Now**.
+- **File Filter** consente di escludere file o cartelle dalla sincronizzazione.
+
+### Filtri per i file
+
+- **Sincronizzazione di file e cartelle il cui nome inizia con un punto (.)**
+
+  - Per impostazione predefinita, i file e le cartelle nascosti sono esclusi dalla sincronizzazione.
+  - Per includerli, seleziona la casella corrispondente.
+
+- **Esclusione di nomi di file o estensioni specifici**
+  - Seleziona **Exclude the following file extensions or file/folder names**.
+  - Modifica le regole di esclusione o aggiungine di nuove.
+  - Per eliminare una regola, fai clic sulla **X** a destra della regola.
+  - Per aggiungere una regola, fai clic su **+ Add** e inserisci il nome del file o l’estensione.
+  - Separa più regole con **`;`**.
+
+**Esempi di filtri**
+
+- Per escludere file in base al nome, usa `abc.doc`, `test*.doc` o `tmp.*`.
+- Per escludere un tipo di file, usa ad esempio `*.jpg`.
+
+**Filtri predefiniti**
+
+- `*.tmp`
+- `*.temp`
+- `*.swp`
+- `*.link`
+- `*.pst`
+- `~*.*`
+- `@eadir`
+- `.SynologyWorkingDirectory`
+- `#recycle`
+- `desktop.ini`
+- `.DS_STORE`
+- `lcon\r`
+- `thumbs.db`
+- `$Recycle.Bin`
+- `@sharebin`
+- `System Volume Information`
+- `Program Files`
+- `Program Files (x86)`
+- `ProgramData`
+- `#snapshot`
+
+## Impostazioni avanzate
+
+In **Advanced Settings** puoi configurare altre opzioni di sincronizzazione.
+
+<img src="/images/it/portable/backup/syncthing/set.png" />
+
+### Gestione dei file eliminati
+
+- L’opzione predefinita **Move to Recycle Bin** sposta i file nel cestino.
+- Per eliminarli definitivamente, seleziona Permanently Delete.
+
+### Gestione dei conflitti tra file
+
+- L’opzione predefinita **Overwrite** sovrascrive il file esistente.
+- Per conservare entrambi i file, seleziona Keep Both. Il sistema rinominerà uno dei due.
+
+---
+
+Dopo aver scelto le opzioni, fai clic su **Next** per visualizzare l’anteprima.
+
+---
+
+## Anteprima e creazione dell’attività
+
+Nella schermata **Preview & Create**, procedi come segue.
+
+<img src="/images/it/portable/backup/syncthing/3.png" />
+
+- Personalizza il nome dell’attività di sincronizzazione in **Task Name**.
+- Controlla tutte le impostazioni.
+- Per modificarle, fai clic su **Previous** e torna al passaggio precedente.
+- Se è tutto corretto, fai clic su **Create** per creare l’attività.
+
+---
+
+## Gestione delle attività
+
+Dopo aver creato l’attività, puoi gestire i dispositivi e le attività nella schermata **File Sync**.
+
+<img src="/images/it/portable/backup/syncthing/list-edit.png" />
+
+- **Sospendere la sincronizzazione**. Fai clic su **Pause**.
+- **Altre operazioni**. Porta il puntatore sull’icona **⋮** per visualizzare la cronologia delle sincronizzazioni, modificare l’attività o eliminarla.
+- **Creare rapidamente un’attività**. Fai clic su **+** a destra delle attività di sincronizzazione per crearne una nuova per lo stesso dispositivo.
+
+---

@@ -1,0 +1,71 @@
+---
+sourceHash: fda7c64759ec
+title: 'Note sull’aggiornamento del sistema del 2026.10.16'
+---
+
+## Prima di aggiornare
+Prodotti interessati
+Questo aggiornamento è destinato ai prodotti con StationOS Pro. Prima di aggiornare, verifica l’architettura del processore in base al modello del dispositivo.
+
+● Serie DA – serie DA400
+
+Avvertenze per l’aggiornamento
+1. Per utilizzare le funzioni descritte, aggiorna il firmware di sistema, la suite di applicazioni o il client alla versione indicata o a una versione successiva.
+2. Alcune nuove funzioni delle suite di applicazioni richiedono una versione specifica del firmware di sistema. Se la versione installata è precedente alla versione minima compatibile, potresti non ricevere le notifiche di aggiornamento delle app o non riuscire a utilizzare correttamente queste funzioni.
+
+## Firmware di sistema di StationOS Pro
+### Informazioni sulla versione
+Versione del firmware di sistema – v1.1.0.19
+
+Questo aggiornamento modifica alcune interfacce. Per garantire il corretto funzionamento del sistema, aggiorna il firmware, il client e le app interessate all’ultima versione.
+
+### Sistema e dispositivo
+- Il monitoraggio delle risorse della VPU ora mostra utilizzo, memoria, temperatura e stato operativo.
+- La raccolta e la memorizzazione nella cache dei dati della scheda di accelerazione IA richiedono meno risorse per il campionamento e garantiscono dati di stato più coerenti.
+- L’installazione degli aggiornamenti di sistema usa un blocco esclusivo e misure di protezione in attesa del riavvio per ridurre i rischi legati alle operazioni simultanee.
+- Migliorate le istantanee dello stato delle sessioni online e ridotte le voci superflue nei log di sistema.
+- Corretti i problemi relativi alle impostazioni del produttore rimaste dopo il ripristino delle impostazioni di fabbrica, all’aggiornamento dello stato del dispositivo e alla sincronizzazione di alcune impostazioni di spegnimento.
+
+### Archiviazione e dischi
+- Migliorati il reinserimento automatico dei dischi negli array degradati, il riconoscimento dei dischi che si rendono disponibili in ritardo e la valutazione del loro stato di salute. Il ripristino degli array e il riutilizzo dei dischi sono più affidabili.
+- Uniformata la gestione degli attributi SMART, dei log degli errori, della temperatura e dello stato di I/O per ridurre i falsi allarmi sullo stato dei dischi.
+- Il controllo incrociato dello stato dei pool di archiviazione e degli spazi di archiviazione evita che gli spazi montati correttamente siano segnalati come anomali.
+- Gli stati transitori degli array durante la creazione o l’eliminazione di uno spazio di archiviazione non vengono più segnalati come guasti.
+
+### File e contenuti multimediali
+- La selezione dei fotogrammi per le miniature ora tiene conto della durata del video. La generazione del primo segmento è più rapida ed è stato corretto l’allineamento dei fotogrammi chiave tra i segmenti.
+- Migliorato il controllo della memoria durante la transcodifica di video HDR e ad alta risoluzione per evitare di superare i limiti con i video 8K.
+- Risolti i problemi causati da video danneggiati che potevano provocare cicli infiniti durante il demultiplexing in transcodifica, lasciare attività in sospeso o mantenere processi attivi dopo il cambio di video.
+- I montaggi remoti FTP sono più stabili. Le verifiche delle cartelle cloud riutilizzano meglio le connessioni e restituiscono più rapidamente gli elenchi delle cartelle.
+- La ricerca dei duplicati usa meno memoria quando i risultati sono numerosi. Migliorati i suggerimenti sulle copie duplicate e la gestione dei file con estensioni sconosciute.
+
+### App Center e Docker
+- Migliorate la protezione in caso di volumi mancanti e la gestione dei tentativi di avvio di Docker per evitare tentativi ripetuti con configurazioni errate.
+- Migliorate la distribuzione e la ridistribuzione dei progetti Compose, la visualizzazione dei log e la sincronizzazione dello stato delle app.
+- Migliorate le attività di installazione delle app e la configurazione delle cartelle di installazione e download. Se le cartelle non sono configurate, viene chiesta conferma.
+
+### AI e ricerca
+- Aggiunto il supporto per il modello locale Qwen3.5. Ottimizzati il pacchetto di runtime RK1828 e il caricamento dell’elenco dei modelli.
+- Gli eventi sincronizzano in tempo reale lo stato di caricamento dei modelli locali, con indicazioni più precise su installazione, caricamento e rimozione dalla memoria.
+- Se la migrazione del modello di riconoscimento facciale non riesce, il sistema riprova a intervalli crescenti. Il riconoscimento facciale si riattiva automaticamente dopo il ripristino delle impostazioni di fabbrica.
+- Migliorati la stima dei tempi di attesa per l’indicizzazione in Photos, la ricerca dei duplicati e il ripristino dopo errori nella ricerca vettoriale.
+
+### Rete, accesso remoto e notifiche
+- Aggiunte le impostazioni del programma di miglioramento basato sull’analisi del dispositivo e la sincronizzazione dei dati di registrazione.
+- L’accesso remoto usa ticket WebSocket e l’autenticazione con Bearer Token per rendere più stabili il cambio di connessione e la riconnessione.
+- Migliorati gli eventi relativi alle istantanee delle configurazioni del segnale acustico e dello spegnimento. Uniformato lo stato delle notifiche.
+- Corretti i messaggi di errore e gli stati obsoleti in caso di perdita silenziosa della connettività, montaggi remoti e cambi di rete.
+
+## Client
+### Client per iOS e Android
+Versione dell’app – v1.1.0
+
+- Puoi scegliere se aderire al programma di miglioramento basato sull’analisi del dispositivo durante la registrazione o nelle nuove impostazioni.
+- Puoi gestire i dispositivi connessi, con aggiornamento automatico dell’elenco e controllo delle autorizzazioni.
+- La scheda di archiviazione nella pagina iniziale sincronizza in tempo reale le variazioni dei volumi quando è espansa. Risolto un arresto anomalo durante la rimozione della scheda dalla memoria.
+- Migliorati l’espansione di Photos trascinando verso il basso, i raggruppamenti nel selettore di immagini da caricare, le animazioni e la visualizzazione di preferiti, date e luoghi.
+- Migliorate la riproduzione dei video 4K transcodificati, la sincronizzazione della posizione di riproduzione, la ricerca tramite trascinamento e la selezione dei sottotitoli. Risolti rallentamenti, arresti anomali e blocchi dell’immagine.
+- Corretta la visualizzazione dell’UUID della periferica, del dispositivo di origine e dello stato delle attività di backup con un tocco.
+- Le operazioni di caricamento, eliminazione, spostamento e ridenominazione sono limitate sulle unità di archiviazione esterna in sola lettura per evitare modifiche accidentali.
+- I suggerimenti nei grafici a linee del monitoraggio delle risorse mostrano l’ora del campionamento e gestiscono meglio i nomi di processo troppo lunghi.
+- Migliorata la configurazione dei percorsi di installazione delle app. Se la cartella non è configurata, viene chiesta conferma. Dopo una modifica della cartella, un messaggio invita a riavviare il servizio dell’app.

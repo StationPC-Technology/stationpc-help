@@ -1,0 +1,14 @@
+---
+sourceHash: 18096d435bcd
+title: "Caratteri cinesi illeggibili su un’unità NFS in Windows"
+---
+
+> I caratteri cinesi illeggibili sono in genere dovuti a una codifica incompatibile o alle impostazioni locali del sistema. Nei nostri test, la procedura seguente ha risolto il problema sulle unità NFS connesse in Windows.
+
+> Procedi come segue.
+
+1. Apri **Pannello di controllo** → **Orologio e area geografica** → **Area geografica**.
+2. Passa alla scheda **Opzioni di amministrazione** e fai clic su **Cambia impostazioni locali del sistema**.
+3. Verifica che sia selezionato **Cinese (semplificato, Cina)** e seleziona anche la **casella Beta** in fondo all’elenco.
+<img src="/images/it/portable/file-service/windows-nfs-garbled-code/1-1.png" width="100%" height="100%" />
+4. Riavvia il sistema, monta di nuovo l’unità NFS e verifica che i caratteri cinesi siano leggibili.

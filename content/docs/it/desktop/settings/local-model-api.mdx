@@ -1,0 +1,142 @@
+---
+sourceHash: 60a11b088902
+title: API dei modelli locali
+description: Usa client di terze parti e script per interrogare i modelli linguistici di grandi dimensioni del NAS tramite un’API compatibile con OpenAI o Anthropic
+---
+
+Puoi usare l’API per accedere al modello linguistico di grandi dimensioni attivo sul NAS da client AI di terze parti, script e strumenti di automazione. L’API supporta i formati OpenAI e Anthropic (Messages). L’inferenza avviene sul dispositivo e il contenuto delle conversazioni non viene inviato al cloud. Per gestire l’indirizzo e le chiavi dell’API, accedi con un account amministratore e apri **Settings → AI Models → Model Management → API Access**.
+
+## Prerequisiti
+
+- Accedi con un account amministratore.
+- Nella scheda Model Management di [AI Models](./ai-models), scarica e attiva almeno un modello locale. L’API usa il modello attualmente attivo.
+- Assicurati che il client o lo script sul computer possa raggiungere il NAS. Di solito entrambi i dispositivi si trovano sulla stessa rete locale.
+
+![Gestione dei modelli AI locali nella scheda Model Management](/images/it/settings-img/local-model-api-models.png)
+
+## Come ottenere l’indirizzo e la chiave API
+
+1. Apri **Settings → AI Models → Model Management** e fai clic su **API Access**.
+2. Il campo **API Access Address** mostra l’indirizzo dell’API. Fai clic sull’icona a destra per copiarlo.
+3. Nella sezione **API Key**, fai clic su **Add** per creare una chiave. Scegli un nome che ne identifichi l’uso. Per impostazione predefinita, il sistema genera una chiave casuale. Puoi sostituirla con una chiave personalizzata che inizi con `sk-` seguito da 32 lettere o cifre. La chiave deve essere diversa da quelle esistenti.
+4. Fai clic sull’icona di copia a destra della chiave per copiarla per intero. L’elenco mostra solo i primi e gli ultimi caratteri.
+
+![Finestra API Access con l’indirizzo dell’API e le chiavi di accesso](/images/it/settings-img/local-model-api-access.png)
+
+| Icona | Funzione |
+| --- | --- |
+| Copy | Copia la chiave completa o l’indirizzo dell’API. |
+| Edit | Modifica il nome o il valore della chiave. |
+| Delete | Elimina la chiave. I client che la usano perdono immediatamente l’accesso. |
+
+<Callout title="Attenzione" type="warn">
+  La chiave API è una credenziale di accesso. Non inserirla in repository di codice pubblici e non condividerla con altri. Se sospetti che sia stata divulgata, eliminala subito e creane una nuova.
+</Callout>
+
+## Riferimento API
+
+L’indirizzo dell’API termina con `/v1`. Un esempio di indirizzo HTTP è `http://192.168.1.100:9500/v1`. Per HTTPS, un esempio è `https://192.168.1.100:9501/v1`. Nei percorsi seguenti, sostituisci il testo tra parentesi angolari, comprese le parentesi, con l’indirizzo visualizzato nella finestra API Access.
+
+| Metodo | Percorso | Descrizione |
+| --- | --- | --- |
+| GET | `<API 地址>/models` | Elenca i modelli disponibili. |
+| POST | `<API 地址>/chat/completions` | Gestisce le conversazioni in formato OpenAI e supporta le risposte in streaming. |
+| POST | `<API 地址>/messages` | Gestisce le conversazioni in formato Anthropic Messages e supporta le risposte in streaming. |
+
+Includi nell’intestazione della richiesta `Authorization: Bearer <API Key>` oppure `x-api-key: <API Key>`.
+
+## Esempi di richieste
+
+Quando accedi via HTTPS usando l’indirizzo IP, il dispositivo usa un certificato autofirmato. Negli esempi, l’opzione `-k` disattiva la verifica del certificato. Sulla rete locale puoi anche usare l’indirizzo HTTP.
+
+```bash title="Elenco dei modelli disponibili"
+curl -k https://192.168.1.100:9501/v1/models \
+  -H "Authorization: Bearer sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+```
+
+La risposta indica il modello attualmente attivo. I campi `context_length` e `max_model_len` indicano la lunghezza della finestra di contesto, che varia da un modello all’altro.
+
+```json
+{
+  "object": "list",
+  "data": [
+    {
+      "id": "Qwen3.5-4B",
+      "object": "model",
+      "owned_by": "stationpc",
+      "created": 0,
+      "context_length": 16384,
+      "max_model_len": 16384
+    }
+  ]
+}
+```
+
+```bash title="Conversazione in formato OpenAI"
+curl -k https://192.168.1.100:9501/v1/chat/completions \
+  -H "Authorization: Bearer sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "Qwen3.5-4B",
+    "messages": [{"role": "user", "content": "用一句话介绍你自己"}]
+  }'
+```
+
+Aggiungi `"stream": true` al corpo della richiesta per ricevere la risposta in più parti tramite SSE.
+
+```bash title="Conversazione in formato Anthropic Messages"
+curl -k https://192.168.1.100:9501/v1/messages \
+  -H "x-api-key: sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "max_tokens": 512,
+    "messages": [{"role": "user", "content": "用一句话介绍你自己"}]
+  }'
+```
+
+Se usi l’SDK ufficiale di OpenAI, imposta `base_url` sull’indirizzo dell’API.
+
+```python title="OpenAI Python SDK"
+from openai import OpenAI
+
+client = OpenAI(
+    base_url="http://192.168.1.100:9500/v1",
+    api_key="sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+)
+response = client.chat.completions.create(
+    model="Qwen3.5-4B",
+    messages=[{"role": "user", "content": "用一句话介绍你自己"}],
+)
+print(response.choices[0].message.content)
+```
+
+## Come collegare client di terze parti
+
+Puoi collegare qualsiasi client che consenta di configurare un servizio personalizzato compatibile con OpenAI, ad esempio Open WebUI o Cherry Studio.
+
+1. Aggiungi un nuovo fornitore di modelli compatibile con OpenAI.
+2. Inserisci il valore di API Access Address come indirizzo dell’API e la chiave appena creata nel campo API Key.
+3. Come nome del modello, inserisci l’ID restituito da `/models` oppure aggiorna l’elenco dei modelli nel client e seleziona il modello.
+
+Anche per i client che supportano il protocollo Anthropic, usa il valore di API Access Address. Se il client o l’SDK aggiunge automaticamente `/v1/messages` all’indirizzo, rimuovi `/v1` dalla fine dell’indirizzo.
+
+## Limiti di utilizzo
+
+| Voce | Descrizione |
+| --- | --- |
+| Modello | L’API usa solo il modello locale attivo in Model Management. Se lasci vuoto il campo `model` della richiesta, l’API usa automaticamente quel modello. Se inserisci l’ID di un altro modello, ricevi l’errore 503. Quando cambi il modello attivo in Model Management, anche l’API passa al nuovo modello. |
+| Lunghezza del contesto | Se `max_tokens` (o `max_completion_tokens`) supera la metà della lunghezza della finestra di contesto del modello, il sistema lo limita automaticamente a tale soglia per lasciare spazio alla domanda. |
+| Richieste simultanee | Il modello locale elabora una sola richiesta di conversazione alla volta. Se è già occupato, la nuova richiesta attende fino a 30 secondi. Allo scadere del tempo, l’API restituisce l’errore 503. |
+| Formato Anthropic | Sono supportati solo i contenuti testuali di `system` e `messages`. Le immagini e le chiamate a strumenti non sono supportate. |
+| Endpoint disponibili | Sono disponibili solo gli endpoint per l’elenco dei modelli e per le conversazioni. Al momento non sono disponibili endpoint per gli embedding, la generazione di immagini o altre funzioni. |
+
+## Risoluzione dei problemi
+
+| Problema | Causa e soluzione |
+| --- | --- |
+| 401 `invalid api key` | La chiave è errata o è stata eliminata. Copiala di nuovo o creane una nuova. |
+| 503 | Il modello locale non è stato scaricato o attivato, il caricamento è fallito, `model` non corrisponde al modello attivo oppure il modello è occupato. Controlla lo stato del modello in Model Management e riprova. |
+| 502 | Il servizio di inferenza locale è temporaneamente indisponibile. Riprova più tardi. Se il problema persiste, consulta Log Center. |
+| 400 | Un parametro della richiesta non è stato accettato. Ad esempio, la conversazione potrebbe superare la lunghezza della finestra di contesto del modello. Accorcia la conversazione o riduci `max_tokens` e riprova. |
+| Il client segnala un certificato non valido | Quando accedi via HTTPS tramite l’indirizzo IP, il dispositivo usa un certificato autofirmato. Configura il client in modo che consideri attendibile il certificato oppure disattiva la verifica del certificato. Puoi anche usare l’indirizzo HTTP. |
+| L’indirizzo è cambiato | Se modifichi la porta di accesso in Security, cambia anche il valore di API Access Address. Aggiorna l’indirizzo nel client. |

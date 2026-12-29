@@ -1,0 +1,208 @@
+---
+sourceHash: 449f4eeb14c6
+title: Autorizzazione all’accesso per i client AI
+description: Autorizza StationOS CLI o un client AI ad accedere al NAS e gestisci, modifica o revoca le autorizzazioni concesse
+---
+
+Puoi concedere a client AI esterni come Claude Code, Codex, Cursor e WorkBuddy l’accesso ad alcune funzioni del NAS. I client si connettono al NAS tramite StationOS CLI. Le operazioni consentite dipendono dai moduli che selezioni quando autorizzi il client. In **Personal Settings → Authorizations** trovi tutte le autorizzazioni e puoi modificare i permessi o revocare l’accesso in qualsiasi momento. Fai clic sull’icona dell’account in alto a destra sul desktop, poi su **Personal Settings**.
+
+<Callout title="Ogni autorizzazione è legata a un account" type="info">
+  Il client accede al NAS con l’account che usi per confermare l’autorizzazione nella pagina dedicata. Può accedere solo ai contenuti consentiti a quell’account.
+</Callout>
+
+## Prima di iniziare
+
+1. **Indirizzo di accesso al NAS**. Usa l’indirizzo che compare nella barra degli indirizzi del browser quando accedi al NAS, inclusi protocollo e porta, ad esempio `https://192.168.1.100:9501`. Se accedi tramite HTTPS usando l’indirizzo IP, il dispositivo usa un certificato autofirmato e devi aggiungere `--tls-insecure` al comando.
+2. **Account NAS**. Solo un account amministratore può autorizzare l’accesso a moduli come Storage, User Management, Docker e App Manager. Con un account standard puoi autorizzare solo l’accesso ai moduli che puoi usare.
+3. **Computer con accesso a Internet**. Per l’installazione da riga di comando, il computer deve poter accedere a npm o GitHub.
+
+## Installazione di StationOS CLI e delle Skills
+
+StationOS CLI è lo strumento da riga di comando per connettersi al NAS. Le Skills sono file di istruzioni che spiegano al client AI come usare lo strumento. Entrambi sono inclusi nello stesso pacchetto di installazione. Scegli uno dei tre metodi seguenti.
+
+### Metodo 1. Affida l’installazione al client AI (consigliato)
+
+1. Apri **Personal Settings → Authorizations** e fai clic su **Add Authorization**.
+2. Copia la frase seguente dalla finestra di dialogo e inviala al client AI insieme all’indirizzo di accesso al NAS. Il client sceglierà il metodo più adatto per completare l’installazione.
+
+   > Installa per me le Skills di StationOS (pacchetto npm `npx @stationos/cli`). Al termine dell’installazione voglio autorizzarti ad accedere al mio NAS.
+
+![Autorizzazione all’accesso per i client AI](/images/it/settings-img/ai-access-guide.png)
+
+Espandi **Other methods** per aprire il repository GitHub e consultare le istruzioni di installazione oppure per scaricare il pacchetto di installazione.
+
+![Altri metodi di installazione](/images/it/settings-img/ai-access-guide-other.png)
+
+![Il client AI chiede l’indirizzo del NAS dopo aver installato le Skills](/images/it/settings-img/ai-access-agent-install.png)
+
+### Metodo 2. Installa da riga di comando
+
+Esegui i comandi seguenti nel terminale del computer, sostituendo l’indirizzo di esempio con quello del tuo NAS. Il comando `setup` installa le Skills, avvia la procedura di autorizzazione e verifica la connessione. Claude Code, Codex, Cursor e WorkBuddy vengono rilevati automaticamente.
+
+<Tabs items={["npm", "Script di installazione per macOS / Linux", "Windows PowerShell"]}>
+
+<Tab>
+
+```bash
+npm install -g @stationos/cli@latest
+stationos-cli setup --server https://192.168.1.100:9501
+```
+
+</Tab>
+
+<Tab>
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/StationPC-Technology/stationospro-cli/main/install.sh | sh
+stationos-cli setup --server https://192.168.1.100:9501
+```
+
+</Tab>
+
+<Tab>
+
+```powershell
+Invoke-WebRequest https://raw.githubusercontent.com/StationPC-Technology/stationospro-cli/main/install.ps1 -OutFile install.ps1
+.\install.ps1
+stationos-cli setup --server https://192.168.1.100:9501
+```
+
+</Tab>
+
+</Tabs>
+
+### Metodo 3. Usa il pacchetto di installazione
+
+Se il computer non può accedere a npm, fai clic su **Download** in **Other methods** nella finestra di dialogo. Invia il file `stationos-skill.zip` al client AI per l’installazione. Dopo ogni aggiornamento della CLI, scarica e invia di nuovo il pacchetto.
+
+### Percorsi di installazione per ciascun client AI
+
+| Client AI | Percorso delle Skills | Rilevamento automatico |
+| --- | --- | --- |
+| Claude Code | `~/.claude/skills/` | Sì |
+| Codex | `~/.agents/skills/` | Sì |
+| Cursor | `~/.cursor/skills/` | Sì |
+| WorkBuddy | `~/.workbuddy/skills/` | Sì |
+
+Il comando `setup` installa le Skills in tutti i client della tabella presenti sul computer. Per installarle in un solo client, aggiungi `--client`, ad esempio `--client claude`. Se il client non compare nella tabella, installa manualmente le Skills con il comando seguente, indicando al posto del segnaposto il percorso della cartella delle Skills del client.
+
+```bash
+stationos-cli skills install --dir <Skills 目录>
+```
+
+## Procedura di autorizzazione
+
+Puoi chiedere al client AI di avviare la procedura (metodo consigliato) oppure avviarla manualmente nel terminale. In entrambi i casi, segui gli stessi passaggi nel browser, descritti alla fine di questa sezione.
+
+### Metodo 1. Chiedi al client AI di avviare la procedura (consigliato)
+
+1. Comunica al client AI l’indirizzo di accesso al NAS, ad esempio `https://192.168.1.100:9501`. Se usi HTTPS con l’indirizzo IP, il client salta automaticamente la verifica del certificato. Non dovrai più intervenire sul certificato.
+
+![Comunicazione dell’indirizzo del NAS al client AI](/images/it/settings-img/ai-access-agent-address.png)
+
+2. Il client fornisce un link per l’autorizzazione e apre un terminale in attesa del codice. Segui i passaggi in «Autorizza l’accesso nel browser», poi incolla il codice monouso mostrato nella pagina dopo `Authorization code:` nel terminale e premi Invio. Torna alla chat e scrivi «Ho incollato il codice». Il client non può inserire il codice al posto tuo.
+
+3. Il client verifica la connessione e ti indica quali moduli hai effettivamente autorizzato e quanti strumenti sono disponibili.
+
+### Metodo 2. Autorizza l’accesso manualmente dal terminale
+
+1. Esegui il comando seguente nel terminale, sostituendo l’indirizzo di esempio con quello del tuo NAS. Se usi HTTPS con l’indirizzo IP, aggiungi `--tls-insecure` alla fine del comando. Non dovrai aggiungerlo ai comandi successivi.
+
+   ```bash
+   stationos-cli setup --server https://192.168.1.100:9501 --tls-insecure
+   ```
+
+
+2. Il terminale mostra il link per l’autorizzazione e prova ad aprirlo nel browser. Se il computer su cui esegui il comando non ha un browser, ad esempio durante una sessione SSH, copia il link e aprilo sul telefono o su un altro dispositivo che possa accedere al NAS. Segui i passaggi in «Autorizza l’accesso nel browser», poi incolla il codice di autorizzazione nel terminale.
+3. Quando il terminale mostra i dati della connessione, l’autorizzazione è completa. Per controllare in qualsiasi momento la connessione attuale e le autorizzazioni concesse, esegui il comando seguente.
+
+   ```bash
+   stationos-cli auth status
+   ```
+
+### Autorizza l’accesso nel browser
+
+1. Accedi al tuo account NAS nel browser.
+
+   ![Accesso al dispositivo](/images/it/settings-img/ai-access-login.jpg)
+
+
+2. Verifica che la pagina mostri il tuo dispositivo e il tuo account, poi fai clic su **Approve**. Per concedere l’autorizzazione con un altro account, fai clic su **Use another account**.
+
+   ![Conferma dell’autorizzazione](/images/it/settings-img/ai-access-consent.jpg)
+
+
+3. In **Access Settings** scegli a quali funzioni può accedere il client, poi fai clic su **Confirm**.
+
+   - Seleziona i moduli che il client può usare. Per impostazione predefinita sono selezionate le funzioni più usate di ogni modulo, mentre quelle contrassegnate come **Sensitive** sono deselezionate.
+   - Fai clic sull’icona delle impostazioni a destra di un modulo per modificare le autorizzazioni delle singole funzioni.
+   - Scorri verso il basso e in **Authorization validity** scegli la durata dell’autorizzazione tra Permanent (senza scadenza), 90 days, 30 days e 7 days.
+
+   ![Impostazioni di accesso](/images/it/settings-img/ai-access-permissions.jpg)
+
+   ![Impostazioni delle singole funzioni](/images/it/settings-img/ai-access-fine-settings.jpg)
+
+
+4. La pagina genera un codice di autorizzazione monouso. Fai clic su **Copy authorization code**, torna al terminale e incolla il codice entro 5 minuti. Puoi usarlo una sola volta.
+
+   ![Codice di autorizzazione](/images/it/settings-img/ai-access-code.jpg)
+
+
+<Callout title="Cosa faccio se il codice di autorizzazione è scaduto?" type="info">
+  Il codice è valido per 5 minuti. Se scade, esegui di nuovo `stationos-cli setup` o `stationos-cli auth login` per ottenerne uno nuovo.
+</Callout>
+
+## Gestione delle autorizzazioni
+
+Apri **Personal Settings → Authorizations**. Per ogni client autorizzato trovi una scheda.
+
+![Elenco delle autorizzazioni](/images/it/settings-img/ai-access-authorizations.png)
+
+| Operazione | Descrizione |
+| --- | --- |
+| Consultare un’autorizzazione | La scheda mostra il nome dell’autorizzazione, il tipo di client, la data e l’ora dell’autorizzazione e dell’ultimo utilizzo e il numero di moduli e funzioni autorizzati. |
+| Modificare il nome | Fai clic sull’icona della matita a destra del nome e assegna all’autorizzazione un nome facile da riconoscere, ad esempio «Computer dell’ufficio». |
+| Modificare i permessi di accesso | Fai clic su **···** a destra nella scheda e scegli **Edit Access Permissions**. Modifica la selezione dei moduli o delle funzioni, poi fai clic su **Confirm**. Lascia selezionato almeno un modulo. |
+| Revocare un’autorizzazione | Fai clic su **···**, scegli **Revoke Authorization** e conferma. Il client perde immediatamente l’accesso. |
+
+![Menu delle autorizzazioni](/images/it/settings-img/ai-access-menu.png)
+
+![Modifica dei permessi di accesso](/images/it/settings-img/ai-access-edit-permissions.png)
+
+Alla scadenza dell’autorizzazione devi autorizzare di nuovo il client.
+
+## Conferma delle operazioni sensibili
+
+Anche dopo l’autorizzazione, il client AI ha bisogno della tua conferma per le operazioni seguenti.
+
+- **Operazioni distruttive come l’eliminazione di file**. Il client AI ti spiega prima cosa intende fare e su quali elementi. Procede solo con il tuo consenso.
+- **Gestione dello spazio di archiviazione ed eliminazione delle cartelle del team**. Rientrano in questa categoria operazioni come la creazione di un pool di archiviazione o la modifica della configurazione RAID. Il client AI ti chiede la password dell’account NAS. Il dispositivo esegue l’operazione solo dopo aver verificato la password. Se sbagli, puoi riprovare. Troppi tentativi non riusciti comportano un blocco temporaneo.
+
+## Cosa puoi fare dopo la connessione
+
+Una volta concessa l’autorizzazione, scrivi direttamente nella chat cosa vuoi fare. Ad esempio, per controllare lo stato dello spazio di archiviazione, scrivi quanto segue.
+
+> Mostrami lo stato dello spazio di archiviazione.
+
+![Verifica dello stato dello spazio di archiviazione](/images/it/settings-img/ai-access-agent-demo.png)
+
+## Domande frequenti
+
+| Problema | Soluzione |
+| --- | --- |
+| Il terminale segnala un errore di certificato (x509) | Quando accedi tramite HTTPS usando l’indirizzo IP, il dispositivo usa un certificato autofirmato. Aggiungi `--tls-insecure` alla fine del comando. |
+| La pagina di autorizzazione non si apre | Verifica che il dispositivo su cui apri il link possa accedere al NAS, ad esempio perché si trova sulla stessa rete locale. |
+| Il codice di autorizzazione non funziona | Il codice è valido per 5 minuti e può essere usato una sola volta. Esegui di nuovo `stationos-cli setup` per ottenerne uno nuovo. |
+| Il terminale termina l’esecuzione senza attendere il codice di autorizzazione | Negli ambienti non interattivi, ad esempio durante l’esecuzione di uno script, non puoi incollare il codice. Esegui di nuovo il comando in un normale terminale interattivo. |
+| Il client AI segnala che mancano i permessi o non trova uno strumento | In Authorizations modifica i permessi di accesso dell’autorizzazione e seleziona il modulo corrispondente. Se un modulo dipende da un’app di App Manager, come Photos, puoi selezionarlo solo dopo aver installato l’app. |
+| Il client segnala un errore 401 | L’autorizzazione è stata revocata o è scaduta. Esegui di nuovo `stationos-cli setup` specificando l’indirizzo di accesso. |
+| Come aggiornare la CLI e le Skills | Le Skills vengono distribuite insieme alla CLI. Se hai usato npm per l’installazione, esegui `npm install -g @stationos/cli@latest`. Se hai usato lo script di installazione, esegui `stationos-cli upgrade`. Dopo l’aggiornamento, esegui di nuovo `stationos-cli setup` per installare la nuova versione delle Skills in ogni client AI. Le connessioni già autenticate rimangono attive. |
+
+## Consigli per la sicurezza
+
+<Callout title="Consigli per la sicurezza" type="warn">
+  - Autorizza solo i client AI di cui ti fidi. Seleziona solo i moduli necessari e lascia deselezionate le funzioni sensibili se non sono indispensabili.
+  - Non inoltrare ad altri il codice di autorizzazione o l’output del terminale.
+  - Revoca subito le autorizzazioni che non usi più. Controlla la data e l’ora dell’ultimo utilizzo sulle schede e revoca immediatamente l’autorizzazione se noti anomalie.
+  - Prima di fornire la password del NAS al client AI, verifica quale operazione intende eseguire.
+</Callout>

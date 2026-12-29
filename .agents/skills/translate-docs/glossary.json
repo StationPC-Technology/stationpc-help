@@ -375,6 +375,49 @@
       "Syncthing 同步": "Sincronización con Syncthing",
       "连接问题": "Problemas de conexión",
       "设备安装指南": "Guía de instalación del dispositivo"
+    },
+    "it": {
+      "存储池": "pool di archiviazione",
+      "存储空间": "spazio di archiviazione",
+      "外接存储": "archiviazione esterna",
+      "固件": "firmware",
+      "应用套件": "suite di applicazioni",
+      "系统更新": "Aggiornamento del sistema",
+      "客户端": "client",
+      "算力卡": "scheda di accelerazione IA",
+      "文件管理": "Gestione file",
+      "相册": "Foto",
+      "帮助中心": "Centro assistenza",
+      "快速开始": "Guida rapida",
+      "应用教程": "Guide alle applicazioni",
+      "玩法探索": "Approfondimenti",
+      "常见问题": "Domande frequenti",
+      "更新日志": "Registro delle modifiche",
+      "版本记录": "Cronologia delle versioni",
+      "联系我们": "Contattaci",
+      "故障排除": "Risoluzione dei problemi",
+      "便携式 NAS": "NAS portatile",
+      "桌面式 NAS": "NAS desktop",
+      "视频教程": "Tutorial video",
+      "硬件安装": "Installazione hardware",
+      "远程访问": "Accesso remoto",
+      "影院": "Cinema",
+      "下载器": "Gestore download",
+      "文件": "File",
+      "文件共享服务": "Servizi di condivisione file",
+      "备份与同步": "Backup e sincronizzazione",
+      "系统设置": "Impostazioni di sistema",
+      "兼容性列表": "Elenco di compatibilità",
+      "性能测试": "Test delle prestazioni",
+      "法务与隐私": "Note legali e privacy",
+      "云盘备份": "Backup su cloud",
+      "备份中心": "Centro backup",
+      "说明书": "Manuale",
+      "如何连接到PocketCloud？": "Come si effettua la connessione a PocketCloud?",
+      "恢复出厂设置": "Ripristino delle impostazioni di fabbrica",
+      "Syncthing 同步": "Sincronizzazione con Syncthing",
+      "连接问题": "Problemi di connessione",
+      "设备安装指南": "Guida all’installazione del dispositivo"
     }
   },
   "notes": {
@@ -406,6 +449,11 @@
       "全程使用敬称 usted",
       "疑问句使用倒问号 ¿，感叹句使用倒叹号 ¡",
       "注意西班牙语特有的标点与重音符号（á é í ó ú ñ ¿ ¡）"
+    ],
+    "it": [
+      "使用意大利本土标准意大利语。教程统一用第二人称单数 tu 的祈使式（Apri、Seleziona、Fai clic），标题用句首大写，注意重音、撇号、性数一致。政策保留正式法律语体、主体、条件和效力。",
+      "帮助中心界面和解释用意大利语。StationOS Pro 目前不支持意大利语，实机菜单、按钮、应用名按英文截图和英文版保留英文原名，优先于 fixed 中的通用译名。不得承诺支持时间。",
+      "保留品牌、型号、缩写和技术参数。图片统一用 /images/it/，包括源文中遗留的 /images/common/，缺图时由站点先查 en，再查 common。"
     ]
   }
 }

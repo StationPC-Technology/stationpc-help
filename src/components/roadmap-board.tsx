@@ -81,7 +81,7 @@ export async function RoadmapBoard({ locale }: { locale: string }) {
     const Body = nextVer.data.body;
     next = (
       <RoadmapNext
-        version={data.version ?? ''}
+        version={locale === 'it' ? (data.version ?? '').replace(/^预计 /, labels.eta + ' ') : data.version ?? ''}
         count={count}
         labels={labels}
       >
@@ -91,7 +91,7 @@ export async function RoadmapBoard({ locale }: { locale: string }) {
   }
 
   if (!next && groups.length === 0) {
-    return <div className="changelog-timeline-empty">No roadmap yet.</div>;
+    return <div className="changelog-timeline-empty">{locale === 'it' ? labels.empty : 'No roadmap yet.'}</div>;
   }
 
   return (
