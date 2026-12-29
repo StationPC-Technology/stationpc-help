@@ -6,11 +6,14 @@ import { z } from 'zod';
 import { i18n } from './i18n';
 import { docsContentRoute, docsImageRoute, docsRoute } from './shared';
 
+// sidebarTitle 仅替换导航中的名称，正文、搜索和页面元数据仍使用 title。
 // Roadmap 卡片页的额外 frontmatter 字段。
 // - version: 下个版本（nextVer.mdx）的版本号与交付窗口说明
 // - quarter: 季度分组键（如 2026-Q4 / 2027-H1），季度页按此归类
 // - visibility: hidden/archived 不对外展示（无需删文件）
 const roadmapPageSchema = pageSchema.extend({
+  sidebarTitle: z.string().optional(),
+  hideBreadcrumb: z.boolean().optional(),
   version: z.string().optional(),
   quarter: z.string().optional(),
   visibility: z.enum(['public', 'hidden', 'archived']).optional(),
@@ -37,6 +40,15 @@ export const source = loader(docs.toFumadocsSource(), {
   baseUrl: docsRoute,
   i18n,
   plugins: [lucideIconsPlugin()],
+  pageTree: {
+    transformers: [{
+      file(node, path) {
+        const file = path ? this.storage.read(path) : undefined;
+        const label = file?.format === 'page' && file.data.sidebarTitle;
+        return label ? { ...node, name: label } : node;
+      },
+    }],
+  },
 });
 
 export function getPageImage(page: (typeof source)['$inferPage']) {

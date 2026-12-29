@@ -76,6 +76,7 @@ export default async function Page(props: PageProps<'/[lang]/[...slug]'>) {
     <StationDocsLayout {...baseOptions(params.lang)} tree={scopedTree(params.lang, slug)} tabs={tabs}>
       <DocsPage
         toc={page.data.toc}
+        breadcrumb={{ enabled: !page.data.hideBreadcrumb }}
         // TOC 跟随当前 Tab：过滤掉未激活 Tab 面板内的标题
         slots={{
           toc: {
