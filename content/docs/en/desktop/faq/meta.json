@@ -1,7 +1,4 @@
 {
-  "title": "Troubleshooting",
-  "pages": [
-    "overview",
-    "storage-concept"
-  ]
+  "title": "FAQ",
+  "pages": ["overview", "storage-concept", "reset-network-password", "factory-reset"]
 }
