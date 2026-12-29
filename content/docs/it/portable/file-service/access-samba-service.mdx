@@ -1,0 +1,116 @@
+---
+sourceHash: b056ff6bf864
+title: "Come accedo ai file di PocketCloud tramite Samba?"
+---
+
+Samba è un servizio di condivisione file basato sul protocollo SMB/CIFS (Server Message Block / Common Internet File System), molto usato per condividere file e stampanti tra Linux, macOS e Windows.
+Con Samba puoi accedere alle cartelle condivise di un server remoto come se fossero locali, condividere file e collaborare con chi usa altre piattaforme.
+
+**Funzioni principali**
+1. Condivisione di file. Puoi accedere a file e cartelle condivisi in rete, caricarli, scaricarli e gestirli.
+2. Condivisione di stampanti. Più dispositivi possono usare la stessa stampante in rete.
+3. Controllo delle autorizzazioni. Puoi proteggere i dati impostando autorizzazioni di accesso diverse per singoli utenti o gruppi.
+4. Accesso multipiattaforma. Samba supporta diversi client ed è compatibile con i principali sistemi operativi, tra cui Windows, Linux e macOS.
+
+## Attiva Samba
+
+Per impostazione predefinita, Samba è disattivato. Per attivarlo manualmente, segui questi passaggi.
+
+1. Nell’app, apri la pagina **File Services**.<br />
+2. Tocca **Samba Service**.<br />
+3. Attiva l’**interruttore** per abilitare il **servizio Samba**.<br />
+
+<img src="/images/it/portable/file-service/access-ftp-service/1-1.png" width="240" height="500" />
+<img src="/images/it/portable/file-service/access-samba-service/5-2.png" width="240" height="500" />
+<img src="/images/it/portable/file-service/access-samba-service/5-3.png" width="240" height="500" />
+
+## Accesso da Windows
+
+### Metodo 1
+
+1. Premi **Win + R**.  
+2. Inserisci `\\NAS设备IP` sostituendo la parte dopo le due barre inverse con l’indirizzo IP del NAS, quindi fai clic su **OK**.  
+   <img src="/images/it/portable/file-service/access-samba-service/1-1.png" width="100%" height="100%" />
+3. Inserisci nome utente e password e fai clic su **OK**.  
+   <img src="/images/it/portable/file-service/access-samba-service/1-2.png" width="100%" height="100%" />
+4. Ora puoi usare **Esplora file** per sfogliare e gestire i file del NAS come se fossero in una cartella locale.  
+   <img src="/images/it/portable/file-service/access-samba-service/1-3.png" width="100%" height="100%" />
+
+### Metodo 2
+
+1. Apri Esplora file.
+2. Fai clic con il pulsante destro del mouse su **Rete** e seleziona **Connetti unità di rete**.
+   <img src="/images/it/portable/file-service/access-nfs-service/5-1.png" width="100%" height="100%" />
+3. Inserisci `\\NAS设备IP\管理员名称` usando l’indirizzo IP del NAS e il nome dell’amministratore, quindi fai clic su **Fine**.
+   <img src="/images/it/portable/file-service/access-samba-service/9-2.png" width="100%" height="100%" />
+4. Inserisci nome utente e password e fai clic su **OK**.  
+   <img src="/images/it/portable/file-service/access-samba-service/9-3.png" width="100%" height="100%" />
+5. Ora puoi usare **Esplora file** per sfogliare e gestire i file del NAS come se fossero in una cartella locale.  
+   <img src="/images/it/portable/file-service/access-samba-service/9-4.png" width="100%" height="100%" />
+   
+---
+
+## Accesso da iOS
+
+1. Apri l’app **File**.  
+2. Tocca l’icona **“…”** in alto a destra e scegli **Connetti al server**.  
+   <img src="/images/it/portable/file-service/access-samba-service/2-1.png" width="240" height="500" />
+3. Inserisci `smb://NAS设备IP` usando l’indirizzo IP del NAS e tocca **Connetti**.  
+   <img src="/images/it/portable/file-service/access-samba-service/2-2.png" width="240" height="500" />
+4. Inserisci nome utente e password e tocca **Avanti**.  
+   <img src="/images/it/portable/file-service/access-samba-service/2-3.png" width="240" height="500" />
+5. Ora puoi usare l’app **File** per sfogliare e gestire i file del NAS come se fossero in una cartella locale.  
+   <img src="/images/it/portable/file-service/access-samba-service/2-4.png" width="240" height="500" />
+
+---
+
+## Accesso da macOS
+
+1. Fai clic con il pulsante destro del mouse sull’icona del **Finder**, quindi scegli **Vai → Connessione al server** dalla barra dei menu.  
+   <img src="/images/it/portable/file-service/access-ftp-service/4-0.png" width="100%" height="100%" />
+2. Nel campo dell’indirizzo del server, inserisci `smb://NAS设备IP` usando l’indirizzo IP del NAS, quindi fai clic su **Connetti**.  
+   <img src="/images/it/portable/file-service/access-samba-service/3-2.png" width="100%" height="100%" />
+3. Inserisci nome utente e password e fai clic su **Connetti**.  
+   <img src="/images/it/portable/file-service/access-samba-service/3-3.png" width="100%" height="100%" />
+4. Ora puoi usare il Finder per sfogliare e gestire i file del NAS come se fossero in una cartella locale.  
+   <img src="/images/it/portable/file-service/access-samba-service/3-4.png" width="100%" height="100%" />
+
+---
+
+## Accesso da Linux
+
+Usa **cifs-utils** per montare la condivisione Samba. Nei comandi seguenti, installa il pacchetto, crea il punto di montaggio e monta la cartella condivisa indicando l’IP del NAS, il nome della condivisione, il nome utente e la password. Al termine puoi gestire i file del NAS in /mnt/samba_share.
+
+```bash
+# 安装 cifs-utils
+sudo apt-get install cifs-utils
+
+# 创建挂载点
+# 示例：将 /mnt/samba_share 作为挂载目录
+sudo mkdir -p /mnt/samba_share
+
+# 挂载 Samba 共享目录
+sudo mount -t cifs //NAS设备IP/共享目录 /mnt/samba_share -o username=用户名,password=密码
+
+# 挂载成功后，你可以在 /mnt/samba_share 目录中访问和管理 NAS 上的文件
+```
+
+---
+
+## Accesso da altri client
+- Dati di connessione
+    - IP del NAS
+    - Porta predefinita 445
+    - Nome utente per accedere al NAS
+    - Password per accedere al NAS
+- Percorsi di montaggio
+    - SSD principale. Usa `/登录用户名` con il nome utente di accesso.
+      - Esempio 1. Per montare tutte le cartelle dell’utente test, usa `/test`.
+      - Esempio 2. Per montare solo la cartella Pictures dell’utente test, usa `/test/Pictures`.
+      - Puoi configurare più utenti, ciascuno con il proprio percorso di montaggio.
+    - Archiviazione esterna. Usa `/外接存储名称` con il nome dell’unità esterna.
+      - Esempio 1. Per montare tutte le cartelle della scheda SD esterna denominata SD 60GB BA26, usa `/SD_60GB_BA26`.
+      - Esempio 2. Per montare solo la cartella Pictures della scheda SD esterna denominata SD 60GB BA26, usa `/SD_60GB_BA26/Pictures`.
+    - ⚠️ Nota
+      - Alcuni client non accettano la sola cartella radice `/`. Specifica il percorso di montaggio appropriato tra quelli indicati sopra.
+      - Se aggiorni il firmware da una versione &lt;= 3.1.0.16 all’ultima versione, i percorsi di montaggio cambiano. Segui le istruzioni di montaggio della nuova versione.

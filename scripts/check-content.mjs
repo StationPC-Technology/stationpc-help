@@ -245,11 +245,13 @@ for (const locale of [SOURCE_LOCALE, ...TARGET_LOCALES]) {
 function imageExists(imagePath) {
   const rel = imagePath.replace(/^\/+/, ''); // images/<lang>/...
   if (existsSync(join(ROOT, 'public', rel))) return true; // 本语言本地化图
+  if (rel.startsWith('images/it/') &&
+      existsSync(join(ROOT, 'public', rel.replace(/^images\/it\//, 'images/en/')))) return true;
   const commonRel = rel.replace(/^images\/[^/]+\//, 'images/common/');
   return existsSync(join(ROOT, 'public', commonRel)); // 回退英文基准图
 }
 
-const mdImageRe = /!\[[^\]]*\]\(([^)\s]+)\)/g;
+const mdImageRe = /!\[[^\]]*\]\(([^)\s]+)\)|<(?:img|ImageZoom)\b[^>]*?\bsrc=["']([^"']+)["']/g;
 
 for (const locale of [SOURCE_LOCALE, ...TARGET_LOCALES]) {
   for (const f of files[locale]) {
@@ -257,14 +259,14 @@ for (const locale of [SOURCE_LOCALE, ...TARGET_LOCALES]) {
     const cleaned = text.replace(/```[\s\S]*?```/g, ''); // 代码块中的图片不算引用
     let m;
     while ((m = mdImageRe.exec(cleaned)) !== null) {
-      const src = m[1];
+      const src = m[1] ?? m[2];
       if (/^[a-z]+:\/\//i.test(src)) continue; // 外链图
       if (!src.startsWith('/images/')) {
         warn(`[图片] ${locale}/${f}.mdx 引用了 /images/ 之外的路径: "${src}"`);
         continue;
       }
       if (!imageExists(src)) {
-        err(`[图片] ${locale}/${f}.mdx 死图: "${src}"（本语言目录与 common/ 均不存在）`);
+        err(`[图片] ${locale}/${f}.mdx 死图: "${src}"（本语言目录及回退图库均不存在）`);
       }
     }
   }

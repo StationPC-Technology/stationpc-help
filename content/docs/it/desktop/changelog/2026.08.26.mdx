@@ -1,0 +1,92 @@
+---
+sourceHash: 58e497db2c1c
+title: '2026.08.26 – Note sull’aggiornamento del sistema'
+---
+
+## Prima dell’aggiornamento
+Prodotti compatibili.
+Questo aggiornamento è destinato ai prodotti con StationOS Pro. Prima di eseguirlo, verifica l’architettura del processore in base al modello del prodotto.
+
+● Famiglia DA, serie DA400
+
+Indicazioni per l’aggiornamento
+1. Per usare le funzioni descritte in questa pagina, aggiorna il firmware di sistema, la suite di applicazioni o il client alla versione indicata o a una successiva.
+2. Alcune nuove funzioni delle suite di applicazioni richiedono una versione specifica del firmware di sistema. Se il firmware è precedente alla versione minima compatibile, potresti non ricevere le notifiche di aggiornamento delle app o non riuscire a usare correttamente le relative funzioni.
+
+## Firmware di sistema di StationOS Pro
+### Informazioni sulla versione
+Versione del firmware di sistema v0.32.2.11
+
+Questo aggiornamento modifica alcune interfacce. Per garantire il corretto funzionamento, aggiorna il firmware, il client e le app interessate all’ultima versione disponibile.
+
+### Gestione dell’archiviazione
+- Risolte le anomalie dello spazio di archiviazione dopo la rimozione dell’SSD usato per la cache.
+- Risolti i problemi di archiviazione dopo un riavvio durante la sincronizzazione RAID5 e le anomalie dello spazio di archiviazione NVMe dopo un ripristino.
+- Corrette le discrepanze tra lo stato di salute dei dischi visualizzato e i dati SMART.
+
+### Archiviazione esterna
+- I dispositivi esterni ora hanno nomi uniformi in tutti i moduli per facilitarne l’identificazione.
+- Ora sono visibili l’ora di collegamento, lo stato di sola lettura e l’eventuale mancato montaggio.
+- Risolti i problemi di espulsione dei dispositivi USB non montati, mancato aggiornamento dell’elenco dopo la formattazione e visualizzazione imprecisa della capacità delle partizioni.
+- Corretti i falsi avvisi di spazio insufficiente durante il caricamento di file grandi e il ritorno alla prima pagina dell’elenco al doppio clic su una cartella.
+
+### Gestione file
+- Corretti gli errori di avanzamento alla ripresa di un’attività sospesa e le incongruenze nel numero di attività visualizzato.
+- Ripristinata la visualizzazione delle miniature dopo la modifica del nome di una cartella in Foto.
+
+### Codifica e decodifica video
+- Le informazioni sui video ora includono le specifiche delle tracce audio, l’HDR e la frequenza dei fotogrammi. I parametri di transcodifica si adattano automaticamente alle tracce audio.
+- La cache di transcodifica ora viene salvata sul volume di archiviazione per evitare di esaurire lo spazio di sistema.
+- Se la transcodifica non riesce, ora compare un messaggio di errore chiaro e l’operazione non rimane bloccata.
+
+### Docker
+- Aggiunti un controllo preliminare prima del cambio di spazio di archiviazione, una richiesta di conferma per la sovrascrittura dei dati esistenti e un indicatore di avanzamento della migrazione.
+- Lo stato della migrazione ora rimane visibile dopo la chiusura della finestra e il servizio non si arresta più automaticamente.
+- Eliminate le richieste duplicate al registro delle immagini e la sovrapposizione dei messaggi di errore.
+
+### App Center
+- Aggiunta la verifica MD5 dei pacchetti per rendere più affidabile l’installazione.
+- Lo stato di attivazione o disattivazione delle app ora si sincronizza tra i client.
+- Migliorata la gestione automatica del ciclo di vita delle app Compose.
+- Corrette le segnalazioni errate sulle app della community durante l’accesso remoto e le anomalie dei messaggi di installazione e disattivazione.
+
+### Assistente AI
+- Risolti il mancato caricamento dei modelli locali dopo il ripristino e il ciclo infinito nelle interrogazioni dell’indice CLIP.
+- Migliorati gli avvisi di spazio insufficiente per l’indice e le istruzioni per la migrazione.
+
+### Backup
+- Le foto ora conservano la data e l’ora di scatto. Corretti i problemi di aggiornamento dell’elenco delle periferiche.
+
+### Monitoraggio delle risorse
+- Uniformati i criteri di misurazione dei dati e corretta la visualizzazione dell’estremità sinistra dei grafici a linee.
+
+## Client
+### Client per iOS e Android
+Versione dell’app v0.32.0
+
+#### Nuove funzioni
+
+- Ora puoi migrare lo spazio di archiviazione dei container Docker, seguire lo stato della migrazione e confermare i passaggi richiesti. Al termine, la configurazione e l’elenco degli spazi di archiviazione si aggiornano automaticamente.
+- In Foto puoi seguire l’avanzamento della classificazione intelligente e del rilevamento di foto simili con indicatori per ogni fase, animazioni di stato e icone.
+
+#### Miglioramenti all’esperienza d’uso
+
+- L’accesso tramite IP ora prevede il reindirizzamento automatico alle porte predefinite (HTTP 80 / HTTPS 443). Puoi accedere senza specificare la porta.
+- App Center sincronizza in tempo reale gli stati di attivazione e disattivazione in corso, riducendo gli sfarfallii e le interpretazioni errate durante le operazioni.
+- La pagina dei dettagli dei dischi esterni ora mostra il file system, il fornitore e il numero di serie. Se il disco non è montato, compare un avviso sulla compatibilità.
+- Migliorati il layout della pagina della cache SSD e la schermata mostrata quando non ci sono SSD disponibili.
+- Se l’ora impostata manualmente si discosta molto dall’ora di riferimento, il sistema chiede una seconda conferma per evitare errori.
+- Uniformato lo stile dei campi di immissione e delle finestre a comparsa in Settings e corretta la visualizzazione del campo della password per il montaggio remoto.
+- L’indicatore di avanzamento del backup delle foto ora impedisce che il valore visualizzato diminuisca.
+- I log inviati ora includono numero di serie, nome, modello e versione del firmware del NAS in uso.
+- Uniformate le dimensioni dei pulsanti con icona nelle intestazioni delle pagine diverse dalla pagina iniziale e ampliata l’area sensibile al tocco.
+
+#### Problemi risolti
+
+- Su iPad, gli eventi del puntatore non chiudono più accidentalmente le finestre di dialogo. Sui dispositivi con schermo grande, le finestre di dialogo ora occupano tutta la larghezza disponibile.
+- Localizzato il messaggio di errore di connessione al dispositivo e completate le traduzioni in sei lingue.
+- Risolto un errore causato dall’accesso a oggetti dopo la rimozione della pagina dei dettagli della cache SSD.
+- Corretto il comportamento di chiusura della finestra al termine della classificazione intelligente.
+- Corretto il testo della finestra di conferma del ripristino delle impostazioni di fabbrica.
+- I pacchetti di rilascio caricati sul server di gestione ora risultano per impostazione predefinita non pubblicati, per evitare la pubblicazione automatica prima dell’approvazione.
+- Uniformati i nomi visualizzati per i percorsi di archiviazione esterna.

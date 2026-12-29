@@ -1,0 +1,55 @@
+---
+sourceHash: d218217b6f48
+title: Backup
+description: Guida all’uso dell’app Backup
+---
+
+L’app Backup ti permette di gestire tutte le attività di backup da un’unica interfaccia. Puoi salvare i dati in un’altra posizione sullo stesso dispositivo, su un NAS remoto o nel cloud. Puoi anche proteggere rapidamente i dati di un dispositivo esterno con un solo tocco.
+
+La barra di navigazione a sinistra comprende tre sezioni.
+
+- **Backup to local** salva i dati di origine nello spazio di archiviazione del dispositivo.
+- **Backup to remote** esegue il backup su un NAS remoto, su un’unità cloud o su un altro server.
+- **One-touch backup** avvia rapidamente il backup di un dispositivo di archiviazione esterna tramite il pulsante di accensione del NAS.
+
+![Backup in locale](/images/it/app-guide/backup-img/local-backup.png)
+
+## Creazione di un’attività di backup
+
+1. Apri «Backup to local» o «Backup to remote» e fai clic su **Create backup task**.
+2. Nella finestra «Select Backup Source», scegli l’origine del backup tra le seguenti opzioni.
+   - **Local Device** per un percorso sul NAS locale o un dispositivo di archiviazione esterna.
+   - **Cloud Storage** per Google Drive, Dropbox o Microsoft OneDrive.
+   - **File Protocol** per servizi di accesso remoto ai file come SMB, WebDAV e FTP.
+3. Fai clic su **Confirm** e segui la procedura guidata per scegliere nell’ordine il percorso di origine, la destinazione e la pianificazione del backup.
+4. Verifica la configurazione e crea l’attività. Nell’elenco delle attività puoi controllarne lo stato e la cronologia delle esecuzioni.
+
+![Creazione di un’attività di backup](/images/it/app-guide/backup-img/create-task.png)
+
+<Callout title="Suggerimento" type="info">
+  Per usare un servizio cloud come origine del backup, autorizza prima l’accesso all’account corrispondente. Per SMB, WebDAV o FTP, inserisci l’indirizzo del server, il nome utente e la password.
+</Callout>
+
+## Gestione delle attività di backup
+
+Nell’elenco delle attività puoi effettuare le seguenti operazioni.
+
+- Controlla lo stato dell’attività, l’ora dell’ultima esecuzione e il risultato.
+- Avvia manualmente, sospendi o elimina un’attività.
+- Modifica il percorso di origine, la destinazione e la pianificazione dell’attività.
+
+## Backup con un solo tocco
+
+Usa «One-touch backup» per eseguire rapidamente il backup di un dispositivo di archiviazione esterna.
+
+1. Verifica che l’interruttore di «One-touch backup» sia attivo.
+2. Collega al NAS il dispositivo di archiviazione esterna, ad esempio una chiavetta USB o un disco portatile.
+3. Premi brevemente il pulsante di accensione del NAS. Il sistema esegue automaticamente il backup dei dati dal dispositivo esterno al NAS.
+
+![Backup con un solo tocco](/images/it/app-guide/backup-img/one-touch.png)
+
+<Callout title="Attenzione" type="warn">
+  - La direzione del backup con un solo tocco dipende dalle impostazioni del dispositivo. Prima di avviarlo, verifica l’origine e la destinazione per evitare di sovrascrivere i dati nella direzione sbagliata.
+  - Controlla periodicamente i risultati delle attività per verificare che i backup continuino a funzionare.
+  - Per i dati importanti, segui la regola del backup 3-2-1. Conserva almeno 3 copie dei dati su 2 tipi di supporto, di cui 1 copia in un’altra sede.
+</Callout>

@@ -1,0 +1,246 @@
+---
+sourceHash: 0996677ae774
+title: Protocolli di condivisione file
+description: Configura i servizi di condivisione file SMB, WebDAV, FTP, NFS e Time Machine
+---
+
+La pagina File Sharing Protocol contiene quattro schede, **SMB**, **WebDAV**, **FTP** e **NFS**. Una volta attivato il servizio corrispondente, puoi accedere ai file del dispositivo tramite il protocollo scelto da computer, smartphone, NAS, TV box e altri client. In ogni scheda trovi l’indirizzo da copiare e le istruzioni per connetterti e montare le cartelle condivise.
+
+![Pagina File Sharing Protocol con i servizi di condivisione file](/images/it/settings-img/file-sharing.png)
+
+## Visibilità delle cartelle
+
+Nei riquadri dei servizi SMB, WebDAV e FTP trovi il pulsante **Set Visible Folder Scope**. Usalo per scegliere quali aree rendere visibili tramite il protocollo corrispondente.
+
+| Area | Descrizione |
+| --- | --- |
+| My Files, Shared with Me | Cartella personale dell’utente corrente e file che altri hanno condiviso con lui. |
+| Team Files | Cartelle condivise del team. |
+| External Storage | File su dispositivi USB e altri supporti di archiviazione esterna. |
+| Remote Mount | Cartelle montate da NAS remoti, server o unità cloud. |
+| App Files | Cartelle dei dati generati dalle applicazioni. |
+
+Per ogni area puoi scegliere una delle seguenti modalità.
+
+| Modalità | Effetto |
+| --- | --- |
+| All visible | Sono accessibili tramite il protocollo sia le cartelle esistenti sia quelle che verranno aggiunte in futuro. |
+| Custom folders | Sono visibili solo le cartelle di primo livello selezionate. Il riquadro ne mostra il numero. |
+| All forbidden / None | Nessuna cartella dell’area è visibile tramite il protocollo. |
+
+<Callout title="Restrizioni sui nomi" type="info">
+  Se il nome di una cartella di primo livello contiene spazi o caratteri speciali come `! " # % & ' ( ) * + , / : ; < = > ? @ [ ] ^ { } | ~`, non puoi accedervi tramite i protocolli di condivisione file. Per i nomi delle cartelle di primo livello, usa lettere, numeri, caratteri cinesi, trattini bassi o trattini.
+</Callout>
+
+## SMB
+
+SMB è il protocollo di condivisione file più diffuso su Windows, macOS e sulla maggior parte dei client. È adatto all’accesso quotidiano ai file sulla rete locale.
+
+| Funzione | Descrizione |
+| --- | --- |
+| Interruttore SMB Service | Attivalo per condividere i file del dispositivo e accedervi tramite SMB sulla rete locale. |
+| Advanced Settings | Configura il supporto multicanale SMB3, SMB1, NTLMv1 e la compatibilità dei nomi dei file con macOS. |
+| Set Visible Folder Scope | Apre le impostazioni dell’app Files per definire quali cartelle sono visibili tramite i servizi di condivisione file. |
+| Time Machine Service | Attivalo per consentire ai Mac di eseguire il backup su questo NAS con Time Machine. |
+| Time Machine Folder | Visualizza o imposta la cartella di backup di Time Machine. |
+| View Folder | Apre la cartella di backup attuale di Time Machine. |
+| Connection Methods | Mostra i passaggi per connettersi dal Finder di macOS o dalla finestra Esegui di Windows e gli indirizzi `smb://IP` e `\\IP`. |
+| Other Connection Info | Mostra l’indirizzo IP del dispositivo, la porta predefinita 445 e il nome host. |
+
+### Impostazioni avanzate di SMB
+
+| Opzione | Descrizione | Consiglio |
+| --- | --- | --- |
+| SMB3 multichannel | Consente di trasferire dati in parallelo su più connessioni di rete, migliorando velocità e affidabilità. | Attivala se usi più porte di rete o esegui molti trasferimenti simultanei. |
+| SMB1 | Garantisce la compatibilità con dispositivi meno recenti, ma offre una protezione limitata. | Attivala temporaneamente solo se un dispositivo meno recente non riesce a connettersi. |
+| NTLMv1 | Consente di collegare alcuni TV box, lettori multimediali e altri dispositivi che supportano solo NTLMv1. Questo protocollo di autenticazione è poco sicuro. | Attivala solo per i dispositivi che ne hanno bisogno e limita l’accesso. |
+| Convert special characters in filenames for macOS | Migliora la compatibilità dei nomi dei file con macOS. | Attivala se riscontri problemi di accesso dal Mac. |
+
+### Impostazioni di Time Machine
+
+| Opzione | Descrizione |
+| --- | --- |
+| Interruttore Time Machine Service | Attiva prima il servizio SMB. |
+| Posizione di archiviazione | Seleziona il volume su cui salvare i backup del Mac. |
+| Limite per i backup | Seleziona Limit size e inserisci la capacità oppure seleziona No limit size. |
+| Unità di misura | Puoi usare GB o TB. Il limite non può superare la capacità totale dello spazio di archiviazione selezionato. |
+
+![Impostazioni di SMB e Time Machine](/images/it/settings-img/file-sharing.png)
+
+## WebDAV
+
+WebDAV consente di accedere ai file tramite HTTP o HTTPS. È diffuso nei client di terze parti, nelle app per dispositivi mobili e in alcuni strumenti per il montaggio delle unità.
+
+![Impostazioni e istruzioni per la connessione WebDAV](/images/it/settings-img/file-sharing-webdav.png)
+
+| Funzione | Descrizione |
+| --- | --- |
+| Interruttore WebDAV Service | Attivalo per accedere ai file tramite WebDAV sulla rete locale. |
+| Advanced Settings | Configura i protocolli HTTP e HTTPS e le porte di ascolto. |
+| Set Visible Folder Scope | Scegli le cartelle visibili tramite WebDAV. |
+| Connection Methods | Mostra come mappare un’unità o connetterti da macOS e Windows. L’indirizzo ha il formato `http://IP:端口`, dove dopo i due punti va inserita la porta. |
+
+### Impostazioni avanzate di WebDAV
+
+| Opzione | Descrizione |
+| --- | --- |
+| Enable HTTP | Usa HTTP in chiaro. In genere la porta predefinita è 5005. |
+| HTTP port | Imposta la porta di ascolto del servizio HTTP su un valore compreso tra 1 e 65535. |
+| Enable HTTPS | Attiva la trasmissione cifrata. Usala su reti non attendibili o quando devi proteggere i dati dell’account. |
+| HTTPS port | Imposta la porta di ascolto del servizio HTTPS. Deve essere diversa dalla porta HTTP. |
+| Debug mode | Genera registri dettagliati e può incidere sulle prestazioni. Attivala solo temporaneamente per la risoluzione dei problemi. |
+
+## FTP
+
+FTP è adatto al trasferimento in blocco di file tra sistemi diversi. Il sistema supporta sia FTP senza cifratura sia FTPS.
+
+![Impostazioni e istruzioni per la connessione FTP](/images/it/settings-img/file-sharing-ftp.png)
+
+| Funzione | Descrizione |
+| --- | --- |
+| Interruttore FTP Service | Attivalo per consentire le connessioni dai client FTP e FTPS. |
+| Advanced Settings | Configura il protocollo, la porta, l’intervallo di porte per la modalità passiva e il timeout di inattività. |
+| Set Visible Folder Scope | Scegli le cartelle visibili tramite FTP. |
+| Connection Methods | Mostra come connetterti dal Finder di macOS o da Esplora file di Windows usando un indirizzo nel formato `ftp://IP:21`. |
+
+### Impostazioni avanzate di FTP
+
+| Opzione | Descrizione |
+| --- | --- |
+| Enable FTP service (unencrypted) | Attiva il servizio FTP standard. I trasferimenti avvengono in chiaro, quindi evita di usarlo su reti non attendibili. |
+| Enable FTPS service (encrypted) | Attiva FTP su SSL/TLS per cifrare i trasferimenti. |
+| FTP port | Imposta la porta di ascolto del servizio. Il valore predefinito è 21 e i valori ammessi vanno da 1 a 65535. |
+| Passive FTP port range | Scegli l’intervallo predefinito o personalizzalo. I limiti devono essere compresi tra 55536 e 65535 e il limite superiore deve essere maggiore o uguale a quello inferiore. |
+| Idle timeout | Imposta dopo quanti minuti di inattività disconnettere automaticamente il client. Puoi scegliere da 1 a 120 minuti. |
+
+## NFS
+
+NFS si usa spesso per montare direttamente le cartelle condivise su Linux, Unix, macchine virtuali e alcuni lettori multimediali. Come indicato nella scheda, quando attivi NFS i dispositivi della rete locale possono montare le cartelle condivise in locale e accedere direttamente ai file senza autenticarsi con un account.
+
+![Impostazioni e istruzioni per la connessione NFS](/images/it/settings-img/file-sharing-nfs.png)
+
+| Funzione | Descrizione |
+| --- | --- |
+| Interruttore NFS Service | Attivalo prima di montare una cartella tramite un indirizzo NFS. |
+| Set Visible Folder Scope | Il pulsante è disponibile solo quando il servizio è attivo. Usalo per scegliere le cartelle visibili tramite NFS. |
+| Connection Methods | Mostra dove inserire il percorso della cartella condivisa dopo l’indirizzo IP su macOS (`nfs://IP/路径`) e su Windows (`\\IP\路径`). |
+
+### Come connettersi tramite NFS da Linux
+
+1. Verifica che il servizio NFS sia attivo e copia l’indirizzo NFS mostrato nella pagina. Su Linux usa il formato `服务器:/路径` (server seguito da due punti e dal percorso assoluto). Ad esempio, converti `nfs://192.168.1.10/mnt/share/5001/nfs` in `192.168.1.10:/mnt/share/5001/nfs`. Usa il percorso effettivo mostrato nella pagina.
+2. Installa gli strumenti client NFS.
+
+```bash
+# Debian / Ubuntu
+sudo apt update
+sudo apt install nfs-common
+
+# Fedora
+sudo dnf install nfs-utils
+
+# Arch Linux
+sudo pacman -S nfs-utils
+
+# openSUSE
+sudo zypper install nfs-client
+```
+
+3. Crea il punto di montaggio e monta la cartella condivisa.
+
+```bash
+sudo mkdir -p /mnt/stationnas
+sudo mount -t nfs 192.168.1.10:/mnt/share/5001/nfs /mnt/stationnas
+```
+
+4. Verifica che il montaggio sia riuscito e accedi ai file.
+
+```bash
+df -h /mnt/stationnas
+ls /mnt/stationnas
+```
+
+5. Per smontare temporaneamente la cartella, esegui questo comando.
+
+```bash
+sudo umount /mnt/stationnas
+```
+
+Per montare la cartella automaticamente all’avvio, aggiungi la riga seguente a `/etc/fstab` e poi esegui `sudo mount -a` per verificare la configurazione.
+
+```text
+192.168.1.10:/mnt/share/5001/nfs  /mnt/stationnas  nfs  defaults,nofail,_netdev  0  0
+```
+
+L’opzione `nofail` evita che l’avvio di Linux si blocchi se il NAS è offline. Prima di modificare il file fstab, creane una copia di backup.
+
+### Come connettersi tramite NFS da Windows
+
+Per impostazione predefinita il client NFS di Windows è disattivato. Attiva prima la funzionalità NFS del sistema.
+
+1. Apri Pannello di controllo > Programmi > Attiva o disattiva funzionalità di Windows (`控制面板 > 程序 > 启用或关闭 Windows 功能`).
+2. Individua Servizi per NFS (`NFS 服务`), seleziona tutte le voci secondarie e conferma per salvare le modifiche.
+3. Copia l’indirizzo NFS dalla pagina delle impostazioni NFS del NAS. Usa il percorso effettivo mostrato nella pagina.
+4. Converti l’indirizzo nel formato UNC di Windows. Ad esempio, trasforma `nfs://192.168.1.10/mnt/share/5001/nfs` in `\\192.168.1.10\mnt\share\5001\nfs`.
+5. In Esplora file, apri Questo PC (`此电脑`), seleziona Aggiungi percorso di rete (`添加网络位置`) e incolla l’indirizzo UNC per completare la connessione.
+
+Se il sistema non offre i servizi NFS o se le funzioni integrate non sono sufficienti, puoi installare un client di terze parti compatibile con NFS, ad esempio RaiDrive. Segui le istruzioni del client per connetterti all’indirizzo UNC.
+
+### Come correggere i caratteri illeggibili nei nomi dei file NFS su Windows
+
+Di solito i caratteri illeggibili nei nomi dei file dipendono da una differenza di codifica. Per migliorare la compatibilità, attiva il supporto UTF-8 di Windows.
+
+1. Premi `Win+R` per aprire la finestra Esegui e digita `intl.cpl`.
+2. Apri Area geografica > Opzioni di amministrazione > Cambia impostazioni locali del sistema (`区域 > 管理 > 更改系统区域设置`), seleziona l’opzione beta per usare Unicode UTF-8 per il supporto delle lingue a livello mondiale (`Beta 版: 使用 Unicode UTF-8 提供全球语言支持`) e conferma per salvare le modifiche.
+3. Riavvia Windows per applicare le modifiche.
+
+<Callout title="Avvertenze di sicurezza" type="warn">
+  - NFS potrebbe consentire l’accesso senza verificare nome utente e password. Attivalo solo su reti locali attendibili e limita l’accesso tramite la visibilità delle cartelle e le autorizzazioni dei client.
+  - SMB1, NTLMv1, FTP e HTTP in chiaro comportano rischi per la sicurezza. Se i dispositivi lo consentono, preferisci SMB3, HTTPS, FTPS o SFTP.
+  - Dopo aver modificato le porte dei servizi, aggiorna anche le regole del firewall per il traffico in uscita e in entrata e gli indirizzi configurati nei client.
+</Callout>
+
+## Effetti delle modifiche ai servizi
+
+| Operazione | Effetti sui client | Effetti sui dati |
+| --- | --- | --- |
+| Attivazione di un protocollo | I client compatibili possono tentare di connettersi. | Le autorizzazioni dei file restano invariate. |
+| Disattivazione di un protocollo | Le connessioni in corso tramite il protocollo non funzionano più o si interrompono. | I file non vengono eliminati. |
+| Modifica della porta | I vecchi indirizzi smettono subito di funzionare. | I file non vengono eliminati. |
+| Modifica della visibilità | Alcune cartelle non compaiono più nei client che usano il protocollo. | Cambiano solo la visibilità e le modalità di accesso. Le cartelle non vengono eliminate. |
+| Formattazione del volume condiviso tramite il protocollo | Il protocollo può restare attivo, ma i dati di origine vengono cancellati. | Tutti i file del volume vengono eliminati. |
+
+## Account e autorizzazioni
+
+I protocolli di condivisione file usano gli account locali del dispositivo per l’autenticazione. I contenuti che puoi vedere e modificare dipendono anche dai seguenti fattori.
+
+1. Stato di attivazione dell’account utente.
+2. Spazio di archiviazione accessibile all’utente e quota assegnata.
+3. Autorizzazioni dei gruppi di utenti.
+4. Autorizzazioni dei singoli file e delle singole cartelle.
+5. Cartelle visibili tramite il protocollo.
+6. Firewall ed elenchi di indirizzi IP.
+7. Eventuale modalità di sola lettura del volume.
+
+## Indirizzi e porte predefiniti
+
+| Protocollo | Porta predefinita | Formato tipico dell’indirizzo |
+| --- | --- | --- |
+| SMB | 445 | `smb://IP`, `\\IP` |
+| WebDAV | 5005, modificabile in Advanced Settings | `http://IP:端口` (IP seguito da due punti e dalla porta) |
+| FTP/FTPS | 21, modificabile in Advanced Settings | `ftp://IP:端口` (IP seguito da due punti e dalla porta) |
+| NFS | Dipende dal percorso esportato dal sistema | `nfs://IP/共享路径` (IP seguito dal percorso della condivisione) |
+
+## Risoluzione dei problemi di connessione
+
+| Problema | Verifiche da eseguire in ordine |
+| --- | --- |
+| Il client non riesce a connettersi | Controlla che il servizio sia attivo, quindi verifica l’indirizzo IP e la porta, il firewall, l’instradamento sullo switch e la sottorete del client. |
+| Il client si connette ma non mostra le cartelle | Verifica la visibilità delle cartelle, le autorizzazioni dell’account e la presenza di caratteri speciali nei nomi delle cartelle. |
+| Compare un errore relativo al nome utente o alla password | Controlla se l’account è attivo, se la password è cambiata e se il protocollo richiede un account locale. |
+| Il trasferimento è lento | Controlla la velocità e la modalità duplex del collegamento, il supporto multicanale SMB, la modalità di aggregazione, il carico dei dischi e l’utilizzo di CPU e memoria. |
+| L’accesso non funziona dopo la modifica della porta | Verifica la porta nell’indirizzo configurato sul client, le regole del firewall e l’inoltro delle porte sul router. |
+| Il Mac ha problemi con i caratteri speciali nei nomi dei file | Attiva la conversione dei caratteri speciali nei nomi dei file per macOS e controlla i nomi delle cartelle. |
+
+<Callout title="Limita l’esposizione dei servizi" type="warn">
+  Attiva solo i protocolli necessari e usa NFS solo su reti attendibili. Per accedere da Internet, preferisci Remote Access o una VPN. Non esporre direttamente SMB, FTP o le porte di amministrazione.
+</Callout>

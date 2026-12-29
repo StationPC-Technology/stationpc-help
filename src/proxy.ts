@@ -110,5 +110,5 @@ export const config = {
   // and top-level route handlers that don't need locale handling.
   // Note: `.md` doc requests (e.g. `/desktop/faq/x.md`) MUST stay in the matcher
   // so the markdown rewrite above can handle them.
-  matcher: ['/((?!api|images|_next/static|_next/image|favicon.ico|llms.txt|llms-full.txt).*)'],
+  matcher: ['/((?!api|images|_next/static|_next/image|favicon.ico|sitemap.xml|llms.txt|llms-full.txt).*)'],
 };

@@ -1,7 +1,7 @@
 import type { Locale } from './i18n';
 
 /**
- * 产品线与站点骨架的界面文案（8 语言）。
+ * 产品线与站点骨架的界面文案。
  *
  * 只放"站点骨架"用到的短词：产品线名称、进入文档、跨产品引导、站首页文案。
  * 页面正文与卡片文案一律走 content/docs/<lang>/**，不进这里。
@@ -172,6 +172,24 @@ export const productLabels: Record<Locale, ProductLabels> = {
       subtitle: 'Elija su línea de producto para abrir la documentación.',
       policies: 'Aviso legal y privacidad',
       contact: 'Contacto',
+    },
+  },
+  it: {
+    line: { desktop: 'NAS desktop', portable: 'NAS portatile' },
+    enter: 'Apri le guide',
+    lookingFor: (name) => `Cerchi le guide per ${name}?`,
+    docsCount: (n) => `${n} ${n === 1 ? 'articolo' : 'articoli'}`,
+    hot: [
+      { label: 'Installare il client', slug: ['portable', 'guides', 'install-app'] },
+      { label: 'Inizializzare il dispositivo', slug: ['portable', 'guides', 'initialize-pocketcloud'] },
+      { label: 'Compatibilità degli SSD M.2', slug: ['desktop', 'compatible', 'support-ssd-m2'] },
+      { label: 'Gestione file', slug: ['desktop', 'app-guide', 'files'] },
+    ],
+    hub: {
+      title: 'Centro assistenza StationPC',
+      subtitle: 'Seleziona la linea di prodotti per consultare le guide.',
+      policies: 'Note legali e privacy',
+      contact: 'Contattaci',
     },
   },
 };

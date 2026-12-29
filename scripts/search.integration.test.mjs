@@ -45,6 +45,10 @@ test('search breadcrumbs follow each result’s product and locale', async (t) =
   assert.deepEqual(shared.find((item) => item.url === '/zh/policies/privacy-policy').breadcrumbs,
     ['帮助中心', '法务与隐私']);
 
+  const italian = await search('it', 'compatibilità', 'desktop');
+  assert.ok(italian.some((item) => item.url.startsWith('/it/desktop/compatible/')));
+  assert.ok(italian.every((item) => item.url.startsWith('/it/desktop')));
+
   for (const locale of locales.languages) {
     const prefix = locale === locales.default ? '' : '/' + locale;
     const expected = locale === 'zh'

@@ -1,0 +1,76 @@
+---
+sourceHash: ebc8b7aa2a66
+title: Ora e fuso orario
+description: Imposta il fuso orario del sistema e scegli tra sincronizzazione automatica tramite NTP e regolazione manuale dell’ora
+---
+
+La pagina Time & Time Zone consente di mantenere precisa l’ora del dispositivo. L’ora corretta è essenziale per ordinare le voci dei registri, eseguire le attività pianificate, verificare i certificati, usare l’autenticazione a due fattori e comunicare tramite HTTPS.
+
+![Impostazioni di ora e fuso orario](/images/it/settings-img/time.png)
+
+## Fuso orario
+
+| Opzione | Descrizione |
+| --- | --- |
+| Timezone | Seleziona il fuso orario del luogo in cui si trova il dispositivo, ad esempio `(UTC+08:00) Beijing, Chongqing, Hong Kong, Urumqi`. |
+| Ricerca e filtri | Nel menu a discesa puoi cercare una città o uno scostamento da UTC per trovare rapidamente il fuso orario desiderato. |
+
+Se ti trovi in una zona diversa da quella del dispositivo, imposta il fuso orario del luogo in cui è installato il dispositivo per evitare che le attività vengano eseguite a orari diversi da quelli previsti localmente.
+
+## Ora
+
+### Sincronizzazione automatica
+
+| Opzione | Descrizione |
+| --- | --- |
+| Auto Sync | Il sistema regola periodicamente l’ora tramite un server NTP. È l’opzione consigliata per l’uso quotidiano. |
+| Server NTP | Puoi scegliere tra `pool.ntp.org`, `time.google.com`, `time.cloudflare.com`, `time.apple.com`, `time.windows.com`, `time.nist.gov`, `ntp.tencent.com`, `ntp.aliyun.com` e altri server oppure inserire un indirizzo NTP personalizzato. |
+| Current time | La pagina mostra l’ora di sistema in tempo reale. |
+
+<Callout title="Suggerimento" type="info">
+  Se il dispositivo non riesce a raggiungere il server NTP selezionato, controlla il DNS, le regole del firewall per il traffico in uscita e la porta UDP 123. Se usi una rete nella Cina continentale, prova prima gli indirizzi forniti dai gestori dei servizi NTP.
+</Callout>
+
+### Impostazione manuale
+
+| Opzione | Descrizione |
+| --- | --- |
+| Manual Set | Imposta manualmente la data e l’ora. |
+| Date | Seleziona la data nel formato indicato, ad esempio `2026-10-14`. |
+| Time | Inserisci l’ora nel formato indicato, ad esempio `17:46:26`. |
+| Avviso | Il sistema ricorda di verificare l’esattezza dell’ora. Uno scostamento eccessivo può causare errori nelle richieste di rete o malfunzionamenti dei servizi. |
+
+L’impostazione manuale è adatta alle reti isolate o agli ambienti senza accesso a NTP. Al termine, fai clic su **Apply** per salvare.
+
+<Callout title="Attenzione" type="warn">
+  Non impostare una data e un’ora al di fuori del periodo di validità del certificato o troppo distanti da quelle effettive. In caso contrario, le connessioni HTTPS, l’accesso remoto, la ricerca di aggiornamenti e la verifica in due passaggi potrebbero non funzionare.
+</Callout>
+
+## Scegliere tra NTP e impostazione manuale
+
+| Scenario | Consiglio |
+| --- | --- |
+| Accesso a Internet disponibile | Usa la sincronizzazione automatica. |
+| Rete interna isolata | Imposta l’ora manualmente o usa un server NTP interno. |
+| Verifica del certificato non riuscita a causa dell’ora errata | Passa prima a un server NTP raggiungibile e verifica che l’ora rientri di nuovo nel periodo di validità del certificato. |
+| Attività pianificate eseguite a orari errati | Controlla il fuso orario e NTP, senza limitarti a modificare l’ora. |
+| Gruppo di lavoro distribuito su più fusi orari | Usa il fuso orario del luogo in cui si trova il dispositivo per mantenere coerenti gli orari nei registri. |
+
+## Effetti di un’ora errata
+
+| Funzione | Possibile effetto |
+| --- | --- |
+| HTTPS e certificati | La verifica non riesce perché il certificato risulta scaduto o non ancora valido. |
+| Autenticazione a due fattori e OTP | La finestra di validità del codice temporaneo non coincide con l’ora di sistema. |
+| Verifica dei registri | L’ordine e l’orario degli eventi sono inaffidabili. |
+| Attività pianificate | Accensione, spegnimento e backup avvengono in anticipo o in ritardo. |
+| Sincronizzazione cloud e API | La verifica della firma della richiesta o del token non riesce. |
+| Ricerca di aggiornamenti | Il server degli aggiornamenti potrebbe rifiutare la richiesta. |
+
+## Risoluzione dei problemi
+
+1. Controlla prima il fuso orario e poi l’ora. Se entrambi sono errati, è difficile individuare la causa.
+2. Se la sincronizzazione NTP non funziona, verifica il DNS e il traffico in uscita sulla porta UDP 123.
+3. Dopo aver cambiato fornitore del servizio NTP, attendi un ciclo di sincronizzazione.
+4. Applica subito l’ora impostata manualmente. Evita di mantenere a lungo un’ora provvisoria.
+5. Dopo aver modificato l’ora, accedi di nuovo al client per aggiornare la sessione e la cache.

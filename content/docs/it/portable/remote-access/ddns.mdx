@@ -1,0 +1,202 @@
+---
+sourceHash: 6b86ab4205be
+title: "Come usare il DDNS"
+---
+
+Quando sei fuori casa, ad esempio in ufficio, in viaggio o su una rete mobile, puoi usare il DDNS insieme all’inoltro delle porte sul router per superare le restrizioni di rete. In questo modo puoi accedere direttamente da remoto a tutti i file e alle applicazioni del NAS di casa senza i limiti di velocità di un server di inoltro.
+
+## Verifica se hai un indirizzo IP pubblico
+
+1. Accedi al pannello di amministrazione del router principale di casa e individua l’indirizzo IP della porta WAN.
+
+2. Quando crei la configurazione DDNS, controlla che l’indirizzo IP rilevato automaticamente corrisponda a quello della porta WAN del router.
+
+## Ottieni le credenziali del provider esterno
+
+### 1. Cloudflare
+
+1. Accedi a [Cloudflare](https://dash.cloudflare.com/), seleziona `Domains` -> `Registrations` nella barra laterale sinistra, quindi cerca e acquista il tuo dominio.
+
+![Registrazione di un dominio su Cloudflare](/images/it/portable/remote-access/ddns/image-20260817091122396.png)
+
+2. Apri la pagina [Cloudflare API-Token](https://dash.cloudflare.com/profile/api-tokens) per ottenere il token di Cloudflare.
+2. Fai clic su `Create Token`.
+
+![Creazione di un token API di Cloudflare](/images/it/portable/remote-access/ddns/image-20260817091856430.png)
+
+4. Seleziona `Edit zone DNS`.
+
+![Selezione del modello Edit zone DNS](/images/it/portable/remote-access/ddns/image-20260817092033969.png)
+
+5. Nel menu a discesa `Zone Resources`, seleziona il dominio appena acquistato e fai clic su `Continuue to summary`.
+
+![Selezione del dominio e passaggio al riepilogo](/images/it/portable/remote-access/ddns/image-20260817092336158.png)
+
+6. Fai clic su `Create Token`.
+
+![Conferma della creazione del token](/images/it/portable/remote-access/ddns/image-20260817092454271.png)
+
+7. Copia l’**API Token**. Ti servirà per configurare il DDNS sul NAS.
+
+![Token API di Cloudflare da copiare](/images/it/portable/remote-access/ddns/image-20260817092814598.png)
+
+### 2. FreeDNS
+
+Con FreeDNS puoi richiedere un dominio su [freedns.afraid.org](https://freedns.afraid.org/).
+
+1. Fai clic su `Subdomains`.
+
+![Voce Subdomains nel menu di FreeDNS](/images/it/portable/remote-access/ddns/image-20260814165825310.png)
+
+2. Inserisci il nome utente e la password per accedere. Se non hai un account, fai prima clic su `Sign up Free` per crearne uno.
+
+![Accesso e registrazione su FreeDNS](/images/it/portable/remote-access/ddns/image-20260814165908860.png)
+
+3. Inserisci i dati richiesti e fai clic su `Save`.
+
+![Configurazione del sottodominio su FreeDNS](/images/it/portable/remote-access/ddns/image-20260818095014297.png)
+
+- In **Type** seleziona A per creare un record IPv4.
+- In **Subdomain** inserisci un sottodominio a tua scelta.
+- In **Domain** seleziona il dominio principale che preferisci.
+
+4. Fai clic su `Dynamic DNS` -> `quick cron example`.
+
+![Accesso a quick cron example da Dynamic DNS](/images/it/portable/remote-access/ddns/image-20260818095206426.png)
+
+5. Annota e conserva la chiave evidenziata nell’immagine. Copia la parte dopo il carattere `?`, senza includere il `?`. Ti servirà per configurare `PocketCloud DDNS`.
+
+![Chiave FreeDNS evidenziata dopo il punto interrogativo](/images/it/portable/remote-access/ddns/image-20260814171842858.png)
+
+### 3. Duck DNS
+
+1. Vai su [Duck DNS](https://www.duckdns.org/).
+2. Accedi con il metodo che preferisci.
+
+![Metodi di accesso a Duck DNS](/images/it/portable/remote-access/ddns/image-20260814173457409.png)
+
+3. Fai clic su `reCaptcha` per registrare un dominio.
+
+![Verifica reCaptcha per la registrazione del dominio](/images/it/portable/remote-access/ddns/image-20260814173644397.png)
+
+4. In `domains` inserisci il sottodominio da creare e fai clic su `add domain`.
+
+![Creazione di un sottodominio su Duck DNS](/images/it/portable/remote-access/ddns/image-20260814174542622.png)
+
+5. Annota e conserva anche il valore di `Token`. Ti servirà per configurare `PocketCloud DDNS`.
+
+## Configura il DDNS sul NAS
+
+1. Vai a `Device` -> `Remote Access` -> `DDNS`. Per aggiungere una configurazione, fai clic su `Add` in alto a destra oppure su `Add Configuration` al centro.
+
+![Pulsanti per aggiungere una configurazione DDNS sul NAS](/images/it/portable/remote-access/ddns/image-20260817093613450.png)
+
+2. Seleziona il provider presso cui hai acquistato il dominio e inserisci le chiavi e i dati del dominio secondo le sue istruzioni.
+2. Al termine, fai clic su `Test`. Verifica che lo stato della connessione sia `Normal`, quindi fai clic su `Confirm` per salvare la configurazione. Il NAS opera in background e aggiorna in tempo reale l’indirizzo IP associato al dominio ogni volta che cambia.
+
+![Test della connessione e conferma della configurazione DDNS](/images/it/portable/remote-access/ddns/image-20260817094239125.png)
+
+## Configura l’inoltro delle porte sul router
+
+1. Accedi al pannello di amministrazione del router
+
+Inserisci nel browser l’indirizzo IP del router (ad esempio 192.168.1.1 o 192.168.0.1) e accedi al pannello di amministrazione.
+
+2. Configura un indirizzo IP statico
+
+Apri le impostazioni della LAN sul router e cerca la funzione di assegnazione di indirizzi IP statici tramite DHCP.
+- Associa l’indirizzo MAC del NAS a un indirizzo IP statico.
+- Seleziona il NAS connesso e fai clic su “Apply” per salvare.
+
+Tieni presente quanto segue.
+- La posizione delle impostazioni di inoltro delle porte varia a seconda della marca del router. Consulta il manuale del produttore.  
+- Assicurati che la porta esterna non sia in conflitto con le porte già configurate.
+
+3. Aggiungi una regola di inoltro delle porte
+
+Nel pannello del router, vai a Advanced Settings > Port Forwarding (o Port Mapping) e fai clic su “Add” per creare una regola di inoltro.
+
+4. Controlla le impostazioni
+
+Al termine della configurazione, salva la regola.
+
+5. Verifica l’accesso
+
+Da una rete esterna, prova ad accedere al servizio digitando il dominio seguito da due punti e dal numero di porta nel formato `域名:端口号`.
+
+## Accedi al NAS tramite il nome di dominio
+
+Dopo aver configurato l’inoltro delle porte sul router e il DDNS, segui queste indicazioni per accedere a PocketCloud da una rete esterna, ad esempio quella aziendale o la rete dati del telefono.
+
+Nella schermata di accesso al dispositivo, inserisci il dominio seguito da due punti e dalla porta esterna configurata sul router nel formato `域名:路由器映射端口`.
+
+![Accesso al dispositivo con nome di dominio e porta](/images/it/portable/remote-access/ddns/image-20260817172227254.png)
+
+> Le indicazioni per l’accesso valgono per il client PocketCloud per PC, il browser web e l’app.
+
+## Risoluzione dei problemi di accesso tramite nome di dominio
+
+Dopo aver configurato il DNS dinamico sulla rete locale, può capitare di non riuscire ad accedere al servizio da una rete esterna. Verifica le cause più comuni indicate di seguito.
+
+### 1. Inoltro delle porte sul router
+
+Controlla che la regola di inoltro del router associ la porta di accesso esterna alla porta `9500` del NAS. Quando ti connetti, inserisci il numero della porta esterna esposta dal router.
+
+### 2. Il client non ottiene un indirizzo IP pubblico
+
+Il gestore di rete potrebbe averti assegnato un indirizzo IP privato (ad esempio 10.10.X.X).
+
+Accedi al pannello di amministrazione del router principale di casa e confronta l’indirizzo IPv4 della porta WAN con quello indicato su [https://whatismyipaddress.com/](https://whatismyipaddress.com/). Se gli indirizzi IP non coincidono, contatta l’assistenza del gestore per trovare una soluzione.
+
+### 3. Il DNS non risolve il nome di dominio nell’indirizzo IP corretto
+
+Se provi ad accedere al servizio tramite il nome di dominio e ottieni un indirizzo IP errato, la causa potrebbe essere una **cache DNS non aggiornata** o un **problema di risoluzione DNS**. Procedi con le verifiche seguenti.
+
+**1. Cache DNS non aggiornata**
+
+- **Sintomi**
+
+Dopo la modifica dei record DNS del dominio, da alcuni dispositivi o reti non riesci ancora ad accedere al servizio oppure ottieni l’indirizzo IP precedente. Da altri dispositivi l’accesso funziona normalmente.
+
+- **Causa**
+
+Le modifiche ai record DNS non si propagano immediatamente a tutti i server DNS. Per via del **tempo di permanenza in cache (TTL, Time to Live)**, il computer, il router o il server DNS del gestore potrebbero avere ancora in memoria il risultato precedente.
+
+- **Soluzione**
+
+Prova i seguenti interventi.
+
+1. **Svuota la cache DNS locale** e ripeti la ricerca del nome di dominio.
+2. Cambia server DNS e ripeti la ricerca per verificare se ottieni l’indirizzo IP corretto.
+
+> **Nota**. Il tempo di aggiornamento della cache DNS dipende dal TTL impostato per il dominio. Dopo aver modificato i record, potresti dover attendere prima che le modifiche abbiano effetto su tutte le reti.
+
+**2. Risoluzione DNS anomala o alterazione delle risposte DNS**
+
+- **Sintomi**
+
+Una query DNS restituisce per il dominio un indirizzo IP diverso da quello configurato.
+
+Ad esempio, esegui questo comando nel terminale.
+
+```
+ping www.example.com
+```
+
+Se l’indirizzo IP restituito è diverso da quello configurato, verifica più a fondo i risultati della risoluzione DNS sulla rete in uso.
+
+Puoi anche **verificare i risultati con uno strumento di ricerca DNS di terze parti**, come [DNS Checker](https://dnschecker.org/).
+
+Inserisci il nome di dominio e controlla se gli indirizzi IP restituiti nei diversi Paesi e nelle diverse aree geografiche coincidono con quello configurato.
+
+- **Soluzione**
+
+Prova i seguenti interventi.
+
+1. Modifica l’indirizzo del server DNS sul dispositivo client. Ad esempio, per Google Public DNS puoi usare uno degli indirizzi seguenti.
+	- `8.8.8.8`
+	- `8.8.4.4`
+	- `dns.google`
+2. Passa a un altro provider DNS affidabile e ripeti la ricerca del nome di dominio.
+
+> **Nota**. Se il problema riguarda solo alcune reti o aree geografiche, esegui le prove da aree diverse e con più provider DNS per capire se la causa dipende da un particolare servizio DNS o da una rete specifica.

@@ -1,0 +1,84 @@
+---
+sourceHash: 3dee6fb90057
+title: Docker
+description: Guida all’uso dell’app Docker
+---
+
+Docker è la piattaforma di StationOS Pro per la gestione dei container. La sua interfaccia grafica ti permette di gestire container, progetti Compose, immagini e reti. Puoi distribuire e mantenere le applicazioni in container più comuni senza usare la riga di comando.
+
+## Attivazione del servizio Docker
+
+La prima volta che apri Docker, completa la configurazione iniziale.
+
+1. In **Storage Location**, seleziona lo spazio di archiviazione per i dati di Docker.
+2. In **Auto-start on Boot**, scegli una delle due opzioni in base alle tue esigenze.
+   - **Auto Start** avvia automaticamente il servizio Docker all’accensione del dispositivo.
+   - **Do Not Start** ti permette di avviarlo manualmente quando serve.
+3. Fai clic su **Start Docker**. Il sistema prepara lo spazio di archiviazione e avvia il servizio.
+
+![Configurazione iniziale di Docker](/images/it/app-guide/docker-img/setup.png)
+
+<Callout title="Attenzione" type="warn">
+  All’avvio del servizio Docker, il sistema crea una cartella per i dati di Docker nello spazio di archiviazione selezionato. Durante l’operazione, non interrompere l’alimentazione e non forzare lo spegnimento.
+</Callout>
+
+## Panoramica
+
+Una volta avviato il servizio, apri la pagina Overview per controllare lo stato di Docker.
+
+- **Service Status** indica se il servizio funziona correttamente.
+- **Project** mostra il numero di progetti in esecuzione e il totale dei progetti.
+- **Container** mostra il numero di container in esecuzione e il totale dei container.
+- **Local Images** mostra il numero di immagini in uso e il totale delle immagini.
+- **Data Size** indica lo spazio occupato dai dati di Docker.
+
+![Panoramica di Docker](/images/it/app-guide/docker-img/overview.png)
+
+## Gestione dei container
+
+Apri la pagina **Container** per vedere il nome, l’immagine, lo stato e l’utilizzo di CPU e memoria di ogni container. Da qui puoi effettuare le seguenti operazioni.
+
+- Cerca un container.
+- Fai clic su **Create Container** e segui la procedura guidata per configurare l’immagine, le porte, le cartelle da montare, le variabili d’ambiente e gli altri parametri e creare il container.
+- Avvia, arresta, riavvia o elimina un container.
+- Consulta i log del container e i dettagli sull’utilizzo delle risorse.
+
+![Elenco dei container](/images/it/app-guide/docker-img/containers.png)
+
+## Gestione dei progetti
+
+Nella pagina **Project** puoi distribuire le applicazioni con Docker Compose.
+
+1. Fai clic su Create Project e inserisci il nome del progetto.
+2. Modifica `docker-compose.yml` o importa la configurazione di orchestrazione da un file.
+3. Salva il progetto. Il sistema scarica automaticamente le immagini e avvia tutti i servizi definiti nel progetto.
+
+Nell’elenco dei progetti puoi controllare lo stato di ciascun progetto e i servizi inclusi, oltre ad avviare, arrestare o ricreare il progetto.
+
+![Creazione di un progetto Docker](/images/it/app-guide/docker-img/project.png)
+
+## Gestione delle immagini
+
+La pagina **Images** offre due viste.
+
+- **Image Repository** permette di cercare e scaricare immagini online e di selezionare il tag desiderato.
+- **Local Images** permette di gestire le immagini già scaricate sul dispositivo. Puoi visualizzarle, eliminarle o usarle per creare container.
+
+![Immagini Docker locali](/images/it/app-guide/docker-img/images.png)
+
+<Callout title="Suggerimento" type="info">
+  Per scaricare le immagini online, il dispositivo deve poter raggiungere il registro delle immagini. Se il download non riesce, controlla la connessione di rete o configura l’indirizzo di un mirror raggiungibile nelle impostazioni di Docker.
+</Callout>
+
+## Gestione delle reti
+
+La pagina **Networks** elenca le reti Docker, tra cui le reti predefinite `bridge` e `host`, e offre i seguenti comandi.
+
+- **Refresh** aggiorna l’elenco delle reti.
+- **Add Network** crea una rete personalizzata per la comunicazione tra container.
+
+![Reti Docker](/images/it/app-guide/docker-img/networks.png)
+
+## Impostazioni di Docker
+
+Nella pagina **Settings** puoi modificare le impostazioni globali di Docker, come la posizione dei dati e l’avvio automatico all’accensione. Alcune modifiche diventano effettive solo dopo il riavvio del servizio Docker.

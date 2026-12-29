@@ -1,0 +1,23 @@
+---
+sourceHash: 4e7c3743ceb7
+title: "Come funziona l’accesso remoto"
+---
+
+Il servizio di accesso remoto di PocketCloud offre una connessione stabile, sicura e comoda. Puoi gestire il dispositivo a distanza anche senza conoscenze tecniche sugli indirizzi IP pubblici, sull’inoltro delle porte o sulla configurazione del DDNS.
+> Associa un numero di telefono o un indirizzo email per ottenere uno Station ID e usalo per accedere da remoto.
+
+## 1. Come si stabilisce la connessione
+L’accesso remoto si basa su una connessione P2P (Peer-to-Peer), ossia una connessione diretta tra due dispositivi.
+Il server di inoltro ufficiale collabora con la tua rete per superare le restrizioni di rete tramite una tecnica chiamata “hole punching”. In questo modo PocketCloud e il client (telefono o PC) possono comunicare direttamente senza passare per server di terze parti per il trasferimento dei dati.
+
+## 2. Vantaggi della connessione P2P
+| Caratteristica | Descrizione |
+|------|------|
+| Nessuna configurazione | Per provare a connetterti, ti basta attivare la funzione. Non devi impostare manualmente i parametri di rete. |
+| Trasferimenti efficienti | Quando è possibile stabilire una connessione diretta, i dati passano direttamente tra PocketCloud e il client. La banda disponibile non è limitata dal server di inoltro e l’accesso è più veloce. |
+| Compatibilità con più dispositivi | Puoi usare il client per dispositivi mobili (telefono o tablet) e quello per PC, ad esempio per lavorare fuori sede o gestire il dispositivo da remoto mentre sei a casa. |
+
+## 3. Aspetti da tenere presenti
+1. Se il dispositivo e il client si trovano sulla stessa rete locale, la connessione passa automaticamente alla LAN.
+2. Se non è possibile stabilire una connessione P2P diretta, il sistema passa automaticamente al server di inoltro di StationPC per mantenere disponibile l’accesso remoto.
+3. In questa modalità, il server di inoltro limita la velocità di accesso e la larghezza di banda.

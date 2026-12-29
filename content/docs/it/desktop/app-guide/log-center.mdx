@@ -1,0 +1,110 @@
+---
+sourceHash: 04695db4c330
+title: Log Center
+description: Guida all’uso di Log Center
+---
+
+Log Center raccoglie gli eventi relativi al funzionamento del sistema, agli accessi e alle connessioni, ai trasferimenti di file e all’archiviazione su disco. Puoi cercare nei log per parola chiave, livello, modulo, utente e intervallo di tempo per effettuare verifiche di sicurezza, ricostruire le operazioni e risolvere i problemi.
+
+## Struttura della pagina
+
+Log Center comprende una barra degli strumenti in alto, una tabella dei log e i comandi di paginazione in basso.
+
+| Area | Funzione |
+| --- | --- |
+| Search logs by keyword | Cerca parole chiave nel contenuto dei log. Dopo aver inserito il testo, premi Invio o fai clic fuori dalla casella per avviare la ricerca. |
+| Filter | Combina i filtri per livello, modulo, utente e intervallo di tempo. |
+| Empty | Cancella i log dell’intervallo di tempo selezionato. |
+| Esportazione dei log | Esporta i log dell’intervallo selezionato in un file CSV. |
+| Archiviazione dei log | Configura le condizioni di archiviazione automatica e la posizione di salvataggio degli archivi. |
+| Tabella dei log | Mostra il livello, il modulo, la data e l’ora, l’utente e l’evento. |
+| Paginazione | Mostra il numero totale di voci e permette di aggiornare l’elenco, cambiare pagina, regolare il numero di voci per pagina e passare direttamente a una pagina. |
+
+## Visualizzazione dei log dell’utente di sistema
+
+Per vedere solo i log generati dal sistema, imposta il filtro **User** su `system`.
+
+1. Fai clic su **Filter** in alto.
+2. Seleziona `system` nel menu a discesa **User**.
+3. Fai clic su **Confirm**.
+
+Nei risultati, la colonna User riporta sempre `system`. Questo filtro è utile per esaminare eventi di sistema come accensioni e spegnimenti, aggiornamenti del sistema, stato delle interfacce di rete, rilevamento dei dischi, stato S.M.A.R.T dei dischi e anomalie dei volumi di archiviazione.
+
+![Elenco dei log filtrati per utente system](/images/it/app-guide/log-center-img/logs.png)
+
+## Campi dei log
+
+| Campo | Descrizione |
+| --- | --- |
+| Level | Livello di gravità dell’evento. Common indica informazioni di routine, Warning segnala una situazione che richiede attenzione e Serious indica un rischio elevato per le funzionalità o l’hardware. |
+| Module | Origine dell’evento, indicata da System, Login connection, File transfer o hard disk storage. |
+| Time | Data e ora dell’evento. |
+| User | Utente che ha generato l’evento. Il valore `system` indica un evento generato automaticamente dal sistema. Un nome utente ordinario indica un evento legato a un’azione o a una sessione dell’utente. |
+| Event | Dettagli dell’evento, ad esempio spegnimento del sistema, rimozione di un disco, passaggio di un volume allo stato degradato o aggiornamento della versione del sistema. |
+
+## Ricerca e filtri
+
+### Ricerca per parola chiave
+
+Inserisci nella casella di ricerca una parola chiave relativa all’evento, ad esempio il modello del disco, il nome del volume, la versione del sistema o la descrizione dell’errore, quindi premi Invio. La ricerca tiene conto anche dei filtri attivi.
+
+### Filtri per condizione
+
+Fai clic su **Filter** per combinare le seguenti condizioni.
+
+| Condizione | Valori e descrizione |
+| --- | --- |
+| Level | Seleziona uno, più o tutti i livelli tra Common, Warning e Serious. |
+| Module | Seleziona uno, più o tutti i moduli tra System, Login connection, File transfer e hard disk storage. |
+| User | Seleziona uno, più o tutti gli utenti presenti nei log correnti. In questo esempio seleziona `system`. |
+| Time | Scegli le date di inizio e fine per vedere solo i log di quel periodo. |
+
+Le condizioni rimangono nella finestra di dialogo finché non fai clic su **Confirm** per applicarle all’elenco. Fai clic su **Reset** per cancellare i filtri e ripristinare la vista predefinita.
+
+![Selezione dell’utente system nel filtro](/images/it/app-guide/log-center-img/filter.png)
+
+## Paginazione e aggiornamento
+
+- **Total** mostra il numero totale di voci che corrispondono ai filtri attivi.
+- **Aggiornamento**. Fai clic sull’icona di aggiornamento a sinistra del totale per ricaricare l’elenco corrente.
+- **Items per page** permette di visualizzare 50, 100 o 500 voci per pagina.
+- **Jump to** permette di passare a una pagina specifica. Inserisci il numero e premi Invio oppure usa i pulsanti per passare alla pagina precedente o successiva.
+
+## Esportazione dei log
+
+Fai clic sull’icona di download in alto per esportare i log.
+
+1. Scegli il periodo da esportare tra l’intera cronologia, l’ultima settimana, l’ultimo mese, gli ultimi tre mesi, gli ultimi sei mesi e l’ultimo anno.
+2. Fai clic su **Confirm**.
+3. Attendi la generazione del file. Il browser salva il CSV esportato nella cartella locale dei download.
+
+L’esportazione è utile per conservare a lungo i registri delle verifiche o per farli analizzare dai tecnici quando non possono accedere direttamente al dispositivo.
+
+## Cancellazione dei log
+
+Fai clic su **Empty** e segui questi passaggi.
+
+1. Scegli se cancellare tutti i log o solo quelli che risalgono a più di un anno, sei mesi, tre mesi, un mese o una settimana fa.
+2. Conferma l’intervallo da cancellare.
+3. Attendi il completamento della cancellazione.
+
+<Callout title="Attenzione" type="warn">
+  I log cancellati non si possono recuperare. Prima di procedere, esporta quelli che vuoi conservare. In caso di incidenti di sicurezza o anomalie hardware, conserva i log del periodo interessato finché non hai completato le verifiche.
+</Callout>
+
+## Archiviazione dei log
+
+Fai clic sull’icona delle impostazioni in alto per aprire **Log Archive**. Per impostazione predefinita, il sistema conserva gli ultimi 3 milioni di voci dei log di trasferimento senza archiviarle automaticamente. Se attivi l’archiviazione automatica, è sufficiente che si verifichi una delle condizioni abilitate.
+
+| Condizione | Valori disponibili |
+| --- | --- |
+| Log data size greater than | 500 MB, 1 GB, 3 GB |
+| Log time earlier than | Una settimana, un mese, tre mesi, sei mesi o un anno fa |
+
+Scegli anche dove salvare gli archivi in Team Files. Per salvare la configurazione, attiva almeno una condizione di archiviazione.
+
+<Callout title="Suggerimenti" type="info">
+  - Per indagare su accessi anomali, filtra prima per «Login connection» e presta attenzione ai livelli Warning e Serious.
+  - Per diagnosticare problemi dei dischi o dei volumi di archiviazione, seleziona l’utente `system` e il modulo «System» o «hard disk storage».
+  - Esporta o archivia regolarmente i log importanti per poter ricostruire gli eventi anche dopo la cancellazione.
+</Callout>

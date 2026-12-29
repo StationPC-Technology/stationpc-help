@@ -18,7 +18,8 @@ import { HomeFooterLinks } from '@/components/home-footer-links';
 import { HomeFaqAccordion, type HomeFaqEntry } from '@/components/home-faq-accordion';
 import { HomeProductTabs, type HomeProductTab } from '@/components/home-product-tabs';
 import { source } from '@/lib/source';
-import { languages } from '@/lib/i18n';
+import { languages, localeConfigs } from '@/lib/i18n';
+import { homeUrl } from '@/lib/layout.shared';
 import { getHomeStrings } from '@/lib/home-copy';
 import { HOME_FAQ } from '@/lib/home-faq';
 import { getHomeModules } from '@/lib/home-modules';
@@ -32,6 +33,13 @@ const SUPPORT_EMAIL = 'support@stationpc.com';
 export async function generateMetadata({ params }: PageProps<'/[lang]'>): Promise<Metadata> {
   const { lang } = await params;
   return {
+    alternates: {
+      canonical: homeUrl(lang),
+      languages: Object.fromEntries([
+        ...localeConfigs.map(({ id, tag }) => [tag, homeUrl(id)]),
+        ['x-default', '/'],
+      ]),
+    },
     title: `${getProductLabels(lang).hub.title} | ${getHomeStrings(lang).metaTitleSuffix}`,
   };
 }

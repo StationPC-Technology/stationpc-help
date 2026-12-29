@@ -1,0 +1,71 @@
+---
+sourceHash: 9d9785408194
+title: "Plik per il caricamento temporaneo di file"
+---
+
+## Introduzione
+Plik è un servizio open source leggero e sicuro per la condivisione temporanea di file. **Puoi usarlo interamente dal browser** per caricare, condividere e trasferire file. Con Docker puoi configurare rapidamente un servizio privato per il trasferimento temporaneo di file, facile da usare e attento alla riservatezza dei dati.
+
+## Quando usare Plik
+- Per trasferire file occasionalmente tra dispositivi, ad esempio direttamente tra telefono e computer, senza installare un client.
+- Per condividere rapidamente file con colleghi e amici, anche per un singolo scambio.
+- Per tenere i file riservati fuori dal cloud pubblico e avere più controllo sulla loro sicurezza con un servizio gestito da te.
+- Per condividere temporaneamente materiali di lavoro come log, pacchetti di installazione e file di configurazione.
+
+## Funzionalità
+- Accedi dal browser su qualsiasi piattaforma, senza installare app.
+- Carica e gestisci i file dalla riga di comando con il client CLI.
+- Proteggi i file con la crittografia e imposta una password per la condivisione.
+- Scegli la scadenza dei file e il numero di download consentiti. Con OneShot, il file viene eliminato dopo il primo download.
+- Genera un link di condivisione con un clic e disattiva la condivisione in qualsiasi momento.
+- Plik usa poche risorse, si installa con un clic tramite Docker e ha costi di manutenzione ridotti.
+
+> Per approfondire, consulta le risorse ufficiali.
+>
+> Documentazione ufficiale di Plik [https://root-gg.github.io/plik](https://root-gg.github.io/plik)
+>
+> Repository ufficiale su GitHub [https://github.com/root-gg/plik](https://github.com/root-gg/plik)
+
+## Guida all’installazione
+### Creare il container di Plik
+1.  Apri Docker e fai clic su “Images”. Digita “plik” nella casella di ricerca, individua l’immagine corrispondente e fai clic sull’icona di download.
+    <img src="/images/it/portable/docker/plik/1-2.png" width="100%" />
+
+2.  Al termine del download, apri la pagina “Containers”, fai clic su “Create Container”, seleziona l’immagine “rootgg/plik” e fai clic su “Next”.
+    > Se vuoi avviare automaticamente il container all’accensione del dispositivo, seleziona “Enable” in “Start on Boot”.
+    <img src="/images/it/portable/docker/plik/1-3.png" width="100%" />
+
+3.  Nelle impostazioni di mappatura dei percorsi, fai clic su “Add Path”.
+    * Per salvare i file caricati, crea il percorso locale “My Files/upload” e mappa il percorso “/root/files” del container su “My Files/upload”.
+
+
+4.  Verifica le impostazioni, fai clic su “Confirm” e seleziona “Start after creation” per creare e avviare il container di Plik.
+    <img src="/images/it/portable/docker/plik/1-4.png" width="100%" />
+
+## Operazioni di base con Plik
+### 1.  Accedere a Plik
+
+<img src="/images/it/portable/docker/plik/1-6.png" width="100%" />
+
+Apri http://IP:8080/ sostituendo IP con l’indirizzo IP del tuo server o del dispositivo PocketCloud.
+> Se usi PocketCloud, inserisci direttamente l’indirizzo IP del dispositivo.
+> Se hai cambiato la porta durante l’installazione, aggiorna anche il numero di porta nell’indirizzo.
+
+### 2.  Configurare Plik
+Regola le impostazioni in base alle tue esigenze.
+<img src="/images/it/portable/docker/plik/1-7.png" width="100%" />
+
+| Impostazione | Descrizione |
+| ---- | ---- |
+| Destruct after download | Elimina definitivamente il file dopo il primo download. |
+| Streaming | Trasmette il file direttamente a chi lo scarica, senza salvarlo sul server. |
+| Removable | Consente a chiunque abbia il link di eliminare i file caricati. |
+| End-to-End Encryption | Crittografa i file prima del caricamento. Solo chi conosce la password può decifrarli. |
+| Password | Protegge l’accesso con una password tramite l’autenticazione di base HTTP. |
+| Comment | Consente di aggiungere un commento ai contenuti caricati. |
+| Expiration | Imposta il periodo di validità del file. Alla scadenza il file diventa automaticamente inaccessibile. |
+
+#### 3.  Caricare file
+Trascina i file nell’area di caricamento della pagina web oppure fai clic su “Drop, paste or click to select files” per selezionarli.
+#### 4.  Condividere file
+Al termine del caricamento, copia il link di condivisione generato sulla pagina. Per scaricare i file, fai clic sul link.

@@ -1,0 +1,64 @@
+---
+sourceHash: 7f28dfd5946c
+title: Monitor
+description: Guida all’uso di Monitor
+---
+
+L’app Monitor ti permette di controllare in tempo reale le risorse hardware del dispositivo e i processi dei servizi per valutare lo stato del sistema e individuare i colli di bottiglia che ne limitano le prestazioni.
+
+## Monitoraggio dello stato
+
+La pagina **Status** offre una panoramica generale e viste dedicate alle singole risorse. In alto trovi le seguenti schede.
+
+- **Overview**
+- **CPU**
+- **VPU**
+- **Memory**
+- **Networks**
+- **NPU**
+- **AI Module Expansion**
+
+### Panoramica
+
+La scheda Overview mostra in tempo reale i seguenti dati.
+
+- **Fan speed** indica la velocità attuale della ventola in RPM.
+- **CPU** mostra la temperatura e la percentuale di utilizzo del processore.
+- **Memory** mostra la memoria disponibile e la percentuale di utilizzo.
+- **Networks** mostra le velocità di invio e ricezione.
+- **NPU** indica la percentuale di utilizzo dell’unità di elaborazione AI.
+- **Hard disk** mostra le velocità di lettura e scrittura.
+
+Fai clic su **Details** in alto a destra in ciascun riquadro per vedere i grafici in tempo reale e altre informazioni sulla risorsa.
+
+![Stato delle risorse in Monitor](/images/it/app-guide/monitor-img/status.png)
+
+### Informazioni sui dischi
+
+Nella parte inferiore della pagina, la tabella **Hard Drive Information** riporta il numero e il nome di ogni disco interno, la temperatura, la percentuale di tempo in attività, le velocità di lettura e scrittura e la destinazione d’uso (il volume di appartenenza). Puoi così controllare rapidamente lo stato di salute e il carico dei dischi.
+
+## Gestione dei processi
+
+La pagina **Process Manager** comprende due schede.
+
+### Service
+
+La vista ad albero mostra i servizi di sistema (come Log Center, Settings, App Center, Docker, Monitor e Storage), i relativi processi figlio e i seguenti dati.
+
+- **CPU Occupancy** indica la percentuale di utilizzo della CPU.
+- **CPU Time** indica il tempo di esecuzione sulla CPU.
+- **Memory** indica la memoria occupata.
+
+Fai clic sull’intestazione di una colonna per ordinare i dati. Espandi un servizio per vedere i dettagli dei relativi processi.
+
+![Servizi e relativi processi](/images/it/app-guide/monitor-img/process-service.png)
+
+### Process
+
+L’elenco mostra il PID, il nome, l’utilizzo di CPU e memoria, il tempo di esecuzione e altri dati di tutti i processi di sistema. Usa queste informazioni per individuare i processi che consumano risorse.
+
+![Elenco dei processi di sistema](/images/it/app-guide/monitor-img/process-list.png)
+
+<Callout title="Attenzione" type="warn">
+  La chiusura di processi di sistema essenziali può causare malfunzionamenti dei servizi o danneggiare i dati. Procedi con cautela. In caso di dubbi, prova prima a riavviare il servizio interessato o contatta l’assistenza tecnica.
+</Callout>

@@ -1,0 +1,55 @@
+---
+sourceHash: 44bc485f6818
+title: 'Informativa sulla richiesta e sull’uso delle autorizzazioni dell’app'
+description: Informativa sulla richiesta e sull’uso delle autorizzazioni da parte dell’app StationHub
+---
+
+Aggiornata il 20 ottobre 2026
+
+StationHub richiede le autorizzazioni necessarie solo quando l’utente accede alla funzione interessata. Le denominazioni delle autorizzazioni nelle finestre di dialogo del sistema possono variare in base alla versione di iOS, Android, Windows o macOS. Spetta all’utente decidere se concedere l’autorizzazione. Il rifiuto non pregiudica le funzioni di base che non dipendono dall’autorizzazione in questione.
+
+## 1. Principi di gestione delle autorizzazioni
+
+- Ciascuna autorizzazione viene richiesta al primo utilizzo della funzione che la richiede. Le autorizzazioni non vengono richieste tutte insieme all’avvio dell’app.
+- Le autorizzazioni sono utilizzate per le finalità specifiche dichiarate per la funzione in uso. La revoca di un’autorizzazione può rendere indisponibile la funzione interessata, ma non comporta la lettura automatica di altri dati.
+- I plug-in di terze parti o i servizi di sistema possono presentare ulteriori richieste di autorizzazione. La decisione di concederla spetta sempre all’utente.
+- L’autorizzazione alla localizzazione viene utilizzata esclusivamente durante la configurazione della rete per leggere il nome della rete Wi-Fi e ricavarne il codice del Paese. Non effettuiamo la localizzazione in background né trasmettiamo o conserviamo le coordinate.
+
+## 2. iPhone e iPad
+
+| Autorizzazione di sistema | Funzione che attiva la richiesta | Operazioni effettuate | Effetti della disattivazione |
+| --- | --- | --- | --- |
+| Fotocamera | Associazione tramite scansione del codice QR, accesso rapido, impostazione dell’avatar | Elaborazione sul dispositivo delle immagini della fotocamera per riconoscere il codice QR o scattare una foto per l’avatar | Non è possibile scansionare il codice o scattare una foto per l’avatar |
+| Foto e video | Backup degli album, selezione dei contenuti multimediali da caricare, impostazione dell’avatar | Lettura dei contenuti multimediali selezionati dall’utente, con supporto per l’accesso limitato alle foto previsto da iOS | Non è possibile eseguire il backup o il caricamento dei contenuti interessati |
+| Rete locale | Ricerca di un NAS sulla stessa LAN e connessione al NAS | Rilevamento dei dispositivi sulla LAN e creazione di una connessione locale | Non è possibile rilevare i NAS sulla LAN o connettersi a essi |
+| Notifiche | Avvisi sullo stato del dispositivo, sull’avanzamento dei backup e sulla sicurezza dell’account | Invio delle notifiche di sistema autorizzate dall’utente | L’utente non riceve gli avvisi interessati |
+| Bluetooth | Associazione del dispositivo e configurazione della rete | Rilevamento dei dispositivi nelle vicinanze e trasmissione delle informazioni di configurazione della rete | Non è possibile associare il dispositivo o configurare la rete tramite Bluetooth |
+| Posizione durante l’uso | Determinazione della regione della rete Wi-Fi durante la configurazione | Lettura temporanea del nome della rete Wi-Fi per ricavarne il codice del Paese | L’utente deve selezionare manualmente la rete Wi-Fi e la regione |
+
+## 3. Smartphone e tablet Android
+
+| Autorizzazione di sistema | Funzione che attiva la richiesta | Ambito di utilizzo | Effetti della disattivazione |
+| --- | --- | --- | --- |
+| Fotocamera | Associazione tramite scansione del codice QR e accesso rapido | Riconoscimento del codice QR sul dispositivo | Non è possibile effettuare l’associazione o l’accesso tramite scansione del codice QR |
+| Foto, video o memoria locale | Caricamento e download dei file, backup automatico degli album | Accesso ai file e ai contenuti multimediali selezionati dall’utente | Non è possibile completare le operazioni sui file interessati |
+| Dispositivi nelle vicinanze, LAN e Wi-Fi | Rilevamento dei dispositivi, connessione locale e configurazione della rete | Lettura delle informazioni sullo stato della rete necessarie alla connessione | Non è possibile rilevare i dispositivi o stabilire una connessione locale |
+| Notifiche | Avvisi sull’avanzamento delle attività, sulle anomalie del dispositivo e sulla sicurezza dell’account | Invio di notifiche push o locali | L’utente non riceve gli avvisi interessati |
+| Bluetooth | Abbinamento dei dispositivi e inizializzazione della rete | Rilevamento dei dispositivi da configurare e connessione a tali dispositivi | Non è possibile completare la configurazione della rete tramite Bluetooth |
+| Informazioni sulla posizione basate sulla rete | Supporto al rilevamento durante la configurazione della rete | Ausilio nell’identificazione della regione della rete Wi-Fi esclusivamente durante la configurazione | L’utente deve selezionare manualmente la regione |
+| Avvio automatico in background | Backup continuo attivato espressamente dall’utente | Mantenimento in esecuzione dell’attività di backup | Il sistema potrebbe interrompere il backup |
+| Appunti | Riconoscimento dei link di condivisione e apertura della funzione di trasferimento dei file | Lettura degli appunti solo quando viene attivata la funzione relativa ai link di condivisione | I link di condivisione non vengono riconosciuti automaticamente |
+
+## 4. Client per Windows e macOS
+
+| Piattaforma | Autorizzazione o funzionalità di sistema | Finalità | Effetti della disattivazione |
+| --- | --- | --- | --- |
+| Windows | Notifiche desktop | Visualizzazione dell’avanzamento delle attività, dello stato del dispositivo e delle anomalie | Non è possibile visualizzare gli avvisi sul desktop |
+| Windows | File system locale | Caricamento, download e sincronizzazione delle cartelle | Non è possibile completare le operazioni sui file locali |
+| macOS | Notifiche di sistema | Segnalazione dell’avanzamento dei backup e dello stato operativo del dispositivo | L’utente non riceve le notifiche di sistema |
+| macOS | Directory locali | Gestione, caricamento, download e sincronizzazione dei file | Non è possibile completare le attività relative ai file interessati |
+
+## 5. Ulteriori precisazioni
+
+La concessione di un’autorizzazione non implica la raccolta continuativa di dati personali. Senza l’esplicita autorizzazione dell’utente, non leggiamo né carichiamo di nostra iniziativa i file privati presenti sul NAS, non richiediamo l’autorizzazione alla localizzazione in background e non raccogliamo identificatori pubblicitari del dispositivo. L’utente può revocare le autorizzazioni in qualsiasi momento nelle impostazioni di sistema del dispositivo. Al successivo utilizzo della funzione interessata, l’app indicherà il motivo della limitazione e le operazioni alternative disponibili.
+
+Qualora una funzione sia fornita da un’applicazione o da un servizio di terze parti, si invita l’utente a consultare anche l’[Elenco dei dati personali condivisi con terzi](./third-party-sdk-list) e l’informativa sulla privacy del relativo fornitore. Per le modalità generali di trattamento dei dati si rimanda all’[Informativa sulla privacy](./privacy-policy).

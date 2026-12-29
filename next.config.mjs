@@ -1,4 +1,6 @@
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
+import { relative, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { createMDX } from 'fumadocs-mdx/next';
 
 const withMDX = createMDX();
@@ -12,9 +14,18 @@ const {
 // 图片本地化：各语言 MDX 按自身语言引用 /images/<语言>/...（如 /images/zh-Hant/...）。
 // 英文基准图库放在 public/images/common/，每种语言的本地化图放在 public/images/<语言>/。
 // afterFiles rewrite 保证物理文件优先：本语言目录有图就用本地化图，缺图则回退到 common。
-// 所有语言（含默认语言 en，其图片都在 common 下）都参与回退；
+// 部分旧版 common 图为中文，意语缺图时优先复用 en 的英文实机截图，再回退到 common。
 // 本地化某张图只需把文件放进 public/images/<语言>/，无需改动任何 MDX。
 const IMAGE_LOCALES = languages;
+
+// Next.js does not chain afterFiles rewrites. Only match actual English overrides.
+function italianImageOverrides() {
+  const root = fileURLToPath(new URL('./public/images/en/', import.meta.url));
+  return readdirSync(root, { recursive: true, withFileTypes: true })
+    .filter((entry) => entry.isFile())
+    .map((entry) => relative(root, resolve(entry.parentPath, entry.name)).replaceAll('\\', '/'))
+    .map((path) => ({ source: `/images/it/${path}`, destination: `/images/en/${path}` }));
+}
 
 // 历史 URL：帮助中心曾经挂在 `/docs` 前缀下（/docs/desktop/... 与 /docs/policies/...）。
 // 去掉前缀后需要把老链接 301 到新地址。规则顺序敏感：精确路径在通配之前。
@@ -179,6 +190,7 @@ const config = {
     return {
       // afterFiles：public 静态文件优先命中，未命中才走 rewrite 回退
       afterFiles: [
+        ...italianImageOverrides(),
         {
           source: `/images/:lang(${IMAGE_LOCALES.join('|')})/:path*`,
           destination: '/images/common/:path*',

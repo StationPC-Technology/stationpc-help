@@ -1,0 +1,90 @@
+---
+sourceHash: a47ce4f125e7
+title: "Guida all’installazione di OpenClaw"
+---
+
+## Presentazione dell’app
+
+OpenClaw è un assistente AI personale che funziona in locale sul tuo dispositivo. Puoi interagire con l’assistente tramite diverse app di comunicazione di uso comune.
+
+## Prerequisiti
+
+Prima di iniziare, assicurati di avere a disposizione quanto segue.
+
+- ✅ Una chiave API valida, ad esempio di [OpenAI](https://platform.openai.com/api-keys) o [Z.AI](https://bigmodel.cn/apikey/platform).
+
+## Installazione rapida
+
+1. Scarica OpenClaw da App Center.
+
+<img src="/images/it/portable/docker/app-openclaw/1-1.png" width="100%" />
+
+2. Apri la console del container di OpenClaw selezionando “Console”.
+
+<img src="/images/it/portable/docker/app-openclaw/1-2.png" width="100%" />
+
+3. Apri il terminale, digita il comando **su node** e premi Invio.
+
+<img src="/images/it/portable/docker/app-openclaw/1-3.png" width="100%" />
+
+4. Digita il comando **openclaw onboard** e premi Invio.
+
+<img src="/images/it/portable/docker/app-openclaw/1-4.png" width="100%" />
+
+5. Attendi che compaia l’avviso di sicurezza per la configurazione di OpenClaw. Seleziona **Yes** e premi Invio per confermare.
+
+<img src="/images/it/portable/docker/app-openclaw/1-5.png" width="100%" />
+
+6. Seleziona **QuickStart**. Usa i tasti freccia su e giù per spostarti tra le opzioni.
+
+<img src="/images/it/portable/docker/app-openclaw/1-6.png" width="100%" />
+
+7. Seleziona **Use existing values**.
+
+<img src="/images/it/portable/docker/app-openclaw/1-7.png" width="100%" />
+
+8. Per scegliere il modello, seleziona il fornitore che ha emesso la tua **chiave API**.
+
+<img src="/images/it/portable/docker/app-openclaw/1-8.png" width="100%" />
+
+9. In questo esempio usiamo Z.AI.
+
+<img src="/images/it/portable/docker/app-openclaw/1-9.png" width="100%" />
+
+10. Seleziona **Paste API key now**.
+
+<img src="/images/it/portable/docker/app-openclaw/1-10.png" width="100%" />
+
+11. Inserisci la **chiave API**.
+
+<img src="/images/it/portable/docker/app-openclaw/1-11.png" width="100%" />
+
+12. Scegli il modello predefinito. In genere puoi selezionare ```Keep current```.
+
+<img src="/images/it/portable/docker/app-openclaw/1-12.png" width="100%" />
+
+13. Quando ti viene chiesto di scegliere l’app con cui interagire, seleziona **Skip for now** per rimandare la scelta.
+
+<img src="/images/it/portable/docker/app-openclaw/1-13.png" width="100%" />
+
+14. La configurazione è completa e l’app si riavvia. Vai in **App Center** e fai clic su **Open**.
+
+<img src="/images/it/portable/docker/app-openclaw/1-15.png" width="100%" />
+
+15. Una volta aperta l’app, puoi iniziare a chattare con **OpenClaw**.
+
+<img src="/images/it/portable/docker/app-openclaw/1-16.png" width="100%" />
+
+## Domande frequenti
+
+* D. Perché dopo aver ricaricato la pagina compare un errore di connessione?
+* R. OpenClaw usa un sistema di autenticazione sicura tra frontend e backend. Per ripristinare la connessione, procedi come segue.
+> Nella barra laterale sinistra, vai a Control → Overview, inserisci il token del gateway in “Gateway Token” e fai clic su “Connect”.
+
+* D. Su quali file posso lavorare?
+* R. Per impostazione predefinita, la directory montata è /pocketcloud. Puoi dare istruzioni direttamente a OpenClaw, ad esempio chiedendo di elencare le immagini.
+> Elenca tutti i file immagine in /pocketcloud.
+
+* D. Come posso evitare di digitare /pocketcloud ogni volta?
+* R. Puoi assegnare un alias alla directory per usare un linguaggio più naturale. Ad esempio, prova con questa richiesta.
+> Chiama /pocketcloud “I miei file”.

@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { Check, ChevronDown } from 'lucide-react';
 import { defaultLanguage, languages, localeConfigs } from '@/lib/i18n';
+import { uiStrings } from '@/lib/ui-translations';
 import { getProductLabels } from '@/lib/product-labels';
 import { productUrl } from '@/lib/products';
 import type { Product } from '@/lib/products';
@@ -94,7 +95,7 @@ export function HomeHeader({ lang }: { lang: string }) {
         </Link>
 
         <nav
-          aria-label="Help center"
+          aria-label={labels.hub.title}
           className="ml-12 hidden items-center gap-8 lg:flex lg:ml-[74px] lg:gap-[50px]"
         >
           {navItems.map((item) => (
@@ -127,7 +128,7 @@ export function HomeHeader({ lang }: { lang: string }) {
             onClick={() => setNavOpen((value) => !value)}
             aria-expanded={navOpen}
             aria-controls="home-mobile-nav"
-            aria-label={navOpen ? '收起导航' : '展开导航'}
+            aria-label={uiStrings[lang]?.['Toggle Menu(home layout header)(aria-label)'] ?? 'Toggle menu'}
             className={`hidden h-9 w-9 items-center justify-center rounded-md text-[#282828] transition-colors hover:bg-neutral-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 motion-reduce:transition-none max-lg:flex ${focusRing}`}
           >
             <ChevronDown
@@ -187,7 +188,7 @@ export function HomeHeader({ lang }: { lang: string }) {
       {navOpen && (
         <nav
           id="home-mobile-nav"
-          aria-label="Help center"
+          aria-label={labels.hub.title}
           className="absolute inset-x-0 top-[46px] flex min-h-[50px] items-center justify-end gap-x-4 rounded-b-[10px] border-t border-neutral-200 bg-white px-4 py-2 shadow-md min-[380px]:gap-x-[30px] min-[380px]:pr-[52px] lg:hidden"
         >
           {navItems.map((item) => (

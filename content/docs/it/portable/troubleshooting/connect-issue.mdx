@@ -1,0 +1,42 @@
+---
+sourceHash: ba925e835eb6
+title: "Guida alla risoluzione dei problemi di connessione a PocketCloud"
+---
+
+Se non riesci a connetterti a PocketCloud, controlla prima lo stato del dispositivo e poi la rete per individuare la causa e risolvere rapidamente il problema.  
+
+> Per i primi controlli, usa di preferenza il client per smartphone.  
+
+## 1. Controlla lo stato dell’hardware  
+- **Accensione e livello di carica di PocketCloud**  
+  Verifica che il dispositivo sia acceso e che lo schermo sia illuminato, senza oscuramenti, sfarfallii o altre anomalie. Ti consigliamo di tentare la connessione con una carica di almeno il 20%. Se la batteria è scarica, collega prima il dispositivo all’alimentazione per evitare che entri in modalità di sospensione.  
+
+- **Stato della connessione di rete di PocketCloud**  
+  - Se usi il Wi-Fi, controlla sul display del dispositivo lo stato della connessione (ad esempio «Connected» e «Signal Strength») e l’indirizzo IP corrispondente. Assicurati che la connessione Wi-Fi sia ancora attiva.  
+  - Se usi una rete cablata, controlla la spia di stato del dispositivo. La luce verde fissa indica che la rete funziona correttamente. Se la luce rossa lampeggia, il cavo di rete potrebbe essere inserito male o potrebbe esserci un problema di rete. Prova a scollegare e ricollegare il cavo.  
+
+## 2. Esegui i controlli di base sulla rete  
+
+### 1. La scansione non rileva PocketCloud
+- Connessione Wi-Fi diretta  
+  - Verifica che la connessione Wi-Fi diretta sia attiva. Sul display del dispositivo, vai a «Settings» → «Connection Method» e seleziona «Allow Wi-Fi Direct Scanning». Su alcuni modelli questa opzione è disattivata per impostazione predefinita.  
+  - Tieni lo smartphone a non più di 1 metro da PocketCloud. A distanze maggiori il segnale si indebolisce. Disattiva anche il Bluetooth e l’hotspot dello smartphone per evitare interferenze.  
+  - Riavvia il client per escludere problemi legati alla cache dell’app. Chiudi l’app PocketCloud e termina anche il processo in background sullo smartphone. Riapri l’app e tocca «Direct device» per avviare la scansione.  
+
+- Connessione alla rete locale  
+  - Verifica che l’indirizzo IP sia valido.  
+    ① Sul display del dispositivo, vai a «Device Info» → «Network Settings» → «LAN IP» e leggi l’indirizzo IP indicato (ad esempio 192.168.1.40).  
+    ② Se hai ottenuto l’indirizzo IP dal pannello di amministrazione del router o da uno strumento di terze parti, confrontalo con quello visualizzato sul dispositivo per evitare di usare un indirizzo obsoleto. L’indirizzo IP può cambiare al riavvio del router.  
+  - Disattiva completamente eventuali VPN o proxy sullo smartphone o sul computer e riprova. Questi servizi possono modificare l’instradamento del traffico e impedire l’accesso ai dispositivi sulla rete locale.  
+  - Verifica che lo smartphone o il computer sia connesso alla stessa LAN di PocketCloud. Evita di usare bande Wi-Fi diverse, ad esempio Wi-Fi 5G per lo smartphone e Wi-Fi 2.4G per il dispositivo.  
+
+### 2. Il dispositivo viene rilevato, ma il tentativo di connessione scade o non riesce  
+- Problemi di autenticazione  
+  - Verifica che il nome utente e la password inseriti corrispondano a quelli dell’account associato a PocketCloud. Se hai dimenticato la password, tocca «Forgot password?» nella schermata di accesso dell’app. Usa il codice di verifica ricevuto all’indirizzo e-mail o al numero di telefono associato all’account per reimpostare la password. Ti consigliamo di riprovare entro 5 minuti dalla reimpostazione.  
+  - Controlla le autorizzazioni dell’account. Solo l’account amministratore del dispositivo può avviare la prima connessione. Per connetterti con un account ospite, devi prima ottenere l’autorizzazione dell’amministratore, che può concederla in «Permission Settings» sul dispositivo.  
+
+- Conflitti di porte e indirizzi  
+  - Controlla l’indirizzo IP inserito.  
+    ① Se hai digitato manualmente l’indirizzo IP (ad esempio 192.168.1.40), verifica di non aver commesso errori (ad esempio digitando 192.168.0.40) o aggiunto caratteri di troppo.  
+    ② Se l’indirizzo include il numero di porta (ad esempio 192.168.1.40:8080), controlla in «Network Settings» → «Port Configuration» se la porta è quella predefinita del dispositivo. Se usi una porta diversa, inseriscine manualmente il numero nella schermata di connessione dell’app.  
+  - Controlla se le porte sono già in uso. Se altri dispositivi sulla LAN usano porte comuni come 32400, 8096 o 8080, vai a «Network Settings» → «Port Configuration» sul dispositivo e scegli una porta libera come porta predefinita (ad esempio, passa da 8080 a 8081). Riavvia il dispositivo e riprova a connetterti.

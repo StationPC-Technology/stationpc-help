@@ -1,0 +1,22 @@
+---
+sourceHash: df06e6722ee9
+title: "Impossibile montare una condivisione WebDAV in Windows"
+---
+
+<img src="/images/it/portable/file-service/windows-webdav-http-mount/1-1.png" width="60%" />
+
+- Per impostazione predefinita, il servizio WebClient di Windows supporta solo HTTPS. Il montaggio non riesce perché sia il servizio WebDAV configurato in locale sia il relativo collegamento usano HTTP.
+
+## Configura WebClient per consentire il montaggio tramite HTTP
+
+1. Premi il tasto Windows + R per aprire la finestra Esegui, digita regedit e fai clic su OK per aprire l’Editor del Registro di sistema.
+2. Vai a Computer\HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\WebClient\Parameters. Nel riquadro di destra, fai doppio clic sulla voce BasicAuthLevel, imposta “Dati valore” su “2”, fai clic su OK e chiudi l’Editor del Registro di sistema.
+
+<img src="/images/it/portable/file-service/windows-webdav-http-mount/1-2.png" width="60%" />
+
+3. Premi il tasto Windows + R per aprire la finestra Esegui, digita services.msc e fai clic su OK per aprire la finestra Servizi. Individua il servizio WebClient,
+fai clic con il pulsante destro del mouse sul suo nome e scegli Riavvia. Attendi qualche secondo che il riavvio termini, quindi chiudi la finestra Servizi.
+
+<img src="/images/it/portable/file-service/windows-webdav-http-mount/1-3.png" width="60%" />
+
+Al termine dei tre passaggi, il servizio WebClient consente il montaggio tramite HTTP.

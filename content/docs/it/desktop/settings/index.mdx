@@ -1,0 +1,65 @@
+---
+sourceHash: 65b999d5b59e
+title: Impostazioni di sistema
+description: Panoramica delle impostazioni di sistema e guida all’uso dei singoli moduli
+---
+
+L’app Settings è il centro di controllo di StationOS Pro. Da qui puoi gestire le informazioni sul dispositivo, gli utenti, lo spazio di archiviazione, la rete, l’accesso remoto, i criteri di sicurezza, l’hardware, l’alimentazione e gli aggiornamenti del sistema. In genere, per accedere all’app servono i privilegi di amministratore. Le opzioni disponibili variano in base al modello, alla versione del firmware e all’hardware installato. Fai riferimento all’interfaccia del tuo dispositivo.
+
+## Come accedere alle impostazioni di sistema
+
+1. Accedi al desktop di StationOS Pro.
+2. Apri **Settings** dal Dock o dal menu di avvio delle applicazioni.
+3. Nella barra laterale sinistra, seleziona il modulo da configurare.
+
+![Finestra delle impostazioni con le informazioni sul dispositivo](/images/it/settings-img/device-info.png)
+
+La barra laterale sinistra raggruppa le funzioni in 14 moduli.
+
+| Modulo | Funzioni principali | Quando usarlo |
+| --- | --- | --- |
+| Device Info | Consulta il nome del dispositivo, lo Station ID, la versione, l’hardware, il numero di serie e le informazioni di rete | Per identificare il dispositivo, risolvere problemi di connessione o contattare l’assistenza |
+| Users | Gestisci utenti locali, ruoli, stato degli account, gruppi e quote di archiviazione | Per assegnare account e spazio ai familiari o ai membri del team |
+| Storage | Crea e gestisci volumi di archiviazione, configurazioni RAID, dischi di riserva a caldo e cache SSD | Per inizializzare i dischi, aumentare la capacità o migliorare le prestazioni in lettura e scrittura |
+| Disk | Consulta i dettagli e lo stato di salute dei dischi, formattali o espellili in sicurezza | Per controllare o sostituire i dischi e diagnosticare guasti |
+| File Sharing Protocol | Configura SMB, WebDAV, FTP, NFS e Time Machine | Per accedere ai file del NAS da computer, smartphone, TV box e altri dispositivi |
+| AI Models | Gestisci le funzioni AI di base, i modelli locali e la posizione dei dati di indicizzazione | Per attivare il riconoscimento di volti, testo, file e immagini e gestire lo spazio occupato dai modelli |
+| Network Settings | Configura gateway, DNS, schede di rete, bridge e aggregazione dei collegamenti | Per cambiare IP, distribuire il carico su più porte o garantire la ridondanza della rete |
+| Remote Access | Configura l’accesso remoto tramite Station ID e il DDNS | Per accedere al dispositivo da Internet o tramite un dominio personale |
+| SSH | Attiva o disattiva il servizio di accesso remoto tramite SSH/SFTP | Per eseguire la manutenzione a distanza, gestire il sistema dalla riga di comando e controllare la sicurezza degli accessi |
+| Security | Configura porte di accesso, verifica in due passaggi, protezione IP, firewall, certificati e analisi dei dati | Per limitare gli accessi al sistema, bloccare quelli sospetti e attivare HTTPS |
+| Notification Settings | Configura il servizio di notifica via email e la lingua delle notifiche | Per ricevere via email codici di verifica, istruzioni per reimpostare la password e notifiche di sistema |
+| Hardware & Power | Gestisci il segnalatore acustico, la ventola, la compressione della memoria, gli orari di accensione e spegnimento e la sospensione dei dischi | Per regolare rumore, raffreddamento, accensione e spegnimento automatici e consumi |
+| Time & Time Zone | Imposta il fuso orario e la sincronizzazione automatica tramite NTP oppure regola l’ora manualmente | Per mantenere l’ora corretta per registri, certificati e attività pianificate |
+| Update & Restore | Cerca e installa gli aggiornamenti del sistema, consulta il registro delle modifiche, ripristina le impostazioni di fabbrica o reimposta la rete | Per aggiornare il sistema, correggere la configurazione di rete o ripristinare i valori predefiniti |
+
+<Callout title="Precauzioni" type="info">
+  Le modifiche ai volumi, al RAID, al firewall e alle porte, così come la formattazione, il ripristino delle impostazioni di fabbrica e la reimpostazione della rete, possono influire sui dati o sulla connessione. Prima di procedere, valuta le conseguenze per i servizi in uso e conserva un backup dei dati importanti.
+</Callout>
+
+## Funzioni e rischi delle operazioni
+
+| Categoria | Moduli | Rischi principali |
+| --- | --- | --- |
+| Informazioni in sola lettura | Device Info | La consultazione non comporta quasi alcun rischio. Se cambi il nome del dispositivo, cambia il modo in cui lo identifichi. |
+| Account e autorizzazioni | Users | Se elimini un utente, elimini anche i suoi dati personali. Se lo promuovi ad amministratore, gli concedi un controllo più ampio sul sistema. |
+| Organizzazione dei dati | Storage, Disk | La creazione o la modifica dei volumi e la formattazione o sostituzione dei dischi possono cancellare dati o ridurre la ridondanza. |
+| Accesso ai servizi | File Sharing Protocol, SSH, Security | L’attivazione di protocolli o l’apertura di porte aumenta la superficie di attacco. Una configurazione errata del firewall o delle porte può interrompere la connessione di amministrazione. |
+| Rete e accesso remoto | Network Settings, Remote Access | Le modifiche all’indirizzo IP, ai bridge, all’aggregazione dei collegamenti o al DDNS possono interrompere la connessione in corso. |
+| Manutenzione del sistema | Hardware & Power, Time & Time Zone, Update & Restore | Riavvii, ripristini, un’ora errata o l’interruzione di un aggiornamento possono compromettere la disponibilità dei servizi. |
+
+## Lista di controllo per gli amministratori
+
+Prima di eseguire operazioni ad alto rischio, effettua questi controlli.
+
+1. Verifica di avere un backup separato dei dati importanti e di poterli ripristinare.
+2. Assicurati di poter ripristinare l’accesso tramite la rete locale o la console, anche se perdi la connessione remota che stai modificando.
+3. Verifica che i volumi siano integri e che non ci siano avvisi di dischi degradati, danneggiati o in sola lettura.
+4. Chiedi agli utenti interessati di sospendere la scrittura dei file, i backup, i download, le attività dei container e l’indicizzazione.
+5. Assicurati che l’alimentazione sia stabile. Non interromperla forzatamente mentre i dischi meccanici o la cache SSD sono in uso o durante un aggiornamento del sistema.
+6. Annota l’indirizzo IP, le porte, i DNS, le regole del firewall, lo Station ID e il numero di versione prima di apportare modifiche.
+
+## Documentazione correlata
+
+- [API dei modelli locali](./local-model-api) spiega come usare i modelli linguistici di grandi dimensioni del NAS da client di terze parti e script.
+- [Autorizzazioni di accesso AI](./ai-access) spiega come autorizzare StationOS CLI o un client AI ad accedere al NAS e gestire le autorizzazioni concesse.

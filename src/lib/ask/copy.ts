@@ -73,6 +73,15 @@ const copy: Record<string, typeof en> = {
     missing: 'No hay información suficiente en la documentación. Indica el modelo o la función.',
     failed: 'No se pudo completar la respuesta.', limited: 'Demasiadas solicitudes. Espera un minuto.', stopped: 'Generación detenida',
   },
+  it: {
+    ask: 'Chiedi all’IA', welcome: 'Cosa vuoi sapere?', placeholder: 'Scrivi una domanda',
+    summary: 'Riassumi questa pagina', desktop: 'Come installo il DA400?', portable: 'Come inizializzo PocketCloud?',
+    backup: 'Come faccio il backup dei file?',
+    send: 'Invia', stop: 'Interrompi', close: 'Chiudi', clear: 'Cancella la chat', retry: 'Riprova', sources: 'Fonti',
+    searching: 'Ricerca nelle guide…', unavailable: 'L’IA non è ancora configurata. Puoi comunque cercare nelle guide.',
+    missing: 'Non ho trovato una risposta nelle guide. Prova a specificare il modello o la funzione.',
+    failed: 'Non è stato possibile completare la risposta.', limited: 'Troppe richieste. Riprova tra un minuto.', stopped: 'Risposta interrotta',
+  },
 };
 
 export function chatCopy(locale: string) {

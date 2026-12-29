@@ -1,0 +1,168 @@
+---
+sourceHash: 044e70bd0da0
+title: Spazio di archiviazione
+description: Gestisci i volumi di archiviazione, le configurazioni RAID, i dischi hot spare e l’accelerazione tramite cache SSD
+---
+
+La pagina Storage comprende le schede **Storage** e **SSD Cache Acceleration**. Nella prima puoi creare e gestire volumi composti da uno o più dischi. Nella seconda puoi usare SSD ad alta velocità come cache per i volumi HDD per accelerare l’accesso ai dati utilizzati più spesso.
+
+## Scheda Storage
+
+![Spazio di archiviazione](/images/it/settings-img/storage.png)
+
+### Elenco dei volumi di archiviazione
+
+Il riquadro di ciascun volume mostra le seguenti informazioni.
+
+| Campo | Descrizione |
+| --- | --- |
+| Nome | Nome del volume, ad esempio Storage volume1. |
+| Stato di integrità | Normal, Degraded o altri stati. In caso di anomalie, controlla i dischi il prima possibile. |
+| Modalità di archiviazione/RAID | Basic, JBOD, RAID0, RAID1, RAID5, RAID6, RAID10 e altre modalità. |
+| Capacity | Capacità utilizzata / capacità totale. |
+| Disk Type | HDD, SSD o altro tipo di disco. |
+| Interface | SATA, NVMe o altra interfaccia. |
+| File System | File system usato dal volume, ad esempio Btrfs. |
+| Disks Used | Dischi che compongono il volume e relativa capacità. Fai clic su un disco per visualizzarne i dettagli. |
+
+### Operazioni sui volumi
+
+Nel riquadro del volume o nel menu delle altre opzioni possono essere disponibili le seguenti operazioni.
+
+| Operazione | Descrizione |
+| --- | --- |
+| Create Storage | Inizializza i dischi liberi per creare un nuovo volume. Durante la creazione, il sistema formatta i dischi selezionati. |
+| Modify storage mode | Cambia il tipo di RAID se la configurazione è compatibile. Potrebbe essere necessario aggiungere o rimuovere dischi. |
+| Add disk | Aumenta la capacità dei volumi RAID supportati. Il sistema formatta il nuovo disco. |
+| Add/remove hot spare | Assegna un disco di riserva a un volume RAID. Se uno dei dischi del volume si guasta, il disco hot spare può intervenire automaticamente nel ripristino. |
+| Replace disk | Sostituisci un disco del volume in caso di guasto o per aumentare la capacità. |
+| Repair/check | Individua le cause delle anomalie e ripristina il volume. |
+
+### RAID e modalità di archiviazione
+
+| Modalità | Dischi richiesti | Vantaggi | Rischi e limiti |
+| --- | --- | --- | --- |
+| Basic | 1 disco | Sfrutta tutta la capacità del disco | Nessuna protezione dei dati. In caso di guasto si perdono i dati del disco |
+| JBOD | Almeno 1 disco | Concatena più dischi in un unico spazio facile da espandere | Nessuna ridondanza. Il guasto di un solo disco può causare la perdita di tutti i dati del volume |
+| RAID 0 | Almeno 2 dischi | Massima velocità di lettura e scrittura e uso efficiente della capacità | Nessuna protezione dei dati. Il guasto di un solo disco causa la perdita di tutti i dati |
+| RAID 1 | Almeno 2 dischi | Il mirroring consente di tollerare il guasto di n-1 dischi senza perdere dati | Solo una piccola parte della capacità totale è utilizzabile |
+| RAID 5 | Almeno 3 dischi | Buon equilibrio tra prestazioni e protezione. La parità consente il ripristino dopo il guasto di un disco | Scrittura relativamente lenta e tempi di ripristino lunghi |
+| RAID 6 | Almeno 4 dischi | La doppia parità consente di tollerare il guasto simultaneo di 2 dischi | Velocità di scrittura e percentuale di spazio utilizzabile ancora inferiori |
+| RAID 10 | Almeno 4 dischi, in numero pari | Combina mirroring e successivo striping per offrire prestazioni e protezione elevate | È utilizzabile circa metà dello spazio |
+
+### Scelta del file system
+
+Durante la creazione guidata puoi scegliere il file system.
+
+| File system | Quando usarlo |
+| --- | --- |
+| Btrfs | Supporta snapshot, sottovolumi e copie efficienti. È adatto all’uso domestico e ad attività di sviluppo occasionali che richiedono flessibilità nei backup e nella gestione delle versioni. |
+| EXT4 | Maturo e stabile, è adatto ai servizi file tradizionali, ai dispositivi con risorse limitate e agli uffici che privilegiano la stabilità. |
+
+### Creare uno spazio di archiviazione
+
+1. Fai clic su **Create Storage**.
+2. Seleziona i dischi liberi. Il sistema calcola in tempo reale le modalità RAID disponibili e la capacità stimata.
+3. Seleziona la modalità di archiviazione o il tipo di RAID e verifica la capacità disponibile, quella riservata alla protezione dei dati e gli altri dettagli.
+4. Seleziona il formato del file system.
+5. Seleziona gli utenti che possono usare lo spazio di archiviazione e, se necessario, imposta una quota per gli utenti standard.
+6. Controlla il riepilogo e conferma di aver letto l’avviso sulla formattazione.
+7. Avvia la creazione e attendi il completamento della formattazione.
+
+<Callout title="Operazione a rischio" type="error">
+  La creazione, la modifica, l’espansione o la sostituzione di un volume può comportare la formattazione dei dischi selezionati e la cancellazione di tutti i dati che contengono. Una volta avviata l’operazione, non interrompere l’alimentazione, non riavviare il dispositivo e non inserire o rimuovere dischi. Esegui sempre prima un backup dei dati importanti.
+</Callout>
+
+## Scheda SSD Cache Acceleration
+
+La cache SSD memorizza i dati usati più spesso su SSD ad alta velocità e riduce i tempi di attesa per la lettura dagli HDD. Per usare questa funzione, il dispositivo deve avere almeno un SSD installato e libero.
+
+![Cache SSD](/images/it/settings-img/storage-ssd-cache.png)
+
+### Creare una cache SSD
+
+| Impostazione | Descrizione |
+| --- | --- |
+| Acceleration target | Seleziona il volume HDD da accelerare. |
+| Cache SSD | Seleziona un SSD libero. Se non ce ne sono, installane o liberane uno. |
+| Cache name | Usa il nome generato automaticamente o scegline uno in base all’uso previsto. |
+| Cache mode | Scegli una cache in sola lettura o in lettura e scrittura. |
+| Cache RAID | Se hai più SSD, puoi scegliere la modalità RAID della cache. |
+| Cache capacity | Usa la capacità massima o specifica una capacità personalizzata. Puoi assegnare lo spazio residuo ad altri volumi. |
+| Risk confirmation | Conferma di aver compreso i rischi legati alla creazione della cache, alla formattazione degli SSD e alle interruzioni di corrente con la cache in lettura e scrittura. |
+
+### Confronto tra le modalità di cache
+
+| Modalità | Descrizione |
+| --- | --- |
+| Sola lettura | Memorizza solo i dati letti di frequente. In caso di guasto dell’SSD o di interruzione di corrente, il rischio per i dati originali è ridotto. |
+| Lettura e scrittura | Accelera sia la lettura sia la scrittura e offre prestazioni migliori. Un guasto dell’SSD o un’interruzione improvvisa di corrente può compromettere i dati ancora da scrivere sul volume. |
+
+### Gestire la cache
+
+| Operazione | Descrizione |
+| --- | --- |
+| Visualizzare lo stato | Controlla nome, modalità, capacità, percentuale di richieste soddisfatte dalla cache e volume associato. |
+| Eliminare la cache | Dissocia la cache dal volume. Prima di eliminare una cache in lettura e scrittura, il sistema si assicura che i dati siano stati scritti sul volume. Nel frattempo non spegnere il dispositivo né rimuovere gli SSD. |
+| Riparare la cache | Se la cache è degradata o danneggiata, segui le istruzioni per ricollegare tutti i dischi della cache e tentare la riparazione. |
+| Assegnare una cache esistente | Usa la capacità residua di un pool di cache esistente per accelerare altri volumi. |
+
+<Callout title="Sicurezza dei dati" type="warn">
+  La creazione della cache SSD cancella i dati sugli SSD selezionati. La cache in lettura e scrittura richiede un’alimentazione affidabile. Un’interruzione improvvisa di corrente o un guasto dell’SSD può mettere a rischio i dati. Prima di rimuovere un SSD, elimina sempre la cache corrispondente dal sistema.
+</Callout>
+
+## Interpretare gli stati di archiviazione
+
+| Stato o indicatore | Significato | Intervento consigliato |
+| --- | --- | --- |
+| Normal | Il volume funziona normalmente in lettura e scrittura. | Continua a eseguire regolarmente i backup e i controlli di integrità dei dischi. |
+| Degraded | La ridondanza RAID è ridotta, ma in genere i dati sono ancora accessibili. | Esegui subito un backup dei dati, controlla i dischi del volume e ripara o sostituisci quelli guasti il prima possibile. |
+| Damaged (anomalia) | La struttura di archiviazione o uno dei dischi del volume presenta un’anomalia grave. | Evita ulteriori scritture, esegui un backup dei dati leggibili e contatta l’assistenza. |
+| Syncing (ripristino in corso) | È in corso la sincronizzazione o la ricostruzione del RAID. | Mantieni stabile l’alimentazione. Non riavviare il dispositivo, non interrompere l’alimentazione e non inserire o rimuovere dischi. |
+| Formatting | Formattazione in corso. | Attendi il completamento senza interrompere l’operazione. |
+| Read-only | Il sistema ha bloccato la scrittura per proteggere i dati dopo aver rilevato un rischio relativo alla connessione, al disco o al file system. | Controlla i dischi e le connessioni, esegui un backup dei dati e segui le istruzioni per la riparazione. |
+| Hot spare | Il disco è in attesa e può intervenire automaticamente nel ripristino in caso di guasto di un disco del volume. | Mantieni il disco di riserva in buone condizioni ed evita di destinarlo ad altri usi. |
+
+## Controlli prima della creazione o della modifica
+
+1. Assicurati che sui dischi selezionati non ci siano dati da conservare.
+2. Controlla lo stato di integrità dei dischi, la temperatura, le ore di funzionamento e i risultati S.M.A.R.T.
+3. Verifica che il numero di dischi, le interfacce e la capacità soddisfino i requisiti del RAID scelto.
+4. Verifica le stime della capacità disponibile, di quella riservata alla protezione dei dati e di quella inutilizzata.
+5. Arresta i backup, i download, le sincronizzazioni, i container, l’indicizzazione e le attività di scrittura nei database.
+6. Predisponi un gruppo di continuità o evita i periodi in cui l’alimentazione è instabile.
+7. Annota il nome del volume attuale, i numeri dei dischi che lo compongono e il percorso di montaggio.
+
+## Consigli per la scelta del RAID
+
+| Esigenza | Modalità consigliata |
+| --- | --- |
+| Massima capacità di un singolo disco senza esigenze di ridondanza | Basic |
+| Concatenare più dischi e aggiungerne altri in seguito | JBOD |
+| Massima velocità per cache temporanee e dati ricostruibili | RAID 0 |
+| Proteggere foto e documenti importanti con due dischi | RAID 1 |
+| Equilibrio tra capacità, prestazioni e protezione per la casa o un piccolo gruppo di lavoro | RAID 5 |
+| Maggiore tolleranza ai guasti con un numero sufficiente di dischi | RAID 6 |
+| Prestazioni elevate e protezione tramite mirroring | RAID 10 |
+
+<Callout title="Capacità disponibile" type="info">
+  La capacità disponibile del RAID dipende dalla parità, dal mirroring e dalle differenze di capacità tra i dischi. Se i dischi hanno capacità diverse, il calcolo si basa in genere sul disco più piccolo o sulle regole della modalità scelta. Per la decisione finale, fai riferimento alla capacità stimata indicata nella procedura guidata.
+</Callout>
+
+## Strategie per i dischi hot spare
+
+- **Hot spare globale o dedicato a un pool**. In caso di guasto di un disco dello spazio di archiviazione associato, il disco di riserva subentra automaticamente e riduce i tempi di ripristino.
+- **Quando usarlo**. È utile nelle installazioni remote dove è difficile sostituire subito un disco, per i volumi destinati ad attività critiche e per le configurazioni RAID 6/10 con molti dischi.
+- **Precauzioni**. Un disco hot spare non sostituisce un backup. Durante la sincronizzazione le prestazioni possono diminuire e il volume originale rimane in stato degradato fino al termine del ripristino.
+
+## Consigli per la scelta della cache SSD
+
+| Scenario | Consiglio |
+| --- | --- |
+| Accelerare soprattutto le letture ripetute dei dati più usati | Scegli la cache in sola lettura per ridurre i rischi. |
+| Ridurre i tempi di risposta in scrittura con un UPS disponibile | Valuta la cache in lettura e scrittura. |
+| Nessun UPS o dati di estrema importanza | Evita la cache in lettura e scrittura e dai priorità alle prestazioni degli HDD o del RAID. |
+| Più utenti accedono contemporaneamente alla stessa directory | La cache in sola lettura offre vantaggi particolarmente evidenti. |
+| Scritture casuali di molti file piccoli | Valuta le modalità di scrittura dell’applicazione e la durata degli SSD. |
+
+Durante la creazione o l’eliminazione di una cache in lettura e scrittura, il sistema potrebbe dover trasferire dagli SSD agli HDD i dati ancora da scrivere. Nel frattempo non spegnere o riavviare il dispositivo e non rimuovere gli SSD.

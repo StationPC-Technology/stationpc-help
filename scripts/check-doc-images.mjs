@@ -57,6 +57,15 @@ async function checkDocImages(page, origin) {
     );
   }
 
+  await visit('/it' + guide);
+  await page.click(trigger);
+  const italianWidth = await checkOpen();
+  await page.click(modal + ' button[aria-label="Ingrandisci"]');
+  await page.waitForFunction((width) => document.querySelector('dialog.doc-viewer img').getBoundingClientRect().width > width, italianWidth);
+  await page.click(modal + ' button[aria-label="Riduci"]');
+  await page.click(modal + ' button[aria-label="Chiudi"]');
+  await checkClosed();
+
   await visit('/zh' + guide);
   await page.focus(trigger);
   const scroll = await page.evaluate(() => scrollY);

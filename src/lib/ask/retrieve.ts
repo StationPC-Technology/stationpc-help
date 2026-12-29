@@ -8,10 +8,15 @@ const filler = new Set(
   'the and for what how can you your do does is are to my this that in an of with from please about page it on i a de le la des les der die das ich wie und el los que en 如何 怎么 怎样 可以 什么 我 的 了 吗 在 要 是 有 这 个 一个 这个 请 问 一下 什么样 哪些 该 需要 进行 到 和'.split(' '),
 );
 
+const italianFiller = new Set(
+  'come posso faccio per il lo la gli le un una uno di del della dei delle da al alla e o su sul sulla con che cosa è si mi mio mia miei'.split(' '),
+);
+
 function keywords(value: string, locale: string) {
   const words = new Intl.Segmenter(locale, { granularity: 'word' }).segment(value.normalize('NFKC').toLowerCase());
   const terms = new Set<string>();
   for (const { segment, isWordLike } of words) {
+    if (locale === 'it' && italianFiller.has(segment)) continue;
     if (isWordLike && !filler.has(segment) && segment.length <= 48) terms.add(segment);
     if (terms.size >= 12) break;
   }

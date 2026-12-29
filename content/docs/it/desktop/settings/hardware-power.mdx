@@ -1,0 +1,134 @@
+---
+sourceHash: 8c707ed95882
+title: Hardware e alimentazione
+description: Configura il segnalatore acustico, la ventola di raffreddamento, la compressione della memoria, l’accensione e lo spegnimento automatici e la sospensione dei dischi
+---
+
+La pagina Hardware & Power comprende le schede **General** e **Power**. In General puoi regolare i segnali acustici, il raffreddamento e la compressione della memoria. In Power puoi configurare il comportamento al ritorno della corrente, la riattivazione tramite rete, l’accensione e lo spegnimento programmati e la sospensione dei dischi.
+
+## Impostazioni generali
+
+![Impostazioni generali dell’hardware con la finestra di selezione della modalità della ventola](/images/it/settings-img/hardware-general.png)
+
+### Segnalatore acustico
+
+Fai clic su Buzzer e seleziona gli eventi che devono attivare il segnale acustico.
+
+| Categoria | Evento | Descrizione |
+| --- | --- | --- |
+| General | Device power on | Il dispositivo emette un segnale all’accensione. |
+| General | Device power off | Il dispositivo emette un segnale durante lo spegnimento. |
+| General | One-click backup success | Il dispositivo segnala il completamento del backup con un clic. |
+| Device error | Temperature too high | L’allarme scatta quando la temperatura del dispositivo supera la soglia di sicurezza. |
+| Device error | Storage space error | L’allarme segnala un’anomalia di un volume di archiviazione o di un disco. |
+| Device error | Fan error | L’allarme segnala l’arresto o il malfunzionamento della ventola. |
+
+Dopo il salvataggio, solo gli eventi selezionati attivano il segnalatore acustico. Se il dispositivo si trova in camera da letto o in un ambiente silenzioso, puoi mantenere attivi solo gli avvisi per gli errori più gravi.
+
+### Ventola di raffreddamento
+
+Fai clic su Cooling Fan per scegliere la modalità di funzionamento della ventola.
+
+| Modalità | Descrizione |
+| --- | --- |
+| Auto | Regola automaticamente la velocità in base alla temperatura del dispositivo, bilanciando raffreddamento e rumorosità. È adatta alla maggior parte degli usi quotidiani. |
+| Full Speed | Mantiene la ventola alla velocità massima per ottenere il massimo raffreddamento, con un aumento del rumore. Usala temporaneamente in caso di carico elevato, temperature ambientali alte o problemi di raffreddamento. |
+
+Il riquadro mostra la modalità attiva, ad esempio `Current Mode: Auto`.
+
+### Compressione della memoria
+
+| Opzione | Descrizione |
+| --- | --- |
+| Interruttore Memory Compression | Attiva la compressione per liberare memoria, velocizzare la lettura dei dati e migliorare l’efficienza del sistema. |
+
+La compressione usa una piccola parte delle risorse della CPU per aumentare la memoria disponibile. Per l’uso quotidiano, mantieni l’impostazione predefinita. Se le attività impegnano molto la CPU ma richiedono poca memoria, regola l’impostazione in base ai risultati dei test delle prestazioni.
+
+## Alimentazione
+
+![Scheda Power con le opzioni di accensione, spegnimento e sospensione dei dischi](/images/it/settings-img/power.png)
+
+### Accensione automatica al ritorno della corrente
+
+| Opzione | Descrizione |
+| --- | --- |
+| Power On When Power Returns | Il dispositivo si avvia automaticamente al ripristino dell’alimentazione esterna. È utile se usi un UPS affidabile o se il dispositivo deve riavviarsi senza intervento manuale. |
+
+### Riattivazione tramite rete
+
+| Opzione | Descrizione |
+| --- | --- |
+| Wake On LAN (WOL) | Puoi riattivare il dispositivo spento o in sospensione con un Magic Packet inviato sulla LAN. La scheda di rete, la scheda madre e la configurazione di rete del router devono supportare questa funzione. |
+
+### Accensione e spegnimento programmati
+
+| Opzione | Descrizione |
+| --- | --- |
+| Interruttore Scheduled Power On / Off | Attivalo per accendere o spegnere automaticamente il dispositivo agli orari programmati. Alla prima attivazione, il sistema ti guida nella creazione della prima pianificazione. |
+| Add Schedule | Aggiungi una pianificazione. |
+| Day | Scegli tutti i giorni o singoli giorni della settimana, dal lunedì alla domenica. |
+| Time | Imposta l’ora di esecuzione. |
+| Action | Scegli se accendere o spegnere il dispositivo. |
+| Actions | Modifica o elimina una pianificazione esistente. |
+
+Puoi impostare più pianificazioni che si ripetono ogni settimana. Il sistema verifica se ci sono voci duplicate o non valide. Per l’accensione automatica, assicurati che il dispositivo sia alimentato e che le impostazioni del BIOS o del firmware consentano l’avvio programmato.
+
+### Sospensione dei dischi
+
+La sospensione è disponibile solo per i dischi meccanici che la supportano. Puoi configurarla separatamente per i dischi interni ed esterni. Il disco di sistema potrebbe non supportarla.
+
+| Opzione | Descrizione |
+| --- | --- |
+| Enable Internal Disk Sleep | Attiva la sospensione dei dischi interni. |
+| Enable External Disk Sleep | Attiva la sospensione dei dischi esterni. |
+| Wake Internal Disks When a User Logs In | Riattiva automaticamente i dischi interni quando un utente accede al sistema. |
+| Wake External Disks When a User Logs In | Riattiva automaticamente i dischi esterni quando un utente accede al sistema. |
+| Idle Time | Scegli dopo quanto tempo di inattività sospendere i dischi. Puoi impostare 10, 20 o 30 minuti oppure 1, 2 o 3 ore. |
+
+<Callout title="Nota" type="info">
+  Gli accessi frequenti possono impedire la sospensione dei dischi. Se i backup, l’indicizzazione, i download, le registrazioni di videosorveglianza o le applicazioni nei container leggono o scrivono dati di continuo, aumenta il tempo di inattività o attiva la sospensione solo per i dischi non essenziali.
+</Callout>
+
+## Scelta degli avvisi acustici
+
+| Scenario | Consiglio |
+| --- | --- |
+| Sala server o ufficio | Mantieni attivi gli avvisi di temperatura eccessiva e di errori della ventola o dello spazio di archiviazione. |
+| Camera da letto o soggiorno silenzioso | Mantieni attivi solo gli avvisi di errore grave e disattiva i segnali di accensione e spegnimento. |
+| Installazione remota non presidiata | Attiva tutti gli avvisi di errore per rilevare subito il surriscaldamento o le anomalie di archiviazione. |
+| Backup con un clic particolarmente importante | Mantieni attivo il segnale di completamento del backup. |
+
+## Scelta della modalità della ventola
+
+| Condizione | Consiglio |
+| --- | --- |
+| Uso domestico normale o carico ridotto di notte | Seleziona Auto. |
+| Temperatura ambiente elevata, download a pieno carico, attività dei container o dell’AI | Seleziona Full Speed. |
+| Avviso di errore della ventola | Spegni prima il dispositivo e controlla la ventola. Non lasciare la ventola alla massima velocità per mascherare un guasto. |
+
+## Combinazioni di impostazioni di alimentazione
+
+| Obiettivo | Combinazione consigliata |
+| --- | --- |
+| Ridurre i consumi domestici in determinate fasce orarie | Programma lo spegnimento e riattiva il dispositivo manualmente o tramite rete. |
+| Ripristinare automaticamente il servizio dopo un’interruzione di corrente | Attiva Power On When Power Returns. |
+| Eseguire la manutenzione da remoto | Combina WOL con una LAN o VPN affidabile e un indirizzo IP statico o una prenotazione DHCP. |
+| Mantenere attivi i servizi essenziali | Usa con cautela le pianificazioni e configura un UPS e un sistema di archiviazione ridondante. |
+
+## Precauzioni per l’accensione e lo spegnimento programmati
+
+- Verifica che l’hardware e il firmware del dispositivo supportino l’accensione automatica.
+- Prima di spegnere il dispositivo, assicurati di poter interrompere backup, sincronizzazioni, download, indicizzazione, registrazioni e attività dei container.
+- Non programmare l’accensione e lo spegnimento alla stessa ora.
+- Ricontrolla manualmente le pianificazioni anche se il sistema verifica la presenza di duplicati.
+- Usa NTP per mantenere l’ora esatta ed evitare che le attività vengano eseguite a orari diversi da quelli previsti.
+
+## Risoluzione dei problemi di sospensione dei dischi
+
+| Problema | Verifiche |
+| --- | --- |
+| Il disco non entra mai in sospensione | Verifica se Log Center, i backup, l’indicizzazione, i container, la videosorveglianza o i download accedono continuamente al disco. |
+| Il disco si riattiva e si sospende spesso | Controlla se il tempo di inattività è troppo breve o se i client interrogano periodicamente i servizi SMB o WebDAV. |
+| L’accesso è lento dopo la sospensione | Il ritardo è dovuto al tempo necessario per riattivare il disco. Puoi ridurre il tempo di inattività o disattivare la sospensione. |
+| Il disco esterno non entra in sospensione | Verifica che il disco esterno e il bridge USB supportino la sospensione. |
+| Il disco di sistema non entra in sospensione | Il disco di sistema deve in genere garantire la continuità dei servizi e potrebbe non supportare la sospensione. |

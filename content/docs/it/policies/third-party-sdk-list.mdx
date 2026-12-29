@@ -1,0 +1,44 @@
+---
+sourceHash: ff6cf8221e91
+title: 'Elenco dei dati personali condivisi con terzi'
+description: Elenco dei dati personali condivisi da StationHub con terzi
+---
+
+Aggiornato il 20 ottobre 2026
+
+La versione mobile di StationHub utilizza alcuni componenti open source e servizi di terzi per le notifiche, la riproduzione di contenuti multimediali, la scansione di codici, la diagnosi degli arresti anomali, l’analisi del prodotto e le connessioni remote. Per ciascun componente attualmente integrato nella versione mobile, il presente elenco indica la funzione, le circostanze di esecuzione, i dati trattati e l’eventuale trasmissione di dati all’esterno del dispositivo. L’ambito del trattamento può variare in seguito a modifiche delle versioni dei componenti e delle informative dei fornitori. Fa fede l’ultima informativa pubblicata da ciascun fornitore.
+
+## 1. Componenti eseguiti in locale
+
+I seguenti componenti vengono eseguiti prevalentemente in locale sul telefono e non inviano dati personali ai server dei rispettivi responsabili della manutenzione.
+
+| Componente | Circostanze d’uso | Dati a cui può accedere | Modalità di trattamento |
+| --- | --- | --- | --- |
+| `flutter_local_notifications` 19.4.1 / `com.dexterous.flutterlocalnotifications` | Notifiche sull’avanzamento del backup, sul numero di elementi rimanenti e sul completamento delle attività | Autorizzazione alle notifiche, contenuto delle notifiche da visualizzare | Notifiche generate in locale sul dispositivo |
+| `audio_service` / `com.ryanheise.audioservice` | Riproduzione in background o mantenimento delle attività in esecuzione durante il backup | Autorizzazioni relative alle notifiche e all’esecuzione in background | Integrazione locale senza trasmissione a server di terzi |
+| `flutter_vlc_player` 7.4.2 / `MobileVLCKit` 3.6.1b1 | Riproduzione nell’app dei video sul NAS e cambio di orientamento in base alla rotazione | Stato della riproduzione video, accelerometro e giroscopio | Riproduzione sul dispositivo senza invio dei video ai responsabili della manutenzione del componente |
+| `flutter_scankit` 2.0.3 / `com.huawei.hms:scanplus:2.12.0.301` | Aggiunta di dispositivi, accesso o associazione mediante scansione di un codice | Immagini della fotocamera, dati di base del dispositivo necessari al funzionamento | Il riconoscimento dei codici QR e a barre avviene preferibilmente sul dispositivo. Per la disponibilità di HMS e le regole di trattamento si rimanda all’[Informativa sulla privacy di Huawei HMS Core](https://consumer.huawei.com/cn/privacy/hms-core-statement/) |
+| `mobile_scanner` 6.x / iOS `GoogleMLKit/BarcodeScanning` 7.0.0 / Android `com.google.mlkit:barcode-scanning` 17.3.0 | Scansione di codici su iOS e metodo di scansione alternativo su Android | Immagini della fotocamera, dati del dispositivo o dati diagnostici descritti nell’informativa sulla privacy del fornitore | Riconoscimento delle immagini sul dispositivo. Per l’ambito di applicazione e le regole dei servizi Google si rimanda alle [Norme sulla privacy di Google](https://policies.google.com/privacy) |
+
+## 2. Componenti che richiedono la trasmissione di dati al fornitore
+
+| Servizio o SDK | Condizione di attivazione | Dati trasmessi o trattati | Finalità e informative pubbliche |
+| --- | --- | --- | --- |
+| Sentry (`sentry_flutter` 8.14.2 / Sentry HybridSDK 8.46.0) | Arresto anomalo o anomalia dell’app | Modello del dispositivo, versione del sistema, identificativo del dispositivo, registri degli errori e degli arresti anomali, informazioni di rete tra cui l’indirizzo IP | Individuazione dei guasti e analisi della stabilità. Si veda l’[Informativa sulla privacy di Sentry](https://sentry.io/legal/privacy/) |
+| PostHog (`posthog_flutter` 5.0.0 / PostHog iOS 3.30.1) | Uso di funzioni dell’app che genera eventi statistici | Identificativo del dispositivo (ulid/SN del dispositivo), informazioni sul dispositivo e sulla rete, eventi relativi alle funzioni | Comprendere l’uso delle funzioni e le sequenze di operazioni. La riproduzione delle sessioni è disattivata. Si veda l’[Informativa sulla privacy di PostHog](https://posthog.com/privacy) |
+| Tunnel P2P peergine (`pg_lib_tunnel`, Android `pgjnitunnel.jar` / libreria nativa iOS) | L’utente attiva la connessione remota e accede al NAS tramite P2P o relay | Numero di serie o identificativo del dispositivo (SN, UDID), indirizzo IP, porta e informazioni di rete necessarie alla negoziazione della connessione | Stabilire un canale di accesso alla rete interna tramite attraversamento del NAT o relay. Gli indirizzi dei relay sono `p2p.t-firefly.net` e `us.p2prelay.t-firefly.net`. Non è disponibile un’informativa sulla privacy autonoma e pubblica |
+
+Sentry, PostHog e peergine trattano dati solo all’attivazione della funzione corrispondente o al verificarsi del relativo evento. La sola installazione dell’app non comporta la lettura da parte nostra dei file privati sul NAS. L’eventuale trasmissione del contenuto dei file dipende dalle funzioni attivate dall’utente, dalle autorizzazioni concesse e dalle regole del servizio di destinazione.
+
+## 3. Limiti della condivisione e scelte dell’utente
+
+1. I componenti di terzi trattano solo i dati necessari alle funzioni indicate nel presente elenco e non li utilizzano per finalità commerciali autonome estranee a tali funzioni.
+2. L’utente può disattivare le notifiche, l’analisi del prodotto, la connessione remota o le relative autorizzazioni di sistema. In tal caso, le funzioni corrispondenti potrebbero risultare indisponibili.
+3. I servizi di terzi possono modificare le modalità di trattamento in funzione della versione, dell’area geografica o di variazioni dell’infrastruttura o delle informative. In tal caso fanno fede le comunicazioni ufficiali dei rispettivi fornitori.
+4. Per esercitare i propri diritti in materia di dati personali, l’utente è invitato a consultare innanzitutto l’informativa pubblicata dal fornitore interessato. Per le richieste relative all’account StationHub, al dispositivo o alle funzioni dell’app, può contattarci all’indirizzo `service@spcnasos.com`.
+
+## 4. Documenti correlati
+
+- [Informativa sulla privacy](./privacy-policy)
+- [Elenco dei trattamenti di dati personali](./personal-information-processing-list)
+- [Informativa sulla richiesta e sull’uso delle autorizzazioni dell’app](./permission-usage-statement)

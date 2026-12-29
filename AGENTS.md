@@ -23,7 +23,7 @@ This guide applies to the entire repository. The public help center at `https://
 | Path | Purpose |
 | --- | --- |
 | `content/docs/zh/` | Sole source for hand-authored MDX pages and navigation in `meta.json` |
-| `content/docs/{zh-Hant,en,ja,ko,de,fr,es}/` | Seven translated trees generated from the Chinese source |
+| `content/docs/{zh-Hant,en,ja,ko,de,fr,es,it}/` | Eight translated trees generated from the Chinese source |
 | `public/images/common/`, `public/images/<lang>/` | English reference images and localized images, including Chinese under `zh/` |
 | `locales.json` | Single source of truth for the source, default, and supported locales |
 | `src/lib/i18n.ts` | Fumadocs i18n configuration, display names, HTML language tags, and search tokenization |
@@ -83,14 +83,14 @@ Use the `translate-docs` skill whenever the user requests translation or synchro
 
 ### Adding a locale
 
-Update `locales.json`, `localeConfigs` in `src/lib/i18n.ts`, the glossary, and the translation workflow's language notes. Then generate the complete translation tree. Content checks and image fallback already read `locales.json`. Keep the language list there. For CJK search, also check the `Intl.Segmenter` mapping in `src/lib/search-tokenizers.ts`.
+Update `locales.json`, `localeConfigs` in `src/lib/i18n.ts`, the Fumadocs preset in `src/lib/layout.shared.tsx`, UI dictionaries, search probes in `scripts/check-urls.mjs`, the glossary, and the translation workflow's language notes. Then generate the complete translation tree. Content checks and image fallback already read `locales.json`. Keep the language list there. For CJK search, also check the `Intl.Segmenter` mapping in `src/lib/search-tokenizers.ts`.
 
 Some older internal guides show outdated locale settings or examples written directly in English. When they conflict with current practice, follow this guide, `locales.json`, and the current implementation.
 
 ## Images, routes, and locales
 
 - **Use the page's own locale prefix in every MDX image URL.** Examples include `/images/zh/...`, `/images/zh-Hant/...`, and `/images/en/...`. Never reference `/images/common/...` directly from MDX.
-- Store English reference images in `public/images/common/`. Add or remove localized screenshots at the same relative path under `public/images/<lang>/` without changing the MDX. The `afterFiles` rewrite in `next.config.mjs` serves the local file first and falls back to the English image when missing.
+- Store English reference images in `public/images/common/`. Italian uses existing English overrides in `public/images/en/` before falling back to common because some legacy common images show Chinese controls. Add or remove localized screenshots at the same relative path under `public/images/<lang>/` without changing the MDX. The `afterFiles` rewrite in `next.config.mjs` serves the local file first and falls back to the English image when missing.
 - Keep path rewriting out of `src/components/mdx.tsx`. Preserve `remarkImageOptions: { useImport: false, onError: 'ignore' }` so builds can handle missing localized files.
 - English (`en`) is the default locale. Public English URLs omit the locale prefix. For example, `/desktop` rewrites internally to `/en/desktop`, and explicit `/en/desktop` redirects to `/desktop`. Other locales retain their prefixes, as in `/zh/desktop`. Use current routes for new links and preserve relative links and `createRelativeLink` resolution. The old `/docs` prefix remains available via redirects.
 - Keep `src/proxy.ts` under `src/`. Handle the `.md` suffix and Markdown content negotiation before i18n. The proxy matcher must include document requests ending in `.md` and exclude `/api/`, `/images/`, Next.js static assets, and site-wide LLM text endpoints.

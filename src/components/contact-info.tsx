@@ -34,7 +34,7 @@ function Item({ item }: { item: ContactItem }) {
 
 /**
  * 联系我们正文。桌面式与便携式共用同一份渠道信息，各自在自己的产品域下渲染，
- * 这样侧栏不会因为点「联系我们」而跳出产品（八个语言的文案在 contact-copy.ts）。
+ * 这样侧栏不会因为点「联系我们」而跳出产品（各语言的文案在 contact-copy.ts）。
  */
 export function ContactInfo({ locale }: { locale: string }) {
   const t = getContactStrings(locale);

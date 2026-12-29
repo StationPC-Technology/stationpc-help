@@ -1,9 +1,8 @@
 import { defineI18n } from 'fumadocs-core/i18n';
 import locales from '../../locales.json';
 
-// 语言清单单一来源是根目录 locales.json（新增语言只改它 + 下面的 localeConfigs
-// 元数据 + glossary.json）。`content/docs/zh/**` 是唯一人工编写的源语言，其余
-// 语言由 LLM 翻译流程（.agents/skills/translate-docs）生成。
+// 语言清单单一来源是根目录 locales.json（新增语言步骤见 AGENTS.md）。
+// `content/docs/zh/**` 是唯一人工编写的源语言，其余语言由 LLM 翻译流程（.agents/skills/translate-docs）生成。
 export const languages: readonly string[] = locales.languages;
 export const defaultLanguage: string = locales.default;
 export const sourceLanguage: string = locales.source;
@@ -20,7 +19,8 @@ export const localeConfigs = [
   { id: 'de', tag: 'de', displayName: 'Deutsch', direction: 'ltr', search: 'english' },
   { id: 'fr', tag: 'fr', displayName: 'Français', direction: 'ltr', search: 'english' },
   { id: 'es', tag: 'es', displayName: 'Español', direction: 'ltr', search: 'english' },
-];
+  { id: 'it', tag: 'it', displayName: 'Italiano', direction: 'ltr', search: 'italian' },
+] as const;
 
 export type LocaleConfig = (typeof localeConfigs)[number];
 

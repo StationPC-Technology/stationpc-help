@@ -1,0 +1,135 @@
+---
+sourceHash: 45f56f986f89
+title: Accesso remoto
+description: Configura l’accesso remoto tramite Station ID e il DDNS e scopri come scollegare l’account
+---
+
+La pagina Remote Access comprende le schede **Remote Access** e **DDNS**. Usa Station ID per accedere rapidamente tramite il servizio di inoltro ufficiale. Se hai già un dominio e vuoi associarlo al tuo indirizzo IP pubblico, usa il DDNS.
+
+## Accesso remoto tramite Station ID
+
+![Accesso remoto tramite Station ID](/images/it/settings-img/remote-access.png)
+
+### Impostazioni di base
+
+| Funzione o campo | Descrizione |
+| --- | --- |
+| Station ID Remote Access | Attiva questa opzione per accedere al dispositivo da remoto tramite Internet. Prima di attivarla o disattivarla, devi verificare la tua identità e accettare il contratto con l’utente e l’informativa sulla privacy. |
+| Station ID | Identificativo per l’accesso remoto. Usa da 4 a 30 caratteri, solo cifre, lettere minuscole e trattini. Il primo e l’ultimo carattere non possono essere trattini. |
+| Bind Email | Mostra l’indirizzo email dell’account associato per l’accesso remoto. Devi associare un indirizzo email prima di attivare l’accesso remoto. |
+| Modifica | Fai clic su Station ID o sul comando di modifica per cambiare l’ID. Se l’ID è già in uso, scegline un altro. |
+
+### Modalità di accesso remoto
+
+| Metodo | Come usarlo |
+| --- | --- |
+| Web | Apri `https://scnas.cloud/<Station ID>/web` nel browser. |
+| Client | Inserisci lo Station ID nel client StationNAS o StationHub per aggiungere il dispositivo e accedervi. |
+
+### Scollegare l’account
+
+Per proteggere il tuo account, accedi all’account StationCloud associato prima di scollegare il dispositivo.
+
+1. Apri `login.stationpc.com` nel browser.
+2. Accedi all’account associato al dispositivo.
+3. Apri My Devices oppure la sezione di gestione dei dispositivi nell’app.
+4. Seleziona il dispositivo in uso e scollegalo dall’account.
+
+<Callout title="Attenzione" type="warn">
+  Se disattivi l’accesso remoto, la connessione remota in corso si interrompe. Dopo aver scollegato l’account, per usare di nuovo l’accesso remoto devi ripetere l’associazione e completare la verifica.
+</Callout>
+
+## DDNS
+
+Il DDNS controlla periodicamente l’indirizzo IP pubblico e comunica le variazioni al provider DNS. Se non hai ancora configurato il servizio, l’elenco è vuoto. Fai clic su **Add Config** per aggiungere una configurazione.
+
+![Scheda DDNS senza configurazioni e pulsante Add Config](/images/it/settings-img/ddns.png)
+
+### Elenco delle configurazioni
+
+| Campo | Descrizione |
+| --- | --- |
+| Provider | Provider DNS, ad esempio Cloudflare, DNSPod.cn, No-IP.com, Duck DNS, FreeDNS, ChangeIP.com o DynDNS. Il server fornisce l’elenco dei provider disponibili. |
+| Domain | Nome di dominio associato al record DDNS corrente. |
+| Status | Aggiornato, disattivato, non connesso, connessione in corso o errore. |
+| Ultimo aggiornamento | Data e ora dell’ultimo controllo o dell’ultima sincronizzazione dell’IP. |
+| Azioni | Puoi modificare, aggiornare subito, attivare, disattivare o eliminare la configurazione. L’eliminazione è irreversibile. |
+
+### Aggiungere o modificare una configurazione
+
+#### Impostazioni di base
+
+| Campo | Obbligatorio | Descrizione |
+| --- | --- | --- |
+| Provider | Sì | Seleziona il provider DNS. Dopo aver aggiunto la configurazione non puoi cambiare direttamente il provider. |
+| Domain | Sì | Inserisci il nome di dominio completo. Deve avere un formato valido ed essere diverso da quelli già usati nelle altre configurazioni DDNS. |
+| AccessKey / API Token / Account | Dipende dal provider | Account o AccessKey richiesto dal provider. Il nome del campo varia in base al provider. |
+| SecretKey / API Secret / Password | Dipende dal provider | Chiave segreta del provider. Quando modifichi la configurazione, lascia vuoto il campo per continuare a usare la chiave salvata. |
+| IPv4 | Almeno uno tra IPv4 e IPv6 | L’opzione predefinita Auto mostra l’indirizzo IPv4 pubblico rilevato. Puoi anche scegliere l’indirizzo di un’interfaccia o un indirizzo personalizzato per il rilevamento. |
+| IPv6 | Almeno uno tra IPv4 e IPv6 | Disattivato per impostazione predefinita. Puoi rilevare automaticamente l’IPv6 pubblico, usare l’IPv6 di un’interfaccia o specificare un indirizzo personalizzato per il rilevamento. |
+
+<Callout title="Se usi una VPN" type="info">
+  La pagina segnala che, con una VPN attiva, il rilevamento dell’indirizzo IP esterno potrebbe essere impreciso. Disattiva temporaneamente la VPN e ripeti la configurazione oppure inserisci manualmente l’indirizzo IP esterno corretto.
+</Callout>
+
+#### Altre impostazioni
+
+| Campo | Descrizione |
+| --- | --- |
+| Update interval | Controlla se l’IP è cambiato a intervalli di 1, 5, 10, 15, 30 o 60 minuti. |
+| Test connection | Verifica subito la configurazione. Il risultato indica se il servizio è disconnesso, in fase di connessione, aggiornato o in errore. |
+
+#### Opzioni in fondo alla pagina
+
+| Opzione | Descrizione |
+| --- | --- |
+| Enable configuration | Attiva o disattiva questa configurazione DDNS. |
+
+<Callout title="Prerequisiti" type="warn">
+  Il DDNS gestisce solo la risoluzione dei nomi di dominio e non consente di attraversare automaticamente il NAT del router. Per accedere al NAS da Internet, configura anche l’inoltro delle porte sul router oppure usa l’accesso remoto tramite Station ID. Proteggi sempre i servizi esposti a Internet con HTTPS, password robuste e verifica in due passaggi.
+</Callout>
+
+## Regole per l’uso di Station ID
+
+| Aspetto | Descrizione |
+| --- | --- |
+| Caratteri ammessi | Da 4 a 30 caratteri tra lettere minuscole, cifre e trattini. Non inserire trattini all’inizio o alla fine. |
+| Unicità | Non puoi riutilizzare un ID già assegnato a un altro dispositivo. |
+| Requisiti per la creazione | Devi attivare il servizio di accesso remoto e completare l’associazione. |
+| Effetto della modifica | Gli indirizzi precedenti per il browser e il client smettono subito di funzionare. Usa il nuovo ID. |
+| Sicurezza | Lo Station ID non sostituisce la password. Devi comunque accedere con un account locale del dispositivo. |
+| Effetto della disassociazione | L’accesso remoto rimane indisponibile finché non ripeti l’associazione. |
+
+## Come attivare l’accesso remoto
+
+1. Configura un indirizzo email funzionante in Notification Settings.
+2. Associa l’indirizzo email in Remote Access e completa la verifica.
+3. Imposta uno Station ID conforme alle regole.
+4. Accetta il contratto con l’utente e l’informativa sulla privacy.
+5. Attiva il servizio di accesso remoto.
+6. Prova ad accedere da una rete esterna tramite browser o client.
+7. Per maggiore sicurezza, attiva HTTPS e la verifica in due passaggi e usa una password robusta.
+
+## Dettagli dei campi DDNS
+
+| Campo | Descrizione |
+| --- | --- |
+| Provider | Determina l’indirizzo dell’API DNS e i campi di autenticazione. Evita di ricreare la configurazione senza necessità. Non puoi cambiare direttamente il provider durante la modifica. |
+| Domain | Inserisci il nome completo di un dominio già gestito dal provider selezionato. |
+| AccessKey / API Token | Credenziale rilasciata dal provider per le operazioni DNS. Assegna solo le autorizzazioni DNS strettamente necessarie. |
+| SecretKey / API Secret | Chiave associata ad AccessKey. Durante la modifica, lascia vuoto il campo per mantenere la chiave salvata. |
+| Rilevamento automatico IPv4 | Usa un servizio pubblico per rilevare l’indirizzo IPv4 pubblico. |
+| Indirizzo IPv4 dell’interfaccia | Usa l’indirizzo dell’interfaccia specificata sul dispositivo. È adatto alle reti con IP pubblico fisso. |
+| URL personalizzato per IPv4 | Usa un servizio personalizzato che restituisce l’IP. È utile nelle reti con NAT o proxy. |
+| IPv6 | Disattivato per impostazione predefinita. Puoi usare il rilevamento automatico o l’indirizzo di un’interfaccia. |
+| Update interval | Un intervallo più breve rende più rapido l’aggiornamento ma aumenta la frequenza delle richieste. |
+
+## Risoluzione dei problemi DDNS
+
+| Problema | Verifiche |
+| --- | --- |
+| Test di connessione non riuscito | Controlla AccessKey e Secret, il provider che gestisce il dominio, le autorizzazioni API e la connessione di rete del server. |
+| L’IP associato al dominio non cambia | Controlla la cache DNS locale e il TTL. Verifica che il servizio di rilevamento ottenga l’IP pubblico corretto. |
+| Il dominio viene risolto correttamente ma l’accesso non riesce | Controlla l’inoltro delle porte sul router, il firewall, la porta del servizio ed eventuali blocchi da parte dell’ISP. |
+| Rilevamento errato con VPN | Disattiva temporaneamente la VPN o usa un indirizzo personalizzato per rilevare l’IP. |
+| IPv6 non disponibile | Controlla il prefisso IPv6 del router o dell’operatore, l’indirizzo dell’interfaccia e le regole di autorizzazione del firewall. |

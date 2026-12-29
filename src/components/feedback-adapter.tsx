@@ -1,25 +1,35 @@
 'use client';
 
-import { Feedback as FumadocsFeedback } from './feedback/client';
+import { Feedback as FumadocsFeedback, type FeedbackLabels } from './feedback/client';
 import { captureAnalytics } from './analytics';
 
-export function Feedback({ locale, path, title }: { locale: string; path: string; title: string }) {
-  const labels = locale === 'zh'
-    ? {
-        question: '这篇指南怎么样？',
-        good: '不错',
-        bad: '不好',
-        placeholder: '请留下你的反馈...',
-        submit: '提交',
-        thankYou: '感谢你的反馈！',
-        submitAgain: '再次提交',
-        submitFailed: '提交失败，请稍后重试。',
-      }
-    : undefined;
+const localizedLabels: Record<string, FeedbackLabels> = {
+  zh: {
+    question: '这篇指南怎么样？',
+    good: '不错',
+    bad: '不好',
+    placeholder: '请留下你的反馈...',
+    submit: '提交',
+    thankYou: '感谢你的反馈！',
+    submitAgain: '再次提交',
+    submitFailed: '提交失败，请稍后重试。',
+  },
+  it: {
+    question: 'Questa guida ti è stata utile?',
+    good: 'Sì',
+    bad: 'No',
+    placeholder: 'Lascia un commento…',
+    submit: 'Invia',
+    thankYou: 'Grazie per il tuo contributo!',
+    submitAgain: 'Invia un altro commento',
+    submitFailed: 'Invio non riuscito. Riprova più tardi.',
+  },
+};
 
+export function Feedback({ locale, path, title }: { locale: string; path: string; title: string }) {
   return (
     <FumadocsFeedback
-      labels={labels}
+      labels={localizedLabels[locale]}
       onSendAction={async (feedback) => {
         const response = await fetch('/api/feedback', {
           method: 'POST',

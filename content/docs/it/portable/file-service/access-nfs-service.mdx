@@ -1,0 +1,123 @@
+---
+sourceHash: f5bb4a44fd86
+title: "Come accedo ai file di PocketCloud tramite NFS?"
+---
+
+NFS (Network File System) è un protocollo efficiente per la condivisione di file in rete. È molto usato per condividere file, eseguire il backup e il ripristino dei dati, archiviare contenuti multimediali e accedervi. PocketCloud offre un servizio NFS sicuro, veloce e facile da usare, con opzioni di configurazione flessibili per le diverse esigenze degli utenti.
+
+---
+
+**Funzioni principali**
+
+1. Condivisione di file. Più utenti e sistemi possono accedere allo stesso file system condividendo file e cartelle in rete.
+2. Archiviazione di contenuti multimediali. Puoi archiviare file audio, video e immagini e accedervi tramite NFS.
+3. Compatibilità multipiattaforma. NFS consente di condividere file tra sistemi operativi diversi, tra cui Linux, Windows e macOS.
+4. Prestazioni elevate. NFS offre ottime prestazioni con file di piccole e medie dimensioni, soprattutto in lettura sequenziale.
+
+---
+
+## Attiva NFS
+
+Per impostazione predefinita, NFS è disattivato. Per attivarlo manualmente, segui questi passaggi.
+
+1. Nell’app, apri la pagina **File Services**.<br />
+2. Tocca **NFS Service**.<br />
+3. Attiva l’**interruttore** per abilitare il **servizio NFS**.<br />
+<img src="/images/it/portable/file-service/access-nfs-service/2-1.png" width="230" height="500" />
+<img src="/images/it/portable/file-service/access-nfs-service/2-2.png" width="230" height="500" />
+<img src="/images/it/portable/file-service/access-nfs-service/2-3.png" width="230" height="500" />
+
+---
+
+## Accesso da Windows
+
+>⚠️ **Windows Home** non supporta **NFS** per impostazione predefinita. Prima di procedere, passa a **Windows Pro** o **Windows Enterprise**.
+
+> Per accedere al servizio **NFS** da **Windows**, configura il sistema come segue.
+
+1. Apri il **Pannello di controllo**.
+2. Fai clic su **Programmi**.
+<img src="/images/it/portable/file-service/access-nfs-service/3-1.png" width="100%" height="100%" />
+
+3. Fai clic su **Attiva o disattiva funzionalità di Windows**.
+<img src="/images/it/portable/file-service/access-nfs-service/3-2.png" width="100%" height="100%" />
+
+4. Seleziona tutte le opzioni in **Servizi per NFS** e fai clic su **OK**.
+<img src="/images/it/portable/file-service/access-nfs-service/3-3.png" width="100%" height="100%" />
+
+5. Torna al desktop e premi **Win + R**.
+6. Digita **regedit** e fai clic su **OK**.
+<img src="/images/it/portable/file-service/access-nfs-service/4-2.png" width="100%" height="100%" />
+
+7. Vai a **HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\ClientForNFS\CurrentVersion\Default**.
+8. Fai clic con il pulsante destro del mouse in un’area vuota, scegli Nuovo e seleziona **Valore DWORD (32 bit)**.
+<img src="/images/it/portable/file-service/access-nfs-service/4-4.png" width="100%" height="100%" />
+
+9. Crea i valori **AnonymousGid** e **AnonymousUid**.
+<img src="/images/it/portable/file-service/access-nfs-service/4-5.png" width="100%" height="100%" />
+
+10. Fai clic con il pulsante destro del mouse su ciascun valore e seleziona **Modifica**.
+<img src="/images/it/portable/file-service/access-nfs-service/4-6.png" width="100%" height="100%" />
+
+11. Per entrambi, imposta **Dati valore** su **251c** e fai clic su **OK**.<br />
+<img src="/images/it/portable/file-service/access-nfs-service/4-7-1.png" width="45%" height="100%" />
+<img src="/images/it/portable/file-service/access-nfs-service/4-7-2.png" width="45%" height="100%" />
+
+12. Quando compare la schermata seguente, **riavvia il computer**.
+<img src="/images/it/portable/file-service/access-nfs-service/4-8.png" width="100%" height="100%" />
+
+---
+> Una volta completata la configurazione, segui questi passaggi per accedere al servizio **NFS** da Windows.
+
+1. Apri **Esplora file**.
+2. Fai clic con il pulsante destro del mouse su **Rete** e seleziona **Connetti unità di rete**.
+<img src="/images/it/portable/file-service/access-nfs-service/5-1.png" width="100%" height="100%" />
+
+3. Nella finestra che si apre, inserisci l’indirizzo del servizio **NFS** **\\\NAS设备IP\mnt\nfs\storage** sostituendo il nome del server con l’indirizzo IP del NAS, quindi fai clic su **Fine**.
+<img src="/images/it/portable/file-service/access-nfs-service/5-2.png" width="100%" height="100%" />
+
+4. Inserisci **nome utente** e **password** e fai clic su **OK**.
+<img src="/images/it/portable/file-service/access-nfs-service/5-3.png" width="100%" height="100%" />
+
+5. Ora puoi sfogliare e gestire i file del **NAS** come se fossero in una cartella locale.
+<img src="/images/it/portable/file-service/access-nfs-service/5-4.png" width="100%" height="100%" />
+
+---
+
+## Accesso da macOS
+
+1. Fai clic con il pulsante destro del mouse sull’icona del **Finder** e scegli **Connessione al server…** dal menu.
+<img src="/images/it/portable/file-service/access-nfs-service/6-1.png" height="20%" />
+
+2. Nel campo dell’indirizzo del server, inserisci **nfs://NAS设备IP/mnt/nfs/storage** sostituendo il nome del server con l’indirizzo IP del NAS, quindi fai clic su **Connetti**.  
+<img src="/images/it/portable/file-service/access-nfs-service/6-2.png" width="100%" height="100%" />
+
+3. Inserisci nome utente e password e fai clic su **Connetti**.  
+<img src="/images/it/portable/file-service/access-nfs-service/6-3.png" width="100%" height="100%" />
+
+4. Ora puoi usare il Finder per sfogliare e gestire i file del **NAS** come se fossero in una cartella locale.
+<img src="/images/it/portable/file-service/access-nfs-service/6-4.png" width="100%" height="100%" />
+
+---
+
+## Accesso da altri client
+
+- Dati di connessione
+    - IP del NAS
+    - Porta non richiesta
+    - Account non richiesto
+    - Password non richiesta
+- Percorsi di montaggio
+    - SSD principale. Usa `/mnt/nfs/storage/登录用户名` con il nome utente di accesso.
+      - Esempio 1. Per montare tutte le cartelle dell’utente test, usa `/mnt/nfs/storage/test`.
+      - Esempio 2. Per montare solo la cartella Pictures dell’utente test, usa `/mnt/nfs/storage/test/Pictures`.
+      - L’accesso è riservato all’amministratore. Non è supportato l’accesso di più utenti.
+    - Archiviazione esterna. Usa `/mnt/nfs/storage/外接存储名称` con il nome dell’unità esterna.
+      - Esempio 1. Per montare tutte le cartelle della scheda SD esterna denominata SD 60GB BA26, usa `/mnt/nfs/storage/SD_60GB_BA26`.
+      - Esempio 2. Per montare solo la cartella Pictures della scheda SD esterna denominata SD 60GB BA26, usa `/mnt/nfs/storage/SD_60GB_BA26/Pictures`.
+    - Per tutte le cartelle, usa `/mnt/nfs/storage`.
+
+## Altre domande
+
+* D. Perché i nomi dei file risultano illeggibili quando accedo al servizio NFS da Windows?
+* R. Consulta [Caratteri cinesi illeggibili su un’unità NFS in Windows](/portable/file-service/windows-nfs-garbled-code).

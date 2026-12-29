@@ -44,6 +44,17 @@ function scopedTree(lang: string, slug: string[]) {
   return getProductScopedTree(lang, root);
 }
 
+// Keep source URLs intact in MDX. Legacy links omit the language or assume
+// an index page URL ends in a slash, unlike the public canonical URL.
+function italianHref(href: string, page: (typeof source)['$inferPage']) {
+  if (href === 'myaccount.google.com' || href === 'appleid.apple.com') return 'https://' + href;
+  let candidate: string;
+  if (href.startsWith('/')) candidate = '/it' + href;
+  else if (href.startsWith('./') && page.path.endsWith('/index.mdx')) candidate = page.url + href.slice(1);
+  else return href;
+  return source.getPageByHref(candidate, { language: 'it' }) ? candidate : href;
+}
+
 export default async function Page(props: PageProps<'/[lang]/[...slug]'>) {
   const params = await props.params;
   const slug = params.slug;
@@ -53,6 +64,7 @@ export default async function Page(props: PageProps<'/[lang]/[...slug]'>) {
   const MDX = page.data.body;
   const markdownUrl = getPageMarkdownUrl(page).url;
   const labels = getProductLabels(params.lang);
+  const RelativeLink = createRelativeLink(source, page);
   const copyLabels = getMarkdownCopyLabels(params.lang);
   const homeUrl = getHomeUrl(params.lang);
   const productSlug = isProductSlug(slug[0]) ? slug[0] : undefined;
@@ -118,8 +130,9 @@ export default async function Page(props: PageProps<'/[lang]/[...slug]'>) {
           ) : (
             <MDX
               components={getMDXComponents({
-                // this allows you to link to other pages with relative file paths
-                a: createRelativeLink(source, page),
+                a: ({ href, ...props }) => (
+                  <RelativeLink {...props} href={params.lang === 'it' && href ? italianHref(href, page) : href} />
+                ),
                 // 更新日志索引页用时间轴组件聚合各版本说明，locale 由页面注入
                 ChangelogTimeline: () => <ChangelogTimeline locale={params.lang} />,
                 // 路线图索引页用看板组件聚合下个版本与季度条目

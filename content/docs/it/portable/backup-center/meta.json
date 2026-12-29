@@ -1,0 +1,7 @@
+{
+  "title": "Centro backup",
+  "pages": [
+    "sd-card-backup",
+    "usb-backup"
+  ]
+}

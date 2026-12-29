@@ -1,0 +1,64 @@
+---
+sourceHash: f90caf9ab866
+title: Station AI
+description: Guida all’uso dell’assistente Station AI
+---
+
+Station AI è l’assistente AI integrato in StationOS Pro. Usa un modello linguistico di grandi dimensioni installato in locale (per impostazione predefinita Qwen3-8B). Puoi conversare in linguaggio naturale, fare domande sui contenuti di una base di conoscenza, tradurre e riassumere documenti. Dalla chat puoi anche controllare lo stato del dispositivo ed eseguire operazioni di sistema.
+
+## L’interfaccia
+
+A sinistra nella finestra di Station AI trovi le seguenti voci di navigazione.
+
+- **New Chat** avvia una nuova conversazione.
+- **Knowledge Base** permette di gestire le basi di conoscenza e cercare informazioni al loro interno.
+- **History** mostra le conversazioni precedenti.
+- **Settings** permette di configurare il modello e i parametri della conversazione.
+
+![Finestra di chat di Station AI](/images/it/app-guide/station-ai-img/chat.png)
+
+## Conversazione con l’AI
+
+1. Scrivi la domanda nel campo di testo e fai clic sul pulsante di invio (oppure premi `Enter`).
+2. L’assistente genera una risposta con il modello integrato. Se la richiesta riguarda lo stato del dispositivo o un’operazione da eseguire, richiama automaticamente le funzioni di sistema necessarie.
+
+Nella pagina New Chat, fai clic su uno dei comandi rapidi per inviare una richiesta frequente.
+
+- **Introduce NAS features** presenta le funzioni del NAS.
+- **Restart my NAS** riavvia il dispositivo.
+- **Shut down my NAS** spegne il dispositivo.
+- **Get current device disk information and status** mostra le informazioni e lo stato dei dischi del dispositivo.
+
+Sotto il campo di testo trovi anche le seguenti funzioni.
+
+- **Add** permette di caricare file per fornire un contesto alla conversazione.
+- **Selettore del modello** mostra il modello in uso, ad esempio Qwen3-8B.
+- **Document Translation** permette di caricare un documento da tradurre.
+- **Document Summary** genera automaticamente un riassunto del documento che carichi.
+
+<Callout title="Attenzione" type="warn">
+  Prima di chiedere all’assistente di eseguire operazioni delicate come il riavvio o lo spegnimento, verifica che sul dispositivo non siano in corso attività importanti per evitare di perdere dati.
+</Callout>
+
+## Base di conoscenza
+
+Importa i documenti sul NAS in una base di conoscenza. L’AI li indicizza per rispondere con precisione alle tue domande.
+
+1. Apri la scheda **Knowledge Base**.
+2. Fai clic su **Create Knowledge Base**.
+3. Carica i documenti. Il sistema supporta i formati più comuni e analizza e indicizza automaticamente i file.
+4. Nell’elenco delle basi di conoscenza puoi vedere il nome, le dimensioni e il numero di file di ciascuna base. Fai clic su **Chat** per porre domande sui contenuti della base selezionata.
+
+![Elenco delle basi di conoscenza](/images/it/app-guide/station-ai-img/knowledge-base.png)
+
+<Callout title="Suggerimento" type="info">
+  - Se i file della base di conoscenza sono grandi o numerosi, l’indicizzazione può richiedere tempo. Attendi il completamento dell’operazione.
+  - Puoi visualizzare e gestire i modelli in «Settings → AI Models». L’inferenza locale utilizza le risorse della NPU e della CPU. Elabora grandi quantità di documenti nei periodi di minore attività.
+</Callout>
+
+## Uso del NAS con client AI di terze parti
+
+Oltre a usare Station AI, puoi collegare al NAS i tuoi client AI preferiti, ad esempio Claude Code, Codex e Cursor. I client possono gestire file, backup, Docker e altre funzioni nei limiti delle autorizzazioni che concedi. Tramite API, anche i client di terze parti e gli script possono usare i modelli locali del NAS.
+
+- Per autorizzare i client AI ad accedere al NAS, consulta [Autorizzazione di accesso per l’AI](../settings/ai-access).
+- Per richiamare i modelli locali da script e client di terze parti, consulta [API dei modelli locali](../settings/local-model-api).

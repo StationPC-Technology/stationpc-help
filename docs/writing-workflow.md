@@ -4,12 +4,12 @@
 
 ## 项目概览
 
-StationOS Pro 帮助中心（https://help.stationpc.com）基于 **Next.js 16 + React 19 + Fumadocs** 构建，共 8 种语言（zh / zh-Hant / en / ja / ko / de / fr / es），**必须以 Node.js 服务端形式部署**（依赖 `/api/search`、动态 OG 图、`llms.txt` 和语言中间件，不能纯静态托管）。
+StationOS Pro 帮助中心（https://help.stationpc.com）基于 **Next.js 16 + React 19 + Fumadocs** 构建，共 9 种语言（zh / zh-Hant / en / ja / ko / de / fr / es / it），**必须以 Node.js 服务端形式部署**（依赖 `/api/search`、动态 OG 图、`llms.txt` 和语言中间件，不能纯静态托管）。
 
 ## 核心原则
 
 - `content/docs/zh/` 是唯一人工编写的文档源（源语言：简体中文）。
-- 其余 7 种语言均由 LLM 翻译流程生成，**不要直接手改译文**（修改会被下次翻译覆盖）：
+- 其余 8 种语言均由 LLM 翻译流程生成，**不要直接手改译文**（修改会被下次翻译覆盖）：
 
   | 语言 id | 目录 | 语言 |
   |---|---|---|
@@ -20,10 +20,11 @@ StationOS Pro 帮助中心（https://help.stationpc.com）基于 **Next.js 16 + 
   | `de` | `content/docs/de/` | Deutsch |
   | `fr` | `content/docs/fr/` | Français |
   | `es` | `content/docs/es/` | Español |
+  | `it` | `content/docs/it/` | Italiano |
 
 - 所有语言的目录结构和文件名必须与 `zh/` 完全一致。
 - 每篇译文的 frontmatter 记录 `sourceHash`（中文源内容的 sha256 前 12 位）。中文源一旦修改，hash 不再匹配，`check:content` 会判定该译文**过期**并报错——这是防止译文悄悄烂掉的核心机制。所以**改中文和同步翻译是同一个流程里的两步**，缺一不可。
-- 语言配置集中在 `src/lib/i18n.ts`（`localeConfigs` / `languages` / `sourceLanguage`）。
+- 语言清单以 `locales.json` 为准，显示名称和分词配置见 `src/lib/i18n.ts`。意语教程中的 StationOS Pro 菜单与按钮沿用英文界面原名。
 
 ## 一、编写中文文档
 
@@ -37,7 +38,7 @@ StationOS Pro 帮助中心（https://help.stationpc.com）基于 **Next.js 16 + 
 
 **2. 放图片**
 
-- 中文源图片放 `public/images/common/...`，MDX 里写 `![alt](/images/common/...)`
+- 英文基准图放 `public/images/common/...`，中文图放 `public/images/zh/...`，中文 MDX 里写 `![alt](/images/zh/...)`
 - 不需要为译文准备图片：译文自动引用 `/images/<语言>/...`，缺失时由 `next.config.mjs` 的 rewrite 回退到 `common`。想本地化某张图，只需把文件放进 `public/images/<语言>/`，**不用改任何 MDX**
 
 **3. 登记导航**：新文件必须加入所在目录 `meta.json` 的 `pages` 数组（改中文那份即可，译文侧的 meta.json 由翻译流程同步，仅 `title` 本地化）
