@@ -12,6 +12,7 @@ import {
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { HardDrive, Server } from 'lucide-react';
+import { DocImageViewer } from '@/components/doc-image-viewer';
 import { getMDXComponents } from '@/components/mdx';
 import { TabAwareTOCProvider } from '@/components/tab-aware-toc';
 import type { Metadata } from 'next';
@@ -125,6 +126,7 @@ export default async function Page(props: PageProps<'/[lang]/[...slug]'>) {
               })}
             />
           )}
+          {!isLanding && <DocImageViewer key={page.url} locale={params.lang} />}
         </DocsBody>
         {!isLanding && (
           <>

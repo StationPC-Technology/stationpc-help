@@ -1,5 +1,4 @@
 import defaultMdxComponents from 'fumadocs-ui/mdx';
-import { ImageZoom } from 'fumadocs-ui/components/image-zoom';
 import { Tab as FumadocsTab, Tabs as FumadocsTabs } from 'fumadocs-ui/components/tabs';
 import { Steps, Step } from 'fumadocs-ui/components/steps';
 import type { MDXComponents } from 'mdx/types';
@@ -7,14 +6,15 @@ import type { ComponentProps, ImgHTMLAttributes } from 'react';
 import { VideoEmbed } from './video-embed';
 import { ContactInfo } from './contact-info';
 
-function ZoomedImage(props: ImgHTMLAttributes<HTMLImageElement>) {
+function DocImage(props: ImgHTMLAttributes<HTMLImageElement>) {
   // 译文图片未本地化时 remark 编译期拿不到尺寸（onError: 'ignore'），
   // next/image 缺 width 会抛错导致整页 500，此处退化为普通 img
   // （HTTP 层由 next.config rewrite 回退到 /images/common/）
   if (!props.width || !props.height) {
     return <img {...props} />;
   }
-  return <ImageZoom {...(props as Parameters<typeof ImageZoom>[0])} />;
+  const Image = defaultMdxComponents.img;
+  return <Image {...(props as ComponentProps<typeof Image>)} data-original-src={props.src} />;
 }
 
 function Tab(props: ComponentProps<typeof FumadocsTab>) {
@@ -40,7 +40,7 @@ function Tabs({ variant = 'card', className, ...props }: TabsProps) {
 export function getMDXComponents(components?: MDXComponents) {
   return {
     ...defaultMdxComponents,
-    img: ZoomedImage,
+    img: DocImage,
     // 旧站 VuePress 用到的组件，在新站全局可用（不必逐页 import）
     VideoEmbed,
     ContactInfo,
