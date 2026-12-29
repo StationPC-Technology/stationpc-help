@@ -1,10 +1,10 @@
 ---
-sourceHash: 96b6a1854448
+sourceHash: 3e752637ef26
 title: Update & Restore
-description: Install firmware updates and perform system or network reset
+description: Check for updates, install firmware, migrate system configuration, and reset the system
 ---
 
-Update & Restore contains **System update** and **Restore & Reset** tabs.
+Update & Restore contains **System update**, **Backup & Restore**, and **Restore & Reset**. System update checks for and installs firmware online or installs a local firmware package. Backup & Restore exports and restores system configuration. Restore & Reset restores defaults or resets networking.
 
 ## System update
 
@@ -19,6 +19,56 @@ Update & Restore contains **System update** and **Restore & Reset** tabs.
 | Update log | Opens release notes with version and change details. |
 
 Before updating, stop write-heavy backup/sync/download/index/container tasks where possible and keep power stable. Do not power off or force-close the page during installation.
+
+## Backup & Restore
+
+Backup & Restore migrates system configuration when replacing a device or reinstalling the system. It does **not back up user files stored on drives**. To protect file data, use the Backup app or a separate backup solution.
+
+At the top of the page, **Go to Help** opens this guide. The page provides:
+
+| Feature | Button | Description |
+| --- | --- | --- |
+| Back Up System Configuration | Download | Exports the device's system configuration file in one click for migration or restore. |
+| Restore System Configuration | Upload | Uploads a `.bin` configuration file to restore selected system settings. |
+
+### Back up system configuration
+
+1. Open **System settings → Update & Restore → Backup & Restore**.
+2. On the **Back Up System Configuration** card, select **Download** and verify your administrator identity when prompted.
+3. Wait for the system to generate the backup file and finish downloading it. Do not close the dialog during backup; select Cancel if you need to stop.
+4. Store the downloaded `.bin` file in a secure location. The file contains sensitive user, permission, and system configuration data. Do not share it publicly or edit it manually.
+
+The backup includes Users and Groups, DDNS Settings, App Permissions and Settings, System Hardware Settings, Storage Volume Settings, File Sharing Protocol Settings, Firewall Settings, SSH Settings, and Remote Mount Settings.
+
+### Restore system configuration
+
+Before restoring:
+
+- Use a `.bin` system configuration backup exported by StationOS Pro. The file must not exceed 256 MB.
+- Confirm that the backup device's system version and hardware capabilities are compatible with the current device.
+- To restore storage volume settings, connect every drive associated with the storage volumes and unmount all storage volumes first, leaving them unmounted.
+- Keep independent backups of important files and record your current network settings, accounts, and administrator password so you can restore access if something goes wrong.
+
+Restore steps:
+
+1. On the **Restore System Configuration** card, select **Upload** and verify your administrator identity when requested.
+2. Select or drag in the backup file, then select Next. The system validates the file format and integrity. Files other than `.bin`, files larger than 256 MB, and corrupted files cannot continue.
+3. After validation, select the configuration items to restore. The system selects currently supported items by default and disables unsupported items. Select at least one item.
+4. If the backup contains users or user groups with the same names, choose a conflict policy: **Skip** to keep current settings or **Overwrite** to use the backup settings.
+5. Review the items and select **Start Restore**. The system runs a preflight check before starting.
+6. Restore takes about 5 minutes. Do not close the window, refresh the page, or turn off power. The page shows overall progress and the current item.
+7. When finished, wait for an automatic restart or select **Reboot Device**. Sign in again and verify settings for users, networking, sharing, firewall, and storage volumes.
+
+<Callout title="Caution" type="warn">
+  Restoring overwrites selected settings and may restart the device. Unselected or unsupported configuration items are not restored. Items may be skipped if accounts conflict, remote-mount account mappings are missing, or hardware capabilities are incompatible. The result page lists successful, skipped, and failed items with reasons; review them before using the device.
+</Callout>
+
+### Restore results and troubleshooting
+
+- **Restore succeeded**: The page lists the restored configuration items and prompts you to restart the device.
+- **Partial restore**: Some items succeeded, were skipped, or failed. The result page shows the reason for each.
+- **Restore failed**: The page lists failed items and reasons. Check the backup file, storage-volume mount status, hardware compatibility, and network connection before retrying.
+- **No progress for an extended period**: Check the device status first and do not resubmit the task. Wait for the page to reconnect, or restart the device as prompted and review the result.
 
 ## Restore & Reset
 

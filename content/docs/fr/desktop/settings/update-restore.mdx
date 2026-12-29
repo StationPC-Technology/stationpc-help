@@ -1,10 +1,10 @@
 ---
-sourceHash: 96b6a1854448
+sourceHash: 3e752637ef26
 title: Mise à jour et restauration
-description: Vérifier les mises à jour système, installer un micrologiciel manuellement, consulter les journaux et effectuer une réinitialisation
+description: Vérifier les mises à jour système, installer un micrologiciel, migrer et restaurer la configuration système et réinitialiser le système
 ---
 
-La page Mise à jour et restauration comporte deux onglets : **Mise à jour système** et **Restauration et réinitialisation**. L'onglet Mise à jour système sert à détecter et télécharger les mises à jour en ligne, à installer le micrologiciel ou à installer manuellement un micrologiciel local ; l'onglet Restauration et réinitialisation sert à rétablir les paramètres par défaut du système ou à réinitialiser le réseau.
+La page Mise à jour et restauration comporte trois onglets : **Mise à jour système**, **Sauvegarde et restauration** et **Restauration et réinitialisation**. L'onglet Mise à jour système sert à détecter, télécharger et installer les mises à jour en ligne ou à installer un micrologiciel local. L'onglet Sauvegarde et restauration sert à exporter et restaurer la configuration système ; l'onglet Restauration et réinitialisation sert à rétablir les paramètres par défaut du système ou à réinitialiser le réseau.
 
 ## Mise à jour système
 
@@ -42,6 +42,56 @@ La page Mise à jour et restauration comporte deux onglets : **Mise à jour syst
 | Fonction | Description |
 | --- | --- |
 | View details | Ouvrir l'historique des mises à jour de version. Permet de consulter le numéro de version, le type de version, la date de publication et le contenu des fonctionnalités/correctifs de bogues. |
+
+## Sauvegarde et restauration
+
+Cette page permet de migrer la configuration système lors d'un remplacement d'appareil ou d'une réinstallation du système. Elle **ne sauvegarde pas les fichiers utilisateur stockés sur les disques**. Pour protéger les données des fichiers, utilisez l'application Sauvegarde ou une solution de sauvegarde distincte.
+
+En haut de la page, **Aller à l'aide** ouvre ce guide. La page propose les fonctions suivantes :
+
+| Fonction | Bouton | Description |
+| --- | --- | --- |
+| Sauvegarder la configuration système | Télécharger | Exporte en un clic le fichier de configuration système de l'appareil actuel pour la migration ou la restauration. |
+| Restaurer la configuration système | Importer | Importe un fichier de configuration `.bin` pour restaurer les paramètres système sélectionnés. |
+
+### Sauvegarder la configuration système
+
+1. Ouvrez **Paramètres système → Mise à jour et restauration → Sauvegarde et restauration**.
+2. Dans la carte **Sauvegarder la configuration système**, cliquez sur **Télécharger**, puis vérifiez votre identité d'administrateur lorsque cela est demandé.
+3. Attendez que le système génère le fichier de sauvegarde et que le téléchargement se termine. Ne fermez pas la fenêtre pendant la sauvegarde ; cliquez sur Annuler pour l'interrompre.
+4. Conservez le fichier `.bin` téléchargé dans un emplacement sûr. Il contient des données sensibles relatives aux utilisateurs, aux autorisations et à la configuration système. Ne le partagez pas publiquement et ne le modifiez pas manuellement.
+
+La sauvegarde couvre les utilisateurs et groupes, les paramètres DDNS, les autorisations et paramètres des applications, les paramètres matériels du système, les paramètres du volume de stockage, les paramètres des protocoles de partage de fichiers, les paramètres du pare-feu, les paramètres SSH et les paramètres des montages distants.
+
+### Restaurer la configuration système
+
+Avant de restaurer, vérifiez les points suivants :
+
+- Utilisez un fichier de sauvegarde `.bin` de configuration système exporté par StationOS Pro, d'une taille maximale de 256 MB.
+- La version système et les capacités matérielles de l'appareil sauvegardé doivent être compatibles avec l'appareil actuel.
+- Pour restaurer les paramètres du volume de stockage, connectez tous les disques associés aux volumes et démontez d'abord tous les volumes de stockage afin qu'ils restent non montés.
+- Effectuez une sauvegarde indépendante des fichiers importants et notez les paramètres réseau, les comptes et le mot de passe administrateur actuels afin de pouvoir rétablir l'accès en cas de problème.
+
+Étapes de restauration :
+
+1. Dans la carte **Restaurer la configuration système**, cliquez sur **Importer**, puis vérifiez votre identité d'administrateur lorsque cela est demandé.
+2. Sélectionnez ou glissez le fichier de sauvegarde, puis cliquez sur Suivant. Le système vérifie le format et la validité du fichier. Les fichiers autres que `.bin`, ceux dépassant 256 MB et les fichiers corrompus ne peuvent pas continuer.
+3. Une fois la vérification réussie, sélectionnez les éléments de configuration à restaurer. Les éléments pris en charge par l'appareil actuel sont sélectionnés par défaut et les éléments non pris en charge sont désactivés. Sélectionnez au moins un élément.
+4. Si la sauvegarde contient des utilisateurs ou des groupes portant le même nom, choisissez le traitement du conflit : **Ignorer** (conserver les paramètres actuels) ou **Remplacer** (utiliser les paramètres de la sauvegarde).
+5. Vérifiez les éléments, puis cliquez sur **Lancer la restauration**. Le système effectue d'abord une vérification préalable, puis lance la restauration si elle réussit.
+6. La restauration prend environ 5 minutes. Ne fermez pas la fenêtre, n'actualisez pas la page et ne coupez pas l'alimentation pendant l'opération. La page affiche la progression globale et l'élément de configuration en cours.
+7. À la fin, attendez le redémarrage automatique ou cliquez sur **Redémarrer l'appareil**. Reconnectez-vous ensuite et vérifiez les paramètres des utilisateurs, du réseau, des partages, du pare-feu et des espaces de stockage.
+
+<Callout title="Attention" type="warn">
+  La restauration écrase les paramètres sélectionnés et peut redémarrer l'appareil. Les éléments non sélectionnés ou non pris en charge par l'appareil actuel ne sont pas restaurés. Des éléments peuvent être ignorés en cas de conflit de comptes, d'absence de correspondance de compte pour un montage distant ou d'incompatibilité matérielle. La page de résultats indique les éléments réussis, ignorés ou échoués ainsi que leur motif ; vérifiez-les avant d'utiliser l'appareil.
+</Callout>
+
+### Résultats de la restauration et dépannage
+
+- **Restauration réussie** : la page affiche les éléments restaurés et invite à redémarrer l'appareil.
+- **Restauration partielle** : certains éléments ont réussi, été ignorés ou ont échoué ; la page de résultats indique le motif correspondant.
+- **Échec de la restauration** : la page indique les éléments en échec et leur motif. Vérifiez le fichier de sauvegarde, l'état de montage des espaces de stockage, la compatibilité matérielle et la connexion réseau avant de réessayer.
+- **Aucune progression pendant une période prolongée** : vérifiez d'abord l'état de l'appareil et ne soumettez pas de nouveau la tâche. Attendez que la page se reconnecte ou redémarrez l'appareil comme indiqué, puis consultez le résultat.
 
 ## Restauration et réinitialisation
 

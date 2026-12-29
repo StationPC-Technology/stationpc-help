@@ -4,20 +4,22 @@ title: Dauerhafte OSTree-Entsperrung
 description: Mit ostree-overlay ein dauerhaft beschreibbares Overlay für /usr einrichten
 ---
 
-StationOS Pro verwaltet Systemupdates mit OSTree. `/usr` wird normalerweise von der aktuellen OSTree-Bereitstellung bereitgestellt. `ostree-overlay` richtet ein gemeinsames overlayfs-upperdir ein, damit Änderungen beim Wechsel der Bereitstellung erhalten bleiben.
+StationOS Pro verwaltet Systemupdates mit OSTree. `/usr` wird normalerweise von der aktuellen OSTree-Bereitstellung bereitgestellt und ist nicht für dauerhaftes direktes Schreiben vorgesehen. `ostree-overlay` richtet für `/usr` ein gemeinsames overlayfs-upperdir ein, damit Ihre Änderungen beim Wechsel der OSTree-Bereitstellung erhalten bleiben.
 
-Diese Anleitung gilt für Systeme, auf denen `/var` eine eigene Partition ist und von systemd eingebunden wird. Das Overlay wird nach dem Einbinden von `/var` durch einen systemd-Dienst eingebunden.
+Diese Anleitung gilt für Systeme, bei denen `/var` eine eigene Partition ist und von systemd eingebunden wird. Das Overlay wird nicht in der initramfs-Phase eingebunden, sondern erst nach dem Einbinden von `/var` durch einen systemd-Dienst.
 
 <Callout title="Risiko" type="warn">
-  Die dauerhafte Entsperrung verringert den Systemschutz. Sichern Sie wichtige Daten, bevor Sie fortfahren.
+  Die dauerhafte Entsperrung verringert den Systemschutz. Fehlerhafte Änderungen an Systemdateien können Dienstfehler, fehlgeschlagene Updates oder ein nicht mehr startfähiges Gerät verursachen. Sichern Sie vor dem Start wichtige Daten und stellen Sie sicher, dass Sie mit der Linux-Kommandozeile und der Systemwartung vertraut sind.
 </Callout>
 
 ## Voraussetzungen
 
-1. Melden Sie sich per SSH mit einem Administratorkonto an.
-2. Prüfen Sie, dass `/var` korrekt eingebunden ist.
-3. Stellen Sie ausreichend freien Speicher für Overlay-Daten bereit.
-4. Sichern Sie Dateien vor Änderungen.
+1. Melden Sie sich per SSH am Gerät an und führen Sie die Befehle mit einem Konto mit Administratorrechten aus.
+2. Vergewissern Sie sich, dass `/var` korrekt eingebunden ist.
+3. Stellen Sie sicher, dass auf dem Gerät genügend freier Speicher für die Overlay-Daten vorhanden ist.
+4. Notieren Sie die Systemdateien, die Sie ändern möchten, und sichern Sie die Originaldateien vor dem Eingriff.
+
+Führen Sie Befehle in diesem Format aus:
 
 ```bash
 sudo ostree-overlay <command>
@@ -38,47 +40,98 @@ Führen Sie beim ersten Einsatz Folgendes aus:
 
 ```bash
 sudo ostree-overlay create
+```
+
+`create` erstellt das Overlay-Statusverzeichnis, aktiviert Dienst und Markierung, startet den Dienst und bindet `/usr` erneut als beschreibbar ein.
+
+Prüfen Sie danach den Status:
+
+```bash
 sudo ostree-overlay status
 ```
 
-Prüfen Sie die Markierung, das Statusverzeichnis, den Mount-Status und den Schreibstatus von `/usr`, bevor Sie Systemdateien ändern.
+Vergewissern Sie sich, dass Aktivierungsmarkierung, Statusverzeichnis, Mount-Status und Schreibbarkeit von `/usr` in der Ausgabe wie erwartet sind, bevor Sie Systemdateien ändern.
 
 ## Befehle
 
 | Befehl | Beschreibung |
 | --- | --- |
-| `create` | Erstellt das Statusverzeichnis, aktiviert Dienst und Markierung und bindet `/usr` beschreibbar ein. |
-| `enable` | Aktiviert einen vorhandenen Dienst und die Markierung erneut. |
-| `disable` | Entfernt die Aktivierungsmarkierung. |
-| `destroy` | Löscht das Statusverzeichnis eines deaktivierten, inaktiven Overlays. |
-| `rw` | Bindet `/usr` des aktiven Overlays beschreibbar ein. |
-| `ro` | Bindet `/usr` des aktiven Overlays schreibgeschützt ein. |
-| `status` | Zeigt Markierung, Statusverzeichnis, Mount-Status und Schreibstatus von `/usr`. |
+| `create` | Erstellt das Overlay-Statusverzeichnis, aktiviert Dienst und Markierung, startet den Dienst und bindet `/usr` erneut als beschreibbar ein. |
+| `enable` | Aktiviert den vorhandenen Dienst und die Markierung erneut, startet den Dienst und bindet `/usr` erneut als beschreibbar ein. |
+| `disable` | Entfernt die Aktivierungsmarkierung. Ein Neustart ist nur erforderlich, wenn das Overlay derzeit verwendet wird. |
+| `destroy` | Löscht das Overlay-Statusverzeichnis. Nur ausführen, wenn das Overlay deaktiviert und nicht aktiv ist. |
+| `rw` | Bindet `/usr` des aktiven Overlays erneut als beschreibbar ein. |
+| `ro` | Bindet `/usr` des aktiven Overlays erneut als schreibgeschützt ein. |
+| `status` | Zeigt Markierung, Statusverzeichnis, Mount-Status und ob `/usr` beschreibbar ist. |
 
-## Vorübergehend sperren
+## Systempartition vorübergehend sperren
+
+Wenn Sie nach dem Aktivieren des Overlays vorübergehend keine Änderungen an `/usr` benötigen, können Sie das aktive Overlay erneut als schreibgeschützt einbinden:
 
 ```bash
 sudo ostree-overlay ro
+```
+
+Wenn Sie `/usr` wieder ändern möchten, binden Sie es erneut als beschreibbar ein:
+
+```bash
 sudo ostree-overlay rw
 ```
 
-Führen Sie nach den Änderungen `ro` aus, um versehentliche Änderungen zu vermeiden.
+Führen Sie nach Abschluss der Änderungen erneut `ro` aus, um das Risiko versehentlicher Änderungen zu verringern.
+
+## Startverhalten
+
+Wenn die Aktivierungsmarkierung vorhanden ist, ruft `ostree-usr-overlay.service` `mount-rw` auf, sodass das Overlay nach dem Start des Geräts standardmäßig als beschreibbar eingebunden ist.
+
+Wird `/usr` nach einem Neustart nicht wie erwartet eingebunden, prüfen Sie zuerst den Status:
+
+```bash
+sudo ostree-overlay status
+```
+
+Vergewissern Sie sich, dass der Dienststatus und `/var/lib/ostree-usr-overlay` in Ordnung sind, und wenden Sie sich dann an den Softwaresupport. Erstellen oder löschen Sie das Statusverzeichnis nicht erneut, solange der Status unklar ist.
 
 ## Deaktivieren und löschen
 
+Wenn Sie nur die automatische Aktivierung beim Start beenden möchten, führen Sie Folgendes aus:
+
 ```bash
 sudo ostree-overlay disable
+```
+
+Wenn Sie sicher sind, dass Sie das Overlay nicht mehr benötigen, und es derzeit deaktiviert und nicht aktiv ist, führen Sie Folgendes aus:
+
+```bash
 sudo ostree-overlay destroy
 ```
 
-Führen Sie `destroy` nur aus, wenn das Overlay deaktiviert und inaktiv ist.
+`destroy` löscht das Overlay-Statusverzeichnis und dessen Inhalt. Vergewissern Sie sich vor der Ausführung, dass Sie die vorgenommenen Systemänderungen nicht mehr benötigen.
 
-## Konflikte und wiederholte Ausführung
+## Konfliktbehandlung
 
-Vor dem Mounten verarbeitet `ostree-overlay` `.wh.*`-Dateien und Upper-Inhalte, die mit dem aktuellen `/usr` kollidieren. Passende Verzeichnisse bleiben erhalten. Opaque-Directory-xattrs werden nicht geprüft oder entfernt.
+Vor dem Einbinden des Overlays entfernt `ostree-overlay` `.wh.*`-Whiteout-Dateien aus dem Upper-Verzeichnis und löscht Upper-Inhalte, die mit dem aktuellen `/usr` in Konflikt stehen.
 
-`create`, `enable`, `disable`, `mount-rw`, `mount-ro`, `rw`, `ro`, `status` und `destroy` können wiederholt ausgeführt werden. Ein externes, nicht vom Statusverzeichnis verwaltetes Overlay wird nicht übernommen.
+Handelt es sich bei dem Konflikt um ein passendes Verzeichnis, behält das Skript das Verzeichnis bei und prüft weiter in die Tiefe, sodass neu hinzugefügte Inhalte in diesem Verzeichnis erhalten bleiben können. Die xattr-Attribute von opaque directories werden nicht geprüft oder entfernt.
+
+## Wiederholte Ausführung
+
+Die folgenden Befehle können gefahrlos wiederholt ausgeführt werden. Auch wenn sich das System bereits im Zielzustand befindet, haben sie keine zusätzliche Wirkung:
+
+```text
+create
+enable
+disable
+mount-rw
+mount-ro
+rw
+ro
+status
+destroy
+```
+
+Aus Sicherheitsgründen übernimmt `ostree-overlay` kein externes Overlay, wenn `/usr` bereits ein solches verwendet, das nicht von dem genannten Statusverzeichnis verwaltet wird.
 
 <Callout title="Fehlerbehebung" type="error">
-  Bei Problemen mit Start, Diensten, Updates oder gespeicherten Änderungen stoppen Sie die Arbeit. Bewahren Sie die Ausgabe von `status` und die letzten Befehle auf und wenden Sie sich an den Softwaresupport.
+  Wenn das Gerät nicht startet, ein Dienst Fehler zeigt, ein Update fehlschlägt oder Änderungen unerwartet verschwinden, stellen Sie weitere Änderungen ein, bewahren Sie die Ausgabe von `status` und die zuletzt ausgeführten Befehle auf und wenden Sie sich an den Softwaresupport.
 </Callout>
