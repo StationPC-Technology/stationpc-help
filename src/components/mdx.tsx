@@ -1,3 +1,5 @@
+import { Image as FrameworkImage } from 'fumadocs-core/framework';
+import type { ImageZoomProps } from 'fumadocs-ui/components/image-zoom';
 import defaultMdxComponents from 'fumadocs-ui/mdx';
 import { Tab as FumadocsTab, Tabs as FumadocsTabs } from 'fumadocs-ui/components/tabs';
 import { Steps, Step } from 'fumadocs-ui/components/steps';
@@ -15,6 +17,13 @@ function DocImage(props: ImgHTMLAttributes<HTMLImageElement>) {
   }
   const Image = defaultMdxComponents.img;
   return <Image {...(props as ComponentProps<typeof Image>)} data-original-src={props.src} />;
+}
+
+export function ImageZoom({ zoomInProps, caption, children, ...props }: ImageZoomProps) {
+  const src = zoomInProps?.src ?? props.src;
+  return children ?? (
+    <FrameworkImage {...props} data-original-src={typeof src === 'string' ? src : undefined} />
+  );
 }
 
 function Tab(props: ComponentProps<typeof FumadocsTab>) {

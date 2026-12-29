@@ -26,8 +26,10 @@ function canZoom(img: HTMLImageElement) {
     )
   )
     return false;
-  const name = [(img.dataset.originalSrc || img.src).split('/').pop(), img.alt, img.className].join(' ');
-  if (/(^|[\W_])(icons?|logo|decorative|avatar|emoji)([\W_]|$)|图标|圖示|装饰/i.test(name)) return false;
+  // 教程截图的描述可能提到“图标”，仅匹配独立的替代文本。
+  const name = [(img.dataset.originalSrc || img.src).split('/').pop(), img.className].join(' ');
+  if (/^(icon|logo|图标|圖示|装饰)$/i.test(img.alt.trim())) return false;
+  if (/(^|[\W_])(icons?|logo|decorative|avatar|emoji)([\W_]|$)/i.test(name)) return false;
   return (
     ['width', 'height'].every((key) => {
       const size = Number(
