@@ -1,13 +1,14 @@
 ---
-sourceHash: 2758e832c833
-title: DA400 × Immersive Translate
+sourceHash: 033e143da321
+title: Local LLMs × Translation
+description: Connect Immersive Translate to the local model API on your DA400 to read web pages in both the original language and your chosen language.
 ---
 
 import { ImageZoom } from 'fumadocs-ui/components/image-zoom';
 
-Your DA400 can run a large language model to translate web pages. Immersive Translate extracts the paragraphs in your computer’s browser, the DA400 translates them, and the extension displays each translation below the original. You can compare unfamiliar Linux terms without copying text between windows.
+The DA400 has a dedicated RK1828 AI chip and supports models up to 8B parameters. You can access local large language models (LLMs) through its OpenAI-compatible API, which also works with other third-party clients.
 
-The B in a model name stands for billion parameters. For example, 7B means about seven billion parameters. The [DA400 specifications](https://www.stationpc.com/pages/da400-introduction) list support for models up to 8B on the DA400 with an RK1828. We used `Qwen3.5-4B` for this guide. Check Model Management to see which models are available on your device.
+This guide shows you how to connect the Immersive Translate browser extension to your DA400 and use a local LLM to translate web pages. Each translation appears below the original text so you can compare the two.
 
 ## Before you start
 
@@ -83,7 +84,7 @@ Leave **AI Enhanced Translation** off and click **Translate**. Look for the Engl
 
 ## Troubleshooting
 
-- **Connection failed or `404`** — Open the DA400 sign-in page from your computer. Check the protocol, port and path. Include `/v1` only once. For HTTPS, your computer must trust the device certificate.
+- **Connection failed or `404`** — Open the DA400 sign-in page from your computer. Check the protocol, port and path. Include `/v1` only once.
 - **`401`** — Copy a valid API key again and check for extra spaces.
 - **`503` or timeout** — Check that the model is enabled and its name matches. If it’s busy, try again later or set **Concurrency** to `1` in the extension.
 - **No bilingual text** — Check that the source and target languages differ. Under **Settings → General → Reading mode**, select **Bilingual**.

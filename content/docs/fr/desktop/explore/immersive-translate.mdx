@@ -1,13 +1,14 @@
 ---
-sourceHash: 2758e832c833
-title: DA400 × Traduction immersive
+sourceHash: 033e143da321
+title: LLM locaux × Traduction
+description: Connectez Traduction immersive à l’API du modèle local de votre DA400 pour lire les pages web dans la langue d’origine et dans la langue de traduction.
 ---
 
 import { ImageZoom } from 'fumadocs-ui/components/image-zoom';
 
-Le DA400 peut exécuter un grand modèle de langage pour traduire des pages web. Sur votre ordinateur, l’extension Traduction immersive extrait les paragraphes. Le DA400 les traduit et l’extension affiche la traduction sous le texte d’origine. Vous pouvez ainsi comparer les termes Linux sans copier le texte dans une autre fenêtre.
+Le DA400 est équipé d’une puce dédiée à l’intelligence artificielle (AI), la RK1828, et prend en charge des modèles comptant jusqu’à 8 milliards de paramètres (8B). Son API compatible avec celle d’OpenAI permet aussi à d’autres clients tiers d’accéder aux grands modèles de langage (LLM) exécutés sur le DA400.
 
-Dans le nom d’un modèle, B désigne un milliard de paramètres. Par exemple, 7B correspond à environ sept milliards de paramètres. D’après la [fiche technique du DA400](https://www.stationpc.com/pages/da400-introduction), la version équipée du RK1828 prend en charge des modèles jusqu’à 8B. Pour ce guide, nous avons utilisé `Qwen3.5-4B`. Consultez la liste des modèles disponibles sur votre appareil.
+Ce guide vous montre comment connecter l’extension de navigateur Traduction immersive à votre DA400 pour traduire des pages web à l’aide d’un LLM local. La traduction s’affiche sous le texte d’origine pour faciliter la comparaison.
 
 ## Préparation
 
@@ -83,7 +84,7 @@ Laissez l’option **IA Consciente du Contexte** désactivée et cliquez sur **T
 
 ## Dépannage
 
-- **Échec de connexion ou `404`** – Ouvrez la page de connexion du DA400 sur l’ordinateur. Vérifiez le protocole, le port et le chemin. N’indiquez `/v1` qu’une fois. En HTTPS, l’ordinateur doit reconnaître le certificat de l’appareil comme fiable.
+- **Échec de connexion ou `404`** – Ouvrez la page de connexion du DA400 sur l’ordinateur. Vérifiez le protocole, le port et le chemin. N’indiquez `/v1` qu’une fois.
 - **`401`** – Copiez à nouveau une clé d’API valide et vérifiez qu’il n’y a pas d’espace en trop.
 - **`503` ou délai dépassé** – Vérifiez que le modèle est activé et que son nom correspond. S’il est occupé, réessayez plus tard ou réglez le **nombre de requêtes simultanées** sur `1`.
 - **Affichage bilingue absent** – Vérifiez que les langues source et cible sont différentes. Sous **Paramètres → Paramètres de base**, choisissez le mode de lecture **Bilingue**.

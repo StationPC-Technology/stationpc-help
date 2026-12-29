@@ -1,13 +1,14 @@
 ---
-sourceHash: 2758e832c833
-title: DA400 × Immersive Translate
+sourceHash: 033e143da321
+title: LLM locales × Traducción
+description: Conecte Immersive Translate a la API del modelo local de su DA400 para leer las páginas web en el idioma original y en el de destino.
 ---
 
 import { ImageZoom } from 'fumadocs-ui/components/image-zoom';
 
-El DA400 puede ejecutar un gran modelo de lenguaje para traducir páginas web. La extensión Immersive Translate extrae los párrafos en el navegador del ordenador. El DA400 los traduce y la extensión coloca la traducción debajo del original. Así puede comparar términos de Linux sin copiar y pegar texto entre ventanas.
+El DA400 incorpora un chip RK1828 dedicado a la inteligencia artificial (AI) y admite modelos de hasta 8 mil millones de parámetros (8B). Su API es compatible con la de OpenAI y permite acceder a los grandes modelos de lenguaje (LLM) locales desde otros clientes de terceros.
 
-La B del nombre de un modelo representa mil millones de parámetros. Por ejemplo, 7B equivale a unos siete mil millones. Según las [especificaciones del DA400](https://www.stationpc.com/pages/da400-introduction), el DA400 equipado con RK1828 admite modelos de hasta 8B. Para esta guía usamos `Qwen3.5-4B`. Consulte la lista de modelos disponibles en su dispositivo.
+En esta guía verá cómo conectar la extensión de navegador Immersive Translate a su DA400 para traducir páginas web con un LLM local. La traducción aparece debajo del texto original para que pueda comparar ambas versiones.
 
 ## Antes de empezar
 
@@ -83,7 +84,7 @@ Deje desactivada la opción **IA Consciente del Contexto** y pulse **Traducir**.
 
 ## Solución de problemas
 
-- **Error de conexión o `404`** – Abra la página de inicio de sesión del DA400 desde el ordenador. Compruebe el protocolo, el puerto y la ruta. Incluya `/v1` una sola vez. Para usar HTTPS, el ordenador debe confiar en el certificado del dispositivo.
+- **Error de conexión o `404`** – Abra la página de inicio de sesión del DA400 desde el ordenador. Compruebe el protocolo, el puerto y la ruta. Incluya `/v1` una sola vez.
 - **`401`** – Vuelva a copiar una clave de API válida y compruebe que no sobren espacios.
 - **`503` o tiempo de espera agotado** – Compruebe que el modelo esté habilitado y que el nombre coincida. Si está ocupado, inténtelo más tarde o reduzca las **solicitudes simultáneas** a `1` en la extensión.
 - **No aparece el texto bilingüe** – Compruebe que los idiomas de origen y destino sean distintos. En **Configuración → Ajustes básicos**, elija el modo de lectura **Bilingüe**.

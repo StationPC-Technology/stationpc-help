@@ -1,13 +1,14 @@
 ---
-sourceHash: 2758e832c833
-title: DA400 × Immersive Translate
+sourceHash: 033e143da321
+title: Lokale LLMs × Übersetzung
+description: Verbinden Sie Immersive Translate mit der lokalen Modell-API Ihres DA400, um Webseiten im Original und in der Übersetzung zu lesen.
 ---
 
 import { ImageZoom } from 'fumadocs-ui/components/image-zoom';
 
-Der DA400 kann ein großes Sprachmodell direkt auf dem Gerät ausführen. Immersive Translate liest die Absätze im Browser Ihres Computers aus, der DA400 übersetzt sie und die Erweiterung zeigt die Übersetzung unter dem Original an. So können Sie unbekannte Linux-Begriffe direkt vergleichen, ohne Text kopieren zu müssen.
+Der DA400 verfügt über einen dedizierten RK1828-KI-Chip und unterstützt Modelle mit bis zu 8 Milliarden Parametern (8B). Über die OpenAI-kompatible API können Sie auch mit anderen Clients von Drittanbietern auf lokale große Sprachmodelle (LLMs) zugreifen.
 
-Das B im Modellnamen steht für eine Milliarde Parameter. 7B entspricht also rund sieben Milliarden Parametern. Laut [DA400-Produktspezifikation](https://www.stationpc.com/pages/da400-introduction) unterstützt der DA400 mit RK1828 Modelle bis 8B. In diesem Beispiel verwenden wir `Qwen3.5-4B`. Die verfügbaren Modelle finden Sie in der Modellverwaltung Ihres Geräts.
+Hier erfahren Sie, wie Sie die Browsererweiterung Immersive Translate mit Ihrem DA400 verbinden und Webseiten mit einem lokalen LLM übersetzen. Die Übersetzung erscheint direkt unter dem Originaltext, sodass Sie beide Fassungen vergleichen können.
 
 ## Vorbereitung
 
@@ -83,7 +84,7 @@ Lassen Sie **KI-Kontextbewusst** ausgeschaltet und klicken Sie auf **Übersetzen
 
 ## Fehlerbehebung
 
-- **Verbindungsfehler oder `404`** – Öffnen Sie die Anmeldeseite des DA400 am Computer. Prüfen Sie Protokoll, Port und Pfad. `/v1` darf nur einmal vorkommen. Bei HTTPS muss der Computer dem Gerätezertifikat vertrauen.
+- **Verbindungsfehler oder `404`** – Öffnen Sie die Anmeldeseite des DA400 am Computer. Prüfen Sie Protokoll, Port und Pfad. `/v1` darf nur einmal vorkommen.
 - **`401`** – Kopieren Sie einen gültigen API-Schlüssel erneut und prüfen Sie ihn auf überflüssige Leerzeichen.
 - **`503` oder Zeitüberschreitung** – Prüfen Sie, ob das Modell aktiviert ist und der Name stimmt. Ist das Modell ausgelastet, versuchen Sie es später erneut oder setzen Sie die **Anzahl gleichzeitiger Anfragen** auf `1`.
 - **Keine zweisprachige Ansicht** – Wählen Sie unterschiedliche Ausgangs- und Zielsprachen und unter **Einstellungen → Grundeinstellungen** den Lesemodus **Zweisprachig**.
