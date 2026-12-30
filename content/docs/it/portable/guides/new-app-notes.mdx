@@ -1,0 +1,106 @@
+---
+sourceHash: 80b94defaafb
+title: Cosa sapere prima di passare alla nuova app
+description: |-
+  1. Ti consigliamo di passare alla nuova app. Tra poco non sarà più possibile usare la vecchia app.
+  2. Se al momento di accedere alla nuova app hai dimenticato il nome utente e la password, puoi cambiare la password nella vecchia app.
+  3. Quando passi alla nuova app, i dati sull’SSD del dispositivo rimangono intatti.
+  4. Dovrai configurare di nuovo alcune impostazioni che avevi personalizzato nella vecchia app. Segui le istruzioni qui sotto.
+---
+
+## I. Backup
+
+Quando passi alla nuova app, **le foto e i video di cui hai già eseguito il backup restano sul dispositivo di archiviazione. Non occorre eliminarli.** Ogni app conserva le proprie impostazioni e la propria cronologia dei backup. Prima del primo backup, confronta queste impostazioni con quelle della vecchia app.
+
+### Apri i dettagli del backup degli album
+
+1. Nella vecchia app, acquisisci schermate degli album selezionati, della destinazione del backup, delle preferenze per le cartelle e dei filtri. Se il backup automatico è attivo, disattivalo per evitare che le due app carichino file contemporaneamente.
+2. Nella nuova app, collegati allo stesso dispositivo di archiviazione e accedi con il tuo account abituale.
+3. Nella schermata Home, sotto «Current device», tocca **l’icona o il testo a sinistra** nella scheda «Album Backup» per aprire i dettagli.
+
+**Non toccare ancora il pulsante «Backup» a destra** e lascia disattivata l’opzione «Auto Backup Albums».
+
+### 1. Controlla quali album includere nel backup
+
+In «Backup Path», tocca **«Select Backup Album»** e consenti l’accesso alle foto quando richiesto. Al primo utilizzo, la nuova app seleziona tutti gli album a cui può accedere. Se prima eseguivi il backup solo di alcuni album, deseleziona gli altri e salva la selezione.
+
+Se non trovi un album, verifica nelle impostazioni del telefono che la nuova app possa accedere alle foto che contiene. Su iPhone, controlla anche «Recenti», che può includere foto di altri album.
+
+<img src="/images/it/portable/guides/new-app-notes/ios-details.png" width="300" className="mx-auto" alt="Dettagli del backup su iPhone. La selezione degli album e la destinazione si trovano sotto Backup Path." />
+
+### 2. Controlla la destinazione e l’organizzazione delle cartelle
+
+Verifica che il percorso indicato in «Backup Target» nell’immagine qui sopra coincida con quello della vecchia app. In «Backup Settings», tocca **«Backup Directory Preferences»**, scegli lo stesso criterio di organizzazione e tocca «Confirm».
+
+| Criterio di organizzazione | Esempio di percorso nella cartella di backup |
+| --- | --- |
+| Per mese e anno di scatto (By Month and Year of Shooting) | `2026/12/Photo` |
+| Per album del telefono (By Phone Album) | `Travel/Photo` |
+| In un’unica cartella (Save Under One Folder) | `Photo` |
+
+**Anche se la destinazione è la stessa, cambiando criterio rischi di caricare di nuovo gli stessi file.** Ad esempio, se la vecchia app ha salvato una foto nella cartella «Travel» e ora scegli di organizzare le foto per mese e anno, la nuova app potrebbe caricarla di nuovo in «2026/12».
+
+Su iPhone, le foto vengono organizzate per mese e anno di scatto per impostazione predefinita. Usa il criterio che avevi scelto nella vecchia app.
+
+<img src="/images/it/portable/guides/new-app-notes/ios-folders.png" width="300" className="mx-auto" alt="Preferenze della cartella di backup su iPhone con l’opzione By Month and Year of Shooting selezionata" />
+
+### 3. Controlla i filtri di backup
+
+Torna alla schermata dei dettagli e, in «Backup Settings», tocca **«Backup Filters»**. Se avevi impostato dei filtri nella vecchia app, ripristinali uno alla volta e tocca «Confirm» per evitare di caricare foto o video che avevi escluso.
+
+- **Intervallo di date**: controlla le date di inizio e di fine in «Backup from Specified Date».
+- **Exclude files smaller than**: controlla la dimensione minima dei file e l’unità di misura.
+- **Exclude files larger than**: controlla la dimensione massima dei file e l’unità di misura.
+
+Per impostazione predefinita, la nuova app non applica limiti di data o dimensione. Come nell’immagine qui sotto, se il filtro per data è disattivato ed entrambe le caselle sono deselezionate, i valori in grigio non hanno effetto. Se prima non usavi filtri, mantieni le impostazioni predefinite.
+
+<img src="/images/it/portable/guides/new-app-notes/ios-filters.png" width="300" className="mx-auto" alt="Filtri di backup su iPhone senza limiti di data o dimensione" />
+
+### Avvia il backup e verifica il risultato
+
+Torna ai dettagli di «Album Backup». Per eseguire un solo backup, tocca «Backup». Per includere automaticamente anche le foto e i video che aggiungerai in seguito, attiva «Auto Backup Albums».
+
+#### Perché «Backed up files» indica 0 se ci sono migliaia di foto in attesa di backup?
+
+La nuova app deve analizzare di nuovo gli album del telefono e controllare i file sul dispositivo di archiviazione. La prima verifica può richiedere tempo. **Il numero di file in attesa non indica quanti verranno effettivamente ricaricati.**
+
+Prima di usare «Free Up Phone Space», attendi che il primo backup sia terminato e verifica che le foto e i video importanti si aprano correttamente sul dispositivo di archiviazione.
+
+## II. Accesso e gestione dei dispositivi
+
+Anche se usi lo stesso telefono, **la nuova app non conserva né la sessione né la cronologia dei dispositivi della vecchia app**. Al primo avvio devi accedere di nuovo. Finché non accedi ad almeno un dispositivo, nella schermata «Select Device» non vedrai la sezione «Historical devices» evidenziata in rosso qui sotto.
+
+<img src="/images/it/portable/guides/new-app-notes/ios-device-history.jpg" width="300" className="mx-auto" alt="Schermata Select Device della vecchia app con la cronologia dei dispositivi evidenziata in rosso" />
+
+**Prima di cambiare app**, controlla nella vecchia app il nome di ogni dispositivo che usi di frequente e l’account associato. Se usi più dispositivi o account, annotali separatamente.
+
+**Dopo il passaggio alla nuova app**, segui questi passaggi per accedere di nuovo:
+
+1. Collega il telefono e il dispositivo che usavi prima alla stessa rete locale.
+2. Apri «Select Device» e seleziona il dispositivo in «Lan Devices».
+3. Accedi con il tuo account abituale. La nuova app registrerà l’accesso. Ripeti l’operazione per ciascun dispositivo e account che usi di frequente.
+
+Se «Historical devices» non compare, gli account e i file sul dispositivo restano intatti. **Non devi inizializzare di nuovo il dispositivo.**
+
+## III. Gestione delle attività
+
+**La cronologia dei caricamenti e dei download di «Task Center» non viene trasferita alla nuova app.** Anche se accedi allo stesso dispositivo con lo stesso account, nelle sezioni «Progress», «Completed» e «Failed» non vedrai le attività della vecchia app. Al primo accesso entrambi gli elenchi potrebbero essere vuoti.
+
+<div className="flex flex-wrap justify-center gap-4">
+  <figure className="m-0 w-full max-w-[300px]">
+    <figcaption className="text-center">Elenco dei caricamenti (Upload)</figcaption>
+    <img src="/images/it/portable/guides/new-app-notes/ios-uploads.jpg" width="300" alt="Scheda Upload di Task Center. Nel riquadro rosso non sono presenti caricamenti." />
+  </figure>
+  <figure className="m-0 w-full max-w-[300px]">
+    <figcaption className="text-center">Elenco dei download (Download)</figcaption>
+    <img src="/images/it/portable/guides/new-app-notes/ios-downloads.jpg" width="300" alt="Scheda Download di Task Center. Nel riquadro rosso non sono presenti download." />
+  </figure>
+</div>
+
+### Controlla i caricamenti e i download prima di disinstallare la vecchia app
+
+- **Attività in corso o in pausa**: la nuova app non può riprendere i trasferimenti dal punto in cui si sono interrotti. Se possibile, completali nella vecchia app. Se hai già cambiato app, controlla la cartella di destinazione e ricrea le attività solo per i file il cui trasferimento è incompleto.
+- **Attività non riuscite**: riprova nella vecchia app oppure annota i nomi dei file e i percorsi di salvataggio, poi carica o scarica di nuovo i file nella nuova app.
+- **Attività completate**: i file caricati correttamente restano sul dispositivo originale. Anche le foto e i video salvati nella galleria del telefono vengono conservati. Se puoi aprire file importanti solo nella vecchia app, salvane una copia in una cartella pubblica del telefono e verifica che si aprano correttamente prima di disinstallare l’app.
+
+L’elenco «File Handling» è fornito dal dispositivo. Collegati di nuovo al dispositivo originale per vedere le attività di elaborazione che conserva ancora.

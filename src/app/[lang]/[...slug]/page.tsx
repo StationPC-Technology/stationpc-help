@@ -112,7 +112,7 @@ export default async function Page(props: PageProps<'/[lang]/[...slug]'>) {
           </Link>
         )}
         <DocsTitle>{page.data.title}</DocsTitle>
-        <DocsDescription className="mb-0">
+        <DocsDescription className="mb-0 whitespace-pre-line">
           {page.data.description}
         </DocsDescription>
         {!isLanding && (

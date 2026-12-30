@@ -1,0 +1,106 @@
+---
+sourceHash: 80b94defaafb
+title: What to know before switching to the new app
+description: |-
+  1. We recommend switching to the new app. The old app will be discontinued soon.
+  2. If you can’t remember your username or password on the new app’s sign-in screen, you can change your password in the old app.
+  3. Switching to the new app won’t erase any data on your device’s SSD.
+  4. You’ll need to reapply some of your custom settings in the new app. Follow the steps below.
+---
+
+## I. Backups
+
+**Photos and videos you’ve already backed up will stay on your storage device. You don’t need to delete them.** Each app keeps its own settings and backup history. Before your first backup in the new app, compare the following settings with those in the old app.
+
+### Open the Album Backup details
+
+1. In the old app, take screenshots of your selected albums, backup destination, folder preferences, and filters. If automatic backup is on, turn it off to keep both apps from uploading at the same time.
+2. In the new app, connect to the same storage device and sign in with the same account.
+3. On the Home screen, find the Album Backup card under Current device. Tap **the icon or text on the left** to open the details.
+
+**Don’t tap Backup on the right yet.** Leave Auto Backup Albums off for now.
+
+### 1. Check which albums to back up
+
+Under Backup Path, tap **Select Backup Album** and allow access to your photos when prompted. The new app initially selects all albums it can access. If you previously backed up only some albums, clear the ones you don’t want and save your selection.
+
+If an album is missing, check your phone’s settings to make sure the new app can access the photos in it. On iPhone, also check Recents, which may include photos from other albums.
+
+<img src="/images/en/portable/guides/new-app-notes/ios-details.png" width="300" className="mx-auto" alt="Album Backup on iPhone, with Select Backup Album and Backup Target under Backup Path" />
+
+### 2. Check the backup destination and folder structure
+
+Make sure the path under Backup Target matches the one in the old app. Under Backup Settings, tap **Backup Directory Preferences**, select the same option you used before, and tap Confirm.
+
+| Storage option | Example location in the backup folder |
+| --- | --- |
+| By Month and Year of Shooting | `2026/12/Photo` |
+| By Phone Album | `Travel/Photo` |
+| Save Under One Folder | `Photo` |
+
+**Changing how files are organized can cause duplicate uploads even if the backup destination stays the same.** For example, if the old app saved a photo in the “Travel” folder and you switch to organizing by date, the new app may upload it again to “2026/12”.
+
+On iPhone, the default is to group photos by the month and year they were taken. Use the setting from your old app.
+
+<img src="/images/en/portable/guides/new-app-notes/ios-folders.png" width="300" className="mx-auto" alt="Backup Directory Preferences on iPhone with By Month and Year of Shooting selected" />
+
+### 3. Check the backup filters
+
+Return to the details screen and tap **Backup Filters** under Backup Settings. Reapply any filters you used in the old app and tap Confirm to avoid uploading photos or videos you previously excluded.
+
+- **Backup from Specified Date** — Check the start and end dates.
+- **Exclude files smaller than** — Check the minimum file size and unit.
+- **Exclude files larger than** — Check the maximum file size and unit.
+
+By default, the new app has no date or file size limits. With the date switch off and both boxes unchecked, the grayed-out values have no effect. If you didn’t use filters before, leave these settings as shown.
+
+<img src="/images/en/portable/guides/new-app-notes/ios-filters.png" width="300" className="mx-auto" alt="Backup Filters on iPhone with date and file size limits turned off" />
+
+### Start the backup and check the results
+
+Return to Album Backup. Tap Backup for a one-time backup. To back up new photos and videos automatically, turn on Auto Backup Albums.
+
+#### Why does Backed up files show 0 when thousands of photos are waiting for backup?
+
+The new app needs to rescan your phone’s albums and check the files on your storage device. This first check may take some time. **The pending count doesn’t tell you how many files the app will actually upload again.**
+
+Before using Free Up Phone Space, wait for the first backup to finish and make sure you can open your important photos and videos on the storage device.
+
+## II. Signing in and managing devices
+
+Even on the same phone, **the new app won’t keep you signed in or import your Historical devices list**. Sign in again when you first open the new app. Until you sign in to a device, the Select Device screen hides the Historical devices section outlined in red below.
+
+<img src="/images/en/portable/guides/new-app-notes/ios-device-history.jpg" width="300" className="mx-auto" alt="Select Device in the old app with Historical devices outlined in red" />
+
+**Before switching**, check the name and sign-in account for each device you use regularly in the old app. If you use several devices or accounts, make a note of each one.
+
+**After switching**, sign in again by following these steps.
+
+1. Connect your phone and the original device to the same local network.
+2. On the Select Device screen, select your original device under Lan Devices.
+3. Sign in with your original account. The new app will save this sign-in record. Repeat for each additional device and account you use.
+
+An empty Historical devices list doesn’t affect the accounts or files on your device. **You don’t need to initialize the device again.**
+
+## III. Managing tasks
+
+**The new app doesn’t import upload or download history from the old app’s Task Center.** Even if you sign in to the same device with the same account, the Progress, Completed, and Failed tabs won’t show your old tasks. Both lists may be empty the first time you open them.
+
+<div className="flex flex-wrap justify-center gap-4">
+  <figure className="m-0 w-full max-w-[300px]">
+    <figcaption className="text-center">Upload list</figcaption>
+    <img src="/images/en/portable/guides/new-app-notes/ios-uploads.jpg" width="300" alt="Task Center with an empty Upload list outlined in red" />
+  </figure>
+  <figure className="m-0 w-full max-w-[300px]">
+    <figcaption className="text-center">Download list</figcaption>
+    <img src="/images/en/portable/guides/new-app-notes/ios-downloads.jpg" width="300" alt="Task Center with an empty Download list outlined in red" />
+  </figure>
+</div>
+
+### Check uploads and downloads before uninstalling the old app
+
+- **Active or paused tasks** — The new app can’t resume transfers from the old app. Finish them in the old app if possible. If you’ve already switched, check the destination folder and create new tasks only for files that didn’t finish transferring.
+- **Failed tasks** — Retry them in the old app, or note the file names and save locations and upload or download them again in the new app.
+- **Completed tasks** — Uploaded files stay on your device. Photos and videos saved to your phone’s photo library stay there too. If you can open important files only in the old app, save copies to a shared folder on your phone and verify that you can open them before uninstalling the old app.
+
+The device provides the File Handling list. Reconnect to the original device to see the processing tasks still stored on it.
