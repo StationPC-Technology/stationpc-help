@@ -4,6 +4,8 @@ This guide applies to the entire repository. The public help center at `https://
 
 ## Git commits
 
+Before creating any Git commit, **load and follow the repository’s [git-commit skill](.agents/skills/git-commit/SKILL.md)**. Claude Code uses the same skill via `.claude/skills/git-commit`. Repository rules take precedence, including the pre-commit checks in [Development and validation](#development-and-validation). This requirement does not grant permission to commit or push.
+
 **Write the subject and body of every new Git commit in English, regardless of the language used in the conversation or the files being changed.** This includes merge, squash, and revert messages. Preserve published history. Never rewrite existing commits solely to change their language.
 
 - Keep each commit focused on one topic. Use a short imperative subject. Common prefixes include `docs:`, `feat:`, `fix:`, and `refactor:`. A suitable subject for this guide is `docs: require English commit messages`.
