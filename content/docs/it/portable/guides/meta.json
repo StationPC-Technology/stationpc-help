@@ -12,6 +12,7 @@
     "manual",
     "!beta-version-update",
     "!install-tv-app",
-    "!ios-testflight"
+    "!ios-testflight",
+    "!new-app-notes"
   ]
 }
